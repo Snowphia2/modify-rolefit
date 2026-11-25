@@ -1,0 +1,17 @@
+{
+  "required": [
+    "Event",
+    "Playbook",
+    "Metric",
+    "Override",
+    "Entrypoint"
+  ],
+  "covered": [
+    "Entrypoint",
+    "Event",
+    "Metric",
+    "Override",
+    "Playbook"
+  ],
+  "missing": []
+}

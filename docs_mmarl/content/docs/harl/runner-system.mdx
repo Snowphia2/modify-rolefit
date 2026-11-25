@@ -1,0 +1,755 @@
+---
+title: "运行器 系统"
+description: "运行器 系统"
+---
+
+# 运行器 系统
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面的上下文：
+
+- [packages/HARL/harl/common/base_logger.py](/packages/HARL/harl/common/base_logger.py)
+- [packages/HARL/harl/envs/pettingzoo_mw/pettingzoo_mw_logger.py](/packages/HARL/harl/envs/pettingzoo_mw/pettingzoo_mw_logger.py)
+- [packages/HARL/harl/envs/pettingzoo_mw_llm/pettingzoo_mw_llm_logger.py](/packages/HARL/harl/envs/pettingzoo_mw_llm/pettingzoo_mw_llm_logger.py)
+- [packages/HARL/harl/envs/sumo/pettingzoo_sumo_logger.py](/packages/HARL/harl/envs/sumo/pettingzoo_sumo_logger.py)
+- [packages/HARL/harl/runners/off_policy_base_runner.py](/packages/HARL/harl/runners/off_policy_base_runner.py)
+- [packages/HARL/harl/runners/on_policy_base_runner.py](/packages/HARL/harl/runners/on_policy_base_runner.py)
+
+</details>
+
+
+
+运行器 系统是 HARL 的执行引擎，用于编排多智能体强化学习算法的完整训练、评估与渲染流水线。本文档涵盖 `OnPolicyBaseRunner` 和 `OffPolicyBaseRunner`、它们的初始化流程、训练循环、数据收集机制，以及与 actor、critic、buffer 和 logger 的集成。
+
+**相关页面**：关于如何从 MMARL 框架实例化运行器的信息，请参见 [入口点系统](#2.2)。关于环境创建与 VecEnv 封装器，请参见 [环境工具](#3.2)。关于日志记录与指标收集，请参见 [日志系统](#3.3)。
+
+---
+
+## 目的与范围
+
+运行器是 HARL 中的核心执行控制器，用于：
+- 初始化并管理 actor、critic 与回放缓冲区
+- 通过 VecEnv 封装器编排环境交互
+- 实现训练循环，包括数据收集、优势计算与策略更新
+- 协调带有指标收集的评估回合
+- 处理用于可视化的渲染
+
+本文档聚焦于基础运行器类及其通用功能。算法特定的实现（MAPPO、HAPPO 等）继承自这些基础类。
+
+---
+
+## 运行器类层级结构
+
+运行器 系统提供两个基础类，对应 RL 算法的两大类别：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Base Classes"
+        OnPolicyBase["OnPolicyBaseRunner"]
+        OffPolicyBase["OffPolicyBaseRunner"]
+    end
+    
+    subgraph "Concrete Implementations (Examples)"
+        MAPPO["MAPPORunner"]
+        HAPPO["HAPPORunner"]
+        MADDPG["MADDPGRunner"]
+        HASAC["HASACRunner"]
+    end
+    
+    subgraph "Initialization from Entrypoint"
+        AlgoId["algo_id.runner_cls"]
+        BuildRunner["BaseEntrypoint._build_runner()"]
+        RunnerInstance["Runner Instance"]
+    end
+    
+    OnPolicyBase --> MAPPO
+    OnPolicyBase --> HAPPO
+    OffPolicyBase --> MADDPG
+    OffPolicyBase --> HASAC
+    
+    AlgoId -->|provides class| BuildRunner
+    BuildRunner -->|instantiates| RunnerInstance
+    RunnerInstance -->|isinstance of| OnPolicyBase
+    RunnerInstance -->|isinstance of| OffPolicyBase`}
+/>
+**来源**： 
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L27](/packages/HARL/harl/runners/on_policy_base_runner.py#L27)
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L26](/packages/HARL/harl/runners/off_policy_base_runner.py#L26)
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366)
+
+---
+
+## 运行器 初始化流程
+
+运行器通过 `BaseEntrypoint._build_runner()` 方法初始化，该方法将实验配置转换为 HARL 兼容格式，并实例化相应的运行器类。
+
+### 初始化流程图
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Entrypoint as "BaseEntrypoint"
+    participant ToHarl as "_to_harl_config()"
+    participant RunnerCls as "algo_id.runner_cls"
+    participant RunnerInit as "Runner.__init__()"
+    participant EnvTools as "make_train_env() / make_eval_env()"
+    participant Actors as "ALGO_REGISTRY[algo]"
+    participant Critic as "VCritic / CRITIC_REGISTRY"
+    participant Logger as "LOGGER_REGISTRY[env]"
+    
+    Entrypoint->>ToHarl: Convert ExperimentConfig
+    ToHarl-->>Entrypoint: args, algo_args, env_args
+    Entrypoint->>RunnerCls: Get runner class from algo_id
+    Entrypoint->>RunnerInit: __init__(args, algo_args, env_args)
+    
+    RunnerInit->>RunnerInit: set_seed(algo_args["seed"])
+    RunnerInit->>RunnerInit: init_device(algo_args["device"])
+    RunnerInit->>RunnerInit: init_dir() → run_dir, log_dir, save_dir, writter
+    
+    RunnerInit->>EnvTools: make_train_env(env, seed, n_threads, env_args)
+    EnvTools-->>RunnerInit: self.envs (VecEnv)
+    
+    RunnerInit->>EnvTools: make_eval_env(env, seed, n_threads, env_args)
+    EnvTools-->>RunnerInit: self.eval_envs (VecEnv)
+    
+    RunnerInit->>Actors: Create actor for each agent
+    Actors-->>RunnerInit: self.actor[agent_id]
+    
+    RunnerInit->>Critic: Create critic (shared)
+    Critic-->>RunnerInit: self.critic
+    
+    RunnerInit->>RunnerInit: Create buffers (OnPolicyActorBuffer, OnPolicyCriticBuffer)
+    
+    RunnerInit->>Logger: LOGGER_REGISTRY[env](/...)
+    Logger-->>RunnerInit: self.logger
+    
+    RunnerInit-->>Entrypoint: Runner instance ready`}
+/>
+**来源**：
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L101](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L101)（配置转换）
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366)（运行器实例化）
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L32](/packages/HARL/harl/runners/on_policy_base_runner.py#L32)（OnPolicyBaseRunner.__init__）
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L29](/packages/HARL/harl/runners/off_policy_base_runner.py#L29)（OffPolicyBaseRunner.__init__）
+
+### 初始化参数
+
+| 参数 | 来源 | 目的 |
+|-----------|--------|---------|
+| `args` | `{"env": env_id.harl_name, "algo": algo_id.harl_name, "exp_name": exp_name}` | 基本实验标识 |
+| `algo_args` | `asdict(algo_cfg)` | 算法超参数（lr、hidden_sizes 等） |
+| `env_args` | `env_cfg.to_harl_env_args()` | 环境参数 + MMARL 扩展 |
+
+**来源**：
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L191](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L191)
+
+---
+
+## OnPolicyBaseRunner
+
+`OnPolicyBaseRunner` 实现了 MAPPO、HAPPO 等 on-policy 算法的执行逻辑，这些算法在更新策略之前会收集完整轨迹。
+
+### 训练循环架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "run() - Main Training Loop"
+        Init["self.logger.init(episodes)"]
+        Warmup["self.warmup()"]
+        EpisodeLoop["for episode in 1..episodes"]
+        LRDecay["Linear LR decay (optional)"]
+        EpisodeInit["self.logger.episode_init(episode)"]
+        PrepRollout["self.prep_rollout() - set eval mode"]
+        StepLoop["for step in 0..episode_length"]
+        Compute["self.compute() - calculate returns/advantages"]
+        PrepTrain["self.prep_training() - set train mode"]
+        Train["self.train() - update actors and critic"]
+        Log["self.logger.episode_log(...)"]
+        Eval["if episode % eval_interval: self.eval()"]
+        Save["if best_eval: self.save()"]
+    end
+    
+    subgraph "Step Loop Detail"
+        Collect["self.collect(step)<br/>→ values, actions, action_log_probs"]
+        EnvStep["self.envs.step(actions)<br/>→ obs, rewards, dones, infos"]
+        LogPerStep["self.logger.per_step(data)"]
+        Insert["self.insert(data)<br/>→ store in buffers"]
+    end
+    
+    Init --> Warmup
+    Warmup --> EpisodeLoop
+    EpisodeLoop --> LRDecay
+    LRDecay --> EpisodeInit
+    EpisodeInit --> PrepRollout
+    PrepRollout --> StepLoop
+    StepLoop --> Collect
+    Collect --> EnvStep
+    EnvStep --> LogPerStep
+    LogPerStep --> Insert
+    Insert --> StepLoop
+    StepLoop --> Compute
+    Compute --> PrepTrain
+    PrepTrain --> Train
+    Train --> Log
+    Log --> Eval
+    Eval --> Save
+    Save --> EpisodeLoop`}
+/>
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L235](/packages/HARL/harl/runners/on_policy_base_runner.py#L235)（run 方法）
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L267](/packages/HARL/harl/runners/on_policy_base_runner.py#L267)（step 循环）
+
+### 数据收集：`collect()` 方法
+
+`collect()` 方法从 actor 采样动作，并从 critic 获取价值：
+
+| 组件 | 输入 | 输出 | 来源 |
+|-----------|-------|--------|--------|
+| **Actors** | `actor_buffer[agent_id].obs[step]`<br/>`actor_buffer[agent_id].rnn_states[step]`<br/>`actor_buffer[agent_id].masks[step]` | `action`、`action_log_prob`、`rnn_state` | [/on_policy_base_runner.py#L361](/on_policy_base_runner.py#L361) |
+| **Critic** | `critic_buffer.share_obs[step]`<br/>`critic_buffer.rnn_states_critic[step]`<br/>`critic_buffer.masks[step]` | `value`、`rnn_state_critic` | [/on_policy_base_runner.py#L390](/on_policy_base_runner.py#L390) |
+
+该方法处理两种状态类型：
+- **EP（Environment Provided）**：所有智能体共享同一个全局状态 → `critic_buffer.share_obs[step]` 是 `(n_threads, share_obs_dim)`
+- **FP（Feature Pruned）**：每个智能体有不同的状态 → `critic_buffer.share_obs[step]` 是 `(n_threads, n_agents, share_obs_dim)`，在传入 critic 前进行拼接
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L360](/packages/HARL/harl/runners/on_policy_base_runner.py#L360)
+
+### 数据插入：`insert()` 方法
+
+每一步之后，`insert()` 将转移数据存储到 buffer 中：
+
+<Mermaid
+  chart={`graph LR
+    subgraph "Input Data (from envs.step)"
+        Obs["obs<br/>(n_threads, n_agents, obs_dim)"]
+        ShareObs["share_obs<br/>(n_threads, n_agents, share_obs_dim)"]
+        Rewards["rewards<br/>(n_threads, n_agents, 1)"]
+        Dones["dones<br/>(n_threads, n_agents)"]
+        Infos["infos<br/>(n_threads)"]
+        AvailActions["available_actions<br/>(n_threads, n_agents, action_number)"]
+    end
+    
+    subgraph "Collected Data (from collect)"
+        Values["values"]
+        Actions["actions"]
+        ActionLogProbs["action_log_probs"]
+        RNNStates["rnn_states"]
+        RNNStatesCritic["rnn_states_critic"]
+    end
+    
+    subgraph "Per-Agent Actor Buffers"
+        ActorBuf0["actor_buffer[0]"]
+        ActorBuf1["actor_buffer[1]"]
+        ActorBufN["actor_buffer[n-1]"]
+    end
+    
+    subgraph "Shared Critic Buffer"
+        CriticBuf["critic_buffer<br/>(EP or FP)"]
+    end
+    
+    Obs -->|"obs[:, agent_id]"| ActorBuf0
+    Obs -->|"obs[:, agent_id]"| ActorBuf1
+    Obs -->|"obs[:, agent_id]"| ActorBufN
+    
+    Actions -->|"actions[:, agent_id]"| ActorBuf0
+    Actions -->|"actions[:, agent_id]"| ActorBuf1
+    Actions -->|"actions[:, agent_id]"| ActorBufN
+    
+    ShareObs --> CriticBuf
+    Rewards --> CriticBuf
+    Dones --> CriticBuf
+    Values --> CriticBuf
+    RNNStatesCritic --> CriticBuf`}
+/>
+**关键逻辑**：
+- `dones_env = np.all(dones, axis=1)`：当所有智能体都结束时，环境结束
+- `masks = 1 - dones_env`：当回合结束时使用 mask 来重置 RNN 状态
+- `active_masks = 1 - dones`：跟踪哪些智能体仍处于活跃状态（用于可能“死亡”的智能体）
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L421](/packages/HARL/harl/runners/on_policy_base_runner.py#L421)
+
+### 评估循环：`eval()` 方法
+
+评估循环使用独立的 `eval_envs`，以避免干扰训练：
+
+| 阶段 | 方法调用 | 目的 |
+|-------|------------|---------|
+| **初始化** | `logger.eval_init()` | 重置评估指标 |
+| **rollout** | `prep_rollout()` | 将 actor 设为 eval 模式 |
+| **回合循环** | `for eval_episode in 1..eval_episodes` | 运行多个评估回合 |
+| **步循环** | `envs.step(actions)` | 收集轨迹（不训练） |
+| **逐步日志** | `logger.eval_per_step(eval_data)` | 跟踪逐步指标 |
+| **线程结束** | `logger.eval_thread_done(tid)` | 在线程结束时累计奖励 |
+| **最终日志** | `logger.eval_log(eval_episode)` | 计算并记录统计信息 |
+
+**来源**：- [/packages/HARL/harl/runners/on_policy_base_runner.py#L537](/packages/HARL/harl/runners/on_policy_base_runner.py#L537)
+
+### 渲染循环：`render()` 方法
+
+渲染循环同时支持串行（1 线程）和并行（N 线程）模式：
+
+**串行模式**（`n_render_threads=1`、`manual_expand_dims=True`）：
+- 直接环境：`self.envs` 是单个环境实例
+- 手动批处理：使用 `np.expand_dims` 手动添加 batch 维度
+- 收集帧：`frames.append(self.envs.render())`
+
+**并行模式**（`n_render_threads> 1`、`manual_expand_dims=False`）：
+- VecEnv 包装器：`self.envs` 是 `ShareSubprocVecEnv` 或 `ShareDummyVecEnv`
+- 自动批处理：VecEnv 已经提供 batch 维度
+- 收集帧：`frames.append(self.envs.get_images())` 返回 `(n_threads, H, W, C)`
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L739](/packages/HARL/harl/runners/on_policy_base_runner.py#L739)
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L107](/packages/HARL/harl/runners/on_policy_base_runner.py#L107)（初始化逻辑）
+
+---
+
+## OffPolicyBaseRunner
+
+`OffPolicyBaseRunner` 实现了用于 MADDPG 和 HASAC 等 off-policy 算法的执行逻辑，这些算法使用 replay buffer，并且可以从过去的经验中学习。
+
+### 与 OnPolicyBaseRunner 的关键差异
+
+| 方面 | OnPolicyBaseRunner | OffPolicyBaseRunner |
+|--------|-------------------|---------------------|
+| **Buffer 类型** | `OnPolicyActorBuffer`、`OnPolicyCriticBufferEP/FP` | `OffPolicyBufferEP/FP`（单个统一 buffer） |
+| **数据收集** | 更新前收集完整 episode | 持续收集并进行周期性更新 |
+| **预热阶段** | 用初始观测填充 buffers | 用随机动作填充 buffer（`warmup_steps` 个 transition） |
+| **更新频率** | 每个 episode 后（`episode_length` 步） | 每 `train_interval` 步一次 |
+| **动作选择** | 始终来自策略 | 预热期间随机，然后策略 + 探索 |
+
+**来源**：
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L26](/packages/HARL/harl/runners/off_policy_base_runner.py#L26)（类定义和 __init__）
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L27](/packages/HARL/harl/runners/on_policy_base_runner.py#L27)（对比）
+
+### OffPolicy 训练循环
+
+<Mermaid
+  chart={`graph TB
+    subgraph "run() - Main Training Loop"
+        Warmup["self.warmup()<br/>Fill buffer with random actions"]
+        StepLoop["for step in 1..total_steps"]
+        GetActions["self.get_actions(obs, add_random=True)<br/>Policy + exploration noise"]
+        EnvStep["self.envs.step(actions)"]
+        Insert["self.insert(data)"]
+        CheckTrain["if step % train_interval == 0"]
+        LRDecay["Linear LR decay (optional)"]
+        UpdateLoop["for _ in range(update_num)"]
+        Train["self.train()<br/>Sample batch from buffer"]
+        CheckEval["if step % eval_interval == 0"]
+        Eval["self.eval(cur_step)"]
+        Save["if best_eval: self.save()"]
+    end
+    
+    Warmup --> StepLoop
+    StepLoop --> GetActions
+    GetActions --> EnvStep
+    EnvStep --> Insert
+    Insert --> CheckTrain
+    CheckTrain -->|Yes| LRDecay
+    LRDecay --> UpdateLoop
+    UpdateLoop --> Train
+    Train --> UpdateLoop
+    CheckTrain -->|No| CheckEval
+    UpdateLoop --> CheckEval
+    CheckEval -->|Yes| Eval
+    Eval --> Save
+    CheckEval -->|No| StepLoop
+    Save --> StepLoop`}
+/>
+**来源**：
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L268](/packages/HARL/harl/runners/off_policy_base_runner.py#L268)
+
+### 预热阶段：随机动作收集
+
+预热阶段使用随机动作将 replay buffer 填充 `warmup_steps` 个 transition：
+
+```python
+# Pseudocode from off_policy_base_runner.py:376-420
+def warmup(self):
+    warmup_steps = algo_args["train"]["warmup_steps"] // n_rollout_threads
+    obs, share_obs, available_actions = self.envs.reset()
+    
+    for _ in range(warmup_steps):
+        actions = self.sample_actions(available_actions)  # Random sampling
+        new_obs, new_share_obs, rewards, dones, infos, new_available_actions = self.envs.step(actions)
+        
+        data = (share_obs, obs, actions, available_actions, rewards, dones, infos, 
+                next_share_obs, next_obs, next_available_actions)
+        self.insert(data)  # Store in replay buffer
+        
+        obs, share_obs, available_actions = new_obs, new_share_obs, new_available_actions
+    
+    return obs, share_obs, available_actions
+```
+
+**来源**：
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L376](/packages/HARL/harl/runners/off_policy_base_runner.py#L376)
+
+### Buffer 结构
+
+OffPolicy buffers 存储单个 transition，而不是完整轨迹：
+
+| Buffer 类型 | 状态类型 | 形状 | 描述 |
+|-------------|-----------|-------|-------------|
+| `OffPolicyBufferEP` | EP | `(buffer_size, share_obs_dim)` | 所有智能体共享相同状态 |
+| `OffPolicyBufferFP` | FP | `(buffer_size, n_agents, share_obs_dim)` | 每个智能体有不同状态 |
+
+两个 buffer 都存储：
+- `obs[agent_id]`：每个智能体的观测
+- `actions[agent_id]`：每个智能体的动作
+- `rewards`：环境奖励
+- `dones`：episode 终止标志
+- `valid_transitions[agent_id]`：死亡智能体的 mask
+- `terms`：真实终止（非截断）
+
+**来源**：
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L204](/packages/HARL/harl/runners/off_policy_base_runner.py#L204)（buffer 初始化）
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L422](/packages/HARL/harl/runners/off_policy_base_runner.py#L422)（插入逻辑）
+
+---
+
+## 组件集成
+
+### 运行器 组件架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Runner Core"
+        Runner["OnPolicyBaseRunner /<br/>OffPolicyBaseRunner"]
+    end
+    
+    subgraph "Environment Layer"
+        VecEnv["ShareSubprocVecEnv /<br/>ShareDummyVecEnv"]
+        EnvInstances["n × EnhancedMMARLEnv"]
+    end
+    
+    subgraph "Actor-Critic Architecture"
+        Actors["self.actor[0..n_agents-1]<br/>ALGO_REGISTRY[algo]"]
+        Critic["self.critic<br/>VCritic / CRITIC_REGISTRY[algo]"]
+    end
+    
+    subgraph "Buffer System"
+        ActorBuffers["self.actor_buffer[0..n_agents-1]<br/>OnPolicyActorBuffer"]
+        CriticBuffer["self.critic_buffer<br/>OnPolicyCriticBufferEP/FP"]
+        OffPolicyBuf["self.buffer<br/>OffPolicyBufferEP/FP"]
+    end
+    
+    subgraph "Logging System"
+        Logger["self.logger<br/>LOGGER_REGISTRY[env]"]
+        Writter["self.writter<br/>SummaryWriter (tensorboard)"]
+        LogFile["self.log_file<br/>progress.txt"]
+    end
+    
+    subgraph "Directories"
+        RunDir["self.run_dir<br/>results/{run_group}/{mode}"]
+        LogDir["self.log_dir<br/>results/{run_group}/{mode}/logs"]
+        SaveDir["self.save_dir<br/>results/{run_group}/{mode}/models"]
+    end
+    
+    Runner -->|"make_train_env()<br/>make_eval_env()"| VecEnv
+    VecEnv -->|wraps| EnvInstances
+    Runner -->|"step(actions)"| VecEnv
+    VecEnv -->|"obs, rewards, dones"| Runner
+    
+    Runner -->|"get_actions(obs)"| Actors
+    Runner -->|"get_values(share_obs)"| Critic
+    
+    Runner -->|"insert(data)"| ActorBuffers
+    Runner -->|"insert(data)"| CriticBuffer
+    Runner -->|"insert(data)"| OffPolicyBuf
+    
+    ActorBuffers -->|"sample_batch()"| Actors
+    CriticBuffer -->|"sample_batch()"| Critic
+    OffPolicyBuf -->|"sample_batch()"| Actors
+    OffPolicyBuf -->|"sample_batch()"| Critic
+    
+    Runner -->|"logger.episode_log()"| Logger
+    Runner -->|"logger.eval_log()"| Logger
+    Logger -->|"writter.add_scalars()"| Writter
+    Logger -->|"write()"| LogFile
+    
+    Runner -->|"init_dir()"| RunDir
+    RunDir --> LogDir
+    RunDir --> SaveDir`}
+/>
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L32](/packages/HARL/harl/runners/on_policy_base_runner.py#L32)（初始化）
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L29](/packages/HARL/harl/runners/off_policy_base_runner.py#L29)（初始化）
+
+### 参数共享模式
+
+Runners 支持两种 actor 参数模式：
+
+**共享参数**（`share_param=True`）：
+```python
+# All agents use the same actor instance
+self.actor = []
+agent = ALGO_REGISTRY[algo](/...)  # Create one actor
+self.actor.append(agent)
+for agent_id in range(1, num_agents):
+    self.actor.append(self.actor[0])  # Share reference
+```
+
+**独立参数**（`share_param=False`）：
+```python
+# Each agent has its own actor
+self.actor = []
+for agent_id in range(num_agents):
+    agent = ALGO_REGISTRY[algo](/...)  # Create separate actor
+    self.actor.append(agent)
+```
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L159](/packages/HARL/harl/runners/on_policy_base_runner.py#L159)（OnPolicy actors）
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L164](/packages/HARL/harl/runners/off_policy_base_runner.py#L164)（OffPolicy actors）
+
+---
+
+## 与 MMARL 框架的集成
+
+### 从入口点实例化 运行器
+
+`BaseEntrypoint._build_runner()` 方法将 MMARL 的类型化配置系统桥接到 HARL 的基于字典的格式：
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Entrypoint as "BaseEntrypoint"
+    participant ToHarl as "_to_harl_config(mode, exp_name)"
+    participant AlgoId as "experiment.algo_id"
+    participant Runner as "Runner Class"
+    
+    Entrypoint->>Entrypoint: _build_runner(mode, exp_name)
+    
+    Entrypoint->>ToHarl: Convert ExperimentConfig
+    Note over ToHarl: - ExperimentConfig → args, algo_args, env_args<br/>- Apply playbook config overrides<br/>- Inject MMARL metadata (_mmarl_env_cfg, etc.)
+    ToHarl-->>Entrypoint: harl_cfg = {args, algo_args, env_args}
+    
+    Entrypoint->>AlgoId: Get runner_cls
+    AlgoId-->>Entrypoint: OnPolicyBaseRunner / OffPolicyBaseRunner
+    
+    Entrypoint->>Runner: __init__(**harl_cfg)
+    Note over Runner: - Initialize device, seed, dirs<br/>- make_train_env() / make_eval_env()<br/>- Create actors, critic, buffers<br/>- Initialize logger
+    Runner-->>Entrypoint: self._runner`}
+/>
+**来源**：
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L366)
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L101](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L101)
+
+### MMARL 特定配置注入
+
+`_to_harl_config()` 方法将 MMARL 扩展注入到 `env_args` 中：
+
+| Key | 类型 | 目的 |
+|-----|------|---------|
+| `_use_mmarl_env` | `bool` | 使用 MMARL 环境接口的标志 |
+| `_mmarl_env_id` | `EnvId` | 用于工厂查找的环境标识符 |
+| `_mmarl_env_cfg` | `BaseEnvConfig` | 类型化的环境配置 |
+| `_mmarl_playbook_specs` | `list[PlaybookSpec]` | 训练剧本（事件、课程） |
+| `_mmarl_eval_playbook_specs` | `list[PlaybookSpec]` | 评估专用剧本 |
+| `_mmarl_metric_cfgs` | `list[MetricSpec]` | episode 期间要收集的指标 |
+| `_mmarl_summary_specs` | `list[SummarySpec]` | 汇总报告生成器 |
+
+这些会被以下内容消费：
+- `InterfaceFactory.make_train_env()` → 创建带 hooks 的 `EnhancedMMARLEnv`
+- `InterfaceFactory.make_eval_env()` → 创建评估专用环境
+- `BaseLogger.__init__()` → 提取用于报告生成的汇总规格
+
+**来源**：
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L168](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L168)
+- [/packages/MMARL/mmarl/framework/core/env/interface_factory.py#L311](/packages/MMARL/mmarl/framework/core/env/interface_factory.py#L311)
+- [/packages/HARL/harl/common/base_logger.py#L54](/packages/HARL/harl/common/base_logger.py#L54)
+
+### Run group 与目录管理
+
+Runners 使用按 `run_group` 组织的标准化目录结构：
+
+```
+results/
+└── {run_group}/              # Format: YYMMDD/HHmm/ss-mmm-{env_name}
+    ├── train/
+    │   ├── logs/
+    │   │   ├── events.out.tfevents.*  (tensorboard)
+    │   │   └── progress.txt
+    │   └── models/
+    │       └── *.pt              (model checkpoints)
+    ├── eval/
+    │   ├── logs/
+    │   │   ├── results/
+    │   │   │   └── metrics.json
+    │   │   └── progress.txt
+    │   └── videos/               (if rendering)
+    └── render/
+        └── videos/
+            └── *.mp4
+```
+
+`run_group` 在 `BaseEntrypoint._generate_run_group()` 中生成，并通过 `algo_args["logger"]["run_group"]` 传递给 runners：
+
+**来源**：
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L279](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L279)（run_group 生成）
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L204](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L204)（注入到 algo_args）- [/packages/HARL/harl/runners/on_policy_base_runner.py#L73](/packages/HARL/harl/runners/on_policy_base_runner.py#L73)（在 init_dir 中的用法）
+
+---
+
+## Logger 集成
+
+### Logger 架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Logger Selection"
+        EnvArg["args['env']<br/>(e.g., 'pettingzoo_mw')"]
+        Registry["LOGGER_REGISTRY"]
+        LoggerCls["PettingZooMWLogger /<br/>MAPDNLogger / SumoLogger"]
+    end
+    
+    subgraph "BaseLogger (Abstract)"
+        Init["init(episodes)"]
+        EpisodeInit["episode_init(episode)"]
+        PerStep["per_step(data)"]
+        EpisodeLog["episode_log(actor_train_infos, critic_train_info)"]
+        EvalInit["eval_init()"]
+        EvalPerStep["eval_per_step(eval_data)"]
+        EvalThreadDone["eval_thread_done(tid)"]
+        EvalLog["eval_log(eval_episode)"]
+    end
+    
+    subgraph "Outputs"
+        Tensorboard["SummaryWriter<br/>(tensorboard logs)"]
+        ProgressTxt["progress.txt<br/>(episode rewards)"]
+        Console["Rich Console<br/>(formatted tables)"]
+        Wandb["wandb.log()<br/>(if enabled)"]
+        Summaries["Summary Reports<br/>(terrain analysis, etc.)"]
+    end
+    
+    EnvArg -->|lookup| Registry
+    Registry --> LoggerCls
+    LoggerCls -.->|inherits| Init
+    LoggerCls -.->|inherits| EpisodeInit
+    LoggerCls -.->|inherits| PerStep
+    LoggerCls -.->|overrides| EpisodeLog
+    LoggerCls -.->|inherits| EvalInit
+    LoggerCls -.->|overrides| EvalPerStep
+    LoggerCls -.->|inherits| EvalThreadDone
+    LoggerCls -.->|overrides| EvalLog
+    
+    EpisodeLog --> Tensorboard
+    EpisodeLog --> ProgressTxt
+    EvalLog --> Tensorboard
+    EvalLog --> ProgressTxt
+    EvalLog --> Console
+    EvalLog --> Wandb
+    EvalLog --> Summaries`}
+/>
+**来源**：
+- [/packages/HARL/harl/common/base_logger.py#L23](/packages/HARL/harl/common/base_logger.py#L23)
+- [/packages/HARL/harl/envs/pettingzoo_mw/pettingzoo_mw_logger.py#L20](/packages/HARL/harl/envs/pettingzoo_mw/pettingzoo_mw_logger.py#L20)
+
+### Summary 系统集成
+
+Logger 支持可插拔的 Summary 生成器，通过 `env_args["_mmarl_summary_specs"]` 注册：
+
+```python
+# Excerpt from base_logger.py:54-62
+self._summaries = []
+if "_mmarl_summary_specs" in env_args:
+    from mmarl.framework.core.env.summaries import SummarySpec
+    
+    for spec in env_args["_mmarl_summary_specs"]:
+        if isinstance(spec, SummarySpec):
+            self._summaries.append(spec.build())
+```
+
+在评估期间，`eval_log()` 会调用所有已注册的 Summary：
+
+```python
+# Excerpt from base_logger.py:242-256
+ctx = {
+    "eval_episode": eval_episode,
+    "total_num_steps": self.total_num_steps,
+}
+
+for summary in self._summaries:
+    try:
+        report = summary.generate(self, ctx)
+        if report:
+            print(report)  # Rich-formatted table
+    except Exception as e:
+        logger.warning("Summary '%s' failed: %s", summary.name, e)
+```
+
+**来源**：
+- [/packages/HARL/harl/common/base_logger.py#L54](/packages/HARL/harl/common/base_logger.py#L54)（初始化）
+- [/packages/HARL/harl/common/base_logger.py#L242](/packages/HARL/harl/common/base_logger.py#L242)（eval_log 用法）
+
+---
+
+## 高级特性
+
+### Value 归一化
+
+两种 运行器 类型都支持通过 `ValueNorm` 进行可选的 Value 归一化：
+
+```python
+# From on_policy_base_runner.py:224-227
+if self.algo_args["train"]["use_valuenorm"] is True:
+    self.value_normalizer = ValueNorm(1, device=self.device)
+else:
+    self.value_normalizer = None
+```
+
+归一化器在训练期间更新，并应用于 critic values：
+
+```python
+# During compute() in subclasses
+if self.value_normalizer is not None:
+    values = self.value_normalizer.denormalize(values)
+    next_values = self.value_normalizer.denormalize(next_values)
+```
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L224](/packages/HARL/harl/runners/on_policy_base_runner.py#L224)
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L223](/packages/HARL/harl/runners/off_policy_base_runner.py#L223)
+
+### 模型恢复
+
+运行器 支持通过 `algo_args["train"]["model_dir"]` 加载预训练模型：
+
+```python
+# From on_policy_base_runner.py:232-233
+if self.algo_args["train"].get("model_dir", None) is not None:
+    self.restore()
+```
+
+`restore()` 方法（在子类中实现）从 checkpoint 文件加载 actor 和 critic 参数。
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L232](/packages/HARL/harl/runners/on_policy_base_runner.py#L232)
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L231](/packages/HARL/harl/runners/off_policy_base_runner.py#L231)
+
+### 并行渲染
+
+运行器 支持可配置线程数的并行渲染：
+
+```python
+# From on_policy_base_runner.py:109-120
+n_render_threads = self.algo_args["render"].get("n_render_threads", 1)
+render_episodes = self.algo_args["render"]["render_episodes"]
+
+# Auto-adjust if threads > episodes
+if n_render_threads > render_episodes:
+    self.logger.info("Adjusting n_render_threads from %d to %d", 
+                     n_render_threads, render_episodes)
+    n_render_threads = render_episodes
+```
+
+并行模式使用 `ShareSubprocVecEnv` 同时从多个环境收集帧，显著加速视频生成。
+
+**来源**：
+- [/packages/HARL/harl/runners/on_policy_base_runner.py#L107](/packages/HARL/harl/runners/on_policy_base_runner.py#L107)
+- [/packages/HARL/harl/runners/off_policy_base_runner.py#L109](/packages/HARL/harl/runners/off_policy_base_runner.py#L109)
+
+---

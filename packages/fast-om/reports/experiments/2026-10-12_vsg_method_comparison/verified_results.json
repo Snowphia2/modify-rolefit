@@ -1,0 +1,2310 @@
+{
+  "summary": {
+    "kang_ppo_adapted": {
+      "recovered_rate": {
+        "mean": 0.7166666666666666,
+        "std": 0.1118033988749895
+      },
+      "survived_rate": {
+        "mean": 0.7166666666666666,
+        "std": 0.1118033988749895
+      },
+      "restricted_mean_time_s": {
+        "mean": 14.044596666650403,
+        "std": 3.762005486318726
+      },
+      "abnormal_mean_s": {
+        "mean": 3.952263333324435,
+        "std": 1.0387079393387857
+      },
+      "frequency_ise_mean_hz2_s": {
+        "mean": 1.6085040682780598,
+        "std": 0.886346100091953
+      }
+    },
+    "yang_sac_adapted": {
+      "recovered_rate": {
+        "mean": 0.65,
+        "std": 0.03726779962499646
+      },
+      "survived_rate": {
+        "mean": 0.6666666666666666,
+        "std": 0.0
+      },
+      "restricted_mean_time_s": {
+        "mean": 16.009476666652276,
+        "std": 1.391845028133948
+      },
+      "abnormal_mean_s": {
+        "mean": 4.078809999991031,
+        "std": 1.494234931178897
+      },
+      "frequency_ise_mean_hz2_s": {
+        "mean": 1.6512799425385452,
+        "std": 0.5061208525244355
+      }
+    },
+    "mappo_stab": {
+      "recovered_rate": {
+        "mean": 0.7833333333333333,
+        "std": 0.12638125740085918
+      },
+      "survived_rate": {
+        "mean": 0.7833333333333333,
+        "std": 0.12638125740085918
+      },
+      "restricted_mean_time_s": {
+        "mean": 12.047379999982649,
+        "std": 3.8725981585099816
+      },
+      "abnormal_mean_s": {
+        "mean": 4.364213333323898,
+        "std": 1.0085878718245238
+      },
+      "frequency_ise_mean_hz2_s": {
+        "mean": 0.9774201388788052,
+        "std": 0.798897783318133
+      }
+    },
+    "fixed_default": {
+      "recovered_rate": {
+        "mean": 0.6666666666666666,
+        "std": null
+      },
+      "survived_rate": {
+        "mean": 0.6666666666666666,
+        "std": null
+      },
+      "restricted_mean_time_s": {
+        "mean": 15.391699999985455,
+        "std": null
+      },
+      "abnormal_mean_s": {
+        "mean": 3.407533333325454,
+        "std": null
+      },
+      "frequency_ise_mean_hz2_s": {
+        "mean": 1.9154708773760463,
+        "std": null
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.276549999985713,
+      "abnormal_mean_s": 3.36654999999222,
+      "frequency_ise_mean_hz2_s": 1.3168867004335034,
+      "aggregate_sha256": "84cd54d5620059258cff5d895aad0bca913885c4651c4abc0a9b3bfceff9b66f"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "selected_steps": 65536,
+      "recovered_rate": 0.9166666666666666,
+      "survived_rate": 0.9166666666666666,
+      "restricted_mean_time_s": 7.456699999981001,
+      "abnormal_mean_s": 4.564199999990647,
+      "frequency_ise_mean_hz2_s": 0.2712169959843899,
+      "aggregate_sha256": "669ccaee7035527d74f5a21ca7c69a20fcbe444e4246e9fca1bfe0f683452b00"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "selected_steps": 16384,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 17.020116666648327,
+      "abnormal_mean_s": 5.480949999987367,
+      "frequency_ise_mean_hz2_s": 1.8387889935926582,
+      "aggregate_sha256": "68a41f1923f3203c9be581e942c2a7962e10f66623386049b8dbb0e1e998b8cb"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.288299999985691,
+      "abnormal_mean_s": 3.336633333325613,
+      "frequency_ise_mean_hz2_s": 1.9628784598670823,
+      "aggregate_sha256": "ed242039c14da1b472057b13106ced1e5cc7a09086e8e47a26db76d3c3e89ca1"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "selected_steps": 65536,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.18131666665129,
+      "abnormal_mean_s": 3.01298333332633,
+      "frequency_ise_mean_hz2_s": 2.652749191512665,
+      "aggregate_sha256": "d1b4e4d618776bbe5205ecaba720a7897fc99fa2dc2733676441e1b5cb48b05f"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.398408333318775,
+      "abnormal_mean_s": 3.4225749999920905,
+      "frequency_ise_mean_hz2_s": 1.852450627500355,
+      "aggregate_sha256": "6c21c20e5b9d57b7f806c3079c416e92f40775ae5b2e39e2b7cf56d0d0807fc9"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.369891666652165,
+      "abnormal_mean_s": 3.394058333325507,
+      "frequency_ise_mean_hz2_s": 1.936114142097627,
+      "aggregate_sha256": "b99139ba4112847a7385c6cc68679b298301d8068bc98e82cdc98204a1fe388c"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.383333333318804,
+      "abnormal_mean_s": 3.4058333333254587,
+      "frequency_ise_mean_hz2_s": 1.8784695705561794,
+      "aggregate_sha256": "da4d2192d604a231db38298d62d0cfbdaac4a677463073dd91a35ecc80fc9f3b"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "selected_steps": 16384,
+      "recovered_rate": 0.5833333333333334,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 18.499199999986196,
+      "abnormal_mean_s": 6.751699999986663,
+      "frequency_ise_mean_hz2_s": 0.7482877877400891,
+      "aggregate_sha256": "30707f9dd90dd8a72b8efa51f0a8272c84237c3726c704b9e52c8724aa894811"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.396549999985437,
+      "abnormal_mean_s": 3.4198833333254335,
+      "frequency_ise_mean_hz2_s": 1.8410775847984773,
+      "aggregate_sha256": "98b32487cbc64465466237c672ff20e4e72507d71096dd96d8fd5538db049736"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "selected_steps": 16384,
+      "recovered_rate": 0.9166666666666666,
+      "survived_rate": 0.9166666666666666,
+      "restricted_mean_time_s": 8.494441666646031,
+      "abnormal_mean_s": 5.661108333322208,
+      "frequency_ise_mean_hz2_s": 0.25041493420063415,
+      "aggregate_sha256": "8fe77a2a6956c0c3fe0a6bda76230b58471d22655589a0679a9601ac0af2a339"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "selected_steps": 65536,
+      "recovered_rate": 0.9166666666666666,
+      "survived_rate": 0.9166666666666666,
+      "restricted_mean_time_s": 7.641791666647353,
+      "abnormal_mean_s": 5.10179166665618,
+      "frequency_ise_mean_hz2_s": 0.21059948394004713,
+      "aggregate_sha256": "c35d8ffcf6e717629d06cc0d3aea5ddee6e553f7843554c4c607df866067e3c3"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 16.354908333316537,
+      "abnormal_mean_s": 3.8182416666577623,
+      "frequency_ise_mean_hz2_s": 1.9959535484860378,
+      "aggregate_sha256": "186b31e486b463cbe4915a93ef41a012a33870606990f6186f843720f85a43d2"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "selected_steps": 4096,
+      "recovered_rate": 0.75,
+      "survived_rate": 0.75,
+      "restricted_mean_time_s": 12.703308333317063,
+      "abnormal_mean_s": 4.087474999990663,
+      "frequency_ise_mean_hz2_s": 0.8368875534722249,
+      "aggregate_sha256": "608e8ee08ee8adccaff277245072870a8bbffd008fee0eec5b575bca94368edd"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "selected_steps": 4096,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.042449999986266,
+      "abnormal_mean_s": 3.1524499999926774,
+      "frequency_ise_mean_hz2_s": 1.593245174295082,
+      "aggregate_sha256": "7a52a25eba413fc4e5b15809a7e3c5c0c93e150a566dbd4a80341dee32ab35a1"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "selected_steps": null,
+      "recovered_rate": 0.6666666666666666,
+      "survived_rate": 0.6666666666666666,
+      "restricted_mean_time_s": 15.391699999985455,
+      "abnormal_mean_s": 3.407533333325454,
+      "frequency_ise_mean_hz2_s": 1.9154708773760463,
+      "aggregate_sha256": "79a4009c0a96c58db3f74de799a23b4137fc10637d2a4bb22da4e537b4fb8659"
+    }
+  ],
+  "event_breakdown": [
+    {
+      "method": "kang_ppo_adapted",
+      "group": "load",
+      "count": 40,
+      "recovered": 31,
+      "survived": 31
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "group": "fault",
+      "count": 10,
+      "recovered": 2,
+      "survived": 2
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "group": "island",
+      "count": 5,
+      "recovered": 5,
+      "survived": 5
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "group": "source",
+      "count": 5,
+      "recovered": 5,
+      "survived": 5
+    },
+    {
+      "method": "yang_sac_adapted",
+      "group": "load",
+      "count": 40,
+      "recovered": 30,
+      "survived": 30
+    },
+    {
+      "method": "yang_sac_adapted",
+      "group": "fault",
+      "count": 10,
+      "recovered": 0,
+      "survived": 0
+    },
+    {
+      "method": "yang_sac_adapted",
+      "group": "island",
+      "count": 5,
+      "recovered": 4,
+      "survived": 5
+    },
+    {
+      "method": "yang_sac_adapted",
+      "group": "source",
+      "count": 5,
+      "recovered": 5,
+      "survived": 5
+    },
+    {
+      "method": "mappo_stab",
+      "group": "load",
+      "count": 40,
+      "recovered": 33,
+      "survived": 33
+    },
+    {
+      "method": "mappo_stab",
+      "group": "fault",
+      "count": 10,
+      "recovered": 4,
+      "survived": 4
+    },
+    {
+      "method": "mappo_stab",
+      "group": "island",
+      "count": 5,
+      "recovered": 5,
+      "survived": 5
+    },
+    {
+      "method": "mappo_stab",
+      "group": "source",
+      "count": 5,
+      "recovered": 5,
+      "survived": 5
+    },
+    {
+      "method": "fixed_default",
+      "group": "load",
+      "count": 8,
+      "recovered": 6,
+      "survived": 6
+    },
+    {
+      "method": "fixed_default",
+      "group": "fault",
+      "count": 2,
+      "recovered": 0,
+      "survived": 0
+    },
+    {
+      "method": "fixed_default",
+      "group": "island",
+      "count": 1,
+      "recovered": 1,
+      "survived": 1
+    },
+    {
+      "method": "fixed_default",
+      "group": "source",
+      "count": 1,
+      "recovered": 1,
+      "survived": 1
+    }
+  ],
+  "cases": [
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "d77ff14bf0287a7765db7005d5e3b85f1ee89bec92836bd6a59a317ad8b3d319"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "cf192f7bd77256a27b095d6c724083bfbf07bddabe1ced300e02ce2f17cb3a65"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "3492e23de062d58fd6f00d0b78d557aceed1a084b2745eded57df3477f850aab"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "77db80df34ca7a68f4654fbbbc56cb55f5b32b6d9c13ec58fc1b6494d7e8adef"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "70a059566be5445f21905ba3f6ce80a3ff0496aafd9739849740285185f7dfdc"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "58365a24c46508a27e91afdd2c68b841472f95ac75db4ae51c5d135ac270c184"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "f8f51aeeca8c11899d11859e4c7adf4cb10bbee5cd886c390ce000ed0149ab37"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "f8f51aeeca8c11899d11859e4c7adf4cb10bbee5cd886c390ce000ed0149ab37"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "cefa5f96236acfc589673fe5567b0a1c9b11c0bc9803d37e40a764d4039bb293"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "48f12caa9c9ff973644a62e244eea532c78039158035379ac1d84fa43346b538"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "26704afb283b7d71bcb3ee85cf920b8890361730e5d8c29bd45574bf11fd876b"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_1/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "73b187b0a268da9953891894e1a360b55959e4c18f399ae9fb0d3270b6921ea3"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "e91fd9318423e4693406f3782dac0b0cdf368675fd18fbdc69ec001b34b51324"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "f7464f9e5e82291b0f5c934d4fc7871c60c56533aa98577f31fb39ac80256b5b"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "9d7e78a85dd0f0ee2c0a41ff59410b1726d90c25db4455865d3bfa068630ee02"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "9b4941682d5a5c6eb90cc070dbeb6e94a3a1f363e3dd59be5723d0edeba3bece"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "b7fb78b02aac98010ff4b88d5107df9f2d0b6e7a065cc7852aabcddbb0d0ea67"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "4b6cbf083d6fbc5dbe7e1c042a8a3f86a219c0a32223d90959cbe1771497a53e"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "1c6a53f5b42190acab5aff39cbef805d92540283c77225593fe09914537ad807"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "24d07e4e7b3e68fd5233916c8e88227f325168ae4d93bbbf8c1cdcef8112661f"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "7869b8ad17a7f6a0124dae9116bb9b0e7e4807c0d5e68c30389d7352a81852c3"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "568e296d507c79714a5bd08169b56a1b29ca9b5d03f14a47d1cb0919d9d1cac7"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "1a5fab5270d5f78721ad313676f7dd020ea24791b9aeecb26328171a0e78554d"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_2/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "0b50d10c1fdb13c3a9c828c1d2aaa5b732b9a7c18dea394864e4a209762d6ce1"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "7bf53e41593992f1f8cf9425b0ce0cf70a2f728e406bad19762208d07ee11b46"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "254fb68d9c10b487d12bd70046a56db955ca758eb15c7d8b2f47c3acf441ffa4"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "ae838cace2b4789403412862fa821aa5bb2b45e07adb60ebcd2ee1334693f9f0"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "c7e9a8aa70651718de28ea241368d0702df1ff4a9a39b0963f238bfccc932f2f"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "af08accba791fc72884d84686b0551a22b46408d6a8f5e8cae1aecdf7a3ad276"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "9149bc87b46ee8eba6562e06eab3e8ba48f84b328d3b3f70589e6c0f628ca290"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "633134679b073eadecbbb8f2d8ef9234c6ebe67dedd44e57c1d2b32196f966a2"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "633134679b073eadecbbb8f2d8ef9234c6ebe67dedd44e57c1d2b32196f966a2"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "2839aaa3f24c97a594ae6589d35d2147480a37687be53f65e3156abf9fccf877"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "d587e569e3858103e00127f8cce34f226b13e53e44a4958424137706c7c06c70"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "99f811c633c2b3b0930dea30780674be219783fe520ab6c15c8d753b8759359f"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_3/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "95a548b30f287ddc55d664c860b1172c733314f0d212a7732ea07d511624e804"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "0cb56c4c5accc1e8f675e3729500292c72497014e5420b6488d2b879afd023ab"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "b665f4565c4e3af975229bc36c77626040e3b31e41126041ba1447d0115f6017"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "480d971c801505aa61f7e9469f208564428aa7998ca0c74cbb9264813181e043"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "cc87bc21e0d8fdf43aa99585e06c1be4914944042063d336fde3cf650122ca87"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "ea068b3a2b318f840f4bbe781576b2b1deacdd1471912ff3fa4c5c10d3be5f9b"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "6b472f5627cfeee984f8e3ce95548564bbb00339dcadc85fd966bdb240637d5a"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "8eb59a491a968044f2dd62f5080a2f290c9007165171453f8a106937b2da7066"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "8eb59a491a968044f2dd62f5080a2f290c9007165171453f8a106937b2da7066"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "3c4a4247da8c3ff32c9de689d4dd5ed393b780940fe34c94b5b330482880fd4d"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "f26cdaac448c874816b1dc39739a92ad97dacdcc2e4228041190e2007a10f5bd"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "f4f32fd3758c2466a662085e3837ca880f3400a888afaaf137c4b6d570b065ce"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_4/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "9f9595dd7aae64e1f98294690030abb85dc0dbfc464630371745e8271af628c7"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "9c30c38d73965a5941ac459b4ea4562fe0de8ddc3cfe1dfb04f6a312bd5f889d"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "1911f1ce24da6fc5aa40394da91d6fd0f263414b7670e2bb83be0f96ac3b1ef3"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "611ad891eed74fca32a35fcc38a9200d3f08c396e4aa3a27cee33428b0aa5f3e"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "c8178b0167ab3e8e576b12d25c563015760eb40d596b1b3f7f98b2057374db81"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "450317ceca3e946f95d7b3cce687662fd5d0444f6c04029b5dbb942a286e2ab7"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "9fd09c10180fed9063ea0e12ae648f07e3e60069eb49fd0d952abae6f354d7be"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "771127c3915a0217e3f5499d7f06803a7211efe58176268efeb259fa45f1b42e"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "771127c3915a0217e3f5499d7f06803a7211efe58176268efeb259fa45f1b42e"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "66efd73cb34a9fcdfac5528bf623e806c40b66a240dfa0625fd95d2ff7e45c17"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "64c7be51ba3b35281515cb3ba0d5a75309d138ffb85daf9760c88c0edf51c202"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "f1400f48116a90beea1156285efb9b9a8d35b7351e7332add0f8d1012bba68a6"
+    },
+    {
+      "method": "kang_ppo_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/kang_ppo_adapted/seed_5/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "6c36b06d685f2178ac394ef3d000d5840f6095630a4dae36671eba43d1af5f20"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "c53cb6107c99b3595d6ff434a6551ee6531f6a9ba711c0fb1c015e3bbc97d74d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "655f995c9de288e419e51d10fd5bbd59c7f809844abc2a3ba446c88c16f99439"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "c201b3e908005160fdf87ce63b9a754039915326815d424fcafe2bbe8df257ae"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "26f128086024613c11c7cb256a110e56421969b92a1745f382eea0d0731bc7b2"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "f3e850533476ab78cf31a60f959ebb5338e967e038537c9a1401bb338c184bdf"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "b30483e174547aafb3ac27ce5ebbc3cf174df584e32e7aa9a48d26a93092048b"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "7a1c718dcafdd11c2fdf6e5c54517c31b35407889a497e5c98ca8cd804696e7d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "7a1c718dcafdd11c2fdf6e5c54517c31b35407889a497e5c98ca8cd804696e7d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "7c808677a3a7cb5535efbae0bee5c6791ccbf29620419bf94c4b197a01da65d4"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "a444dd790d541416fb291e91af2e3612bf3019eb03e572f4711e244b3b0944b5"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "e109098f218c7287be45fd2d1d4927254ee1032614234188b55e5b026d4cf453"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_1/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "18a52f90154853a67cc01256da757274dad93f22fa5aa227e91c56e5ba4f0816"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "ef3c4a6eae12fe1a38410c88f1569a148e5a1a28acda1c5c857d4bc6446eaa88"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "ce658bdbb1cd19a324ba21f2f3dd2a5afa6fd2a375b23ed62b6fab2be89c9581"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "f9b8508bb6121a3d7187aace436ffa3df35cede88b073964815f7cabfec15271"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "786aa67c40f6bf544d19cd28a946f84d7f4c3606205ed89029959ac6679b4591"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "9e62199e25cc7f74d32caebcb399dccdaee42c09ced6640a4cc5d01b5f014409"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "6ffa98897954757f859e438a4db665d46806330a241aa8beb934ea720fd6793a"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "aa900f880b43b652618879a9deb6070e2ecd7fd7cf7ff13c6704077fbd226761"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "aa900f880b43b652618879a9deb6070e2ecd7fd7cf7ff13c6704077fbd226761"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "3d770482206aed77a437d3a9b549b9fa23cc5a5a4ccf5e7321c9c7a036e09fd4"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "6379cd8d4be0aefa3c4f587598250ac2b98686a2d57f42199da874c50ad0b1fe"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "2fc823969e99db2658e1ee1738f133495840b31bf7c3344b928f715c89b81f69"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_2/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "825857f7ab0020b9054d2693b40f92b6646047fbd9b91d3416dbfd362ed5a938"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "981f6bd7aa544f75de305e47eb882b7e16692b6a231f8bd2792933e742c2c99d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "37790428324a92f638f83fc3636eed672c87744c9ae7b4278fd230cbfd336d92"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "fbc84d9d2a15461c1775b6c84086818d0d144755296753415fd7013d1628cb6e"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "716f72be709fec172a2f91c5b742a7d1c6bf5973dc5ef643f865d86d9dd5dad6"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "e0a710de3927d539116f69f3cd821eac1cc55fe110cf770fb37f24f55d5dbe19"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "0d2d6e0425b1f60a6f6dbe33c7c2493a0c5209d9d7b2952637982edfd86c97ac"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "68de4cc125a288971b55a6156173c9783d3e27678ff535b6764cc99f0268d3c0"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "68de4cc125a288971b55a6156173c9783d3e27678ff535b6764cc99f0268d3c0"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "bbf0a1ff0c29d8f6d381724c5b4fa5fd939820a36d8428c402f85b47f7cb5a54"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "2f4cbe716f15d01c3559e7668276389b16c89eb32eb48cca005e60e0779320ba"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "315e8df280e5c99879619c28e354fb127bbb3077db2e27c40c567c71a8b90336"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_3/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "9da150af204cc154e4cd703b4bbbbaba5ee9ee103725c60d9c4994779eb78584"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "774427daaa2bdb2bce8286332635f3f9151018bcaff235d4c979e6d7ff05ea1a"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "99f208765d5a5998830e07726798b7068225bfccc1b48ea97d15e82adfb170ca"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "621ff8436399da8e293272fe1e2240d3ebefe236ad3d78c7d7d1bb0fcf47c75f"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "13c5192ca05a0d3f7e76a92201fbe36a13c6fbff368640c7d92d6ce243aad0d6"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "f1c0910c0065e5765619be30ac14c9f5417651fe58cbe963627b803d2e098598"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "288a8dbb426d4374239024d49f58a8db77c5f12762b3e16b0bb27f0711a1ea42"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "ade03e6a390349f7fce0f1aa23dedd9e89cf460f3424fc77447f3b5762a3d83d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "ade03e6a390349f7fce0f1aa23dedd9e89cf460f3424fc77447f3b5762a3d83d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "af8769fbd3019ecc674e6c206a5c4ba2949aaedde158b2501a8f588b40225b92"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "de56e8eda49ed5327635140b7d49546d5f6e23f1ca74455e38e976c9e4d22377"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": false,
+      "survived": true,
+      "reason": "timeout_unsettled",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "adc69b6d361252a6a202166acf45644f8cd2ef848e36b4102a8750885949f21f"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_4/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "1de72f35c2cab285ac9efa414878751f7a98445feebb77a980baf0933f513d45"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "7d58cfcb86db6bc573d22ab912faca7a584c6a2a85affc6bce1de4fe727a2446"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "76791a2585326609468c8faf1ca5ce98adb4da2889571b5d4a60832c87a85284"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "2c8c8cb70570a159795ae639fb492191affb7df8757603337e569965e4d20e04"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "6af5ddadc41cc7f8e1678166d0da8c7d857cf44557f4c5b8f0801547706a5cb4"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "2f63c5adaedd1ab0592ccc4f7993ed2829bed7ce64f7e33207ae5db211247f6e"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "c2fbfe0734899e620c1db5cd9b5aa00562482bd2a8188423c967e30f995760ed"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "eaa46fa820224d8535744fc1d68027d4e5a3cbc98a127428cd31ae7064c675ae"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "eaa46fa820224d8535744fc1d68027d4e5a3cbc98a127428cd31ae7064c675ae"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "06d7a0416db56c2220654f87d380b2477588be596ddef11cd4a12cac34eaa01d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "2865b08fb6b24a4505e6a76fbca1100b7ba56c4406bd77b80cf1b778099ef4b8"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "951e7247707ac4d7e188655f6ad003dc9d8da481fb535ab3b45a0e958f34e61d"
+    },
+    {
+      "method": "yang_sac_adapted",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/yang_sac_adapted/seed_5/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "5f4d77a13b8f55ae806f7744c96275f17af979d6f02bbd86ea5651b1ff24ba31"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "b83d7974481ff6c6ebd770b9482de5bc89cd2098ac66c5cb1f0de7766f4ca1e5"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "7f31aee8f77cff7ddf86aa1040a6ceab4405a1eeeaffac55e8ee3cbbea680cbb"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "1ad2772eaf8e6f45825e0f886ff5ba9affa21ff2521e7cd84ba4ab4ab42a9937"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "7f698105a4bfcada6f1ca4b690f42e55a5f2b7ece2e9fc6f6f0abbe8a8d625d0"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "83b5f58ed4b3f9efefed0af4613dfa41e72859fcc27d079f3d1c2f4cefd97b9e"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "777dec9c4deead390818f2011ad1f987a8fd36c5b26dcbf3bb65fdb8d9b40ba2"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "a04523c28772daf2cc50b05858678eb8397486e07f9d7f3f1492c05ce188d04d"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "e1eebbcbfcad09ba4dc0793137939a90cbd20763d1c6f04a0d268c75d43d27d3"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "c5a8f451c1bd3e9b303d189285518d91fa3cc52daa994219d06f7324cd3a63a9"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "7bc2b1c50ba507bef396064549cde54865e9c544f61b59f80349e96411c6bf99"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "3aa6d9aa5a0a180c53fb70ea4a048dd38584e127b9c19d1f2dd1a209c2408299"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_1/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "812d43ca5403a4bbed36909ca035bd9fb3c24915e5e996aa3596877b208a948a"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "0f611137b98554eef12e877c845b59beada9e7bc81dc791eafc304d0ad2a83ff"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "a16b366fdf9de7127b956c2030663ffcedd048f27bd02aed6d5cbd4339cfaac3"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "42dbd5aa03712a8aa5df094caf23965e40409665369f7b2c24404d6507db51a9"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "1d1ea30688979a00b9a39f5aa08448280ba79805176267b77ef1c55e87ad177f"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "b3926169d38dcb2c436ea84fc3b122a9a864f50af6401231daf8e7d3a78f7e48"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "370297ac4ba0f3d67e0e0e4ef9728b370999756f0402c68c33af06ded2705f0b"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "6b6ed9e73ef7d23184e202526c8f999bc71a44c82a95ecf73b0f1a72a9623a17"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "6340071fc8e1ce98a033bd7149c4da0a471b4c43d5363bffdb0d5a7baf674c22"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "5f355b92b4316b2ef9f5d8c480199208935bcfde8668d9bab362a1ab9d86de7b"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "ef9c5a2d169867f3db929f6c897a0822fbb017c1d5f5d5d4a4dd20e8c94a267c"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "5714631dc3507099ac64c870af54c3404552892c138877a426b32c7bed88d9eb"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 2,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_2/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "a8286b694aa0a8c07f951162350eebd92c84d8eb9e19e3c535640878c1e4e5a1"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "bcd9e49b8bd71b38492e55732671bfcdc8ebd9afe33f2570d5ac6bc1fc0b841b"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "c33c406af5a6ae606f3a0205a302a3081861b0cb8f84e3512a7a28640a8fb087"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "c5798fdae113694fceafd9428ec95f78674018f3c5671a965d0981e4cc1169b8"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "dba2f11eda289e9b1a888bd3bbbd666febddcdaadaa64582dc36e53459c281cb"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "4085af8e4ca5c568c18f252c49c1ddb0b43eb2c27a8cdabfdce7f8ff7b61c975"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "5790e7065440c9e1a4bc17b0f03c51ed8ce8c575de23200044675873feeade4d"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "df6bd6bae24507dbf6ea708a5fac3eb4896d539bd1048dbcf654a6959df80950"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "df6bd6bae24507dbf6ea708a5fac3eb4896d539bd1048dbcf654a6959df80950"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "9c43d08d1d7fa001869615d62d7a6372a9121f0cd94ae7f7a8724e5cba0f0c52"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "0ad6712f9c879dad91f658b45dd1ee547c9b7a100c4cbcaf516b3640f7b88c7b"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "4f73e1a006bcd915808e7a77e682dab285b2919afff56463788b3865e7826dda"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 3,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_3/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "fb07406bb66d316bfa06a856ec75d59a5ffd1017103d840ae9b3901cbdd0544a"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "5aa62d994b094ae7ecb9c901749ef319bd696a073f2e836387383819029c0697"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "907e537893ca85b3294eb6ebf17a6e457eaa2926665061df28b67d5257439eb0"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "1bb7f3bad988ed7224093ad54f58ff2c4d63ba4011793f8584f3c72f4a860407"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "46d7f5df16bccd8f90a0578944f1550fd3dc3bbcfce317ab160ea87722d758b6"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "5d942941a00d0f143223a5f807c718468e710f0155762a6174f6ab428a6cf18e"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "4af2b613340778888ce1bd72d386a53a705ae2d8e0db36f8c6594f0b87063494"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "eaa1a064c8f36b39ccd266f98beb171b6669aad3430ac0ed95b0ed433885468c"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "7d696705060aa0b5abfcff23099deeaced8c188b11a2472f51e928fa73fef26e"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "c6cf197548a93221938e54d8e69ad84ef00470ab4d0279057b3e18e69882e7b4"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "1cb456b046c89f7776b96b79fe9b217828ac67f717f61ca4ecf2c5d0b2a3b138"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "2ce40466492a77fa7d24936e0432050a811062cbcea96fd3936041bb1c8f2816"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 4,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_4/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "cf05b8d70c8d8eac436f20b195391f9ac07e7d783388f4796d8c843d4e41cbcf"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "59e2bfba698355ebd60c1aa190f8e9cb444148ab315a1cf3f1a12f743f2f9f80"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "e0bb7eec737e1b6d955edcc4cbb0c2ad0bde89d350620994d6405df0b6091548"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "c1f0ba37d9d72d26e0f1174fd662ea0e9641b3dbc49f7757c71cbb9f8518e4f7"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "32f97c50fd7002b744fa26d5710a5bbaf31c5bab0e2b76251448e972f0f68398"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "c473f643b12406355c660fbd93ae8b2fa0442265a2646f49585a7bcdd5c7493b"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "2b417b4a5ce6a196e88d17e41ee07725fbdf7797b8395a30bce0624c983141c2"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "cd78529bc9e870c67ee4f83016d992007425a38453d81460d8329ebd248f25cd"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "cd78529bc9e870c67ee4f83016d992007425a38453d81460d8329ebd248f25cd"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "dfc0e2027869b030d66b88f94f31effa851ca0bb5818e9e8cbdc831f0bb41467"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "cb9590a9602be5130ebc37fff6275f0d9b563eacf02e9c93f733127f82fc9bbd"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "7c56cea25b26a074da6caeb0be9b834c4b240ff851463aee39b8727bc90d0937"
+    },
+    {
+      "method": "mappo_stab",
+      "seed": 5,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/mappo_stab/seed_5/test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "185cbeab389e252cae7bb28ac47eed0c661c004be9dabf10993e82ec9caed577"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load8_1.25MW_step",
+      "signals_sha256": "45af3469e2eddc868771c97b01e209aa7dc2ebde1f4de927c1f6ddeb943b4bb1"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load8_1.25MW_pulse5s",
+      "signals_sha256": "f2aa199747db8dd13194613c35e63c37b9544ed5b49218d1ff132a6b5f50bc65"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load8_7.5MW_step",
+      "signals_sha256": "bf943b62b17e13ee5fac0c50833e42518b69e6f209109cc6e1d81389952d1da1"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load8_7.5MW_pulse5s",
+      "signals_sha256": "6005a7b21531e81e6ed6a0032bfd9c5603af516a023e3389de8536101035a032"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_step",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load15_1.25MW_step",
+      "signals_sha256": "b52bae6fb6cbbbd573a836eb65ec1f9434ef448ad4aeb053098577a3f37c11e0"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load15_1.25MW_pulse5s",
+      "signals_sha256": "ed1be551f385b992d3e69a34ea8c4682e730b5969529bf29b8d6092bc7b057ce"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_step",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load15_7.5MW_step",
+      "signals_sha256": "7003a035cda02e8f81514152ade8f53b92411d17dbeda05dab5a3baf9f2fde38"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_load15_7.5MW_pulse5s",
+      "signals_sha256": "7003a035cda02e8f81514152ade8f53b92411d17dbeda05dab5a3baf9f2fde38"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_125ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_fault15_125ms",
+      "signals_sha256": "c9b58ecc8fd28104fc6d35c5f3a19c9e8ed782aaca68e1f17ab1d92ac5571fde"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_fault15_150ms",
+      "recovered": false,
+      "survived": false,
+      "reason": "pole_slip",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_fault15_150ms",
+      "signals_sha256": "d1bb6934ac4a1201cabfd5d92a1700d9ee4598b3a5669ed6d8e745652aafdcd2"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_island_preload0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_island_preload0.3MW",
+      "signals_sha256": "27899afdc5d6b7cdddfccc0f1119ed7c064adcd56f92771c2c4a2382f31a94c9"
+    },
+    {
+      "method": "fixed_default",
+      "seed": 1,
+      "scenario": "33_tie_synchronize_test_source18_delta-0.3MW",
+      "recovered": true,
+      "survived": true,
+      "reason": "success",
+      "artifact": "/root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/33_tie_sync_method_frozen_v1/run/fixed_default_test/33_tie_synchronize_test_source18_delta-0.3MW",
+      "signals_sha256": "730c3cb6f365c4b25be85cda26240557cb035bd6f29527d9a2398cf694f527aa"
+    }
+  ],
+  "raw_traces_rescored": 192,
+  "source": "existing_frozen_formal_METHOD_run",
+  "fixed_tuned_complete": false,
+  "scope": "registered_EnvPool_results_not_CCT_or_arbitrary_policy_native_qualification"
+}

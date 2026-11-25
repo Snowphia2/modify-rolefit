@@ -1,0 +1,395 @@
+---
+title: "理论基础"
+description: "理论基础"
+---
+
+# 理论基础
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [packages/HARL/harl/envs/pettingzoo_mw/walker/multiwalker/multiwalker.py](/packages/HARL/harl/envs/pettingzoo_mw/walker/multiwalker/multiwalker.py)
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+## 目的与范围
+
+本页面记录了 MMARL 代码库中实现的瞬态检测框架的理论基础。它解释了数学原理与量化规则，使智能体能够在动态系统中区分稳态、瞬态与崩溃阶段。
+
+有关相位自适应奖励的实现细节，请参见 [Phase-Adaptive Rewards](#8.2)。有关特定环境的实现，请参见 [MultiWalker 瞬态 Implementation](#8.3) 和 [MAPDN 瞬态 Implementation](#8.4)。
+
+**来源：** [/.ai/paper.tex#L1](/.ai/paper.tex#L1), [/sources/new_arch/docs/transient_migration_plan.md#L1](/sources/new_arch/docs/transient_migration_plan.md#L1)
+
+---
+
+## 基本问题：马尔可夫观测的局限性
+
+传统马尔可夫决策过程（MDP）做出一个关键假设：当前状态包含进行最优决策所需的全部信息。然而，在动态稳定性控制问题中，这一假设并不成立，因为理解状态变化的*方向*与*加速度*与状态值本身同样重要。
+
+### 零阶观测的不充分性
+
+考虑一个电网电压控制场景，其中电压当前为 0.98 pu（低于 1.0 pu 目标）：
+
+| 场景 | 电压 (x) | 变化率 (x') | 加速度 (x'') | 系统状态 | 所需动作 |
+|----------|-------------|-----------|-------------------|---------------|-----------------|
+| A | 0.98 pu | +0.02 pu/s | +0.01 pu/s² | **发散**（加速远离） | 强纠正动作 |
+| B | 0.98 pu | +0.02 pu/s | -0.01 pu/s² | **收敛**（减速趋向目标） | 保持当前策略 |
+
+两个场景具有相同的状态与速度观测，但需要相反的控制策略。若没有加速度（二维导数）信息，智能体无法区分“正在失控”和“正在成功恢复”。
+
+### 保守性瘫痪问题
+
+直接惩罚状态偏差的静态奖励函数（例如 $R = -|x - C_0|$）在瞬态恢复期间会造成根本冲突：
+
+1. **瞬态偏离不可避免**：扰动之后，状态必须暂时偏离目标。
+2. **快速恢复需要激进行动**：最优恢复往往涉及暂时向*远离*目标的方向移动，以积累动量实现平滑收敛。
+3. **惩罚驱动的保守性**：为避免负奖励，智能体会学习保守策略，从而延长瞬态阶段。
+
+**示例**：当电压降到 0.96 pu 时，最优策略可能是先将其提升到 1.02 pu（超调 1.0 pu 目标），然后再平滑回落。纯偏差惩罚会抑制这种有效方法。
+
+**来源：** [/.ai/paper.tex#L23](/.ai/paper.tex#L23), [/.ai/paper.tex#L147](/.ai/paper.tex#L147)
+
+---
+
+## 高阶导数观测框架
+
+该框架将 MDP 观测从零阶（仅状态值）扩展到三阶导数：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Traditional MDP"
+        OBS0["State x<br/>(Zero-order)"]
+    end
+    
+    subgraph "Transient Framework"
+        OBS1["State x<br/>(Zero-order)"]
+        OBS2["Velocity x'<br/>(First-order)"]
+        OBS3["Acceleration x''<br/>(Second-order)"]
+        
+        OBS1 -->|"dx/dt"| OBS2
+        OBS2 -->|"d²x/dt²"| OBS3
+    end
+    
+    OBS0 -.->|"Cannot detect<br/>convergence direction"| FAIL["Conservative<br/>Paralysis"]
+    OBS3 -.->|"Enables<br/>phase detection"| SUCCESS["Adaptive<br/>Strategy"]
+    
+    style OBS0 fill:#f9f9f9
+    style OBS3 fill:#f9f9f9`}
+/>
+### 导数语义
+
+| 阶数 | 符号 | 名称 | 物理含义 | 决策价值 |
+|-------|--------|------|------------------|----------------|
+| 0 | $x$ | 状态 | 相对于目标的当前位置 | 衡量系统*偏离多远* |
+| 1 | $x' = \frac{dx}{dt}$ | 速度 | 状态变化速率 | 衡量系统运动*有多快* || 2 | $x'' = \frac{d^2x}{dt^2}$ | 加速度 | 速度变化率 | 衡量系统*是否*在收敛 |
+
+### 收敛方向判据
+
+关键创新是**收敛方向约束**：$\overline{x' \cdot x''}_W \leq 0$
+
+这个点积刻画了速度与加速度之间的关系：
+
+| 条件 | 解释 | 系统行为 |
+|-----------|----------------|-----------------|
+| $x' \cdot x'' < 0$ | 加速度与速度相反 | **收敛**（向目标减速） |
+| $x' \cdot x'' = 0$ | 无加速度 | **滑行**（匀速运动） |
+| $x' \cdot x'' > 0$ | 加速度与速度同向 | **发散**（远离目标加速） |
+
+时间窗口平均 $\overline{\cdot}_W$ 会抑制可能暂时违反约束的高频振荡。
+
+**来源：** [/.ai/paper.tex#L59](/.ai/paper.tex#L59), [/sources/new_arch/docs/transient_migration_plan.md#L12](/sources/new_arch/docs/transient_migration_plan.md#L12)
+
+---
+
+## 稳态量化规则
+
+该框架通过三个同时满足的条件来定义稳态，所有条件都在滑动时间窗口 $W$ 上评估：
+
+### 数学定义
+
+当且仅当满足以下条件时，系统处于**稳态**：
+
+$$
+\begin{aligned}
+\text{条件 1（状态收敛）：} \quad &|x - C_0/c(x)| \leq \epsilon_{\text{target}} \\
+\text{条件 2（低速度）：} \quad &\overline{|x'|}_W \leq \delta_{\text{steady}} \\
+\text{条件 3（收敛方向）：} \quad &\overline{x' \cdot x''}_W \leq 0
+\end{aligned}
+$$
+
+其中：
+- $x$：核心状态变量（例如电压、角度、等待时间）
+- $C_0$：固定目标值（用于静态目标，如电网电压 = 1.0 pu）
+- $c(x)$：动态目标函数（用于自适应目标，如与地形相关的 walker 角度）
+- $\overline{\cdot}_W$：在滑动窗口 $W$ 上的平均值（通常 5-20 个时间步）
+- $\epsilon_{\text{target}}$：状态收敛容差
+- $\delta_{\text{steady}}$：稳态下允许的最大速度
+
+<Mermaid
+  chart={`graph LR
+    subgraph "Steady-State Verification"
+        C1["Condition 1<br/>State Near Target<br/>|x-C0| ≤ ε"]
+        C2["Condition 2<br/>Low Velocity<br/>avg|x'|_W ≤ δ"]
+        C3["Condition 3<br/>Converging<br/>avg(x'·x'')_W ≤ 0"]
+        
+        C1 -->|"AND"| LOGIC["Three-way<br/>AND Gate"]
+        C2 -->|"AND"| LOGIC
+        C3 -->|"AND"| LOGIC
+        
+        LOGIC -->|"All True"| STEADY["STEADY Phase"]
+        LOGIC -->|"Any False"| CHECK["Check Other<br/>Conditions"]
+    end
+    
+    style STEADY fill:#f9f9f9`}
+/>
+### 条件依据
+
+| 条件 | 排除 | 防止的误分类示例 |
+|-----------|---------|----------------------------------------|
+| 状态收敛 | 恢复过程中的大偏差 | 电压在 0.90 pu（远离 1.0 pu）不算稳态 |
+| 低速度 | 高频振荡 | 电压在 0.99-1.01 pu 间以 0.1 pu/s 振荡不算稳态 |
+| 收敛方向 | 向边界的惯性漂移 | 电压在 1.00 pu 但正加速趋向 1.05 pu 不算稳态 |
+
+### 参数标定指南
+
+来自迁移计划与实现：
+
+| 参数 | 典型范围 | 示例（MAPDN） | 示例（MultiWalker） |
+|-----------|---------------|-----------------|----------------------|
+| $\epsilon_{\text{target}}$ | 状态范围的 2-5% | 0.02 pu | 5° |
+| $\delta_{\text{steady}}$ | 每步为状态范围的 0.5-2% | 0.005 pu/step | 2°/step |
+| $W$（窗口大小） | 1-2 个系统响应周期 | 10 steps（50 秒） | 15 steps |
+
+**来源：** [/.ai/paper.tex#L71](/.ai/paper.tex#L71), [/sources/new_arch/docs/transient_migration_plan.md#L76](/sources/new_arch/docs/transient_migration_plan.md#L76)
+
+---
+
+## 阶段分类系统
+
+基于稳态量化规则，该框架将系统行为划分为三个互斥阶段：
+
+### 分类逻辑
+
+<Mermaid
+  chart={`flowchart TD
+    START["Observe State<br/>(x, x', x'')"]
+    
+    START --> CHECK_BOUNDS{"State<br/>Within Bounds?"}
+    
+    CHECK_BOUNDS -->|"No (x out of [xmin, xmax])"| COLLAPSE1["COLLAPSE"]
+    
+    CHECK_BOUNDS -->|"Yes"| CHECK_DIVERGE{"Diverging?<br/>(avg x'·x'' > 0)"}
+    
+    CHECK_DIVERGE -->|"Yes (for Ncollapse windows)"| COLLAPSE2["COLLAPSE"]
+    
+    CHECK_DIVERGE -->|"No"| CHECK_STEADY{"All 3 Steady<br/>Conditions Met?"}
+    
+    CHECK_STEADY -->|"Yes (for Nsteady windows)"| STEADY["STEADY"]
+    
+    CHECK_STEADY -->|"No"| TRANSIENT["TRANSIENT"]
+    
+    style COLLAPSE1 fill:#f9f9f9
+    style COLLAPSE2 fill:#f9f9f9
+    style STEADY fill:#f9f9f9
+    style TRANSIENT fill:#f9f9f9`}
+/>
+### 阶段定义
+
+| 阶段 | 进入条件 | 物理含义 | 智能体目标 |
+|-------|------------------|------------------|-----------------|
+| **STEADY** | 连续 $N_{\text{steady}}$ 个窗口满足全部 3 个条件（通常 $N_{\text{steady}}=2$） | 系统在目标处稳定，波动极小 | 保持精度，最小化方差 |
+| **TRANSIENT** | 非稳态、非崩溃，且 $\overline{x' \cdot x''}_W \leq 0$ | 系统从扰动中恢复，向目标收敛 | 在保持安全的同时最大化恢复速度 |
+| **COLLAPSE** | 状态越界 OR 连续 $N_{\text{collapse}}$ 个窗口满足 $\overline{x' \cdot x''}_W > 0$（通常 $N_{\text{collapse}}=1\text{-}2$） | 系统不稳定，从安全区域发散 | 需要紧急干预 |
+
+### 阶段转移动态
+
+$N_{\text{steady}}$ 与 $N_{\text{collapse}}$ 的滞回计数器可防止由于测量噪声导致阶段之间的抖动切换：
+
+- **进入 STEADY**：需要持续收敛（连续 $N_{\text{steady}}$ 个合格窗口），以避免在振荡中因短暂平静而误报。
+- **进入 COLLAPSE**：需要立即或近乎立即的检测（$N_{\text{collapse}}=1\text{-}2$），以触发紧急响应。
+- **TRANSIENT 作为默认**：任何既未被确认稳态也未被确认崩溃的状态都归为瞬态，即恢复的“工作区”。
+
+**来源：** [/.ai/paper.tex#L86](/.ai/paper.tex#L86), [/sources/new_arch/docs/transient_migration_plan.md#L19](/sources/new_arch/docs/transient_migration_plan.md#L19)
+
+---
+
+## 时间窗口平滑机制
+
+### 基于窗口的平均
+
+所有速度与加速度指标都使用滑动窗口平均来抑制高频噪声：
+
+$$
+\overline{|x'|}_W = \frac{1}{|W|} \sum_{t \in W} |x'(t)|
+$$
+
+$$
+\overline{x' \cdot x''}_W = \frac{1}{|W|} \sum_{t \in W} x'(t) \cdot x''(t)
+$$
+
+其中 $W$ 是最近若干时间步构成的滑动窗口，通常大小覆盖系统 1-2 个特征响应周期。
+
+### 窗口平均的理由
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Without Window Averaging"
+        RAW["Raw x' signal<br/>High-frequency noise"]
+        NOISE["Single-step x' spike"]
+        FALSE["False COLLAPSE<br/>detection"]
+        
+        RAW --> NOISE
+        NOISE --> FALSE
+    end
+    
+    subgraph "With Window Averaging"
+        AVG["Windowed avg x'"]
+        SMOOTH["Smoothed signal"]
+        CORRECT["Correct TRANSIENT<br/>detection"]
+        
+        AVG --> SMOOTH
+        SMOOTH --> CORRECT
+    end
+    
+    RAW -.->|"Apply W=10 window"| AVG`}
+/>
+| 无窗口 | 有窗口 |
+|----------------|-------------|
+| 单步噪声尖峰触发误报崩溃 | 噪声在 10-20 步内被平均消除 |
+| 振荡期间的短暂收敛被误判为稳态 | 真正的稳态需要持续收敛 |
+| 阶段分类在状态之间抖动切换 | 通过滞回实现稳定的阶段识别 |
+
+### 窗口大小选择
+
+来自实现参数：
+
+| 环境 | 步长时长 | 窗口大小 $W$ | 覆盖的实际时间 | 理由 |
+|-------------|---------------|-----------------|-------------------|-----------|| MAPDN | 5 秒/步 | 10 步 | 50 秒 | 电气瞬态在 30-60 秒内稳定 |
+| MultiWalker | 可变 | 15 步 | ~15 个仿真步 | 行走者惯性产生 10-20 步的响应时间 |
+| SUMO（提议） | 3 分钟/步 | 3 步 | 9 分钟 | 宏观层面的交通流变化缓慢 |
+
+**经验法则**：$W \approx \frac{1\text{-}2 \times T_{\text{response}}}{\Delta t_{\text{step}}}$
+
+**来源：** [/.ai/paper.tex#L73](/.ai/paper.tex#L73), [/sources/new_arch/docs/transient_migration_plan.md#L94](/sources/new_arch/docs/transient_migration_plan.md#L94), [/sources/new_arch/docs/transient_migration_plan.md#L142](/sources/new_arch/docs/transient_migration_plan.md#L142)
+
+---
+
+## 领域特定的适配
+
+尽管三阶导数观测与相位分类框架是通用的，但每个领域都需要根据其物理特性进行参数调优：
+
+### 按环境进行参数映射
+
+| 环境 | 核心状态 $x$ | 目标类型 | $\epsilon_{\text{target}}$ | $\delta_{\text{steady}}$ | $W$ | 时间尺度 |
+|-------------|----------------|-------------|----------------------------|---------------------------|-----|------------|
+| **MAPDN**（电力网格） | 电压 $V$（pu） | 静态：$C_0=1.0$ pu | 0.02 pu | 0.005 pu/步 | 10 | 5 秒/步 |
+| **MultiWalker**（运动） | 角度 $\theta$（度） | 动态：$c(x)=\text{slope}+15°$ | 5° | 2°/步 | 15 | 可变 |
+| **SUMO**（交通） | 最大等待时间 $T_{\max}$（秒） | 动态：$c(x)=T_{\text{opt}}(\text{flow})$ | 10 秒 | 5 秒/步 | 3-15 | 180 秒/步或 30 秒/步 |
+| **Overcooked**（服务） | 订单积压 $N$ | 动态：$c(x)=N_{\text{opt}}(\text{rate})$ | 2 单 | 1 单/步 | 20 | 1 秒/步 |
+
+### 静态目标 vs 动态目标
+
+**静态目标**（$C_0$）：用于最优状态固定的情况（例如，电力网格电压应始终为 1.0 pu，与负载无关）。
+
+**动态目标**（$c(x)$）：用于最优状态会随当前条件调整的情况（例如，行走者角度随地形坡度调整，交通等待时间随车辆流量缩放）。
+
+实现区别：
+- 静态：`target = C0`
+- 动态：`target = compute_dynamic_target(current_state)`
+
+**来源：** [/.ai/paper.tex#L198](/.ai/paper.tex#L198), [/sources/new_arch/docs/transient_migration_plan.md#L73](/sources/new_arch/docs/transient_migration_plan.md#L73)
+
+---
+
+## 实现架构
+
+理论框架映射到具体代码组件：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Observation Layer"
+        STATE["State x<br/>from environment"]
+        BUFFER["Historical Buffer<br/>stores x, x', x''"]
+        DERIV["Derivative Calculator<br/>computes x', x''"]
+    end
+    
+    subgraph "Detection Layer"
+        DETECT["TransientDetector<br/>window_size, delta_steady,<br/>delta_collapse, jerk_threshold"]
+        RULES["Apply 3 Conditions<br/>State, Velocity, Direction"]
+    end
+    
+    subgraph "Classification Layer"
+        PHASE["Phase Code Output<br/> 0=STEADY, 1=TRANSIENT, 2=COLLAPSE"]
+        OBS_EXT["Extended Observations<br/>includes system_phase_code"]
+    end
+    
+    STATE --> BUFFER
+    BUFFER --> DERIV
+    DERIV --> DETECT
+    DETECT --> RULES
+    RULES --> PHASE
+    PHASE --> OBS_EXT
+    
+    style DETECT fill:#f9f9f9
+    style PHASE fill:#f9f9f9`}
+/>
+### 关键代码实体
+
+| 组件 | 目的 | 关键参数 |
+|-----------|---------|----------------|
+| `TransientDetector` | 实现 3 条件稳态规则 | `window_size`, `delta_steady`, `delta_collapse`, `jerk_threshold` |
+| 历史缓冲区 | 存储最近的 `[x, x', x'']` 观测 | 大小 = `window_size` |
+| 相位分类逻辑 | 将条件映射到相位代码 | 对 STEADY/TRANSIENT/COLLAPSE 返回 0/1/2 |
+| 扩展观测空间 | 用相位信息增强智能体观测 | 增加 `system_phase_code`、导数 |
+
+具体实现示例参见：
+- [MultiWalker 瞬态实现](#8.3)（运动领域）
+- [MAPDN 瞬态实现](#8.4)（电力网格领域）
+- [迁移指南](#8.5)（用于适配新环境）
+
+**来源：** [/sources/new_arch/docs/transient_migration_plan.md#L55](/sources/new_arch/docs/transient_migration_plan.md#L55), [/sources/new_arch/docs/transient_migration_plan.md#L86](/sources/new_arch/docs/transient_migration_plan.md#L86)
+
+---
+
+## 总结：理论创新
+
+瞬态检测框架引入了三项关键理论创新，以解决保守性瘫痪问题：
+
+1. **高阶观测**：将 MDP 从零阶（$x$）扩展到三阶（$x, x', x''$）观测，使智能体能够感知收敛动态。
+
+2. **收敛方向约束**：$\overline{x' \cdot x''}_W \leq 0$ 准则区分真实收敛与发散或振荡，防止将瞬态状态误分类。
+
+3. **基于窗口的平滑**：时间平均指标抑制高频噪声，确保在噪声较大的真实世界系统中实现稳健的相位检测。
+
+这些创新使相位自适应奖励系统（见 [Phase-Adaptive Rewards](#8.2)）能够在快速瞬态恢复与稳定稳态维持之间取得平衡，解决偏差惩罚与恢复速度之间的根本冲突。
+
+**来源：** [/.ai/paper.tex#L1](/.ai/paper.tex#L1), [/sources/new_arch/docs/transient_migration_plan.md#L1](/sources/new_arch/docs/transient_migration_plan.md#L1)
+
+---

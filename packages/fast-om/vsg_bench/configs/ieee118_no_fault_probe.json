@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "scenario_id": "ieee118_no_fault_interface_probe_v1",
+  "map_id": "GRID118-A54",
+  "events": [],
+  "task": {"mode": "synchronize", "end_s": 1.0, "confirmation_s": 0.2},
+  "decision_s": 0.01,
+  "integration_s": 0.001,
+  "initialization": "map_default",
+  "provenance": "interface_probe",
+  "assumptions": ["54_all_vsg", "Z0_equals_Z1", "probe_is_not_formal_recovery_experiment"]
+}

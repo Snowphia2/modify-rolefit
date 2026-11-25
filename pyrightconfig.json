@@ -1,0 +1,8 @@
+{
+    "exclude": ["wandb","results","**/logs"],
+    "reportUnknownVariableType": false,
+    "reportUnknownMemberType": false,
+    "reportMissingTypeStubs": false,
+    "reportExplicitAny": false,
+    "reportIncompatibleVariableOverride": "none"
+}

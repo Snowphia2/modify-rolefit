@@ -1,0 +1,558 @@
+{
+  "suite_id": "original39_synchronize_v1_test",
+  "split": "test",
+  "scenarios": [
+    {
+      "scenario_id": "original39_test_load3_40_step",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2.0,
+          "off_s": null,
+          "amplitude": 40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load3_40_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": 40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load3_-40_step",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2.0,
+          "off_s": null,
+          "amplitude": -40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load3_-40_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": -40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load23_40_step",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 23,
+          "on_s": 2.0,
+          "off_s": null,
+          "amplitude": 40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load23_40_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 23,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": 40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load23_-40_step",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 23,
+          "on_s": 2.0,
+          "off_s": null,
+          "amplitude": -40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_load23_-40_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 23,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": -40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_fault31_125ms",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "fault31",
+          "kind": "three_phase_ground_fault",
+          "target": 31,
+          "on_s": 2.0,
+          "off_s": 2.125,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_fault31_150ms",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "fault31",
+          "kind": "three_phase_ground_fault",
+          "target": 31,
+          "on_s": 2.0,
+          "off_s": 2.15,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_source32_20MW_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "source",
+          "kind": "source_power",
+          "target": 32,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": 20.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "original39_test_source32_-20MW_pulse",
+      "map_id": "GRID39-A10",
+      "events": [
+        {
+          "event_id": "source",
+          "kind": "source_power",
+          "target": 32,
+          "on_s": 2.0,
+          "off_s": 7.0,
+          "amplitude": -20.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "periodic_original39",
+      "provenance": "original39_benchmark_catalog_v1",
+      "assumptions": [
+        "original_SLX_traced_topology_not_MATPOWER39_substitution",
+        "common_frequency_droop_balance_not_rated60Hz",
+        "constant_Z_nominal_MW_at_solved_initial_voltage",
+        "negative_load_removes_existing_passive_resistive_demand",
+        "ideal_VSG_no_verified_capacity_SOC_or_current_limit",
+        "numerical_qualification_required"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+defaults:
+  - default
+  - _self_
+
+run_group: 250722_llm_env
+use_custom_eval_configs: False
+# custom_eval_configs_folder: /root/proj/2507-multiwalker-harl/sources/skill/0.run/eval_all/eval_configs
+
+save_group: handpicked/mw
+steps:
+  - type: eval
+    multirun: False
+    config_name: default
+    args:
+      - algorithm=mappo
+      - ++environment.env_tweak.tweak_types=[]
+      - ++environment.env_tweak.max_cycles=1000
+      - ++environment.env_tweak.terminate_reward=-10.0
+      - ++eval_settings.general.eval_episodes=100
+      - ++eval_settings.general.eval_threads=1
+
+
+# llm/2600 #multiwalker/mappo # llm/1659 # 0710/0322
+# save_group: 0711/0109
+hydra:
+  searchpath: 
+    - file://sources/skill/0.run

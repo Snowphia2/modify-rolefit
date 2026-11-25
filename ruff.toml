@@ -1,0 +1,1 @@
+exclude = ["packages/SUMO", "packages/MAPDN", "packages/overcooked_ai"]

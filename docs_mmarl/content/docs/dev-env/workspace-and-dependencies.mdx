@@ -1,0 +1,441 @@
+---
+title: "工作区与依赖项"
+description: "工作区与依赖项"
+---
+
+# 工作区与依赖项
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [.cursor/Dockerfile](/.cursor/Dockerfile)
+- [.cursor/environment.json](/.cursor/environment.json)
+- [Dockerfile](/Dockerfile)
+- [configure_env.sh](/configure_env.sh)
+- [pyproject.toml](/pyproject.toml)
+- [uv.lock](/uv.lock)
+
+</details>
+
+
+
+本文档详细说明了 MMARL 框架使用的工作区组织与依赖管理系统。代码库使用 `uv`（一种替代的 Python 包与项目管理器）来管理一个包含七个工作区成员的 monorepo，通过单个 lockfile 进行统一的依赖解析，并使用可编辑安装来支持跨包导入。
+
+有关开发工具与代码标准的信息，请参见 [开发工具与标准](#9.2)。有关总体架构概览，请参见 [架构概览](#1.1)。
+
+---
+
+## Monorepo 结构
+
+MMARL 代码库被组织为一个 **uv 工作区**——一种 monorepo 模式，其中多个 Python 包共享同一个依赖解析上下文与 lockfile。工作区配置在根 `pyproject.toml` 中使用 `[tool.uv.workspace]` 表声明。
+
+### 工作区声明
+
+工作区成员在 [/pyproject.toml#L61](/pyproject.toml#L61) 中定义：
+
+```toml
+[tool.uv.workspace]
+members = [
+  "packages/HARL",
+  "packages/SUMO",
+  "packages/MAPDN",
+  "packages/MMARL",
+  "packages/MMARL_custom",
+  "packages/COMMON_LOGGER",
+  "packages/overcooked_ai",
+]
+```
+
+每个成员目录都包含其自己的 `pyproject.toml`，用于声明包元数据与依赖项。工作区系统确保：
+- **统一解析**：所有成员的全部依赖会在单个 `uv.lock` 文件中一并解析
+- **可编辑安装**：工作区成员以可编辑模式安装，从而无需重新安装即可导入
+- **依赖去重**：共享依赖只安装一次，而不是在每个包中重复安装
+
+### 根项目
+
+根 `pyproject.toml` 定义了一个名为 `mw_skill`（版本 0.1.0）的项目，用作聚合点。它通过 `[tool.uv.sources]` 表将全部七个工作区成员声明为依赖（见 [/pyproject.toml#L52](/pyproject.toml#L52)），并在 `[project.dependencies]` 数组中列出所有外部依赖（见 [/pyproject.toml#L7](/pyproject.toml#L7)）。
+
+**来源：** [/pyproject.toml#L1](/pyproject.toml#L1), [/pyproject.toml#L61](/pyproject.toml#L61)
+
+---
+
+## 包成员
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Root: mw_skill"
+        Root["mw_skill<br/>(root project)"]
+    end
+    
+    subgraph "MMARL Framework"
+        MMARL["mmarl<br/>packages/MMARL"]
+        MMARLCustom["mmarl_custom<br/>packages/MMARL_custom"]
+        CommonLogger["common_logger<br/>packages/COMMON_LOGGER"]
+    end
+    
+    subgraph "Execution Backend"
+        HARL["harl<br/>packages/HARL"]
+    end
+    
+    subgraph "Environment Packages"
+        MAPDN["mapdn<br/>packages/MAPDN"]
+        SUMO["sumo_rl<br/>packages/SUMO"]
+        Overcooked["overcooked_ai<br/>packages/overcooked_ai"]
+    end
+    
+    Root --> MMARL
+    Root --> MMARLCustom
+    Root --> CommonLogger
+    Root --> HARL
+    Root --> MAPDN
+    Root --> SUMO
+    Root --> Overcooked
+    
+    MMARL --> CommonLogger
+    MMARLCustom --> MMARL
+    MMARLCustom --> HARL
+    MMARLCustom --> MAPDN
+    MMARLCustom --> SUMO
+    MMARLCustom --> Overcooked`}
+/>
+### 包角色
+
+| 包 | 目录 | 用途 |
+|---------|-----------|---------|
+| **mmarl** | `packages/MMARL` | 核心 MMARL 框架：基础环境抽象（`BaseCustomizedEnv`、`EnhancedMMARLEnv`）、配置系统（`HydraRunConfig`、`ExperimentConfig`）、入口点系统（`BaseTrainEntrypoint`、`BaseEvalEntrypoint`）、环境接口层（`BaseInterfaceFactory`） |
+| **mmarl_custom** | `packages/MMARL_custom` | 环境特定实现：接口类（`MultiWalkerEnvInterface`、`MapdnEnvInterface`、`SumoEnvInterface`、`OvercookedInterface`）、瞬态检测（`TransientDetector`）、奖励塑形器（`PhaseAdaptiveRewardShaper`）、剧本、指标、评估配置 |
+| **harl** | `packages/HARL` | HARL 强化学习库（内置分叉）：算法实现（`MAPPO`、`HAPPO`、`HASAC`、`MADDPG`）、运行器类（`OnPolicyBaseRunner`、`OffPolicyBaseRunner`）、回放缓冲区、日志系统 |
+| **mapdn** | `packages/MAPDN` | MAPDN 电力网格环境（内置）：`VoltageControl` 模拟器类、pandapower 集成、IEEE 测试用例场景、潮流计算 |
+| **sumo_rl** | `packages/SUMO` | SUMO 交通控制环境封装（内置分叉）：TraCI API 集成、`SumoEnvironment` 类、交通信号控制逻辑 |
+| **overcooked_ai** | `packages/overcooked_ai` | Overcooked 协作厨房环境（内置）：`OvercookedEnv` 类、`OvercookedGridworld` 布局、配方/动作定义 |
+| **common_logger** | `packages/COMMON_LOGGER` | 共享日志工具：基于 Rich 的控制台格式化、结构化日志输出 |
+
+**来源：** [/pyproject.toml#L61](/pyproject.toml#L61), [/uv.lock#L16](/uv.lock#L16)
+
+---
+
+## 依赖管理
+
+### 工作区 Sources
+
+工作区成员在 [/pyproject.toml#L52](/pyproject.toml#L52) 中通过 `[tool.uv.sources]` 表被声明为可编辑依赖：
+
+```toml
+[tool.uv.sources]
+harl = { workspace = true }
+sumo_rl = { workspace = true }
+mapdn = { workspace = true }
+mmarl = { workspace = true }
+mmarl_custom = { workspace = true }
+common_logger = { workspace = true }
+overcooked_ai = { workspace = true }
+```
+
+`{ workspace = true }` 指令会让 `uv`：
+1. 以可编辑模式从本地工作区目录安装该包（等价于 `pip install -e`）
+2. 将其依赖作为全局工作区解析的一部分进行解析
+3. 启用直接导入（例如 `from mmarl.framework import BaseCustomizedEnv`），无需构建/重新安装
+
+这不同于典型的路径依赖——工作区 sources 参与统一的依赖解析，从而防止成员之间出现版本冲突。
+
+### 外部依赖
+
+外部依赖在 [/pyproject.toml#L7](/pyproject.toml#L7) 中声明。关键依赖类别：
+
+#### 配置与编排
+- `hydra-core>=1.3.2` - 分层配置系统，为 `HydraRunConfig` 组合提供支持
+- `omegaconf>=2.3.0` - 配置对象库，为 `@dataclass` YAML 序列化提供基础
+- `hydra-submitit-launcher>=1.2.0` - SLURM/集群作业提交插件
+- `hydra-joblib-launcher>=1.2.0` - 本地并行作业执行插件
+- `hydra-colorlog>=1.2.0` - 为 Hydra 提供彩色日志输出
+
+#### 强化学习
+- `torch` - PyTorch 框架，HARL 算法实现所必需
+- `tensorboard>=2.2.1` - TensorBoard 日志后端，被 `BaseLogger` 子类使用
+- `tensorboardX` - 扩展的 TensorBoard 工具，用于复杂指标日志记录
+
+#### 环境依赖
+- `pettingzoo[mpe,sisl]==1.24.3` - 多智能体环境库，提供 `multiwalker_v9` 基础环境
+- `box2d-py==2.3.5` - Box2D 物理引擎，PettingZoo 的 SISL 环境所必需
+- `supersuit>=3.9.3` - 环境封装器，用于观测归一化与帧堆叠
+- `libsumo>=1.24.0` - SUMO 交通模拟器 C++ 库，`sumo_rl` 包所必需#### 实验跟踪
+- `wandb>=0.18.7` - Weights & Biases 集成，`BaseLogger.wandb_init()` 使用的主要跟踪后端
+- `swanlab>=0.6.3` - 替代实验跟踪器（可选）
+- `neptune>=1.14.0` - Neptune.ai 集成（可选）
+- `neptune-tensorboard>=1.0.3` - Neptune-TensorBoard 桥接，用于指标转发
+
+#### 可视化与输出
+- `matplotlib>=3.7.5` - 绘图库，`SteadyStateAnalyzer` 用于时间序列图
+- `seaborn>=0.13.2` - 统计可视化，用于热力图和对比图
+- `imageio>=2.35.1` - 图像 I/O，环境渲染与视频帧捕获所必需
+- `moviepy>=1.0.3` - 视频生成，在渲染模式下用于创建 MP4 输出
+- `rich>=13.9.4` - 终端格式化，`common_logger` 用于结构化输出
+- `openpyxl>=3.1.5` - Excel 文件生成，`EvalRunner` 用于跨 Checkpoint 对比表
+
+#### 工具
+- `pyyaml>=5.3.1` - YAML 解析，Hydra 配置系统所必需
+- `dacite>=1.9.2` - Dataclass 转换，用于配置系统中的 `from_dict()` 转换
+- `python-dotenv>=1.0.1` - 用于 API 密钥（例如 `WANDB_API_KEY`）的 `.env` 文件加载
+- `simple-term-menu>=1.6.6` - 交互式终端菜单，`InteractiveSelector` 用于 Checkpoint 选择
+- `gdown>=5.2.0` - Google Drive 下载，用于获取预训练 Checkpoint 归档
+
+**来源：** [/pyproject.toml#L7](/pyproject.toml#L7)
+
+---
+
+## 依赖解析
+
+### Lockfile 结构
+
+`uv.lock` 文件为整个工作区提供统一的依赖解析。它固定所有传递依赖的精确版本，以确保跨机器与环境的可复现安装。
+
+**Python 版本约束：** lockfile 支持 Python 3.11 和 3.12，并在 [/uv.lock#L3](/uv.lock#L3) 中声明：
+
+```toml
+requires-python = ">=3.11, < 3.13"
+```
+
+**平台特定解析：** lockfile 使用解析标记来处理平台特定的二进制 wheel（例如 PyTorch CUDA 构建、ARM vs x86 原生扩展）。完整标记列表见 [/uv.lock#L4](/uv.lock#L4)，其覆盖以下组合：
+- Python 版本（`3.11` vs `3.12`）
+- 平台（`linux`、`darwin`、`win32`）
+- 架构（`x86_64`、`aarch64`、`arm64`）
+
+**工作区成员声明：** lockfile 在 [/uv.lock#L16](/uv.lock#L16) 中声明工作区成员：
+
+```toml
+[manifest]
+members = [
+    "common-logger",
+    "harl",
+    "mapdn",
+    "mmarl",
+    "mmarl-custom",
+    "mw-skill",
+    "overcooked-ai",
+    "sumo-rl",
+]
+```
+
+注意：lockfile 中的工作区成员名称使用小写与连字符（例如 `mmarl-custom`），这是从原始目录名（`MMARL_custom`）规范化而来。
+
+### 包索引配置
+
+项目在 [/pyproject.toml#L72](/pyproject.toml#L72) 中使用中国镜像以加快下载：
+
+```toml
+[[tool.uv.index]]
+url = "https://mirrors.cernet.edu.cn/pypi/web/simple"
+default = true
+```
+
+**来源：** [/uv.lock#L1](/uv.lock#L1)、[/pyproject.toml#L72](/pyproject.toml#L72)
+
+---
+
+## 安装工作流
+
+### 安装工作区
+
+```bash
+# Install all workspace members and dependencies
+uv sync
+
+# Install with development dependencies
+uv sync --group dev
+
+# Install for a specific environment
+uv sync --extra mpe  # If extras are defined
+```
+
+`uv sync` 命令会执行以下步骤：
+
+1. 从 `pyproject.toml` 读取工作区配置（[/pyproject.toml#L61](/pyproject.toml#L61)）
+2. 在 `.venv/`（默认位置）创建/更新虚拟环境
+3. 从 `uv.lock` 安装精确版本，确保可复现性
+4. 为全部七个工作区成员创建可编辑安装，通过符号链接连接包目录
+5. 同时解析所有成员的传递依赖
+
+在 `uv sync` 之后，所有工作区包都可被 import：
+
+```python
+from mmarl.framework import BaseCustomizedEnv
+from mmarl_custom.customized_envs.multiwalker import MultiWalkerEnvInterface
+from harl.runners import OnPolicyBaseRunner
+```
+
+无需额外安装或进行 `PYTHONPATH` 操作。
+
+### 运行脚本
+
+所有脚本必须使用 `uv run` 执行，以确保正确的虚拟环境激活与 Python 路径解析。`uv run` 命令会自动激活 `.venv/` 环境，并在其中执行命令。
+
+**训练示例：**
+```bash
+# Run a training configuration using Hydra entry point
+uv run -m mmarl_custom.customized_envs.multiwalker.exp_config mode=TRAIN
+```
+
+这会以 `mode=TRAIN` 覆写执行 `exp_config.py` 的 `@hydra.main()` 装饰器。
+
+**评估示例：**
+```bash
+# Run evaluation mode
+uv run -m mmarl_custom.customized_envs.mapdn.exp_config mode=EVAL checkpoint_name=MAPPO_BASELINE
+```
+
+**Checkpoint 选择示例：**
+```bash
+# Launch interactive checkpoint selector
+uv run -m mmarl.framework.evaluate.interactive_select
+```
+
+这会调用 `InteractiveSelector` 类，该类使用 `simple-term-menu` 提供终端 UI。
+
+**直接执行 Python 脚本：**
+```bash
+# Run arbitrary Python scripts with workspace dependencies available
+uv run python scripts/my_analysis.py
+```
+
+**为什么需要 `uv run`：**
+
+项目配置明确要求使用 `uv run`（见 [/.cursor/rules/main.mdc#L4](/.cursor/rules/main.mdc#L4)）：
+
+```
+本库使用uv来管理依赖，所以无论何时，务必使用uv run来运行脚本！
+(Repeated 4 times for emphasis)
+```
+
+如果不使用 `uv run`，Python 解释器将无法访问：
+- 工作区成员的可编辑安装
+- 锁定的依赖版本
+- 虚拟环境隔离
+
+尝试直接使用 `python -m ...` 运行脚本将导致导入错误。
+
+**来源：** [/.cursor/rules/main.mdc#L4](/.cursor/rules/main.mdc#L4)
+
+---
+
+## 依赖图
+
+<Mermaid
+  chart={`graph LR
+    subgraph "External Dependencies"
+        Hydra["hydra-core<br/>omegaconf"]
+        PyTorch["torch<br/>tensorboard"]
+        PettingZoo["pettingzoo<br/>box2d-py<br/>supersuit"]
+        Tracking["wandb<br/>neptune<br/>swanlab"]
+        Utils["rich<br/>dacite<br/>simple-term-menu"]
+    end
+    
+    subgraph "Workspace Members"
+        CommonLogger["common_logger"]
+        HARL["harl"]
+        MAPDN["mapdn"]
+        SUMO["sumo_rl"]
+        Overcooked["overcooked_ai"]
+        MMARL["mmarl"]
+        MMARLCustom["mmarl_custom"]
+    end
+    
+    CommonLogger --> Utils
+    
+    HARL --> PyTorch
+    
+    MAPDN -.-> PettingZoo
+    SUMO -.-> PettingZoo
+    Overcooked -.-> PettingZoo
+    
+    MMARL --> Hydra
+    MMARL --> Tracking
+    MMARL --> CommonLogger
+    MMARL --> PyTorch
+    
+    MMARLCustom --> MMARL
+    MMARLCustom --> HARL
+    MMARLCustom --> MAPDN
+    MMARLCustom --> SUMO
+    MMARLCustom --> Overcooked
+    MMARLCustom --> PettingZoo`}
+/>
+### 依赖流向
+
+依赖图展示了三层：
+
+1. **基础层**：外部依赖（Hydra、PyTorch、跟踪工具）
+2. **环境层**：第三方环境包（MAPDN、SUMO、Overcooked、HARL）
+3. **MMARL 层**：框架包（mmarl、mmarl_custom），用于编排环境
+
+`mmarl_custom` 包作为集成点，依赖于：
+- `mmarl` 用于核心抽象
+- `harl` 用于算法执行
+- 用于特定环境的环境包
+- `pettingzoo` 用于直接环境访问
+
+**来源：** [/pyproject.toml#L7](/pyproject.toml#L7)、[/uv.lock#L16](/uv.lock#L16)
+
+---
+
+## 排除的目录
+
+为避免对供应的第三方代码进行 lint/type checking，若干目录被从代码质量工具中排除。排除列表定义于 [/pyproject.toml#L76](/pyproject.toml#L76)：
+
+**Ruff Linting 排除项：**
+```toml
+[tool.ruff]
+exclude = [
+  "packages/SUMO",
+  "packages/MAPDN",
+  "packages/overcooked_ai",
+  "ARCHIVED",
+]
+```
+
+**Pyright 类型检查排除项：**
+```toml
+[tool.ty.src]
+exclude = [
+  "packages/SUMO",
+  "packages/MAPDN",
+  "packages/HARL",
+  "packages/overcooked_ai",
+  "ARCHIVED",
+]
+```
+
+**排除原因：**
+
+| 包 | 原因 |
+|---------|--------|
+| `packages/SUMO` | 从外部 `sumo-rl` 仓库 fork，保留原始代码风格 || `packages/MAPDN` | 从 MAPDN 研究代码中引入（vendored），本项目不维护 |
+| `packages/HARL` | 从 HARL 库 fork 而来，为避免更改上游算法实现而排除 |
+| `packages/overcooked_ai` | 从 Overcooked-AI 仓库中引入（vendored），保留原始结构 |
+| `ARCHIVED` | 已弃用的实验性代码，仅保留用于参考 |
+
+该排除策略使团队能够将代码质量强制执行的重点放在核心 `mmarl` 和 `mmarl_custom` 包上，这些包包含项目特定的框架逻辑。
+
+**来源：** [/pyproject.toml#L76](/pyproject.toml#L76)
+
+---
+
+## 开发依赖
+
+开发工具在 [/pyproject.toml#L96](/pyproject.toml#L96) 中声明为一个可选依赖组：
+
+```toml
+[dependency-groups]
+dev = ["ty>=0.0.1a26"]
+```
+
+`ty` 包提供类型检查工具。安装方式如下：
+
+```bash
+uv sync --group dev
+```
+
+**来源：** [/pyproject.toml#L96](/pyproject.toml#L96)
+
+---

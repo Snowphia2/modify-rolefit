@@ -1,0 +1,275 @@
+{
+  "default_last_passed_grid_s": 0.86,
+  "default_first_failed_grid_s": 0.87,
+  "full100us": {
+    "label": "baseline",
+    "h_s": 0.0001,
+    "fault_buses": [
+      69
+    ],
+    "environment": {
+      "horizon_s": 30.0,
+      "survival_only": false,
+      "window_s": 2.0,
+      "sync_hz": 0.01,
+      "oscillation_hz": 0.01,
+      "angle_deg": 0.5,
+      "action_factor": 4.0,
+      "smoothing": 0.2,
+      "failure_penalty": 1.0,
+      "gamma": 0.9995
+    },
+    "scenarios": [
+      {
+        "slot": 0,
+        "duration_s": 0.0,
+        "reason": "success",
+        "success": true,
+        "end_s": 29.999999999943423,
+        "slip_s": null,
+        "steps": 3000,
+        "metrics": {
+          "sync_hz": 3.58781448994705e-10,
+          "oscillation_hz": 5.684341886080802e-14,
+          "angle_deg": 0.0
+        },
+        "actual_open_s": [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "episode_return": 0.9999999999999564,
+        "survived": true,
+        "recovered": true,
+        "recovery_metrics": {
+          "sync_hz": 3.58781448994705e-10,
+          "oscillation_hz": 5.684341886080802e-14,
+          "angle_deg": 0.0
+        },
+        "max_frequency_spread_hz": 6.228400906138631e-08
+      },
+      {
+        "slot": 1,
+        "duration_s": 0.5,
+        "reason": "success",
+        "success": true,
+        "end_s": 29.999999999943423,
+        "slip_s": null,
+        "steps": 3000,
+        "metrics": {
+          "sync_hz": 1.6818019744846424e-05,
+          "oscillation_hz": 2.7157104177888414e-05,
+          "angle_deg": 0.0035381931742657345
+        },
+        "actual_open_s": [
+          10.501899999988863,
+          10.50729999998885,
+          10.504799999988856
+        ],
+        "episode_return": 0.9999999999999564,
+        "survived": true,
+        "recovered": true,
+        "recovery_metrics": {
+          "sync_hz": 1.6818019744846424e-05,
+          "oscillation_hz": 2.7157104177888414e-05,
+          "angle_deg": 0.0035381931742657345
+        },
+        "max_frequency_spread_hz": 0.45054684720816596
+      },
+      {
+        "slot": 2,
+        "duration_s": 0.86,
+        "reason": "success",
+        "success": true,
+        "end_s": 29.999999999943423,
+        "slip_s": null,
+        "steps": 3000,
+        "metrics": {
+          "sync_hz": 2.804440646286821e-05,
+          "oscillation_hz": 3.0042304196342684e-05,
+          "angle_deg": 0.013223948782967608
+        },
+        "actual_open_s": [
+          10.860299999988028,
+          10.865699999988015,
+          10.86329999998802
+        ],
+        "episode_return": 0.9999999999999564,
+        "survived": true,
+        "recovered": true,
+        "recovery_metrics": {
+          "sync_hz": 2.804440646286821e-05,
+          "oscillation_hz": 3.0042304196342684e-05,
+          "angle_deg": 0.013223948782967608
+        },
+        "max_frequency_spread_hz": 0.47195369612765603
+      },
+      {
+        "slot": 3,
+        "duration_s": 0.87,
+        "reason": "pole_slip",
+        "success": false,
+        "end_s": 12.57999999998402,
+        "slip_s": 12.574899999984032,
+        "steps": 1258,
+        "metrics": null,
+        "actual_open_s": [
+          10.87679999998799,
+          10.874399999987995,
+          10.871399999988002
+        ],
+        "episode_return": -0.5806666666666598,
+        "survived": false,
+        "recovered": false,
+        "recovery_metrics": {
+          "sync_hz": 1.1997487770128288,
+          "oscillation_hz": 1.0747330800048687,
+          "angle_deg": 291.7958413808613
+        },
+        "max_frequency_spread_hz": 1.1997487770128288
+      },
+      {
+        "slot": 4,
+        "duration_s": 0.9,
+        "reason": "pole_slip",
+        "success": false,
+        "end_s": 12.129999999985069,
+        "slip_s": 12.123699999985083,
+        "steps": 1213,
+        "metrics": null,
+        "actual_open_s": [
+          10.90209999998793,
+          10.907399999987918,
+          10.904999999987924
+        ],
+        "episode_return": -0.5956666666666606,
+        "survived": false,
+        "recovered": false,
+        "recovery_metrics": {
+          "sync_hz": 1.1998196353099715,
+          "oscillation_hz": 0.9895285620534651,
+          "angle_deg": 351.24165443376154
+        },
+        "max_frequency_spread_hz": 1.1998196353099715
+      }
+    ],
+    "wall_s": 464.82596215605736
+  },
+  "precision_gate": {
+    "gate_pass": true,
+    "h_s": 0.001,
+    "fault_buses": [
+      69
+    ],
+    "source_hashes": {
+      "ieee118/__init__.py": "810dd28dfb2b24068d075594163729e0a4ef5ff860d8824da26278c889084569",
+      "ieee118/data/case118.m": "bc2e6f22b4b9e776572885ee4b50e4f4ab2ee0c5577e9126e86d906f14c4b5f7",
+      "ieee118/env.py": "59167d216fd85f4658a79e5a66f2c44db9778b63062988058998a6920d60dd41",
+      "ieee118/evaluate.py": "19d041a246df177c41b7369ee162bc200a9f7bca461ddc2e03871f96423734de",
+      "ieee118/frontier.py": "ef7e74ccd4760e4b5341aa7de38ca6486bffc1d5b2d0552326b412abb1a47737",
+      "ieee118/mappo.py": "c6c2efd5b99c9f2acaad4dec5035bfe28d80dc0bd440a8daf029c8e863945483",
+      "ieee118/modelica/Components.mo": "d5d97e31c7688cd997fee18b1458367a983e63c40f4a639f79061b81944b5d24",
+      "ieee118/modelica/Network.mo": "0b337e1c3234a55af0e30e92bdba40302502088117d1a8a5fd9adf4f99e359a7",
+      "ieee118/modelica/package.mo": "8e7bd76d266d15f90f37139525e8267ee9f0f770a899bcaf71840eac661fe4f1",
+      "ieee118/native.py": "745327c92307593747dcdfddb9ebf0c311445b451b1125910aea61898e17118d",
+      "ieee118/network.py": "41ed4895f5375a654f02f108afa898f8e4221af76b0814a4d4bc882cbc93149a",
+      "ieee118/plant.py": "2653a84ddd95ffab36d7593f33671ceca1588a15aac87d0a499cdb835536a9e6",
+      "ieee118/train.py": "b2ad5ad588e7e8ee580083cef4e41057ba8e5b0d3082d6e09b81c6ac96c8abe0",
+      "ieee118/validate.py": "72e78e4d19320f80fc07f712ae13718aadefb25814d2e63c7044d9bf127f59e3"
+    },
+    "checks": [
+      {
+        "duration_s": 0.0,
+        "kind": "coarse_vs_full_100us",
+        "max_frequency_error_hz": 8.013998353817442e-10,
+        "max_relative_angle_error_deg": 2.1938397526362367e-07,
+        "opening_error_s": 0.0,
+        "same_outcome": true,
+        "gate_pass": true
+      },
+      {
+        "duration_s": 0.0,
+        "kind": "full_100us_vs_native",
+        "max_frequency_error_hz": 3.0730049616067845e-09,
+        "max_relative_angle_error_deg": 1.3956416431111642e-07,
+        "opening_error_s": 0.0,
+        "same_slip_outcome": true,
+        "gate_pass": true
+      },
+      {
+        "duration_s": 0.5,
+        "kind": "coarse_vs_full_100us",
+        "max_frequency_error_hz": 0.0007002877015622744,
+        "max_relative_angle_error_deg": 0.000901633600906485,
+        "opening_error_s": 1.0691891816350108e-11,
+        "same_outcome": true,
+        "gate_pass": true
+      },
+      {
+        "duration_s": 0.5,
+        "kind": "full_100us_vs_native",
+        "max_frequency_error_hz": 0.00018179441406118713,
+        "max_relative_angle_error_deg": 0.007530037864608914,
+        "opening_error_s": 8.687095487402985e-10,
+        "same_slip_outcome": true,
+        "gate_pass": true
+      },
+      {
+        "duration_s": 0.9,
+        "kind": "coarse_vs_full_100us",
+        "max_frequency_error_hz": 0.0007002877015622744,
+        "max_relative_angle_error_deg": 0.0009203710470959337,
+        "opening_error_s": 1.1402434552110208e-11,
+        "same_outcome": true,
+        "gate_pass": true
+      },
+      {
+        "duration_s": 0.9,
+        "kind": "full_100us_vs_native",
+        "max_frequency_error_hz": 0.0013594385019928268,
+        "max_relative_angle_error_deg": 0.1484883041504055,
+        "opening_error_s": 9.110223686548125e-10,
+        "same_slip_outcome": true,
+        "gate_pass": true
+      }
+    ],
+    "scope": "Fixed power-flow initial state; baseline controls; compared until before first pole slip"
+  },
+  "report": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/reports/2026-10-09_18-42_ieee118_baseline_and_mappo_launch.md",
+  "training_status": "running",
+  "training_improvement_verified": false,
+  "training_directory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/results/curriculum_0p0_0p86_seed7",
+  "training_pid": 2899535,
+  "launch_progress": {
+    "joint_steps": 12288,
+    "agent_steps": 663552,
+    "update": 1,
+    "episodes": 0,
+    "wall_s": 36.50992035493255,
+    "steps_per_s": 336.5660525921894,
+    "policy_loss": -0.0002896893350528747,
+    "value_loss": 9.750056142365793e-05,
+    "entropy": -1.201162539422512,
+    "approx_kl": 0.0017914948669689086,
+    "clip_fraction": 0.006228223265831427,
+    "updates": 96.0,
+    "early_stop": 0.0
+  },
+  "current_curriculum": {
+    "initial_range": [
+      0,
+      0.86
+    ],
+    "initial_eval_durations": [
+      0.4,
+      0.5,
+      0.86
+    ],
+    "later_step_s": 0.1,
+    "later_eval_step_s": 0.01
+  },
+  "latest_change_report": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/reports/2026-10-09_19-08_curriculum_0p5_two_probes.md",
+  "pending_training_directory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/results/sliding_single_minibatch_seed7",
+  "pending_training_pid": 1985446,
+  "latest_curriculum_change": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/reports/2026-10-10_00-27_single_minibatch_sliding_plan.md"
+}

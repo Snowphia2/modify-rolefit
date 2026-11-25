@@ -1,0 +1,614 @@
+[
+  {
+    "network": "grid4x4",
+    "source": "packages/SUMO/sumo_rl/nets/RESCO/grid4x4/grid4x4.net.xml",
+    "source_sha256": "4a8a54761472c40d8ca66b8ebe1d4735aff48efc107ddf2098122b667e0ee162",
+    "signal_count": 16,
+    "non_internal_edge_count": 80,
+    "junction_count": 32,
+    "controllers": [
+      {
+        "plot_index": 1,
+        "signal_id": "A0",
+        "junction_ids": [
+          "A0"
+        ],
+        "position_xy": [
+          300.0,
+          300.0
+        ]
+      },
+      {
+        "plot_index": 2,
+        "signal_id": "A1",
+        "junction_ids": [
+          "A1"
+        ],
+        "position_xy": [
+          300.0,
+          600.0
+        ]
+      },
+      {
+        "plot_index": 3,
+        "signal_id": "A2",
+        "junction_ids": [
+          "A2"
+        ],
+        "position_xy": [
+          300.0,
+          900.0
+        ]
+      },
+      {
+        "plot_index": 4,
+        "signal_id": "A3",
+        "junction_ids": [
+          "A3"
+        ],
+        "position_xy": [
+          300.0,
+          1200.0
+        ]
+      },
+      {
+        "plot_index": 5,
+        "signal_id": "B0",
+        "junction_ids": [
+          "B0"
+        ],
+        "position_xy": [
+          600.0,
+          300.0
+        ]
+      },
+      {
+        "plot_index": 6,
+        "signal_id": "B1",
+        "junction_ids": [
+          "B1"
+        ],
+        "position_xy": [
+          600.0,
+          600.0
+        ]
+      },
+      {
+        "plot_index": 7,
+        "signal_id": "B2",
+        "junction_ids": [
+          "B2"
+        ],
+        "position_xy": [
+          600.0,
+          900.0
+        ]
+      },
+      {
+        "plot_index": 8,
+        "signal_id": "B3",
+        "junction_ids": [
+          "B3"
+        ],
+        "position_xy": [
+          600.0,
+          1200.0
+        ]
+      },
+      {
+        "plot_index": 9,
+        "signal_id": "C0",
+        "junction_ids": [
+          "C0"
+        ],
+        "position_xy": [
+          900.0,
+          300.0
+        ]
+      },
+      {
+        "plot_index": 10,
+        "signal_id": "C1",
+        "junction_ids": [
+          "C1"
+        ],
+        "position_xy": [
+          900.0,
+          600.0
+        ]
+      },
+      {
+        "plot_index": 11,
+        "signal_id": "C2",
+        "junction_ids": [
+          "C2"
+        ],
+        "position_xy": [
+          900.0,
+          900.0
+        ]
+      },
+      {
+        "plot_index": 12,
+        "signal_id": "C3",
+        "junction_ids": [
+          "C3"
+        ],
+        "position_xy": [
+          900.0,
+          1200.0
+        ]
+      },
+      {
+        "plot_index": 13,
+        "signal_id": "D0",
+        "junction_ids": [
+          "D0"
+        ],
+        "position_xy": [
+          1200.0,
+          300.0
+        ]
+      },
+      {
+        "plot_index": 14,
+        "signal_id": "D1",
+        "junction_ids": [
+          "D1"
+        ],
+        "position_xy": [
+          1200.0,
+          600.0
+        ]
+      },
+      {
+        "plot_index": 15,
+        "signal_id": "D2",
+        "junction_ids": [
+          "D2"
+        ],
+        "position_xy": [
+          1200.0,
+          900.0
+        ]
+      },
+      {
+        "plot_index": 16,
+        "signal_id": "D3",
+        "junction_ids": [
+          "D3"
+        ],
+        "position_xy": [
+          1200.0,
+          1200.0
+        ]
+      }
+    ]
+  },
+  {
+    "network": "ingolstadt7",
+    "source": "packages/SUMO/sumo_rl/nets/RESCO/ingolstadt7/ingolstadt7.net.xml",
+    "source_sha256": "cdf9181fc9b8b5fddf376ea0625b3aa702efe9399206906be8c34694652e73ba",
+    "signal_count": 7,
+    "non_internal_edge_count": 95,
+    "junction_count": 56,
+    "controllers": [
+      {
+        "plot_index": 1,
+        "signal_id": "32564122",
+        "junction_ids": [
+          "32564122"
+        ],
+        "position_xy": [
+          213220.84,
+          451881.96
+        ]
+      },
+      {
+        "plot_index": 2,
+        "signal_id": "cluster_1757124350_1757124352",
+        "junction_ids": [
+          "cluster_1757124350_1757124352"
+        ],
+        "position_xy": [
+          213067.1,
+          451176.18
+        ]
+      },
+      {
+        "plot_index": 3,
+        "signal_id": "cluster_306484187_cluster_1200363791_1200363826_1200363834_1200363898_1200363927_1200363938_1200363947_1200364074_1200364103_1507566554_1507566556_255882157_306484190",
+        "junction_ids": [
+          "cluster_306484187_cluster_1200363791_1200363826_1200363834_1200363898_1200363927_1200363938_1200363947_1200364074_1200364103_1507566554_1507566556_255882157_306484190"
+        ],
+        "position_xy": [
+          213035.92,
+          451601.45
+        ]
+      },
+      {
+        "plot_index": 4,
+        "signal_id": "gneJ143",
+        "junction_ids": [
+          "cluster_1041665625_cluster_1387938793_1387938796_cluster_1757124361_1757124367_32564126"
+        ],
+        "position_xy": [
+          213023.53,
+          451299.65
+        ]
+      },
+      {
+        "plot_index": 5,
+        "signal_id": "gneJ207",
+        "junction_ids": [
+          "cluster_274083968_cluster_1200364014_1200364088"
+        ],
+        "position_xy": [
+          212989.97,
+          451459.17
+        ]
+      },
+      {
+        "plot_index": 6,
+        "signal_id": "gneJ210",
+        "junction_ids": [
+          "cluster_371462086_469470779_98101387_cluster_371462067_371775459_371775468"
+        ],
+        "position_xy": [
+          213588.57,
+          452098.97
+        ]
+      },
+      {
+        "plot_index": 7,
+        "signal_id": "gneJ260",
+        "junction_ids": [
+          "cluster_cluster_1833965782_cluster_32564118_371775504_cluster_1833965806_371781950"
+        ],
+        "position_xy": [
+          213399.24,
+          452062.11
+        ]
+      }
+    ]
+  },
+  {
+    "network": "ingolstadt21",
+    "source": "packages/SUMO/sumo_rl/nets/RESCO/ingolstadt21/ingolstadt21.net.xml",
+    "source_sha256": "a8eeab1feebf9e687f91aa16eeab283024e835012cce8a447a036b3f51d3e75b",
+    "signal_count": 21,
+    "non_internal_edge_count": 853,
+    "junction_count": 381,
+    "controllers": [
+      {
+        "plot_index": 1,
+        "signal_id": "1863241632",
+        "junction_ids": [
+          "1863241632"
+        ],
+        "position_xy": [
+          211854.06,
+          452380.69
+        ]
+      },
+      {
+        "plot_index": 2,
+        "signal_id": "2330725114",
+        "junction_ids": [
+          "2330725114"
+        ],
+        "position_xy": [
+          211730.78,
+          452677.54
+        ]
+      },
+      {
+        "plot_index": 3,
+        "signal_id": "243351999",
+        "junction_ids": [
+          "243351999"
+        ],
+        "position_xy": [
+          212743.37,
+          451715.68
+        ]
+      },
+      {
+        "plot_index": 4,
+        "signal_id": "243641585",
+        "junction_ids": [
+          "243641585"
+        ],
+        "position_xy": [
+          212838.9,
+          452442.96
+        ]
+      },
+      {
+        "plot_index": 5,
+        "signal_id": "243749571",
+        "junction_ids": [
+          "243749571"
+        ],
+        "position_xy": [
+          212210.48,
+          452949.86
+        ]
+      },
+      {
+        "plot_index": 6,
+        "signal_id": "30503246",
+        "junction_ids": [
+          "30503246"
+        ],
+        "position_xy": [
+          213383.65,
+          452432.38
+        ]
+      },
+      {
+        "plot_index": 7,
+        "signal_id": "30624898",
+        "junction_ids": [
+          "30624898"
+        ],
+        "position_xy": [
+          213385.29,
+          452459.55
+        ]
+      },
+      {
+        "plot_index": 8,
+        "signal_id": "32564122",
+        "junction_ids": [
+          "32564122"
+        ],
+        "position_xy": [
+          213220.84,
+          451881.96
+        ]
+      },
+      {
+        "plot_index": 9,
+        "signal_id": "89127267",
+        "junction_ids": [
+          "89127267"
+        ],
+        "position_xy": [
+          213240.97,
+          452982.48
+        ]
+      },
+      {
+        "plot_index": 10,
+        "signal_id": "89173763",
+        "junction_ids": [
+          "89173763"
+        ],
+        "position_xy": [
+          211756.54,
+          451796.68
+        ]
+      },
+      {
+        "plot_index": 11,
+        "signal_id": "89173808",
+        "junction_ids": [
+          "89173808"
+        ],
+        "position_xy": [
+          211776.71,
+          451176.17
+        ]
+      },
+      {
+        "plot_index": 12,
+        "signal_id": "cluster_1427494838_273472399",
+        "junction_ids": [
+          "cluster_1427494838_273472399"
+        ],
+        "position_xy": [
+          213033.65,
+          453360.65
+        ]
+      },
+      {
+        "plot_index": 13,
+        "signal_id": "cluster_1757124350_1757124352",
+        "junction_ids": [
+          "cluster_1757124350_1757124352"
+        ],
+        "position_xy": [
+          213067.1,
+          451176.18
+        ]
+      },
+      {
+        "plot_index": 14,
+        "signal_id": "cluster_1863241547_1863241548_1976170214",
+        "junction_ids": [
+          "cluster_1863241547_1863241548_1976170214"
+        ],
+        "position_xy": [
+          211891.64,
+          452219.51
+        ]
+      },
+      {
+        "plot_index": 15,
+        "signal_id": "cluster_306484187_cluster_1200363791_1200363826_1200363834_1200363898_1200363927_1200363938_1200363947_1200364074_1200364103_1507566554_1507566556_255882157_306484190",
+        "junction_ids": [
+          "cluster_306484187_cluster_1200363791_1200363826_1200363834_1200363898_1200363927_1200363938_1200363947_1200364074_1200364103_1507566554_1507566556_255882157_306484190"
+        ],
+        "position_xy": [
+          213035.92,
+          451601.45
+        ]
+      },
+      {
+        "plot_index": 16,
+        "signal_id": "gneJ143",
+        "junction_ids": [
+          "cluster_1041665625_cluster_1387938793_1387938796_cluster_1757124361_1757124367_32564126"
+        ],
+        "position_xy": [
+          213023.53,
+          451299.65
+        ]
+      },
+      {
+        "plot_index": 17,
+        "signal_id": "gneJ207",
+        "junction_ids": [
+          "cluster_274083968_cluster_1200364014_1200364088"
+        ],
+        "position_xy": [
+          212989.97,
+          451459.17
+        ]
+      },
+      {
+        "plot_index": 18,
+        "signal_id": "gneJ208",
+        "junction_ids": [
+          "cluster_2302665030_2337351369"
+        ],
+        "position_xy": [
+          211969.34,
+          452776.25
+        ]
+      },
+      {
+        "plot_index": 19,
+        "signal_id": "gneJ210",
+        "junction_ids": [
+          "cluster_371462086_469470779_98101387_cluster_371462067_371775459_371775468"
+        ],
+        "position_xy": [
+          213588.57,
+          452098.97
+        ]
+      },
+      {
+        "plot_index": 20,
+        "signal_id": "gneJ255",
+        "junction_ids": [
+          "cluster_1833965782_1833965806_371781950_cluster_32564118_371775504"
+        ],
+        "position_xy": [
+          213399.24,
+          452062.11
+        ]
+      },
+      {
+        "plot_index": 21,
+        "signal_id": "gneJ257",
+        "junction_ids": [
+          "cluster_1840209209_268417350"
+        ],
+        "position_xy": [
+          212852.99,
+          452415.03
+        ]
+      }
+    ]
+  },
+  {
+    "network": "cologne8",
+    "source": "packages/SUMO/sumo_rl/nets/RESCO/cologne8/cologne8.net.xml",
+    "source_sha256": "51194519fd4d69726612d38b44606637c31389b86079f909139ba8f1aaffd2a8",
+    "signal_count": 8,
+    "non_internal_edge_count": 149,
+    "junction_count": 78,
+    "controllers": [
+      {
+        "plot_index": 1,
+        "signal_id": "247379907",
+        "junction_ids": [
+          "247379907"
+        ],
+        "position_xy": [
+          14057.43,
+          18072.2
+        ]
+      },
+      {
+        "plot_index": 2,
+        "signal_id": "252017285",
+        "junction_ids": [
+          "252017285"
+        ],
+        "position_xy": [
+          13791.17,
+          17242.08
+        ]
+      },
+      {
+        "plot_index": 3,
+        "signal_id": "256201389",
+        "junction_ids": [
+          "256201389"
+        ],
+        "position_xy": [
+          14498.06,
+          17266.64
+        ]
+      },
+      {
+        "plot_index": 4,
+        "signal_id": "26110729",
+        "junction_ids": [
+          "26110729"
+        ],
+        "position_xy": [
+          14266.03,
+          18073.9
+        ]
+      },
+      {
+        "plot_index": 5,
+        "signal_id": "280120513",
+        "junction_ids": [
+          "280120513"
+        ],
+        "position_xy": [
+          14184.47,
+          17335.59
+        ]
+      },
+      {
+        "plot_index": 6,
+        "signal_id": "32319828",
+        "junction_ids": [
+          "32319828"
+        ],
+        "position_xy": [
+          13831.28,
+          16834.98
+        ]
+      },
+      {
+        "plot_index": 7,
+        "signal_id": "62426694",
+        "junction_ids": [
+          "62426694"
+        ],
+        "position_xy": [
+          14172.42,
+          17193.44
+        ]
+      },
+      {
+        "plot_index": 8,
+        "signal_id": "cluster_1098574052_1098574061_247379905",
+        "junction_ids": [
+          "cluster_1098574052_1098574061_247379905"
+        ],
+        "position_xy": [
+          13743.75,
+          17609.43
+        ]
+      }
+    ]
+  }
+]

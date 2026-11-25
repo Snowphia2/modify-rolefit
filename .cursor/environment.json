@@ -1,0 +1,7 @@
+{
+  "build": {
+    "context": ".",
+    "dockerfile": "Dockerfile"
+  },
+  "install": "bash configure_env.sh"
+}

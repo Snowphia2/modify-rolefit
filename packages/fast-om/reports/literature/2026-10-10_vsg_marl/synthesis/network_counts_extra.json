@@ -1,0 +1,65 @@
+[
+  {
+    "id": "E07",
+    "systems": "单VSG接无限大母线的预学习；主案例为三VSG并联公共PCC、外部有限容量同步机等值，完整电气母线数未报告；扩展案例称修改IEEE 34母线配电网，图13为修改后拓扑。",
+    "devices": "主案例3台VSG+1个有限容量SG等值；34母线扩展图13初始VSG1–VSG6共6台，场景E增加VSG7成为7台；34母线案例未明确实体SG数量。",
+    "agents": "图7为A1–A3共3个协调控制节点，A1 pinning；扩展图13由VSG1作为pinning，6→7台设备参与通信。惯量与阻尼各有预学习Q表控制器，不能将协调节点数等同于独立深MARL策略数。",
+    "task": "随机负荷预学习；主案例±30kW负荷、VSG断开；扩展34母线在0.5s接入90kW、2.5s移除及新增VSG7后的负荷阶跃；另含HIL。",
+    "source": "papers/Reinforcement_Learning-Based_Virtual_Inertia_Pinning_Control_for_Heterogeneous_VSGs.pdf：p.8 §IV、p.9图7、p.10 §C/D、p.11图13/表VII、pp.11–12 §E。",
+    "uncertainty": "p.8正文写A1–A4，图7却仅A1–A3且正文与表III均为三VSG；p.10断开对象先写VSG3后写VSG4，应记录原文冲突。修改IEEE34为作者标称系统，未用图13编号重新断言母线总数。"
+  },
+  {
+    "id": "E09",
+    "systems": "自定义多VSG弱网；8个PCC（PCC1–PCC8）和8条连接线；不能命名IEEE8母线。滤波/变流器内部节点与弱网源节点未列完整母线计数。",
+    "devices": "3台VSG，每台配置1台R-SFCL，共3台；外部弱网在图1a画为电压源经Zg接入PCC4；实体同步机SG数量未报告。",
+    "agents": "一个集中SD2 agent，联合输出三机参考有功与惯量偏移，共6维动作。",
+    "task": "三相短路后恢复暂态稳定；R-SFCL处理故障期间限流，RL在切除后调控；变化故障位置/持续时间/运行条件，最大轨迹6s。",
+    "source": "papers/Investigation_on_Transient_Stability_Enhancement_of_Multi-VSG_System_Incorporating_Resistive_SFCLs_Based_on_Deep_Reinforcement_Learning.pdf：p.2图1a、p.5 §III观测动作、p.8 §IV-A。",
+    "uncertainty": "原文明确为8个PCC，并非标准IEEE8节点。全文没有给SG1或聚合电机负荷模型；若既有摘要出现这两个设备，应更正为未报告。"
+  },
+  {
+    "id": "E14",
+    "systems": "Case1为两区域四机系统，图5a电气母线标号1–11，可核查为11母线；Case2为三VSG微网，图5b未给完整电气母线总数。",
+    "devices": "Case1为2台SG（G1/G3）+2台VSG（bus2/4替换原SG）；Case2为3台VSG并含外部GRID等值，外部实体SG数量未报告。",
+    "agents": "非RL。系统级PLDI/BMI联合参数设计与三阶段协调控制；无训练agent数量。",
+    "task": "Case1机械转矩2%阶跃的小信号振荡；Case2 0.5s负荷8→18kW、2s后恢复；比较固定J/D、传统adaptive与协调方案。",
+    "source": "synthesis/non_rl_sources/E14.pdf：p.9 §4/图5a-b、pp.10–11 §4.1、pp.11–15 §4.2。",
+    "uncertainty": "四机是设备数量；11母线由图5a标号复核。三VSG微网不能写成3母线。外部GRID图示未定义实体同步机。"
+  },
+  {
+    "id": "E15",
+    "systems": "自定义五VSG公共AC母线孤岛微网，分线路与负荷；图5还含两段汇集网络经Zline相连；完整电气母线总数未报告，不能写五母线。",
+    "devices": "5台VSG，孤岛测试没有实体SG；LC滤波器、RL线路和RL负荷。",
+    "agents": "非RL。5个本地惯量反馈控制器/通信节点A1–A5，图5为邻居环形通信，不能计为5个RL agents。",
+    "task": "负荷接入/移除（0、2、4、5、7s），惯量协同抑制频率和有功振荡；0/25/50ms通信延迟测试。",
+    "source": "synthesis/non_rl_sources/E15.pdf：pp.3–7 §2、p.8式18/19、p.11图5/表1/2、pp.11–15 §5。",
+    "uncertainty": "五台设备与五个通信节点是明示数量；完整母线数未报告。图示多种端口与母线，不以设备数替代电气规模。"
+  },
+  {
+    "id": "E11",
+    "systems": "两逆变器经不同馈线连接共同PCC负荷的自定义孤岛微网；完整母线数未报告。",
+    "devices": "2台VSG控制IBDG，总6000kVA，测试等容量及4000:2000kVA；无实体SG。",
+    "agents": "1个集中TD3 agent，观测两机频率与有功，动作两机P_ref。",
+    "task": "递增负荷条件下同时恢复频率与按容量有功共享；无短路/CCT实验。",
+    "source": "papers2/Simultaneous_Frequency_Regulation_and_Active_Power_Sharing_in_Islanded_Microgrid_Using_Deep_Reinforcement_Learning.pdf：p.3式5/6、p.4图3/表I、pp.4–6 §IV。",
+    "uncertainty": "图3包含两机端口和一个共同PCC，但论文未定义端口是否计作母线，未报告总数；不能填写两母线或三母线为作者报告规模。"
+  },
+  {
+    "id": "E12",
+    "systems": "两逆变器并联共同PCC负荷的自定义孤岛微网；完整母线数未报告。",
+    "devices": "2台VSG控制IBDG，总6000kVA，等容量及2:1异容量案例；无实体SG。",
+    "agents": "1个集中TD3 agent，观测两机电压与无功，动作两机Q_ref。",
+    "task": "无功容量共享并保持电压±0.15pu边界；2s控制模式切换、4/6s负荷增减；无短路/CCT实验。",
+    "source": "papers2/Addressing_Reactive_Power_Sharing_in_Parallel_Inverter_Islanded_Microgrid_Through_Deep_Reinforcement_Learning.pdf：p.2图1b、p.3式9/10、p.5表I/II、pp.6–8 §IV。",
+    "uncertainty": "两机并联示意图有共同PCC和机端口，完整母线划分未说明，保留未报告。"
+  },
+  {
+    "id": "E13",
+    "systems": "单构网变流器经线路电抗接电网的等值系统；总母线数未报告。",
+    "devices": "1台构网变流器；droop/VSG为对照控制方式，提出DSC替代有功同步律；电网作为外部电压源等值，实体SG数量未报告。",
+    "agents": "1个DDPG agent优化稳定神经动力学；在线一维频率偏移动作，第二内部状态由网络推进。",
+    "task": "1pu负荷下降、外部电网频率下降0.1Hz、P_ref从0到0.5pu；评价频率峰值和功率IAE，无多机或短路/CCT测试。",
+    "source": "papers2/Deep Synchronization Control of Grid-Forming Converters_ A Reinforcement Learning Approach.pdf：p.1图1/式1–3、p.2式9–14与case studies、p.3图2–4。",
+    "uncertainty": "未给完整母线表或总数，不能从单机推断1母线；也不能将外部网等值称为1台实体SG。"
+  }
+]

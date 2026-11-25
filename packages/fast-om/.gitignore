@@ -1,0 +1,56 @@
+# Python environments and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Reproducible OpenModelica builds and complete local experiment outputs
+/openmodelica_vsg/build/
+/openmodelica_vsg/results/
+/openmodelica_vsg/environment/*.log
+
+# Simulink generated caches; preserve .slx, .slx.r2022a and .m sources
+slprj/
+*.slxc
+*.asv
+
+# Duplicate source archives and local editor/system files
+/*.zip
+.DS_Store
+*.swp
+*.swo
+.env
+.env.*
+!.env.example
+
+# Fast-OM frozen experiments, model arrays and local I/O
+/outputs/
+*.bin
+*.npz
+*.mat
+
+# envpool lab generated/frozen/third-party content
+/envpool_openmodelica_lab/vendor/
+/envpool_openmodelica_lab/build/
+/envpool_openmodelica_lab/artifacts/
+/envpool_openmodelica_lab/oracle/
+/envpool_openmodelica_lab/results/
+
+# OpenModelica outputs nested below modules
+/openmodelica_vsg/**/build/
+/openmodelica_vsg/**/results/
+
+# literature PDF copies and nested upstream checkouts
+reports/**/*.pdf
+reports/**/upstream/.git/
+
+# playwright inspection files
+/playwright-cli/
+.playwright-cli/
+
+# cloned upstream reference kept only locally
+reports/experiments/*/upstream/

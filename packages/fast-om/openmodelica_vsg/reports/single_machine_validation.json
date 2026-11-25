@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "omc_version": "OpenModelica 1.27.1",
+  "model": "VSG39.SingleMachine",
+  "stop_time_s": 0.2,
+  "intervals": 2000,
+  "tolerance": 1e-07,
+  "source_devices": {
+    "vsg_sid": "2772",
+    "transformer_sid": "2812",
+    "line_sid": "1067",
+    "load_sid": "2701"
+  },
+  "base": {
+    "samples": 2004,
+    "max_abs_energy_residual_W": 5.960464477539062e-08,
+    "integrated_energy_error_J": 0.4110955059036314,
+    "max_abs_phase_sum_V": 8.731149137020111e-11,
+    "min_phase_order_indicator": 105319831507.1152,
+    "csv": "build/single_machine/single_base_res.csv",
+    "log": "build/single_machine/single_base.log"
+  },
+  "step": {
+    "samples": 2004,
+    "max_abs_energy_residual_W": 5.960464477539062e-08,
+    "integrated_energy_error_J": 0.4130520685198462,
+    "max_abs_phase_sum_V": 8.731149137020111e-11,
+    "min_phase_order_indicator": 105319831507.1152,
+    "csv": "build/single_machine/single_step_res.csv",
+    "log": "build/single_machine/single_step.log"
+  },
+  "step_fraction": 0.1,
+  "step_time_s": 0.1,
+  "delta_load_power_at_0_2s_W": 964707.6688378099,
+  "delta_measured_power_at_0_2s_W": 962729.4918599799,
+  "delta_omega_at_0_2s_rad_s": -0.0030475925494636846
+}

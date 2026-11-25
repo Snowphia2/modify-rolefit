@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Refinement around the load-step loss-of-synchronism region and numerical check",
+  "step_time_s": 20,
+  "stop_s": 40,
+  "output_interval_s": 0.001,
+  "per_run_timeout_s": 4800,
+  "runs": [
+    {"fraction": 3, "tolerance": 1e-6, "max_step_s": 0.0001},
+    {"fraction": 4, "tolerance": 1e-6, "max_step_s": 0.0001},
+    {"fraction": 5, "tolerance": 1e-7, "max_step_s": 0.00005}
+  ]
+}

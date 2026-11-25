@@ -1,0 +1,3 @@
+- mode=EVAL
+- wandb.enabled=false
+- checkpoint.path=/root/2512-mmarl/sources/new_arch/results/260629/1728/54-868-pettingzoo_mw/train/result/models

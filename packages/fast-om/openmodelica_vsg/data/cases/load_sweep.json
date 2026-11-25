@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "description": "Bus 8 constant-impedance load step sweep from source-startup candidate",
+  "source_load_sid": 1914,
+  "source_load_nominal_mw": 522,
+  "step_time_s": 20,
+  "stop_s": 40,
+  "fractions": [
+    0,
+    0.05,
+    0.2,
+    0.5,
+    1,
+    2,
+    5
+  ],
+  "solver": "dassl",
+  "tolerance": 0.01,
+  "max_step_s": 0.0001,
+  "output_interval_s": 0.001,
+  "per_run_timeout_s": 3600,
+  "initialization": "source_startup_candidate",
+  "precision_reference": "environment/source_solver_settings.json"
+}

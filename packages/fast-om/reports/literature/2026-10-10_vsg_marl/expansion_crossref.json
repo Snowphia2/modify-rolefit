@@ -1,0 +1,97 @@
+[
+  {
+    "query": "Deep Q-Network based Adaptive Robustness Parameters for Virtual Synchronous Generator",
+    "title": [
+      "Deep Q-Network based Adaptive Robustness Parameters for Virtual Synchronous Generator"
+    ],
+    "DOI": "10.1109/itecasia-pacific56316.2022.9941893",
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          28
+        ]
+      ]
+    },
+    "container-title": [
+      "2022 IEEE Transportation Electrification Conference and Expo, Asia-Pacific (ITEC Asia-Pacific)"
+    ],
+    "URL": "https://doi.org/10.1109/itecasia-pacific56316.2022.9941893",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/9941506/9941741/09941893.pdf?arnumber=9941893",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "query": "A Data-Driven Adaptive Control Approach for Enhancing the Dynamic Response of VSGs in Varying Grid Conditions",
+    "title": [
+      "A Data-Driven Adaptive Control Approach for Enhancing the Dynamic Response of VSGs in Varying Grid Conditions"
+    ],
+    "DOI": "10.1109/tpwrd.2025.3557059",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          6
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Transactions on Power Delivery"
+    ],
+    "URL": "https://doi.org/10.1109/tpwrd.2025.3557059",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/61/11010806/10950127.pdf?arnumber=10950127",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "query": "Addressing Reactive Power Sharing in Parallel Inverter Islanded Microgrid Through Deep Reinforcement Learning",
+    "title": [
+      "Addressing Reactive Power Sharing in Parallel Inverter Islanded Microgrid Through Deep Reinforcement Learning"
+    ],
+    "DOI": "10.1109/apec48139.2024.10509093",
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          25
+        ]
+      ]
+    },
+    "container-title": [
+      "2024 IEEE Applied Power Electronics Conference and Exposition (APEC)"
+    ],
+    "URL": "https://doi.org/10.1109/apec48139.2024.10509093",
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/10509012/10509018/10509093.pdf?arnumber=10509093",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "query": "Reinforcement Learning-Based Virtual Inertia Pinning Control for Heterogeneous VSGs",
+    "error": "HTTPError"
+  },
+  {
+    "query": "Multi-Agent Graph Reinforcement Learning for Autonomous Cooperative Control Under Communication Failures",
+    "error": "HTTPError"
+  },
+  {
+    "query": "Deep reinforcement learning based parameter self-tuning control strategy for VSG",
+    "error": "HTTPError"
+  }
+]

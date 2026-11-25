@@ -1,0 +1,64 @@
+[
+  {
+    "task": "VSG118TwoFault-v0",
+    "h": 0.001,
+    "horizon_s": 30,
+    "decision_steps": 3000,
+    "environments": 3,
+    "finished": [
+      true,
+      true,
+      true
+    ],
+    "seconds": 112.9153304360807,
+    "max_absolute_errors": {
+      "obs": 2.9802322387695312e-08,
+      "critic": 2.9802322387695312e-08,
+      "frequency": 4.973799150320701e-14,
+      "theta": 1.1368683772161603e-13,
+      "power": 0.00017207860946655273,
+      "voltage": 1.6370904631912708e-10,
+      "source_voltage": 1.3642420526593924e-10,
+      "time": 0,
+      "x": 1.8212098495951068e-12,
+      "actual_open": 0,
+      "max_slip": 1.7763568394002505e-15,
+      "first_slip": 0,
+      "reward": 0,
+      "command": 0,
+      "M": 6.938893903907228e-18,
+      "D": 5.551115123125783e-17
+    }
+  },
+  {
+    "task": "VSG118TwoFault-v0",
+    "h": 0.0001,
+    "horizon_s": 30,
+    "decision_steps": 3000,
+    "environments": 3,
+    "finished": [
+      true,
+      true,
+      true
+    ],
+    "seconds": 556.9499741457403,
+    "max_absolute_errors": {
+      "obs": 5.960464477539063e-08,
+      "critic": 5.960464477539063e-08,
+      "frequency": 1.6756018794694683e-10,
+      "theta": 2.546585164964199e-10,
+      "power": 0.2941197156906128,
+      "voltage": 2.9896909836679697e-07,
+      "source_voltage": 2.9896909836679697e-07,
+      "time": 0,
+      "x": 3.1822939838832554e-09,
+      "actual_open": 0,
+      "max_slip": 9.094947017729282e-13,
+      "first_slip": 0,
+      "reward": 0,
+      "command": 0,
+      "M": 6.938893903907228e-18,
+      "D": 5.551115123125783e-17
+    }
+  }
+]

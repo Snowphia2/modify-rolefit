@@ -1,0 +1,79 @@
+[
+  {
+    "name": "yang_ieee",
+    "url": "https://ieeexplore.ieee.org/document/9946410/",
+    "status": 202,
+    "resolved_url": "https://ieeexplore.ieee.org/document/9946410/",
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 0,
+    "preview": ""
+  },
+  {
+    "name": "kang_publisher",
+    "url": "https://doi.org/10.1016/j.ijepes.2025.111374",
+    "status": 200,
+    "resolved_url": "https://linkinghub.elsevier.com/retrieve/pii/S0142061525009226",
+    "content_type": "text/html;charset=UTF-8",
+    "bytes": 2740,
+    "preview": "\n\n\n\n\n\n\n\n\n<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"https://www.w3.org/TR/html4/loose.dtd\">\n<html>\n<head>\n<meta charset=\"utf-8\">\n"
+  },
+  {
+    "name": "liu_ieee",
+    "url": "https://ieeexplore.ieee.org/document/9254428/",
+    "status": 202,
+    "resolved_url": "https://ieeexplore.ieee.org/document/9254428/",
+    "content_type": "text/html; charset=UTF-8",
+    "bytes": 0,
+    "preview": ""
+  },
+  {
+    "name": "liu_crossref",
+    "url": "https://api.crossref.org/works/10.1109/IECON43393.2020.9254428",
+    "status": 200,
+    "resolved_url": "https://api.crossref.org/works/10.1109/IECON43393.2020.9254428",
+    "content_type": "application/json",
+    "bytes": 4840,
+    "metadata": {
+      "title": [
+        "Reinforcement Learning-based Parameter Tuning for Virtual Synchronous Machine on Grid Transient Stability Enhancement"
+      ],
+      "DOI": "10.1109/iecon43393.2020.9254428",
+      "abstract": null,
+      "author": [
+        {
+          "given": "Zhao",
+          "family": "Liu",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Ziang",
+          "family": "Zhang",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            10,
+            18
+          ]
+        ]
+      }
+    }
+  }
+]

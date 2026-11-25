@@ -1,0 +1,10 @@
+name: raw
+desc: 初始场景
+
+# vanilla
+env_tweak:
+  # terrain_config: [{'type': 'flat', 'length': 30}, {'type': 'up', 'length': 6, 'angle': 10},{'type': 'flat', 'length': 30},  {'type': 'terrain', 'length': 600}]
+  terrain_config: [{'type': 'flat', 'length': 20}, {'type': 'up', 'length': 10, 'angle': 13}, {'type': 'terrain', 'length': 600}]
+  # terrain_config: [{'type': 'flat', 'length': 20},  {'type': 'terrain', 'length': 600}]
+  # terrain_config: [{'type': 'flat', 'length': 20}, {'type': 'terrain', 'length': 600}]
+  n_walkers: 3

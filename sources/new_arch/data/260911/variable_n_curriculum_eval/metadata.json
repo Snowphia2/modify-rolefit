@@ -1,0 +1,594 @@
+{
+  "window": 100,
+  "stride": 50,
+  "episode_length": 727,
+  "checkpoint": "mmarl_models/mw_variable_n_curriculum_0116_n9/models",
+  "training": false,
+  "samples": [
+    {
+      "agent_id": 0,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 0,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 0,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 0,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 0,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 0,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 0,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 0,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 0,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 0,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 0,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 0,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 0,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 1,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 1,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 1,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 1,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 1,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 1,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 1,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 1,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 1,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 1,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 1,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 1,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 1,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 2,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 2,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 2,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 2,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 2,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 2,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 2,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 2,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 2,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 2,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 2,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 2,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 2,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 3,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 3,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 3,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 3,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 3,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 3,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 3,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 3,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 3,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 3,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 3,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 3,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 3,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 4,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 4,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 4,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 4,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 4,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 4,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 4,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 4,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 4,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 4,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 4,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 4,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 4,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 5,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 5,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 5,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 5,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 5,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 5,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 5,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 5,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 5,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 5,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 5,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 5,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 5,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 6,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 6,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 6,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 6,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 6,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 6,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 6,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 6,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 6,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 6,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 6,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 6,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 6,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 7,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 7,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 7,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 7,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 7,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 7,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 7,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 7,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 7,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 7,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 7,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 7,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 7,
+      "window_start": 600,
+      "window_end": 700
+    },
+    {
+      "agent_id": 8,
+      "window_start": 0,
+      "window_end": 100
+    },
+    {
+      "agent_id": 8,
+      "window_start": 50,
+      "window_end": 150
+    },
+    {
+      "agent_id": 8,
+      "window_start": 100,
+      "window_end": 200
+    },
+    {
+      "agent_id": 8,
+      "window_start": 150,
+      "window_end": 250
+    },
+    {
+      "agent_id": 8,
+      "window_start": 200,
+      "window_end": 300
+    },
+    {
+      "agent_id": 8,
+      "window_start": 250,
+      "window_end": 350
+    },
+    {
+      "agent_id": 8,
+      "window_start": 300,
+      "window_end": 400
+    },
+    {
+      "agent_id": 8,
+      "window_start": 350,
+      "window_end": 450
+    },
+    {
+      "agent_id": 8,
+      "window_start": 400,
+      "window_end": 500
+    },
+    {
+      "agent_id": 8,
+      "window_start": 450,
+      "window_end": 550
+    },
+    {
+      "agent_id": 8,
+      "window_start": 500,
+      "window_end": 600
+    },
+    {
+      "agent_id": 8,
+      "window_start": 550,
+      "window_end": 650
+    },
+    {
+      "agent_id": 8,
+      "window_start": 600,
+      "window_end": 700
+    }
+  ]
+}

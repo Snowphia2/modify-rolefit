@@ -1,0 +1,512 @@
+---
+title: "评估网格"
+description: "评估网格"
+---
+
+# 评估网格
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面的上下文：
+
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+## 目的与范围
+
+本页记录了**基于网格的评估系统**，该系统支持在多组参数组合上对已训练模型进行系统化测试。评估网格使用专门的剧本将参数扫描组织为离散测试用例，通过基于 rank 的组织将它们分配到并行环境线程，并为不同扰动类别收集分组统计信息。
+
+关于在训练期间使用网格的课程学习策略，参见 [课程学习](#5.3)。关于执行基于网格测试的 Checkpoint 评估基础设施，参见 [批处理](#7.3)。关于底层剧本系统，参见 [事件与剧本](#5.2)。
+
+---
+
+## 基于网格的评估概览
+
+**评估网格**将系统化的参数扫描组织为离散测试用例，其中每种组合在单独的 episode 中执行。该系统提供：
+
+1. **确定性参数分配**：每个环境 rank（并行线程）会基于 `env_rank` 和 `episode_count` 被分配特定的参数组合
+2. **分组统计**：指标按参数范围（例如，小扰动 vs. 大扰动）组织，以支持对比分析
+3. **可复现测试**：固定参数组合确保在不同模型之间进行一致的评估
+
+网格评估工作流：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Grid Definition"
+        GridParams["MapdnGridParams<br/>SumoGridParams<br/>Parameter ranges"]
+        ParameterGrid["ParameterGrid<br/>Generate combinations"]
+    end
+    
+    subgraph "Evaluation Execution"
+        EvalConfig["EvalEnvConfig<br/>eval_playbook_specs"]
+        GridPlaybook["GridPlaybook<br/>on_reset: Assign params<br/>before_step: Apply disturbance"]
+        RankAssignment["Rank-Based Assignment<br/>combination_idx = rank % total"]
+    end
+    
+    subgraph "Disturbance Application"
+        DisturbanceWindow["DisturbanceWindow<br/>trigger_step, restore_step"]
+        LoadAdd["LoadAddEvent<br/>Linear ramp profile"]
+        Outage["Outage<br/>Instant reduction"]
+    end
+    
+    subgraph "Metric Collection"
+        RankGroups["RankGroupedMetricParams<br/>groups: [small, large, outage]"]
+        GroupedMetrics["Per-Group Statistics<br/>avg, std, cnt by group"]
+        OverallMetrics["Overall Statistics<br/>Across all ranks"]
+    end
+    
+    GridParams --> ParameterGrid
+    ParameterGrid --> GridPlaybook
+    EvalConfig --> GridPlaybook
+    GridPlaybook --> RankAssignment
+    RankAssignment --> DisturbanceWindow
+    DisturbanceWindow --> LoadAdd
+    DisturbanceWindow --> Outage
+    GridPlaybook --> RankGroups
+    RankGroups --> GroupedMetrics
+    RankGroups --> OverallMetrics`}
+/>
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L1](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L1), [/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L213](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L213)
+
+---
+
+## 网格剧本架构
+
+网格剧本实现 `BasePlaybook` 接口，并管理参数分配与扰动应用：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Playbook Lifecycle"
+        OnReset["on_reset()<br/> 1. Calculate combination_idx<br/> 2. Select parameters<br/> 3. Initialize disturbance state"]
+        BeforeStep["before_step()<br/> 1. Check trigger_step<br/> 2. Apply disturbance<br/> 3. Update ramp state"]
+        AfterStep["after_step()<br/>Optional post-step logic"]
+    end
+    
+    subgraph "Parameter Selection"
+        CombinationIdx["combination_idx<br/>= rank % total (rank > 0)<br/>= (episode_count-1) % total (rank == 0)"]
+        ParameterGrid["ParameterGrid.get_by_index()<br/>Returns: MapdnGridEntry"]
+        GridEntry["MapdnGridEntry<br/>load_add_value | None<br/>outage_agent_idx | None<br/>outage_reduction | None"]
+    end
+    
+    subgraph "Disturbance State"
+        TriggerStep["_trigger_step: int | None<br/>Step when disturbance started"]
+        CurrentValue["_current_add_value: float<br/>Accumulated load value"]
+        IsDisturbed["_is_disturbed: bool<br/>Disturbance active flag"]
+    end
+    
+    OnReset --> CombinationIdx
+    CombinationIdx --> ParameterGrid
+    ParameterGrid --> GridEntry
+    GridEntry --> TriggerStep
+    GridEntry --> CurrentValue
+    GridEntry --> IsDisturbed
+    
+    BeforeStep --> TriggerStep
+    TriggerStep --> CurrentValue
+    CurrentValue --> IsDisturbed`}
+/>
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L141](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L141)
+
+---
+
+## MAPDN 网格实现
+
+MAPDN 网格评估系统针对**16 种参数组合**测试模型：10 个负载增加（0.0-1.0 Mvar）以及 6 个智能体掉线（智能体 0-5，降低 80%）。
+
+### 参数网格结构
+
+`MapdnParameterGrid` 生成离散测试用例：
+
+| Rank  | 参数类型       | 值                 | 描述                             |
+|-------|----------------|--------------------|----------------------------------|
+| 0-9   | 负载增加       | 0.0, 0.11, ..., 1.0 | 10 个均匀间隔的负载取值          |
+| 10-15 | 智能体掉线     | 智能体 0-5（80%）   | 每个智能体使用固定降低幅度       |
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L87](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L87)
+
+### 网格条目定义
+
+```python
+@dataclass
+class MapdnGridEntry:
+    """Parameter grid entry defining a single test case"""
+    load_add_value: float | None      # Load addition (None = disabled)
+    outage_agent_idx: int | None      # Outage agent (None = disabled)
+    outage_reduction: float | None    # Outage factor (None = disabled)
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L45](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L45)
+
+### 扰动窗口系统
+
+每个测试用例使用一个**单扰动窗口**，并定义触发与恢复点：
+
+<Mermaid
+  chart={`graph LR
+    Step0["Step 0<br/>Episode Start"] --> Step50["Step 50<br/>Trigger"]
+    Step50 --> Step150["Step 150<br/>Restore"]
+    Step150 --> Step240["Step 240<br/>Episode End"]
+    
+    Step50 -.-> Disturb["Apply Disturbance<br/>(Load/Outage)"]
+    Step150 -.-> Restore["Remove Disturbance<br/>(Return to normal)"]`}
+/>
+**配置**：
+
+```python
+@dataclass
+class MapdnGridParams(BasePlaybookParams):
+    windows: list[DisturbanceWindow] = field(
+        default_factory=lambda: [
+            DisturbanceWindow(trigger_step=50, restore_step=150)
+        ]
+    )
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L54](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L54)
+
+### 负载增加的线性斜坡曲线
+
+负载增加使用**线性斜坡曲线**以避免突发冲击：
+
+<Mermaid
+  chart={`graph LR
+    Trigger["Trigger<br/>Step 50"] --> RampUp["Ramp Up<br/> 2 steps<br/> 0 → target"]
+    RampUp --> Hold["Hold<br/> 100 steps<br/>Maintain target"]
+    Hold --> RampDown["Ramp Down<br/> 1 step<br/>target → 0"]
+    RampDown --> Restore["Restore<br/>Step 150"]`}
+/>
+**斜坡计算**：
+
+```
+elapsed = current_step - trigger_step
+
+if elapsed < ramp_up_steps:
+    value = target * (elapsed + 1) / ramp_up_steps
+elif elapsed < ramp_up_steps + hold_steps:
+    value = target
+elif elapsed < ramp_up_steps + hold_steps + ramp_down_steps:
+    down_index = elapsed - (ramp_up_steps + hold_steps) + 1
+    value = target * (1 - down_index / ramp_down_steps)
+else:
+    value = 0.0
+```
+
+**实现**：`_update_load_add()` 方法仅应用当前值与目标值之间的 **delta**，防止累积误差：
+
+```python
+def _update_load_add(self, env, ctx, params, current_step):
+    target_value = self._calc_target_add_value(...)
+    delta = target_value - self._current_add_value
+    
+    if abs(delta) < 1e-12:
+        return
+    
+    # Apply only the increment
+    self._apply_load_add(env, ctx, delta)
+    self._current_add_value = target_value
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L290](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L290)
+
+### 智能体掉线机制
+
+智能体掉线在触发与恢复步使用**瞬时降低**：
+
+```python
+def _apply_outage(self, env, agent_idx, reduction):
+    """Apply instant outage to agent (via Interface)"""
+    if isinstance(env, MapdnTransientCurriculumInterface):
+        env.set_outage_status(agent_idx, True)
+
+def _remove_outage(self, env, agent_idx):
+    """Remove outage and restore normal capacity"""
+    if isinstance(env, MapdnTransientCurriculumInterface):
+        env.set_outage_status(agent_idx, False)
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L372](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L372)
+
+---
+
+## 基于 Rank 的参数分配
+
+每个并行环境线程（rank）会被确定性地分配参数组合：
+
+### 分配算法
+
+```python
+def on_reset(self, env, ctx):
+    rank = ctx.get("env_rank", 0)
+    episode_count = ctx.get("episode_count", 1)
+    total = self._grid.total()  # 16 combinations
+    
+    if rank == 0:
+        # Rank 0 cycles through all combinations
+        combination_idx = (episode_count - 1) % total
+    else:
+        # Other ranks maintain fixed assignments
+        combination_idx = rank % total
+    
+    self._current_entry = self._grid.get_by_index(combination_idx)
+```
+
+### 分配模式对于 16 种组合使用 16 个线程（`n_eval_rollout_threads=16`）：
+
+| 线程 | Episodes 1-16 | Episodes 17-32 | Episodes 33-48 |
+|--------|---------------|----------------|----------------|
+| Rank 0 | Cycles 0-15   | Cycles 0-15    | Cycles 0-15    |
+| Rank 1 | 固定：组合 1| 固定：组合 1 | 固定：组合 1 |
+| Rank 2 | 固定：组合 2| 固定：组合 2 | 固定：组合 2 |
+| ...    | ...           | ...            | ...            |
+| Rank 15| 固定：组合 15| 固定：组合 15| 固定：组合 15|
+
+**优势**：
+- **确定性**：相同 rank 始终测试相同参数（rank 0 除外）
+- **覆盖度**：rank 0 确保在每个 eval cycle 中测试所有组合
+- **并行性**：每个 rank 独立运行并采用固定分配
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L176](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py#L176)
+
+---
+
+## 分组指标系统
+
+网格评估使用**分组指标**，按参数范围分离统计数据，从而支持对不同扰动类型下模型性能的对比分析。
+
+### Rank 分组配置
+
+指标按与参数类别对应的 rank 范围进行分组：
+
+```python
+rank_groups = [
+    RankGroup(name="small", ranks=[0, 1, 2, 3, 4]),      # Load 0.0-0.44
+    RankGroup(name="large", ranks=[5, 6, 7, 8, 9]),      # Load 0.56-1.0
+    RankGroup(name="outage", ranks=[10, 11, 12, 13, 14, 15])  # Agents 0-5
+]
+
+grouped_params = RankGroupedMetricParams(
+    groups=rank_groups,
+    include_overall=True  # Also compute overall statistics
+)
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L242](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L242)
+
+### 分组指标规范
+
+需要分组的指标使用 `RankGroupedMetricParams` 进行包装：
+
+```python
+grouped_metrics = [
+    MetricSpec(
+        name="voltage_deviation",
+        impl_id="mapdn.voltage_deviation",
+        grouped_params=grouped_params  # Enable grouping
+    ),
+    MetricSpec(
+        name="episode_reward",
+        impl_id="mapdn.episode_reward",
+        grouped_params=grouped_params
+    ),
+    # Additional grouped metrics...
+]
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L269](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L269)
+
+### 输出结构
+
+分组指标会为每个组生成独立统计信息：
+
+```json
+{
+  "average": {
+    "voltage_deviation_small_avg": 0.012,
+    "voltage_deviation_small_std": 0.003,
+    "voltage_deviation_large_avg": 0.025,
+    "voltage_deviation_large_std": 0.008,
+    "voltage_deviation_outage_avg": 0.018,
+    "voltage_deviation_outage_std": 0.005,
+    "voltage_deviation_overall_avg": 0.018,
+    "voltage_deviation_overall_std": 0.009
+  }
+}
+```
+
+这支持如下分析：*"模型在小扰动（0.012）上的表现优于大扰动（0.025）"*
+
+**来源**：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L225](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L225)
+
+---
+
+## 与 Checkpoint 评估的集成
+
+基于网格的评估与 checkpoint 评估系统集成，用于在相同参数网格下测试多个模型。
+
+### 评估配置
+
+```python
+@dataclass
+class MapdnCurriculumEvalEnvConfig(MapdnTransientCurriculumEnvConfig):
+    """Eval config with grid playbook"""
+    
+    def __post_init__(self):
+        # Configure grid playbook
+        self.eval_playbook_specs = [
+            PlaybookSpec(
+                name="mapdn_grid",
+                impl_id="custom.mapdn.mapdn_grid",
+                params=MapdnGridParams(
+                    num_load_groups=10,
+                    add_value_min=0.0,
+                    add_value_max=1.0,
+                    outage_agent_indices=[0, 1, 2, 3, 4, 5],
+                    outage_reduction=0.8,
+                    windows=[DisturbanceWindow(trigger_step=50, restore_step=150)]
+                )
+            )
+        ]
+        
+        # Configure evaluation threads (16 = grid size)
+        self.eval_algo_cfg.eval.n_eval_rollout_threads = 16
+        self.eval_algo_cfg.eval.eval_episodes = 16
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L307](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L307)
+
+### Checkpoint 评估任务
+
+```python
+@dataclass
+class MapdnBaselineEvalConfig(EvalTaskConfig):
+    task_name: str = "mapdn_baseline_eval"
+    module_path: str = "sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase"
+    
+    checkpoints: list = field(default_factory=lambda: [
+        MAPDN_CURR_PHASE_0118,
+        MAPDN_CURR_BASELINE_MAPPO_0118,
+        MAPDN_CURR_BASELINE_HAPPO_0118,
+        # Additional checkpoints...
+    ])
+    
+    extra_overrides: list[str] = field(default_factory=lambda: [
+        "eval_algo_cfg.eval.eval_episodes=10",
+        "eval_algo_cfg.eval.n_eval_rollout_threads=16"
+    ])
+```
+
+每个 checkpoint 都会针对全部 16 种网格组合进行评估，并生成分组统计信息以供对比分析。
+
+**来源**：[/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py#L20](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py#L20)
+
+---
+
+## 配置示例
+
+### MAPDN 网格评估
+
+用于 MAPDN 网格评估、包含 16 种参数组合的完整配置：
+
+```python
+from mmarl.framework.core.env.playbooks import PlaybookSpec
+from mmarl.framework.core.env.metrics import MetricSpec, RankGroup, RankGroupedMetricParams
+
+# Grid playbook configuration
+eval_playbook_specs = [
+    PlaybookSpec(
+        name="mapdn_grid",
+        impl_id="custom.mapdn.mapdn_grid",
+        params=MapdnGridParams(
+            num_load_groups=10,               # 10 load addition values
+            add_value_min=0.0,                # Min load: 0.0 Mvar
+            add_value_max=1.0,                # Max load: 1.0 Mvar
+            outage_agent_indices=[0,1,2,3,4,5],  # 6 agent outages
+            outage_reduction=0.8,             # 80% capacity reduction
+            windows=[
+                DisturbanceWindow(
+                    trigger_step=50,          # Start at step 50
+                    restore_step=150          # End at step 150
+                )
+            ],
+            ramp_up_steps=2,                  # Linear ramp: 2 steps up
+            hold_steps=100,                   # Hold for 100 steps
+            ramp_down_steps=1                 # Linear ramp: 1 step down
+        )
+    )
+]
+
+# Grouped metrics configuration
+rank_groups = [
+    RankGroup(name="small", ranks=[0, 1, 2, 3, 4]),
+    RankGroup(name="large", ranks=[5, 6, 7, 8, 9]),
+    RankGroup(name="outage", ranks=[10, 11, 12, 13, 14, 15])
+]
+
+metric_cfgs = [
+    MetricSpec(
+        name="voltage_deviation",
+        impl_id="mapdn.voltage_deviation",
+        grouped_params=RankGroupedMetricParams(
+            groups=rank_groups,
+            include_overall=True
+        )
+    ),
+    # Additional metrics...
+]
+```
+
+**来源**：[/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L224](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py#L224)
+
+### 命令行执行
+
+```bash
+# Evaluate single checkpoint
+uv run -m sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase \
+    mode=EVAL \
+    checkpoint.path="/path/to/models" \
+    eval_algo_cfg.eval.eval_episodes=16 \
+    eval_algo_cfg.eval.n_eval_rollout_threads=16
+
+# Batch evaluation with EvalRunner
+uv run -m sources.new_arch.eval_runs.260109.mapdn_baseline.eval
+```
+
+结果以分组指标的形式收集到 `metrics.json` 中：
+
+```
+sources/new_arch/results/eval_runs/mapdn_baseline_eval/
+├── checkpoint1/
+│   └── eval_every/result/metrics.json  # Contains grouped statistics
+├── checkpoint2/
+│   └── eval_every/result/metrics.json
+└── logs/
+    └── 260119_1234/
+        ├── summary_260119_1234.csv      # Aggregated comparison
+        └── metrics/
+            ├── checkpoint1_metrics.json
+            └── checkpoint2_metrics.json
+```
+
+**来源**：[/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py#L91](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py#L91)、[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L187](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L187)
+
+---

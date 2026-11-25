@@ -1,0 +1,96 @@
+{
+  "measured": {
+    "1": {
+      "simulated_ms_per_wall_s": [
+        173.2596957695032,
+        175.51528902399136
+      ],
+      "median_wall_s": [
+        1.1395018696784973,
+        1.154336553066969
+      ],
+      "aggregate_wall_ms_per_10ms": [
+        56.975093483924866,
+        57.716827653348446
+      ],
+      "allocated_cpu_ms_per_10ms": [
+        56.975093483924866,
+        57.716827653348446
+      ],
+      "median_effective_cpu_count": [
+        0.9998095814722454,
+        0.9998556231452542
+      ]
+    },
+    "8": {
+      "simulated_ms_per_wall_s": [
+        1145.4940231960707,
+        1162.905857166835
+      ],
+      "median_wall_s": [
+        1.3758637383580208,
+        1.396777257323265
+      ],
+      "aggregate_wall_ms_per_10ms": [
+        8.59914836473763,
+        8.729857858270407
+      ],
+      "allocated_cpu_ms_per_10ms": [
+        68.79318691790104,
+        69.83886286616325
+      ],
+      "median_effective_cpu_count": [
+        7.276578615317288,
+        7.304455390501416
+      ]
+    },
+    "100": {
+      "simulated_ms_per_wall_s": [
+        647.5497427989246,
+        648.5755476940378
+      ],
+      "median_wall_s": [
+        30.836808558553457,
+        30.885658163577318
+      ],
+      "aggregate_wall_ms_per_10ms": [
+        15.418404279276729,
+        15.442829081788659
+      ],
+      "allocated_cpu_ms_per_10ms": [
+        1541.8404279276729,
+        1544.282908178866
+      ],
+      "median_effective_cpu_count": [
+        97.02861919919805,
+        97.0406883361371
+      ]
+    }
+  },
+  "comparisons": {
+    "naps_coder": {
+      "reported_episode_wall_s": 3636,
+      "simulated_episode_ms": 100000,
+      "simulated_ms_per_wall_s": 27.502750275027502,
+      "envpool8_equivalent_aggregate_wall_s": [
+        85.9914836473763,
+        87.29857858270405
+      ],
+      "reported_training_to_measured_physics_rate_ratio": [
+        41.65016268340913,
+        42.28325696658612
+      ],
+      "caveat": "different model, timing scope, CPUs; baseline effective solver and actual core use not separately disclosed"
+    },
+    "td3": {
+      "reported_wall_s": 9000,
+      "assumed_nominal_decisions": 20000,
+      "hardware_cores_assumed": 4,
+      "normalized_hardware_cores": 8,
+      "normalized_nominal_wall_s": 4500,
+      "normalized_nominal_wall_ms_per_decision": 225,
+      "normalized_allocated_cpu_ms_per_decision": 1800,
+      "caveat": "user-requested ideal 2x throughput; actual decisions and decision duration unreported; cannot derive simulated ms/s or comparable EnvPool wall time"
+    }
+  }
+}

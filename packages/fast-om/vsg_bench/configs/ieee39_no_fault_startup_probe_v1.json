@@ -1,0 +1,23 @@
+{
+  "scenario_id": "ieee39_no_fault_startup_probe_v1",
+  "map_id": "GRID39-A10",
+  "events": [],
+  "task": {
+    "mode": "synchronize",
+    "end_s": 0.2,
+    "confirmation_s": 0.1,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0
+  },
+  "decision_s": 0.01,
+  "integration_s": 0.001,
+  "initialization": "map_default",
+  "provenance": "interface_probe",
+  "assumptions": [
+    "source_startup_is_not_steady"
+  ],
+  "schema_version": 1
+}

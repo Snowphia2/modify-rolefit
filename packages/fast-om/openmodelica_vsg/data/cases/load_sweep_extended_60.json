@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "Extended 400-percent load-step run for post-40-second recovery assessment",
+  "fraction": 4,
+  "step_time_s": 20,
+  "stop_s": 60,
+  "tolerance": 1e-6,
+  "max_step_s": 0.0001,
+  "output_interval_s": 0.001,
+  "timeout_s": 4800,
+  "comparison_reference": "results/load_sweep_v1/refinement/f4/signals.csv"
+}

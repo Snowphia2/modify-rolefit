@@ -1,0 +1,12 @@
+{
+  "title": "扩展系统",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "extension-system",
+    "metrics-system",
+    "events-and-playbooks",
+    "curriculum-learning",
+    "evaluation-grid"
+  ]
+}

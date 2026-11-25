@@ -1,0 +1,96 @@
+# ════════════════════════════════════════════════════════════════════════════
+# Wandb Sweep 配置：消融实验
+#
+# 测试三种奖励模式和观测维度组合（3 种组合）：
+#   1. pettingzoo_original + baseline_compatible_obs=True  (原始 reward + 原始 obs)
+#   2. pettingzoo_original + baseline_compatible_obs=False (原始 reward + 扩展 obs)
+#   3. phase_reward + baseline_compatible_obs=False        (阶段化 reward + 扩展 obs)
+#
+# 注意：Wandb Sweep 的 grid 方法会产生笛卡尔积，无法直接指定特定组合。
+# 因此使用单一参数 ablation_id 来索引预定义的配置组合。
+#
+# 运行命令：
+#   uv run -m sources.new_arch.runs.260105.transient_continuous_ablation.config \
+#       mode=sweep sweep.n_agents=3
+#
+# 或者手动运行三种配置：
+#   # 消融 1：原始 reward + 原始 obs
+#   uv run -m ... env_cfg.reward_mode=pettingzoo_original env_cfg.baseline_compatible_obs=true
+#
+#   # 消融 2：原始 reward + 扩展 obs
+#   uv run -m ... env_cfg.reward_mode=pettingzoo_original env_cfg.baseline_compatible_obs=false
+#
+#   # 消融 3：阶段化 reward + 扩展 obs
+#   uv run -m ... env_cfg.reward_mode=phase_reward env_cfg.baseline_compatible_obs=false
+# ════════════════════════════════════════════════════════════════════════════
+
+program: sources.new_arch.runs.260105.transient_continuous_ablation.config
+method: grid
+project: mmarl-transient-continuous
+name: ablation_sweep_260105
+
+# ════════════════════════════════════════════════════════════════════════════
+# 优化目标：最大化评估平均回合奖励
+# ════════════════════════════════════════════════════════════════════════════
+metric:
+  goal: maximize
+  name: eval_average_episode_rewards
+
+# ════════════════════════════════════════════════════════════════════════════
+# 消融实验参数空间
+#
+# 由于 Wandb Sweep 不支持 zip 组合，我们需要手动运行或使用脚本
+# 这里定义了每个参数的候选值，供手动运行参考
+# ════════════════════════════════════════════════════════════════════════════
+parameters:
+  # ─────────────────────────────────────────────────────────────────────────
+  # 奖励模式
+  # - pettingzoo_original: 最原始的 reward（walker shaping + forward）
+  # - phase_reward: 阶段化动态奖励
+  # ─────────────────────────────────────────────────────────────────────────
+  env_cfg.reward_mode:
+    values:
+      - phase_reward
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 观测维度模式
+  # - true: 原始 31 维观测
+  # - false: 扩展观测（35 + N 维）
+  # ─────────────────────────────────────────────────────────────────────────
+  env_cfg.baseline_compatible_obs:
+    values:
+      - false
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 算法超参数
+  # ─────────────────────────────────────────────────────────────────────────
+
+  # 学习率
+  train_algo_cfg.model.lr:
+    values: [0.001, 0.005, 0.01]
+
+  # PPO epoch 数
+  train_algo_cfg.algo.ppo_epoch:
+    values: [2, 5]
+
+  # Actor mini batch 数
+  train_algo_cfg.algo.actor_num_mini_batch:
+    values: [1, 2, 4]
+
+  # 折扣因子
+  train_algo_cfg.algo.gamma:
+    values: [0.99, 0.995]
+
+# ════════════════════════════════════════════════════════════════════════════
+# 执行命令
+# ════════════════════════════════════════════════════════════════════════════
+command:
+  - ${env}
+  - uv
+  - run
+  - python
+  - -m
+  - ${program}
+  - mode=TRAIN
+  - train_algo_cfg.train.eval_interval=100
+  - ${args_no_hyphens}

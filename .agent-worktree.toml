@@ -1,0 +1,9 @@
+[general]
+trunk = "dev_yu"
+merge_strategy = "squash" 
+copy_files = ['.env']
+
+[hooks]
+post_create = ['uv sync']
+pre_merge = []
+post_merge = []

@@ -1,0 +1,5 @@
+{
+  "source": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/ieee118/results/curriculum_0p0_0p86_seed7/band_0.96_1.06_round1/checkpoint.pt",
+  "sha256": "35177f0d8eaa5d791feb073acd21198bafa7d73dfd30c002a4917dc4e374c22a",
+  "reason": "Completed round1 checkpoint, previously passed full 100us grid through 1.02s"
+}

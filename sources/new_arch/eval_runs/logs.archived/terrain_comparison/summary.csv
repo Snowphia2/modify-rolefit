@@ -1,0 +1,49 @@
+Metric,Type,baseline_normal,phase2_20m,transient_reward_best
+delta_angle,avg,0.0712,0.0992,0.1036
+delta_angle,std,0.0705,0.1082,0.0978
+delta_angle,var,0.0050,0.0144,0.0103
+delta_angle,sum,742.7793,802.9155,1035.2253
+delta_angle > 0,value,10428.1000,8098.1000,9989.2000
+delta_angle > 0.1,value,2824.0000,3082.2000,4121.8000
+delta_angle > 0.2,value,619.0000,867.7000,1262.8000
+delta_angle > 0.3,value,117.9000,245.0000,339.2000
+delta_angle > 0.4,value,33.0000,99.0000,100.6000
+delta_angle > 0.5,value,15.1000,56.0000,42.7000
+delta_angle > 0.6,value,7.9000,40.7000,27.1000
+delta_angle > 0.7,value,5.1000,32.9000,20.2000
+delta_angle > 0.8,value,2.8000,27.4000,16.6000
+delta_angle > 0.9,value,0.4000,23.5000,13.9000
+delta_angle > 1,value,0.0000,20.2000,11.6000
+early_stop,cnt,10.0000,10.0000,10.0000
+early_stop,avg,0.6774,0.4891,0.5009
+early_stop,sum,7.6000,7.7000,7.2000
+episode_termination,cnt,10.0000,10.0000,10.0000
+episode_termination,avg,1154.9766,1353.3824,1461.4532
+package_angle,cnt,10439.0000,8109.0000,10000.0000
+package_angle,avg,1.6398,1.6196,1.6555
+package_angle,std,1.8889,1.6807,1.8978
+package_angle,var,4.5079,3.0676,3.8126
+package_angle,sum,17117.8945,13133.2082,16554.5562
+package_angle > 0,value,10439.0000,8109.0000,10000.0000
+package_angle > 0.5,value,7676.9000,6057.1000,7409.7000
+package_angle > 1,value,5480.5000,4491.6000,5342.0000
+package_angle > 1.5,value,3763.0000,3236.4000,3714.6000
+package_angle > 2,value,2605.0000,2290.9000,2712.8000
+package_angle > 2.5,value,1841.8000,1636.5000,1964.3000
+package_angle > 3,value,1362.7000,1012.4000,1475.8000
+package_angle > 3.5,value,992.7000,735.3000,1107.4000
+package_angle > 4,value,772.1000,556.2000,840.2000
+package_angle > 4.5,value,553.1000,425.0000,614.9000
+package_angle > 5,value,453.0000,328.5000,486.8000
+package_angle > 5.5,value,384.6000,263.1000,381.7000
+package_angle > 6,value,336.4000,214.2000,310.1000
+package_angle > 6.5,value,305.4000,179.7000,261.8000
+package_angle > 7,value,270.8000,157.8000,228.7000
+package_angle > 7.5,value,243.9000,136.1000,194.3000
+package_angle > 8,value,222.6000,119.9000,168.1000
+package_angle > 8.5,value,203.5000,106.1000,146.4000
+package_angle > 9,value,177.8000,93.3000,127.2000
+package_angle > 9.5,value,167.1000,80.7000,110.5000
+package_x,cnt,10439.0000,8109.0000,10000.0000
+package_x,avg,58.5313,86.1355,80.8880
+package_x,sum,611008.2522,698472.4255,808880.4767

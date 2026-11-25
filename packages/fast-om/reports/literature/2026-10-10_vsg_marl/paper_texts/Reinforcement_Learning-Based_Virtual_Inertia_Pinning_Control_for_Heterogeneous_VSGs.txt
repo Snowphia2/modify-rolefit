@@ -1,0 +1,1401 @@
+
+--- PAGE 1 ---
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+3769
+Reinforcement Learning-Based Virtual Inertia
+Pinning Control for Heterogeneous VSGs
+Tianhuan Hu
+, Student Member, IEEE, Wei Liu
+, Senior Member, IEEE, and Xiaobing Zhang
+Abstract—Inertia coordination among multiple virtual syn-
+chronous generators (VSGs) has emerged as a crucial topic for
+modern low-inertia power systems. However, in practical appli-
+cations, disparities and ﬂuctuations exist inherently in the rated
+capacities, network topologies, and intrinsic parameters of VSGs.
+Additionally, inertia characteristics at their points of common cou-
+pling (PCCs) are frequently inﬂuenced by other connected devices,
+and these inconsistencies exacerbate internal disturbances among
+VSGs during load variations, and even cause oscillations. To tackle
+this issue, We propose a reinforcement learning-based virtual inertia
+pinning control (RLVIPC) that achieves coordinated and stable
+matching among heterogeneous VSGs. Speciﬁcally, an optimal in-
+ertia dynamic matching mechanism is designed for heterogeneous
+VSGs to overcome the dynamic performance limitations of conven-
+tional ﬁxed-inertia control. A pinning control strategy is proposed
+to mitigate the curse of dimensionality resulting from separate
+inertia control of individual VSGs. Furthermore, a reinforcement
+learning-based optimal inertia tracking algorithm is designed to
+enable adjustment of inertia and damping coefﬁcients. Veriﬁed by
+simulation and experimental results, the proposed method provides
+an advantageous solution by suppressing oscillations and simplify-
+ing control complexity.
+Index Terms—Adaptive control, frequency response, inertia
+matching, reinforcement learning, virtual synchronous generator
+(VSG).
+I. INTRODUCTION
+W
+ITH the increasing penetration of distributed generation
+(DG), traditional power systems have evolved into com-
+plex and heterogeneous grids dominated by power electronics.
+While inverter-based DGs offer the advantage of rapid response
+[1], [2], they also face challenges due to insufﬁcient inertia,
+making the frequency stability of inverter-type DGs susceptible
+to deterioration under disturbances. The virtual synchronous
+generator (VSG) as one of the commonly used control methods
+for grid-forming inverter, presents a viable solution for enhanc-
+ing frequency stability. However, the emulated inertia in VSG
+tends to induce power oscillations. Furthermore, the heterogene-
+ity in unit conﬁgurations within multi-VSG parallel systems
+exacerbates both active power and frequency oscillations [3],
+[4].
+Received 6 November 2025; revised 16 February 2026; accepted 23 April
+2026. Date of publication 28 April 2026; date of current version 22 September
+2026. This work was supported by the National Natural Science Foundation
+of China under Grant 52577113. Paper no. TSTE-01568-2025. (Corresponding
+author: Wei Liu.)
+The authors are with the Nanjing University of Science and Technology,
+Nanjing 210094, China (e-mail: hutianhuan@njust.edu.cn; wliu@njust.edu.cn;
+zhangxb@njust.edu.cn).
+Digital Object Identiﬁer 10.1109/TSTE.2026.3687945
+In [5], [7], the impact of inertia and damping on the VSG
+power loop was analyzed, highlighting a decoupling mechanism
+for inertia and droop control elements. This approach facilitates
+independent adjustments and updates of control parameters in
+both virtual inertia and droop control. Reference [8] investigated
+the effectiveness of VSG control in responding to external
+ﬂuctuations, introducing an adaptive VSG control strategy that
+allows for real-time modiﬁcations of swing equation parame-
+ters. References [9], [10] investigated how different parameter
+settings of VSG affect system output behaviors, and conducted
+stability assessments under varying parameter conditions. In
+[11], [12], a dynamic correlation among virtual inertia, damping,
+and frequency deviation was proposed, allowing the system to
+adjust inertia and damping values adaptively based on speciﬁc
+features during distinct phases of the transient response. How-
+ever, these methods require the setting of control thresholds,
+which are typically determined through empirical or simulation-
+based approaches. This limitation restricts the ability of the
+control strategies to optimally select virtual inertia and damping
+coefﬁcients, resulting in insufﬁcient generalization.
+In a multi-VSG interconnected system, variations in response
+times among different VSGs can result in faster VSGs monop-
+olizing power during operation, leading to an abrupt frequency
+drop. Improving the stability and response time synchronization
+of multiple VSGs in microgrids is a signiﬁcant challenge that
+must be addressed [13]. Reference [14] adopts a distributed
+control architecture, where the grid-forming inverter cluster
+(GFMIC) maintains stable frequency and voltage under topol-
+ogy changes through a containment control strategy. Reference
+[15] tackles the issue of instantaneous power imbalance through
+two approaches: distributed control and dynamic adjustment
+of inertia and damping. References [16], [17] provide a more
+comprehensive modelling framework for multiple VSGs, offer-
+ing deeper insights into how VSG parameters inﬂuence system
+behaviour, facilitatingthedesignof moreeffectivecontrol strate-
+gies. References [18], [19] refer to the principles of equivalent
+synchronous generators to elucidate the relationship between
+equivalent inertia, damping in parallel power systems, and VSG
+parameters. Reference [20] proposes an inertia control strategy
+based on the soft actor-critic to tackle the parameter mismatch
+issue arising from multiple VSGs operating in parallel, thereby
+improving system robustness. References [21], [22], [23], [24]
+address communication challenges among VSGs, aiming to
+reduce the impact of communication delays on power ﬂuctu-
+ation suppression. However, these methods can only achieve
+multi-VSG parameter cooperative control under ﬁxed capacity
+1949-3037 © 2026 IEEE. All rights reserved, including rights for text and data mining, and training of artiﬁcial intelligence and similar technologies.
+Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+3770
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+ratio, and their parameter design is still quite complex. This
+reduces the system’s ﬂexibility for expansion and hinders the
+plug-and-play operation of distributed energy sources.
+According to the above analysis, two main challenges remain
+in controlling heterogeneous VSGs: 1) Reliance on ﬁxed capac-
+ityratiosorempiricalthresholdslimitsadaptiveinertia–damping
+coordination, hindering transient synchronization and oscilla-
+tion suppression; 2) Independent unit-level inertia and damping
+tuning in multi-VSG systems incurs a curse of dimensionality,
+impairing computational efﬁciency and scalability. To address
+these challenges, a reinforcement learning-based virtual in-
+ertia pinning control (RLVIPC) for heterogeneous VSGs is
+proposed. The detailed contributions are as follows:
+r To address the limited adaptability of conventional inertia
+matching methods in heterogeneous VSG systems, a vir-
+tual inertia dynamic matching method is proposed. This
+method adaptively adjusts the virtual inertia of heteroge-
+neous VSGs based on frequency deviations and power sup-
+port requirements, thereby ensuring stable support across
+various operating scenarios such as disturbances and faults.
+r To mitigate the curse of dimensionality in the Parallel
+VSGs system, a pinning control based virtual inertia co-
+ordination strategy is proposed. Built upon distributed ad-
+jacent information exchange, the strategy achieves rapid
+coordinated control through predeﬁned pinning agents.
+This work represents the ﬁrst application of pinning control
+to inertia coordination in multi-VSG parallel systems.
+r To accommodate the dynamic changes in virtual inertia
+requirements of VSGs under different operating scenarios,
+a reinforcement-learning-based optimal inertia tracking
+algorithm is developed. The algorithm continuously reﬁnes
+the pinning target values during the coordination process,
+enabling fast and optimal inertia adjustment for each VSG
+unit.
+The subsequent sections of this paper are arranged as follows:
+Section II presents the parallel VSGs model and its oscillation
+problem. In Section III, the design of multi-VSG pinning match-
+ing and the optimization of key parameters via reinforcement
+learning are discussed. Section IV presents the experimental and
+simulation results. Finally, the conclusion is shown in Section V.
+II. PROBLEM FORMULATION
+A. Parallel VSGs Model
+The swing equation serves as the foundational principle in
+modeling the VSG. The active power Pei of the i-th VSG and
+the phase difference Δδi are represented as shown in (1) [25].
+
+JiωN
+dωi
+dt = Pmi −Pei −Di(ωi −ωP CC)
+dΔδi
+dt
+= Δωi −Δωpcc
+(1)
+where Pmi is rated active power of VSGi; ωi, ωN and ωPCC
+are the actual, rated and common bus angular velocities, respec-
+tively; D is the damping coefﬁcient; J is the inertia;
+The expression for Pe is given by (2).
+ΔPei = UiUP CC
+Xi
+δi = ki
+Δωi −ΔωP CC
+s
+(2)
+Fig. 1.
+Structure of VSGs parallel system.
+where Ui and UPCC are output voltage and common point
+voltage of VSGi; Xi is the equivalent reactance corresponding
+to VSGi; ki is the power synchronization coefﬁcient.
+The correlation between the output power Pei and the load
+demand Pload is deﬁned as:
+n
+
+i=1
+Pei = Pload
+(3)
+The model for the parallel VSG is obtained by (4) based on
+(1)–(3).
+⎧
+⎪
+⎨
+⎪
+⎩
+Δωi
+ΔωP CC =
+DiωNs+ki
+JiωNs2+DiωNs+ki
+ΔPei
+ΔωP CC = −
+JiωNkis
+JiωNs2+DiωNs+ki
+ΔPei
+Δωi = −JiωNkis
+DiωNs+ki
+(4)
+Remark 1: The term “heterogeneity” in this study speciﬁ-
+cally refers to differences in inertia, damping, and equivalent
+reactance among VSGs.
+B. Distributed Control Structure
+This study considers a parallel VSG system consisting of
+grid-forming inverters operated under VSG control, as shown
+in Fig. 1. The VSG units are connected to a common AC bus via
+feeder lines, forming a GFMIC capable of coordinated control
+and local load balancing.
+The proposed VSGs parallel system employs a two-tier com-
+munication architecture:
+Pinning layer: This layer deﬁnes the overarching control ar-
+chitecture. It mathematically optimizes the number and topolog-
+ical placement of the pinning agents, synthesizes the associated
+control gains ci, and prescribes the reference target Ttarget.
+These parameters and the target are explicitly assigned to the
+designated pinning agents, establishing the framework for the
+GFMIC.
+Coordination layer: This layer is responsible for the dis-
+tributed execution of global control objectives. Upon receiving
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3771
+the external command, the designated pinning agents directly
+track the Ttarget. Subsequently, through the consensus protocol
+and the underlying communication graph, this target value is
+propagated from the pinning agents to all remaining agents via
+local neighbor-to-neighbor interactions. This process guarantees
+that the entire GFMIC achieves asymptotic synchronization to
+Ttarget, thereby realizing global network coordination despite
+sparse control inputs.
+The communication topology among the VSGs is fully dis-
+tributed. Consider a GFMIC composed of N VSGs, where the
+communication network is modeled as an undirected graph G
+= (VG, EG, AG). Detailed deﬁnitions of this graph-theoretic
+framework are provided in [26]. Let Ni denote the set of neigh-
+bors of agent i, and let ni represent its degree.
+Toachievecooperativeconsensusinthediscrete-timedomain,
+a pinning control strategy is employed. This strategy requires
+at least one agent, referred to as the pinning agent, to have
+direct access to the reference value, while the remaining nodes
+synchronize to this reference indirectly through local communi-
+cation. Based on the degree ni, the entries wij of the interaction
+weight matrix W are deﬁned as follows:
+wij =
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
+θ
+[(ni+nj)2],
+j ∈Ni
+1 −
+j∈Ni
+θ
+[(ni+nj)/2],
+j = i
+0,
+otherwise
+(5)
+where θ is a constant, chosen to be 1 in this study.
+Furthermore, a diagonal pinning matrix C = diag{c1,…,cN}
+is deﬁned, where ci>0 represents the pinning gain if agent i
+has access to the global reference value, and ci = 0 otherwise.
+Let E[k] denote the system error state vector at time step k.
+Consequently, the discrete-time pinning control law can be
+expressed as:
+E
+[k+1] = (W −C)E
+[k] = W P E
+[k]
+(6)
+where WP represents the pinning control.
+Lemma 1: For a connected undirected graph G, if the con-
+structed interaction matrix W is row stochastic and has positive
+diagonal entries, then its spectral radius is ρ(W) = 1. Moreover, 1
+is a simple eigenvalue, and all remaining eigenvalues lie strictly
+within the unit circle.
+Theorem 1: If the communication topology G is connected
+and the system contains at least one pinned node, the closed-loop
+system matrix Wp = W-C is Schur stable. Consequently, based
+on the stability theory of discrete-time linear systems, the error
+state vector E[k] converges asymptotically to zero as k→,
+thereby achieving cooperative consensus across the entire sys-
+tem.
+Note that, while conventional pinning control assumes uni-
+form control requirements across pinned agents, this premise
+fails in heterogeneous VSG parallel operation, where dynamic
+characteristics and tuning demands differ. This necessitates a
+differentiated pinning control strategy based on inertia matching
+to enable parameter-speciﬁc adaptation while preserving global
+coordination.
+Remark 2: Since pinning control remains within the frame-
+work of consensus control, while in the scenario of hetero-
+geneous VSGs operating in parallel the parameter adjustment
+requirements of each VSG are not identical, this paper further
+develops a differentiated pinning control strategy based on iner-
+tia matching. This approach achieves parameter pinning control
+under the condition of inertia matching, and, to the best of the
+authors’ knowledge, it is the ﬁrst application of pinning control
+to adaptive parameter adjustment in heterogeneous VSGs.
+C. Interactive Oscillations Problem
+In the parallel VSG system, the frequency deviation at the
+PCC, ΔωPCC, is identical for all VSGs. Therefore, by substi-
+tuting (4) into (3), ΔPload can be further simpliﬁed as:
+ΔPload = −sωNΔωP CC
+N
+
+j=1
+Jjkj
+Tj(s)
+(7)
+in which
+Ti(s) = JiωNs2 + DiωNs + ki
+(8)
+By combining (4) and (7), the ΔωPCC/ΔPload is obtained as:
+ΔωP CC = −
+ΔPload
+sωN
+N
+
+j=1
+Jjkj
+Tj(s)
+(9)
+The relationship between the active power output of an indi-
+vidual VSG and the load variation is derived as:
+ΔPei = JiωNkis
+Ti(s)
+·
+ΔPload
+sωN
+N
+
+j=1
+Jjkj
+Tj(s)
+(10)
+The active power transfer function ΔPei/ΔPload, as shown
+in (11), is utilized to clearly illustrate how load variations affect
+the output of each VSG.
+Gi(s) =
+ΔPei
+ΔPload
+=
+Jiki
+N	
+m=1
+m̸=i
+Tm(s)
+N
+
+j=1
+⎡
+⎣Jjkj
+N	
+m=1
+m̸=j
+Tm(s)
+⎤
+⎦
+(11)
+To further investigate the impact of load variations on the
+frequency of each VSG, the relationship between the frequency
+deviation Δωi and the load disturbance ΔPload can be decom-
+posed using the chain rule as:
+Δωi
+ΔPload
+= Δωi
+ΔPei
+· ΔPei
+ΔPload
+(12)
+Substituting (4) and (11) into (12) yields the transfer func-
+tion relating the frequency deviation of the VSGi to the load
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+3772
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+Fig. 2.
+Variation trend for different value of double VSGs. (a) Active power
+comparison. (b) Frequency comparison.
+variation:
+Δωi
+ΔPload
+= −
+(DiωNs + ki) ·
+N	
+m=1
+m̸=i
+Tm(s)
+sωN
+N
+
+j=1
+⎡
+⎣Jjkj
+N	
+m=1
+m̸=j
+Tm(s)
+⎤
+⎦
+(13)
+To simplify the analysis, this study considers a parallel system
+consisting of two VSGs. The power transfer function can be
+reduced to:
+⎧
+⎨
+⎩
+G1(s) =
+ΔPe1
+ΔPload = J1k1(J2ωNs2+D2ωNs+k2)
+as2+bs+c
+G2(s) =
+ΔPe2
+ΔPload = J2k2(J1ωNs2+D1ωNs+k1)
+as2+bs+c
+(14)
+where, a, b and c can be deﬁned as:
+⎧
+⎨
+⎩
+a = J1J2(k1 + k2)ωN
+b = (J1k1D2 + J2k2D1)ωN
+c = (J1 + J2)k1k2
+(15)
+Further derivation of the relationship between load deviation
+and VSG frequency variation is given as:
+
+Δω1
+ΔPload =
+Δω1
+ΔPe1
+ΔPe1
+ΔPload = −D1ωNs+k1
+J1ωNk1s G1(s)
+Δω2
+ΔPload =
+Δω2
+ΔPe2
+ΔPe2
+ΔPload = −D2ωNs+k2
+J2ωNk2s G2(s)
+(16)
+Fig. 2 shows the response of parallel VSGs under parameter
+mismatch conditions.
+From the step response dynamics of the two parallel VSGs, it
+is evident that disparities in parameter settings can intensify the
+inter-VSG frequency interaction oscillations.
+III. RLVIPC FOR HETEROGENEOUS VSGS
+A. Optimal Inertia Tracking
+To assess the inﬂuence of VSG control parameters on the
+transient response of power ﬂow, the overshoot σ and settling
+time ts—characteristic metrics of an underdamped second-order
+system—are employed. Their mathematical formulations are
+Fig. 3.
+Relationships between various performance indices and the inertia
+coefﬁcient. (a) Overshoot under varying J. (b) Setting time under varying J. (c)
+Overshoot under varying D. (d) Setting time under varying D.
+TABLE I
+ADJUSTING PRINCIPLES OF J AND D
+given by (17) [27]:
+
+σ = e
+−ζπ
+√
+1−ζ2 × 100%
+ts =
+3.5
+ζωn
+(17)
+Fig. 3 illustrates the sensitivity of dynamic performance
+indices to parameter variations. As shown in Fig. 3(a)–(b),
+increasing the virtual inertia J inevitably compromises transient
+stability, evidenced by a non-linear rise in overshoot σ and a
+linear increase in settling time ts. In contrast, As shown in
+Fig. 3(c)–(d),the damping coefﬁcient D acts to stabilize the
+system; increasing D enhances energy dissipation, resulting
+in a monotonic decrease in both σ and ts. Consequently, to
+achieve optimal dynamic performance, J and D must be tuned
+synergistically. Speciﬁcally, if a high J is selected to provide
+inertialsupport,itshouldbecoupledwithasufﬁcientlylargeDto
+compensate for the resultant reduction in damping ratio, thereby
+balancing system inertia with rapid steady-state recovery.
+Extensive in-depth research has been conducted on the single
+VSG grid connection. In references [28] and [29], the dynamic
+process is categorized into four distinct intervals based on the
+frequency deviation according to the frequency deviation and its
+rate of change. Within these intervals, speciﬁc control strategies
+for J and D are developed to enhance system response character-
+istic while minimizing settling time and overshoot, as illustrated
+in Table I.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3773
+Fig. 4.
+Reinforcement learning framework.
+Building on this, this paper employs reinforcement learning
+for threshold-free adaptive control of inertia and damping, over-
+coming the issues associated with inaccurate threshold settings
+in traditional methods. This approach ensures that the VSG
+consistently maintains optimal parameter conﬁgurations across
+four frequency variation ranges.
+The proposed reinforcement learning control architecture is
+illustrated in Fig. 4. This framework establishes a closed-loop
+interaction where the agents act as the controller for the VSG.
+By dynamically modulating the J and D, the agent regulates the
+frequency response to optimize the trade-off between dynamic
+stability and convergence speed. At each discrete time step t,
+the agent observes the system state st, comprising the frequency
+deviation Δf and its rate of change df/dt, and selects a control
+action at via an ε-greedy policy to balance exploration and
+exploitation. Subsequently, the environment transitions to a new
+state st+1 and yields a reward rt. This feedback drives the
+learning mechanism where the agent updates its Q-table based
+on the temporal difference error, facilitating convergence toward
+an optimal policy and enhancing system robustness against
+disturbances.
+1) Design of Inertia Controller: The selection of the virtual
+inertia is determined by the change rate of the virtual rotor
+angular velocity. The state space can be deﬁned as:
+S =
+
+dω
+dt
+
+
+(18)
+Set the discrete set of S to be (-, -12)Hz, [-12, -8)Hz, [-8,
+5)Hz, [5, 0.5)Hz, [0.5, 0.5]Hz, (0.5, 5]Hz, (5, 8]Hz, (812]Hz,
+(12, +)Hz.
+The action set AJ of the controller as shown in (10):
+A = [AJ]
+(19)
+where AJ is set to {-2.5, -2, -1, -0.5, -0.1, 0, 0.1, 0.5, 1, 2, 2.5}.
+According to the above discrete state interval and action set,
+the reward function is set to:
+rJ = −μ
+
+
+dω
+dt
+ −J
+
+(20)
+where rJ is the frequency reward; μ are taken as {-3, -8, -12,
+-15, -20, -25} for each state.
+2) Design of Damping Controller: The selection of damping
+coefﬁcient is determined by the angular velocity variation of the
+virtual rotor. The state space can be deﬁned as:
+S = [|Δω(t)|]
+(21)
+Set the discrete set of S to be (-, -10)Hz, [-10, -6)Hz, [-6,
+3)Hz, [3, 0.5)Hz, [0.5, 0.5]Hz, (0.5, 3]Hz, (3, 6]Hz, (6, 10]Hz,
+(10, +)Hz;
+The action set A of the damping controller can be deﬁned as:
+A = [AD]
+(22)
+where AD is set to {-8, -6, -4, -2, -1, 0, 1, 2, 4, 6, 8}.
+According to the above discrete state interval and action set,
+the reward function is set to:
+rD = −δi ||Δω(t)| −D|
+(23)
+where rD is the frequency reward; Taking the weights δ as {-3,
+-8, -12, -15, -20, -25}.
+Based on the objective of approximating a convex penalty
+function, the speciﬁc conﬁgurations for the weighting coefﬁ-
+cients μ and δ were calibrated through extensive experimental
+tuning. The maximum penalty is saturated at -25 to construct im-
+pose a restorative penalty against instability, explicitly preserv-
+ing a non-vanishing gradient for Q-value updates. Conversely,
+the minimal penalty of -3 is set to introduce an insensitivity
+zone, thereby preventing control chattering. This conﬁguration
+effectively strikes a balance between physical safety constraints
+and algorithmic numerical stability.
+Lemma 2: For any ﬁnite Markov decision process (MDP),
+the Q-learning algorithm converges to the optimal action-value
+function Q∗(s, a) with probability 1 as t→, provided that the
+following conditions are met:
+1) The state space S and action space A are ﬁnite;
+2) Every state-action pair (s, a) is visited inﬁnitely often;
+3) The learning rate sequence αt satisﬁes the Robbins-Monro
+conditions:
+⎧
+⎪
+⎨
+⎪
+⎩
+∞
+
+t=0
+αt = ∞
+∞
+
+t=0
+α2
+t < ∞
+.
+(24)
+Based on Lemma 2, the algorithmic convergence of the pro-
+posed strategy is validated by the rigorous design of its learning
+architecture, which strictly satisﬁes the requisite sufﬁciency
+conditions. Speciﬁcally, the framework constitutes a ﬁnite MDP
+through the explicit discretization of continuous system states
+and control actions, ensuring a bounded state-action space.
+Moreover, inﬁnite exploration is guaranteed through the ε-
+greedy policy, which maintains non-zero selection probabilities
+for all feasible actions. Finally, the adoption of a sufﬁciently
+small ﬁxed learning rate ensures that the control policy con-
+verges to and stabilizes within a bounded neighborhood of
+the global optimum. This practical design effectively balances
+steady-state precision with the capability to track dynamic sys-
+tem variations, thereby satisfying the engineering requirements
+for algorithmic stability.
+Theorem 2: For any sequence of control actions generated by
+the controllers, the closed-loop VSG system remains bounded-
+input bounded-output (BIBO) stable.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+3774
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+The physical stability of the closed-loop system is structurally
+guaranteed by the inherent passivity of the generator model
+combined with bounded action constraints. Speciﬁcally, the
+dynamics of the VSG are governed by the swing equation.
+From the perspective of the second-order model, the system
+remains stable for any positive inertia and damping coefﬁcients.
+By rigorously conﬁning the discrete action sets AJ and AD to
+strictly positive, bounded intervals, the controllers effectively
+function as a supervisor switching among a ﬁnite set of stable
+linear conﬁgurations. Consequently, the system trajectory is
+constrained within the stable region derived from small-signal
+analysis, thereby guaranteeing BIBO stability and eliminating
+the risk of parameter divergence.
+Remark 3: Variations in frequency and its rate of change
+are strongly inﬂuenced by both inertia and damping [5], [29].
+Leveraging these two indicators, an adaptive contr-ollers is
+designed to curb excessive frequency overshoot and oscillations.
+In cases where inadequate inertia or mismatched parameters
+trigger swift oscillatory behavior, the controllers automatically
+tune their parameters to stabilize the system.
+B. Dynamic Matching Mechanism
+A disturbance in the load causes a shift in the static operating
+point of the VSG, but the output power command does not adjust
+immediately. The discretized expression is as follows:
+Ji
+Δωi
+Δti
+= ΔPi −DiΔωi
+(25)
+Physically, Δti denotes the equivalent inertial response time
+required for the VSGi to track the frequency deviation Δωi.
+Rearranging (25) yields:
+Δti =
+JiΔωi
+ΔPei + DiΔωi
+=
+Ji
+ΔPei
+Δωi + Di
+(26)
+Substituting the small-signal model from (4) into (26) and
+simplifying the expression results in:
+Δti(s) =
+Ji(DiωNs + ki)
+sωN(Jiki + D2
+i ) + Diki
+(27)
+Consequently, the ratio of dynamic response times between
+any two arbitrary units, i and j, within the parallel system is
+derived as:
+Δti
+Δtj
+=
+Ji(DiωNs + ki)
+sωN(Jiki + D2
+i ) + Diki
+· sωN(Jjkj + D2
+j) + Djkj
+Jj(DjωNs + kj)
+(28)
+To establish the condition for synchronized dynamic response
+across all VSGs, the asymptotic behavior of this ratio is analyzed
+under both steady-state and transient conditions:
+⎧
+⎨
+⎩
+Δti
+Δtj |s→0 = Jiki
+Diki · Djkj
+Jjkj = Ji
+Di · Dj
+Jj
+Δti
+Δtj |s→∞=
+JiDi
+Jiki+D2
+i ·
+Jjkj+D2
+j
+JjDj
+(29)
+It can be deduced that the steady-state response speed is
+primarily determined by the inertia-to-damping ratio, whereas
+the transient response at the instant of disturbance is also signif-
+icantly inﬂuenced by the synchronizing coefﬁcient ki.
+To eliminate active power oscillations among parallel VSGs,
+it is ideal to ensure uniform response times across all units
+throughout the dynamic process, satisfying Δti / Δtj = 1.
+Therefore, for a parallel system comprising N heterogeneous
+VSGs, to guarantee consistent dynamic response, the parameter
+design must adhere to the following matching principle:
+mij = Ji
+Jj
+= Di
+Dj
+= ki
+kj
+(30)
+Remark 4: In the VSG control structure, ki is a ﬁxed value
+determined by the both side voltages and equivalent reactance,
+whereas Ji and Di are controllable. Therefore, the optimal
+allocation of Ji and Di should be designed with respect to ki.
+Fig. 5 illustrates the pole-zero trajectories of the transfer
+function as the J and D of each VSG are varied, with results
+presented for two parellel VSGs. The ﬁndings indicate that 1)
+changes in the inertia and damping of VSG1 result in all zero
+poles remaining in the negative plane, ensuring system stability;
+2) an increase in J2 of VSG2 brings the zero point of VSG1 closer
+to the origin, weakening the dynamic response and leading to
+power oscillations; 3) an increase in D2 of VSG2 moves its zero
+point closer to the real axis, enhancing the dynamic response;
+4) When the settings of each VSG are the same, all poles will
+be offset by zeros. This cancellation means that during load
+changes, the active power ΔPe1(s) can immediately reach the
+steady-state value without exhibiting oscillatory behavior.
+C. Pinning-Based Coordination Control
+To ensure the theoretical validity and practical feasibility of
+theproposedmethod,thepermissiblerangefortheVSGadaptive
+control parameters is rigorously determined by the intersection
+of performance expectations and hardware constraints.
+Speciﬁcally, the lower bounds for the inertia and damping are
+established based on the sensitivity analysis in Fig. 3 to satisfy
+minimum prerequisites regarding the maximum overshoot σdes
+and settling time ts,des. These baselines guarantee that the VSG
+retains sufﬁcient damping capability to suppress oscillations and
+adequate inertial support to resist disturbances.
+The upper bounds are dictated by physical hardware limits.
+In practical operation, the power capability of the storage device
+sets the upper bound for its inertia and damping, while the energy
+capacity determines how long the support can be sustained [31].
+Accordingly, for this study, the maximum inertia support from
+the energy-storage system is set to 5 kg·m2, and the maximum
+damping coefﬁcient is set to 15 m·s·rad-1.
+The capacity determination coefﬁcients λJ,i and λD,i are
+deﬁned to incorporate the capacity constraints of the VSGs:
+λJ,i =
+
+1,
+JMin
+VSGi ≤
+
+ΔJVSGi + Jref
+VSGi
+
+≤JMax
+VSGi
+0,
+otherwise
+(31)
+λD,i =
+
+1,
+DMin
+VSGi ≤
+
+ΔDVSGi + Dref
+VSGi
+
+≤DMax
+VSGi
+0,
+otherwise
+(32)
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 7 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3775
+Fig. 5.
+Pole-zero map of VSG1 under varying Ji and Di. (a) The impact of the variation in J1. (b) The impact of the variation in D1. (c) The impact of the
+variation in J2. (d) The impact of the variation in D2.
+where JMin
+VSGi, JMax
+VSGi, DMin
+VSGi, DMax
+VSGirepresent the upper and
+lower bounds of the inertia and damping of the i-th VSG,
+respectively.
+The pinning-based cooperative control can be expressed in
+matrix form as:
+
+E
+[k+1]
+J
+= W P E
+[k]
+J ΛJ
+E
+[k+1]
+D
+= W P E
+[k]
+D ΛD
+(33)
+where ΛJ = diag{λJ,1,…, λJ,N},ΛD = diag{λD,1,…, λD,N}.
+Since the reference signal xref(t) updates only upon reaching
+a steady state under the proposed control strategy, it behaves
+as a piecewise constant function. Consequently, the closed-loop
+system is modeled as a switched system. A piecewise Lyapunov
+function approach is employed to analyze its stability.
+First, deﬁne the discrete Lyapunov function candidate as V[k]
+= ||E[k]||2. Considering the state evolution at time step k+1, the
+following relationship is obtained:
+V [k + 1] =
+W P ΛE[k]
+2
+(34)
+where Λ is a diagonal matrix with binary entries. For any vector
+x, the inequality || Λx ||≤||x|| always holds. Given that Wp is
+Schur stable, the analysis proceeds as follows:
+V [k+1]≤∥W P ∥2·
+ΛE[k]
+2
+≤ρ(W P )2·
+E[k]
+2
+< V [k]
+(35)
+Therefore, regardless of the switching action of Λ, the system
+consistently satisﬁes the strict decrease condition ΔV[k] < 0
+within a single stage, guaranteeing convergence.
+Furthermore, let {t0, t1, …, tm, …} denote the sequence of
+triggering instants for reference signal updates. The m-th control
+stage is deﬁned as the interval Jm = [tm, tm+1). Within this
+interval,thereferencesignalremainsconstant.Basedon(35),for
+any kࢠJm, the Lyapunov function exhibits exponential decay.
+The termination condition for the m-th stage is deﬁned by the
+convergence of the state to an ε-neighborhood. This condition
+ensures that the transient error from the preceding stage is
+sufﬁciently attenuated before the system enters the subsequent
+switching event.
+At the triggering instant k = tm+1, the update of the reference
+signal induces an instantaneous jump in the error state. The value
+of the Lyapunov function at this instant is bounded as follows:
+V [tm+1] =
+E[tm+1 −1] + ΔEref
+m
+2
+≤(∥E[tm+1 −1]∥+
+ΔEref
+m
+)
+2
+≤(ϵ + δmax)2
+(36)
+where δmax represents the maximum step size for a single update
+of the reference signal, serving as a design parameter.
+This inequality demonstrates that the instantaneous jump
+in the Lyapunov function value is uniformly bounded. Con-
+sequently, for any initial state E[0], the system state remains
+bounded, preventing divergence. Furthermore, since the se-
+quence of reference signals eventually converges to the global
+optimal value, the system error state is guaranteed to converge
+asymptotically to zero.
+Based on the stability analysis, the convergence rate of the
+discrete-time system is governed by the spectral radius ρ(W) =
+1 of the closed-loop matrix Wp. The decay of the error norm
+satisﬁes:
+E[k] ≤C(ρ(W P ))k E[0]
+(37)
+To quantify the convergence speed in a manner analogous to
+algebraic connectivity, the spectral gap γ of the discrete system
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 8 ---
+3776
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+Fig. 6.
+Control ﬂow.
+is deﬁned as:
+γW P = 1 −ρ (W P )
+(38)
+The convergence speed of the system is positively correlated
+with the γ, which generally increases with both the number of
+pinned nodes and the pinning gain.
+D. Control Flow of RLVIPC
+Fig. 6 illustrates the detailed implementation ﬂowchart of
+the proposed control scheme, and its speciﬁc steps are brieﬂy
+described in Table II.
+IV. SIMULATION ANALYSIS
+According to the system and communication topology illus-
+trated in Fig. 1, the model is built in MATLAB/SIMULINK.
+This study focuses on the coordinated control of three VSGs.
+The study focuses on the coordinated control of three parallel
+VSGs. The external network connected to the PCC is modeled
+as a synchronous generator with ﬁnite capacity. The relevant
+design speciﬁcations used in the model are detailed in Table III.
+The DGs, controlled by the VSG, are connected to agents
+A1, A2, A3, and A4, as shown in Fig. 7. Notably, DG1 at A1 is
+designated as the pinning point.
+A. Pre-Learning
+To enhance training efﬁciency and stability, the reinforce-
+ment learning agent is pre-trained in a simpliﬁed environment
+comprising a single VSG connected to an inﬁnite bus. During
+the initial pre-training phase, load disturbances are randomly
+sampled within the range of ±0.3 p.u. After 200 episodes, the
+TABLE II
+CONTROL SCHEME
+TABLE III
+SIMULATION PARAMETERS
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 9 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3777
+Fig. 7.
+Communication structure.
+Fig. 8.
+Trend graph of the reward function during training (a) inertia controller.
+(b) Damping controller.
+disturbance range is expanded to ± 0.6 p.u. This progressive ex-
+posure subjects the agent to large-signal dynamics, compelling
+it to explore the operational limits of the state space, thereby
+signiﬁcantly enhancing the robustness of the learned control
+policy.
+Fig. 8(a) and (b) show the pre-learning processes of the inertia
+and damping controllers, respectively. The inertia controller
+converges after approximately 180 episodes with an average
+return of -7.397, while the damping controller converges after
+about 375 episodes with an average return of -14.376.
+Upon deploying the pre-trained agent to the target multi-VSG
+simulation environment, the learning rate is conﬁgured to 0.001
+to strike a balance between adaptability and stability. This
+conservative setting effectively prevents catastrophic forgetting
+of the pre-learned policy and mitigates numerical oscillations,
+thereby ensuring stable adaptation and convergence within the
+complex multi-agent coordination task.
+B. Load Fluctuation
+This scenario investigates the active power and frequency
+response characteristics of the VSGs under the proposed control
+strategy during load disturbance scenarios. At t = 1 s, a remote
+load increase of 30 kW is introduced. Fig. 9(a)–(c) presents
+the simulation results of the VSGs under the typical method,
+Fig. 9.
+Simulation results comparison under load increase. (a) Active power
+with typical method. (b) Frequency with typical method. (c) PCC frequency
+with typical method. (d) Inertia compensation of the RLVIPC. (e) Active power
+with the RLVIPC. (f) Frequency with the RLVIPC. (g) Point of PCC frequency
+with the RLVIPC. (h) Damping compensation of the RLVIPC.
+while those under the RLVIPC are shown in Fig. 9(e)–(g). The
+corresponding outputs of the inertia and damping controllers
+within the proposed strategy are illustrated in Fig. 9(d) and (h),
+respectively.
+Fig. 9(a) and (b) show the frequency responses of individ-
+ual inverters diverge signiﬁcantly following the disturbance
+when the proposed control is not employed, indicating a lack
+of synchronization within the VSGs. In comparison, with the
+application of the RLVIPC, as shown in Fig. 9(e) and (f), the
+inverters exhibit a coherent frequency response to the distur-
+bance, demonstrating enhanced cluster-level coordination. The
+associated frequency settling time ts and maximum frequency
+nadir fnair comparatively listed in Table IV.
+Furthermore, a comparison between Fig. 9(c) and (g) reveals
+that the proposed RLVIPC leads to approximately a 10% reduc-
+tion of frequency deviation at the PCC, highlighting its effec-
+tiveness in enhancing frequency stability under the considered
+load increase condition.
+Fig. 10 presents a comparative analysis of the simulation
+results for the VSGs under a load reduction scenario. Even
+under this disturbance, the VSGs maintain coherent frequency
+response characteristics when operated with the RLVIPC. The
+corresponding frequency settling time ts and maximum fre-
+quency deviation fmax are summarized in Table V.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 10 ---
+3778
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+Fig. 10.
+Simulation results comparison during load removal. (a) Active power
+with typical method. (b) Frequency with typical method. (c) PCC frequency
+with typical method. (d) Inertia compensation of the RLVIPC. (e) Active power
+with the RLVIPC. (f) Frequency with the RLVIPC. (g) Point of PCC frequency
+with the RLVIPC. (h) Damping compensation of the RLVIPC.
+Fig. 11.
+The change of communication structure.
+This validates the capability of the proposed method in im-
+proving the dynamic performance of VSGs during power system
+disturbances.
+C. VSG Disconnection
+To evaluate how the proposed method adapts to changes in the
+system’s communication topology, we removed VSG3 at t = 0.5
+s, resulting in a modiﬁed communication structure as illustrated
+in Fig. 11.
+The VSG3 disconnects from the system leading to a reduction
+in dimension and an update of WP.
+Following the disconnection of VSG4 at t = 0.5 s, the other
+VSGs boost their active power output to make up for the
+power shortfall. Fig. 12(a)–(c) illustrates the simulation results
+achieved using the typical method, while the comparative results
+RLVIPC are illustrated in Fig. 12(e)–(g). The outputs of the
+Fig. 12.
+Simulation results comparison under DG disconnection. (a) Active
+power with typical method. (b) Frequency with typical method. (c) PCC fre-
+quency with typical method. (d) Inertia compensation of the RLVIPC. (e) Active
+power with the RLVIPC. (f) Frequency with the RLVIPC. (g) Point of PCC
+frequency with the RLVIPC. (h) Damping compensation of the RLVIPC.
+inertia and damping controllers in this scenario are presented in
+Fig. 12(d) and (h), respectively.
+A detailed comparison indicates that the RLVIPC maintains
+the coherence among the remaining VSGs, even in the presence
+of source disconnection. The fnair and ts of frequency for each
+VSG are summarized in Table VI.
+These results highlight the reliability and performance of the
+proposed method in improving the dynamic behavior of VSGs
+during generator removes.
+D. Load Fluctuation in Modiﬁed IEEE 34-Bus Distribution
+System
+A simulation model based on a modiﬁed IEEE 34-bus dis-
+tribution system was developed within the MATLAB/Simulink
+environment, as illustrated in Fig. 13.
+To comprehensively validate the effectiveness and superiority
+of the proposed RLVIPC strategy, we have set up two scenarios
+based on this model: load disturbances and load disturbances
+following the integration of an additional VSG. Furthermore,
+comparative analyses were conducted against the traditional
+DDPG strategy in [32] and the distributed SAC strategy in [20].
+Detailed system speciﬁcations and design parameters are listed
+in Table VII.
+This scenario evaluates the dynamic performance of active
+power and frequency in VSGs subjected to load disturbances.
+A sudden load step of 90 kW was applied at t = 0.5 s by
+connecting Load8 and Load9, and was subsequently removed
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 11 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3779
+Fig. 13.
+Test microgrid topology.
+TABLE IV
+COMPARISON OF DIFFERENT CONTROL STRATEGIES
+TABLE V
+COMPARISON OF DIFFERENT CONTROL STRATEGIES
+TABLE VI
+COMPARISON OF DIFFERENT CONTROL STRATEGIES
+at t = 2.5s. The resulting active power output and frequency
+responses for the three strategies are shown in Figs. 14 and 15,
+respectively. Fig. 16 illustrates the outputs of the inertia and
+damping controllers under the RLVIPC.
+Simulation results indicate that the DDPG strategy failed to
+effectively coordinate the inverters, leading to signiﬁcant fre-
+quency deviations. In contrast, both SAC and RLVIPC strategies
+TABLE VII
+SIMULATION PARAMETERS
+Fig. 14.
+Simulation results comparison under scenario D. (a) Active power
+with DDPG. (b) Active power with SAC. (c) Active power with RLVIPC.
+yielded substantial performance improvements. Speciﬁcally,
+relative to DDPG, SAC and RLVIPC reduced the maximum
+frequency deviation by 45.5% and 81.8%, and the settling time
+by 56.0% and 72.8%, respectively.
+The RLVIPC outperformed SAC by further reducing the
+maximum frequency deviation by 66.7% and the settling time
+by 38.3%. This quantitative evidence conﬁrms the superior
+capability of RLVIPC in optimizing the transient stability of
+VSGs against load disturbances.
+E. Load Disturbance Following the Integration of an
+Additional VSG in Modiﬁed IEEE 34-Bus Distribution System
+This scenario evaluates the system’s performance during a
+load disturbance under an additional VSG. VSG7 was integrated
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 12 ---
+3780
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+Fig. 15.
+Simulation results comparison under scenario D. (a) Frequency
+response with DDPG. (b) Frequency response with SAC. (c) Frequency response
+with RLVIPC.
+Fig. 16.
+Simulation results comparison under scenario D. (a) Inertia compen-
+sation of the RLVIPC. (b) Damping compensation of the RLVIPC.
+into the microgrid. At t = 0.5s, the load was increased via Load8
+and Load9.
+Figs. 17 and 18 present the simulation results for active power
+and frequency, respectively. Additionally, the outputs of the
+inertia and damping controllers under the proposed RLVIPC
+are depicted in Fig. 19.
+Fig. 17.
+Simulation results comparison under scenario E. (a) Active power
+with DDPG. (b) Active power with SAC. (c) Active power with RLVIPC.
+Simulation results indicate that relative to the DDPG, the
+SAC and RLVIPC strategies signiﬁcantly reduced the maximum
+frequency deviation by 49.2% and 81.2%, and shortened the
+settling time by 7.14% and 54.2%, respectively.
+However, a critical limitation was observed in the SAC strat-
+egy. Since its input layer relies on a ﬁxed dimension designed
+speciﬁcally for two adjacent neighbors, the integration of VSG7
+exceeded this structural constraint. Consequently, the network
+failed to establish effective bidirectional communication, re-
+sulting in pronounced disturbances. In contrast, the RLVIPC
+strategy seamlessly accommodates this topological expansion
+by dynamically updating the weighting matrix. This ensures
+that the frequency dynamics of all integrated inverters remain
+coherentandwell-regulated.ComparedtoSAC,RLVIPCfurther
+suppressed the maximum frequency deviation by 60.0% and
+reduced the settling time by 50.8%. These results comprehen-
+sively validate the robustness and effectiveness of the proposed
+RLVIPC framework in handling complex scenarios.
+V. HIL EXPERIMENTS
+To assess the effectiveness of the proposed approach, a
+hardware-in-the-loop (HIL) platform was constructed, integrat-
+ing the VSGs architecture, VSG models, and a custom-designed
+control strategy. The setup utilizes an STM32F407VG micro-
+controller, capable of operating at frequencies up to 168 MHz,
+along with a PEAK PCAN-USB interface for communication.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 13 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3781
+Fig. 18.
+Simulation results comparison under scenario E. (a) Frequency re-
+sponse with DDPG. (b) Frequency response with SAC. (c) Frequency response
+with RLVIPC.
+Fig. 19.
+Simulation results comparison under scenario E. (a) Inertia compen-
+sation of the RLVIPC. (b) Damping compensation of the RLVIPC.
+In the HIL conﬁguration, the power and control compo-
+nents of the distributed generation system were modeled in
+MATLAB/Simulink, replicating the conditions of the ofﬂine
+simulation. The control algorithm was then auto-translated into
+C code and deployed to the STM32F407VG unit through the
+Fig. 20.
+Equipment of HIL simulation studies.
+Fig. 21.
+HIL results using the RLVIPC. (a) Active power with the RLVIPC.
+(b) Frequency with the RLVIPC.
+PCAN-USB interface, enabling real-time execution of the pro-
+posed scheme.
+During HIL simulation, frequency feature for pinning agent
+are measured in the Simulink environment and transmitted to the
+STM32F407VG microcontroller via the PCAN-USB interface.
+The MCU then calculates the corresponding inertia and damping
+compensation signals for each VSG and returns them to the
+grid-forming inverter model in Simulink. The complete HIL test
+conﬁguration is depicted in Fig. 20 .
+The structures of the inertia controller and the damping
+controller are similar. Here, the inertia controller is taken as
+an example, and the corresponding pseudocode is shown in
+Table VIII.
+The HIL results presented in Figs. 21, and 22 demonstrate that
+the inertia damper implemented via the MCU introduces minor
+data inaccuracies, which lead to slight deviations in the transient
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 14 ---
+3782
+IEEE TRANSACTIONS ON SUSTAINABLE ENERGY, VOL. 17, NO. 4, OCTOBER 2026
+Fig. 22.
+MCU output under HIL simulation. (a) Inertia compensation at the
+pinning agent. (b) Inertia compensation of the remaining VSGs. (c) Damping
+compensation at the pinning agent. (d) Damping compensation of the remaining
+VSGs.
+TABLE VIII
+INERTIA CONTROLLER STRUCTURE
+responses of individual DGs. Nevertheless, these deviations are
+negligible and do not induce signiﬁcant oscillations in power or
+frequency. The system maintains stable operation throughout,
+thereby conﬁrming the validity and practical effectiveness of
+the RLVIPC.
+VI. CONCLUSION
+This study proposes a reinforcement learning-based virtual
+inertia pinning control for heterogeneous VSGs. This approach
+addresses the active power and frequency oscillations caused
+by parameter and capacity heterogeneity among parallel VSGs.
+The main conclusions are as follows:
+1) The inertia and damping controllers designed through
+reinforcement learning are capable of generating optimal
+virtual inertia and damping coefﬁcient references based
+on the frequency deviation and its rate of change at the
+primary pinning agent.
+2) By leveraging a matching mechanism for J and D among
+parallel VSGs, the proposed pinning control ensures co-
+ordinated inertia and damping allocation under various
+conﬁgurations, thereby enhancing the dynamic coherence
+of the heterogeneous VSGs and mitigating oscillations in
+active power and frequency.
+3) Simulation and HIL results demonstrate that the proposed
+strategy maintains the response time deviation among
+VSGs within 0.02 seconds under diverse scenarios, while
+effectively reducing both the depth and duration of fre-
+quency and active power deviations.
+REFERENCES
+[1] T. E. Kavvathas and G. C. Konstantopoulos, “Novel virtual synchronous
+generator design with dynamic virtual inertia and bounded frequency,
+current and voltage characteristics,” IEEE Trans. Sustain. Energy, vol. 17,
+no. 1, pp. 620–633, Jan. 2026, doi: 10.1109/TSTE.2025.3579721.
+[2] Y. Xu, R. Yan, and T. K. Saha, “Optimal VSG BESS sizing for improving
+grid-followingconverterstabilityundervariousdispatchscenariosandgrid
+strengths,” IEEE Trans. Sustain. Energy, vol. 16, no. 3, pp. 2210–2223,
+Jul. 2025, doi: 10.1109/TSTE.2025.3546294.
+[3] W. Wang, L. Jiang, Y. Cao, and Y. Li, “A parameter alternating VSG
+controller of VSC-MTDC systems for low frequency oscillation damping,”
+IEEE Trans. Power Syst., vol. 35, no. 6, pp. 4609–4621, Nov. 2020, doi:
+10.1109/TPWRS.2020.2997859.
+[4] N. Mohammed, M. H. Ravanji, W. Zhou, and B. Bahrani, “On-
+line grid impedance estimation-based adaptive control of virtual syn-
+chronous generators considering strong and weak grid conditions,” IEEE
+Trans. Sustain. Energy, vol. 14, no. 1, pp. 673–687, Jan. 2023, doi:
+10.1109/TSTE.2022.3223976.
+[5] S. Jena, A. Mishra, and N. P. Padhy, “Cyber-secure global operation of
+grid forming inverters in pinning-based AC microgrid clusters,” IEEE
+Trans. Ind. Appl., vol. 61, no. 2, pp. 2662–2677, Mar./Apr. 2025, doi:
+10.1109/TIA.2024.3433418.
+[6] Z. Wang, F. Meng, Y. Zhang, W. Wang, G. Li, and J. Ge, “Cooperative
+adaptive control of multi-parameter based on dual-parallel virtual syn-
+chronous generators system,” in IEEE Trans. Energy Convers., vol. 38,
+no. 4, pp. 2396–2408, Dec. 2023, doi: 10.1109/TEC.2023.3283048.
+[7] W. Wang, L. Jiang, Y. Cao, and Y. Li, “A parameter alternating VSG
+controller of VSC-MTDC systems for low frequency oscillation damping,”
+IEEE Trans. Power Syst., vol. 35, no. 6, pp. 4609–4621, Nov. 2020, doi:
+10.1109/TPWRS.2020.2997859.
+[8] Z. Wang, Y. Yu, W. Gao, and C. Deng, “Adaptive, optimal, virtual syn-
+chronous generator control of three-phase grid-connected inverters under
+different grid conditions—An adaptive dynamic programming approach,”
+IEEE Trans. Ind. Inform., vol. 18, no. 11, pp. 7388–7399, Nov. 2022, doi:
+10.1109/TII.2021.3138893.
+[9] J. Liu, X. Liu, J. Liu, X. Li, and J. Wang, “Adaptive-droop-coefﬁcient
+VSG control for cost-efﬁcient grid frequency support,” IEEE Trans.
+Power Syst., vol. 39, no. 5, pp. 6768–6771, Sep. 2024, doi: 10.1109/TP-
+WRS.2024.3424149.
+[10] Y. Huang, A. Chen, T. Liu, Q. Ren, Y. Cui, and H. Tang, “Data-driven
+predictive control for grid-forming inverters with enhanced voltage per-
+formance in islanded operation based on full-form dynamic-linearization,”
+IEEE Trans. Ind. Electron., vol. 72, no. 11, pp. 11239–11249, Nov. 2025,
+doi: 10.1109/TIE.2025.3553172.
+[11] S. Chen, Y. Sun, X. Hou, H. Han, S. Fu, and M. Su, “Quantitative
+parameters design of VSG oriented to transient synchronization stability,”
+IEEE Trans. Power Syst., vol. 38, no. 5, pp. 4978–4981, Sep. 2023, doi:
+10.1109/TPWRS.2023.3293016.
+[12] X. Hou, Y. Sun, X. Zhang, J. Lu, P. Wang, and J. M. Guerrero, “Improve-
+ment of frequency regulation in VSG-based AC microgrid via adaptive vir-
+tual inertia,” IEEE Trans. Power Electron., vol. 35, no. 2, pp. 1589–1602,
+Feb. 2020, doi: 10.1109/TPEL.2019.2923734.
+[13] Y. Xu, H. Nian, B. Hu, and D. Sun, “Impedance modeling and sta-
+bility analysis of VSG controlled type-IV wind turbine system,” IEEE
+Trans. Energy Convers., vol. 36, no. 4, pp. 3438–3448, Dec. 2021, doi:
+10.1109/TEC.2021.3062232.
+[14] M. Chen, D. Zhou, and F. Blaabjerg, “Enhanced transient angle stability
+control of grid-forming converter based on virtual synchronous generator,”
+IEEE Trans. Ind. Electron., vol. 69, no. 9, pp. 9133–9144, Sep. 2022, doi:
+10.1109/TIE.2021.3114723.
+[15] J. Lei, X. Xiang, B. Liu, W. Li, and X. He, “Quantitative and intuitive
+VSG transient analysis with the concept of damping area approximation,”
+IEEE Trans. Smart Grid, vol. 14, no. 3, pp. 2477–2480, May 2023, doi:
+10.1109/TSG.2023.3256125.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 15 ---
+HU et al.: REINFORCEMENT LEARNING-BASED VIRTUAL INERTIA PINNING CONTROL FOR HETEROGENEOUS VSGs
+3783
+[16] R. Liu, H. Zhang, C. Xue, and Y. R. Li, “Distributed low-frequency
+oscillation damping in low-voltage islanded multi-bus microgrids with
+virtual synchronous generators,” IEEE Trans. Smart Grid, vol. 15, no. 6,
+pp. 5331–5345, Nov. 2024, doi: 10.1109/TSG.2024.3417827.
+[17] L. Chen, J. Tang, X. Qiao, H. Chen, and Z. Zhao, “Study of resistive SFCLs
+for transient stability enhancement of paralleled synchronous and virtual
+synchronous generators in weak grid,” IEEE Trans. Ind. Appl., vol. 59,
+no. 3, pp. 3044–3055, May–Jun. 2023, doi: 10.1109/TIA.2023.3246963.
+[18] P. K. Dhara and Z. H. Rather, “A novel approach to determine and
+maintainarea-wiseminimuminertiainrenewableenergydominatedpower
+systems,” IEEE Trans. Sustain. Energy, vol. 16, no. 2, pp. 1084–1097,
+Apr. 2025, doi: 10.1109/TSTE.2024.3502193.
+[19] J. Liu, Y. Miura, H. Bevrani, and T. Ise, “Enhanced virtual syn-
+chronous generator control for parallel inverters in microgrids,” IEEE
+Trans. Smart Grid, vol. 8, no. 5, pp. 2268–2277, Sep. 2017, doi:
+10.1109/TSG.2016.2521405.
+[20] Q. Yang, L. Yan, X. Chen, Y. Chen, and J. Wen, “A distributed dynamic
+inertia-droop control strategy based on multi-agent deep reinforcement
+learning for multiple paralleled VSGs,” IEEE Trans. Power Syst., vol. 38,
+no. 6, pp. 5598–5612, Nov. 2023, doi: 10.1109/TPWRS.2022.3221439.
+[21] Z. Wang et al., “Active power oscillation suppression based on decentral-
+izedtransientdampingcontrolforparallelvirtualsynchronousgenerators,”
+IEEE Trans. Smart Grid, vol. 14, no. 4, pp. 2582–2592, Jul. 2023, doi:
+10.1109/TSG.2022.3233121.
+[22] S.K. Behera, A.K. Panda, and V.R.N. N, “An adaptive control approach for
+improved power quality and power ripple mitigation in a self-synchronized
+grid-tied VSG,” IEEE Trans. Ind. Electron., vol. 72, no. 4, pp. 3664–3675,
+Apr. 2025, doi: 10.1109/TIE.2024.3413823.
+[23] C. Shen et al., “Transient stability and current injection design of par-
+alleled current-controlled VSCs and virtual synchronous generators,”
+IEEE Trans. Smart Grid, vol. 12, no. 2, pp. 1118–1134, Mar. 2021, doi:
+10.1109/TSG.2020.3032610.
+[24] A. Jain, M. K. Pathak, and N. P. Padhy, “Modiﬁed VSG control for enhanc-
+ing its numerical stability and reducing the impact on ULFO of system,”
+IEEE Trans. Power Syst., vol. 40, no. 2, pp. 1320–1334, Mar. 2025, doi:
+10.1109/TPWRS.2024.3448480.
+[25] S. Ke et al., “A frequency control strategy for EV stations based on MPC-
+VSG in islanded microgrids,” IEEE Trans. Ind. Inform., vol. 20, no. 2,
+pp. 1819–1831, Feb. 2024, doi: 10.1109/TII.2023.3281658.
+[26] Y. Mao et al., “Uniﬁed modeling and hierarchical control strategy for
+different distributed generators in active distribution networks,” IEEE
+Access, vol. 9, pp. 80310–80319, 2021.
+[27] A. H. Jafariazad, S. A. Taher, Z. D. Arani, M. H. Karimi, and J. M.
+Guerrero, “Adaptive supplementary control of VSG based on virtual
+impedance for current limiting in grid-connected and islanded micro-
+grids,” IEEE Trans. Smart Grid, vol. 15, no. 1, pp. 89–98, Jan. 2024, doi:
+10.1109/TSG.2023.3274628.
+[28] P. K. Dhara and Z. H. Rather, “A novel approach to determine and
+maintainarea-wiseminimuminertiainrenewableenergydominatedpower
+systems,” IEEE Trans. Sustain. Energy, vol. 16, no. 2, pp. 1084–1097,
+Apr. 2025, doi: 10.1109/TSTE.2024.3502193.
+[29] V. Skiparev et al., “Virtual inertia control of isolated microgrids using
+an NN-based VFOPID controller,” IEEE Trans. Sustain. Energy, vol. 14,
+no. 3, pp. 1558–1568, Jul. 2023, doi: 10.1109/TSTE.2023.3237922.
+[30] C.Zheng,T.Dragiˇcevi´c,andF.Blaabjerg,“Modelpredictivecontrol-based
+virtual inertia emulator for an islanded alternating current microgrid,”
+IEEE Trans. Ind. Electron., vol. 68, no. 8, pp. 7167–7177, Aug. 2021,
+doi: 10.1109/TIE.2020.3007105.
+[31] T. Liu, Y. Dai, Q. Peng, X. Zeng, G. Chen, and J. Meng, “Inertia emulation-
+oriented evaluation method of sustaining power boundary for lithium-ion
+battery energy storage system,” IEEE Trans. Energy Convers., vol. 39,
+no. 4, pp. 2362–2376, Dec. 2024, doi: 10.1109/TEC.2024.3382215.
+[32] L. Chen et al., “Investigation on transient stability enhancement of multi-
+VSG system incorporating resistive SFCLs based on deep reinforcement
+learning,” in IEEE Trans. Ind. Appl., vol. 60, no. 1, pp. 1780–1793,
+Jan./Feb. 2024, doi: 10.1109/TIA.2023.3321264.
+Tianhuan Hu (Student Member, IEEE) is currently
+working toward the Ph.D. degree with the Nan-
+jing University of Science and Technology, Nanjing,
+China. His research focuses on the application of
+artiﬁcial intelligence algorithms in power systems.
+More speciﬁcally, he focuses on reinforcement learn-
+ing, game theory, optimization, and applies these
+techniques to microgrid.
+Wei Liu (Senior Member, IEEE) received the M.Eng.
+and Ph.D. degrees in electrical engineering from
+Southeast University, Nanjing, China, in 2011 and
+2015, respectively. From 2015 to 2017, he was a
+Post Doctor with the School of Automation, South-
+east University. He is currently an Associate Profes-
+sor with the Department of Electrical Engineering,
+School of Automation, Nanjing University of Science
+&Technology,Nanjing.Hisresearchinterestsinclude
+distributed control, optimization, and real-time sim-
+ulation of microgrids and smart distribution systems.
+Xiaobing Zhang received the B.S. and the Ph.D.
+degrees in energy and power engineering from the
+Nanjing University of Science and Technology, Nan-
+jing, China, in 1990 and 1995, respectively. Since
+1996, he has been with the School of Energy and
+Power Engineering, Nanjing University of Science
+and Technology. Since 2004, he has been a ﬁrst As-
+sociate Professor and Professor. His research inter-
+ests include modern interior ballistic theory, multi-
+phasefow dynamics, and modern launch theory and
+control.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:25 UTC from IEEE Xplore.  Restrictions apply. 

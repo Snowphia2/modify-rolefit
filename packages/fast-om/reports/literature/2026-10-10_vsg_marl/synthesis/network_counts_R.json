@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01",
+    "systems": "单 VSG 并网电路；未报告标准测试电网母线总数。",
+    "devices": "1 台 VSG 逆变器，直流源按理想电压源处理；外部电网等值，未报告显式 SG 机组。",
+    "agents": "2 名参数 agent，分别输出同一 VSG 的 J 和 D。",
+    "task": "40 s 随机有功预训练；功率给定和负荷扰动下频率/有功响应。",
+    "source": "publisher_fulltexts.md；出版社全文第2.1节、图1–2，第3.2节、图6，第4节；DOI 10.3390/en17246421。",
+    "uncertainty": "现有材料为出版社HTML，未取得对应PDF页号。未把单机电路端点数当成标准电网母线数。"
+  },
+  {
+    "id": "R02",
+    "systems": "修改 Banshee 微网 feeder 2；母线总数未在文字报告，图7存在BUS206重复标签与未标母线，不能据图无歧义计数。",
+    "devices": "1 台BESS采用VSG，1 台PV；修改馈线仅含可再生/储能电源，未含SG；并网时连接外部馈线。",
+    "agents": "1 名 TD3 agent 调 BESS 的 J/D。",
+    "task": "并网和孤岛工况，有功参考/负荷变化；频差、RoCoF、调节时间，另有RTDS。",
+    "source": "td3_2024.pdf PDF第8页IV-A及图7；第10页IV-D；DOI 10.1109/TEC.2023.3309955。",
+    "uncertainty": "图7中的201–222部分数字为开关/设备编号，不能计入母线；外部馈线不等同显式SG。"
+  },
+  {
+    "id": "R03",
+    "systems": "单并网VSG控制电路；未报告标准电网母线总数。",
+    "devices": "1 台VSG逆变器、负荷、外部电网等值；未报告显式SG或其他并联VSG。",
+    "agents": "1 名SAC agent。",
+    "task": "有功给定、负荷与网侧频率变化，优化频率/功率响应和恢复时间。",
+    "source": "sac2024.pdf PDF第3–4页图1及第2节；第12–16页实验；DOI 10.3390/s24072035。",
+    "uncertainty": "单机电路不以机组数替代母线数；外部网侧等值不计SG机组。"
+  },
+  {
+    "id": "R04",
+    "systems": "修改Kundur：10母线；修改NPCC：140母线、48台总机组。",
+    "devices": "Kundur：4台VSG；NPCC：15台VSG替换原发电机，其余33台机组保留。",
+    "agents": "Kundur CG-PPO：2名故障组agent，每组2台相关VSG；普通PPO对照1名联合agent。NPCC图示5组，对应5名组agent；普通PPO1名联合agent。",
+    "task": "三相接地线路故障；每搜索步运行一次完整暂态仿真，以TSI改善选择默认/增大惯量组合。",
+    "source": "huang2024.pdf PDF第4–5页IV-A、图4，第6页IV-B、图8；DOI 10.1109/IECON55916.2024.10905298。",
+    "uncertainty": "五组为图8展示的分组案例；不同分组参数可改变组数。NPCC总机组数48，不能沿用常见50机系统。"
+  },
+  {
+    "id": "R05",
+    "systems": "修改Kundur图3：16个编号母线；弱网：2/4/8台储能系统，未报告母线总数；修改New England图16：39母线。",
+    "devices": "修改Kundur：3台SG（G1/G2/G3）、2座风场（W1/W2）、4台储能VSG（ES1–ES4）。New England：2台SG（G9/G10）、8座风场（W1–W8）、8台储能VSG（ES1–ES8）。弱网：只由2/4/8台储能系统支持。",
+    "agents": "Kundur4名；弱网2/4/8名；New England8名。集中SAC对照为1名联合agent。",
+    "task": "负荷/风电扰动、通信断开和延迟；New England另测风场退出、三相短路后100ms线路跳闸。",
+    "source": "yang2023附件PDF第8页图3及IV-A、第11页IV-F、第12页图16及IV-G、第13页；DOI 10.1109/TPWRS.2022.3221439。",
+    "uncertainty": "16为图3编号1–16的图示计数，非套用经典Kundur11母线。New England设备数按图16明确标识计数；弱网母线数未写。作者备注允许相近储能共享agent，但所示实验按每台储能一名。"
+  },
+  {
+    "id": "R06",
+    "systems": "修改IEEE33：33母线；IEEE39：39母线。",
+    "devices": "IEEE33：2台10MVA储能VSG，接母线18/33；母线1有1个外部发电源/网侧源符号。IEEE39：5台30MVA VSG接母线4/12/18/21/26；图14保留10个原机组符号。",
+    "agents": "IEEE33为2名PPO agent；IEEE39为5名PPO agent；共享全局奖励。",
+    "task": "5MW阶跃负荷、发电源断开孤岛、0.1s单相接地故障、拓扑变化；IEEE39母线2增载300MW。",
+    "source": "Kang附件PDF第7页第4节、第8页图7及表1、第10页图14、第11页4.4节；DOI 10.1016/j.ijepes.2025.111374。",
+    "uncertainty": "IEEE33母线1源在正文称generator，但未明确型号，不能无依据指定为SG；IEEE39原机组数量10来自图示，不意味着5台VSG替换其中5台。"
+  },
+  {
+    "id": "R07",
+    "systems": "两区四机系统；图1出现13个编号母线：1、2、3、4、10、11、12、13、14、20、101、110、120。正文使用Kron约简，未列约简后仿真矩阵维度。",
+    "devices": "1台synchronverter（机组3位置），3台SG。",
+    "agents": "1名表格Q-learning agent在线调惯量；另有一次固定惯量整定对照。",
+    "task": "不同线路位置/持续时间故障，三相故障训练，五类故障稳定率及CCT测试；每0.1s调参。",
+    "source": "Liu附件PDF第2页II-A及图1、第3页RL定义、第5–6页表II–III；DOI 10.1109/IECON43393.2020.9254428。",
+    "uncertainty": "13为图1图示计数，不能称经典11母线Kundur。Kron约简后状态所用网络规模未报告；CCT按有向near/far故障端位置区分。"
+  },
+  {
+    "id": "R08",
+    "systems": "G+VSG：2母线；4B4M：4母线；NPCC：140母线，图9说明50机角差。",
+    "devices": "G+VSG：1台SG+1台VSG。4B4M原4机，分别以1台/2台/3台VSG替换指定SG，剩余SG为3/2/1台。NPCC每个场景在母线79或36以1台VSG替换原机组；按50机图示，其余49台。",
+    "agents": "每套场景1名A2C联合预防控制agent；可同时输出多台VSG的惯量、阻尼及P/Q。",
+    "task": "故障前参数/运行点选择，三相接地故障暂态；TSI或FE训练，CCT评价；课程逐步加长故障。",
+    "source": "Huang2023附件PDF第3页图3、第4页图6及表I–II、第5页NPCC说明、图9及表III；DOI 10.1109/PESGM52003.2023.10253193。",
+    "uncertainty": "NPCC的50机来自图9图注，正文未逐机清单；不能沿用R04的48机配置。4B4M替换组不同导致VSG/SG比例不同。"
+  },
+  {
+    "id": "R09",
+    "systems": "修改IEEE14：14母线，四SG与两VSM；11个PQ母线中8个训练、3个验证。",
+    "devices": "4台SG、2台VSM，含GFM与GFL VSM；额定100MVA、60Hz系统。",
+    "agents": "1名HALSTM-SAC联合策略；正文没有每台机独立agent配置。",
+    "task": "负荷突增及增载+线路退出；控制SG的AGC、VSM有功参考，可选减载；频率恢复与相角成本。",
+    "source": "Ye附件PDF第3页图1与式5–7、第4页训练设置、第5页表II；DOI 10.1109/IAS62731.2025.11061389。",
+    "uncertainty": "2台VSM不同模式各自数量未逐条明说；图1对应布置与标题支持包含两种。实验是否实际启用减载未明确。"
+  }
+]

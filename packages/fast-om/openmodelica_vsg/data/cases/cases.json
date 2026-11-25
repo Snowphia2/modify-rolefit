@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source_slx_sha256": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+  "source_data_sha256": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2",
+  "initialization": {
+    "B0": "source_startup",
+    "B1": "steady_state_pending",
+    "L5": "source_startup_exploratory",
+    "L10": "source_startup_exploratory",
+    "L20": "source_startup_exploratory",
+    "F0": "source_startup"
+  },
+  "load_target": {
+    "bus": 8,
+    "load_sid": 1914,
+    "active_power_w": 522000000,
+    "inductive_power_var": 0,
+    "capacitive_power_var": 0,
+    "load_flow_type": "constant PQ",
+    "dynamic_load_semantics": "constant impedance parallel RLC",
+    "configuration": "Y (grounded)",
+    "nominal_voltage_expression": "(345000)*0.954036"
+  },
+  "load_step_breaker": {
+    "model": "SPS Three-Phase Breaker, internal timer, three phases enabled",
+    "initial_state": "open",
+    "switch_time_s": 1,
+    "ron_ohm": 0.001,
+    "rs_ohm": 1000000,
+    "cs_f": "inf",
+    "open_effective_ohm": 1000000,
+    "closed_effective_ohm": 0.000999999999,
+    "snubber_semantics": "Cs=inf gives pure Rs; closed Ron in parallel with Rs",
+    "source_fault_parameters_unchanged": true
+  },
+  "cases": {
+    "B0": {"duration_s": 11, "fault": false},
+    "B1": {"duration_s": 11, "fault": false, "availability": "pending operating point"},
+    "L5": {"duration_s": 11, "fault": false, "step_time_s": 1, "fraction": 0.05, "added_p_w": 26100000, "added_ql_var": 0},
+    "L10": {"duration_s": 11, "fault": false, "step_time_s": 1, "fraction": 0.10, "added_p_w": 52200000, "added_ql_var": 0},
+    "L20": {"duration_s": 11, "fault": false, "step_time_s": 1, "fraction": 0.20, "added_p_w": 104400000, "added_ql_var": 0},
+    "F0": {"duration_s": 20, "fault": true, "fault_on_s": 10, "fault_off_s": 10.7}
+  }
+}

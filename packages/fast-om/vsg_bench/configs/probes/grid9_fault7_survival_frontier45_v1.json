@@ -1,0 +1,43 @@
+{
+  "scenario_id": "grid9_fault7_survival_frontier45_v1",
+  "map_id": "GRID9-G4",
+  "events": [
+    {
+      "event_id": "fault7",
+      "kind": "three_phase_ground_fault",
+      "target": 7,
+      "on_s": 2.0,
+      "off_s": 2.05,
+      "amplitude": 0.0,
+      "unit": "MW",
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01,
+      "open_resistance_ohm": 1000000.0
+    }
+  ],
+  "task": {
+    "mode": "survival",
+    "end_s": 45.0,
+    "confirmation_s": 2.0,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0,
+    "safety_frequency_error_hz": null,
+    "safety_current_rms_a": null,
+    "safety_min_voltage_v": null,
+    "allow_fault_low_voltage": true
+  },
+  "decision_s": 0.01,
+  "integration_s": 1.25e-05,
+  "initialization": "declared_limits_prepared",
+  "provenance": "bench_extension",
+  "assumptions": [
+    "registered_frontier_grid_not_exact_CCT",
+    "minimum_post_clear_command_observation41p8s",
+    "native_gate_required"
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,3641 @@
+{
+  "schema": "controls-v2",
+  "slx_sha256": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+  "script_sha256": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2",
+  "common_script_parameters": {
+    "M": {
+      "expression": "0.02",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:201",
+      "referenced_assignment": null,
+      "unit": "source model dimensionless gain"
+    },
+    "D": {
+      "expression": "0.2",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:202",
+      "referenced_assignment": null,
+      "unit": "source model dimensionless gain"
+    }
+  },
+  "script_control_parameters": {
+    "M": {
+      "expression": "0.02",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:201",
+      "referenced_assignment": null
+    },
+    "D": {
+      "expression": "0.2",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:202",
+      "referenced_assignment": null
+    },
+    "M1": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:203",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D1": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:204",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M2": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:205",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D2": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:206",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "M3": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:207",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "D3": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:208",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M4": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:209",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D4": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:210",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M5": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:211",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D5": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:212",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M6": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:213",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D6": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:214",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M7": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:215",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D7": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:216",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M8": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:217",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D8": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:218",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M9": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:219",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D9": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:220",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    },
+    "M10": {
+      "expression": "M",
+      "value": 0.02,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:221",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:201"
+    },
+    "D10": {
+      "expression": "D",
+      "value": 0.2,
+      "source": "IEEEcase39_全VSG/NE39bus_data.m:222",
+      "referenced_assignment": "IEEEcase39_全VSG/NE39bus_data.m:202"
+    }
+  },
+  "source_config": {
+    "UnconnectedInputMsg": "none",
+    "LoadInitialState": "off",
+    "source": "simulink/configSet0.xml"
+  },
+  "documented_defaults": {
+    "TransferFcn_Numerator": "[1]",
+    "TransferFcn_initial_conditions": 0,
+    "evidence": "https://www.mathworks.com/help/releases/R2022a/simulink/slref/transferfcn.html"
+  },
+  "machines": [
+    {
+      "index": 1,
+      "name": "VSG1,100MW",
+      "sid": "2772",
+      "source": "simulink/systems/system_root.xml#SID=2772",
+      "external_connections": [
+        {
+          "terminal": "2772#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "2812#lconn:1",
+              "name": "T2: 900MVA \n20 kV/230 kV13",
+              "sid": "2812"
+            }
+          ]
+        },
+        {
+          "terminal": "2772#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "2812#lconn:2",
+              "name": "T2: 900MVA \n20 kV/230 kV13",
+              "sid": "2812"
+            }
+          ]
+        },
+        {
+          "terminal": "2772#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "2812#lconn:3",
+              "name": "T2: 900MVA \n20 kV/230 kV13",
+              "sid": "2812"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M3",
+          "value": 0.2,
+          "source": "simulink/systems/system_2772.xml#SID=2798/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:207"
+        },
+        "D": {
+          "expression": "D3",
+          "value": 0.2,
+          "source": "simulink/systems/system_2772.xml#SID=2798/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:208"
+        }
+      },
+      "effective_M": 0.2,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "100e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2772.xml#SID=2779",
+          "value": 100000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2772.xml#SID=2782",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2772.xml#SID=2780",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2772.xml#SID=2781",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2798.xml#SID=2804",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2798.xml#SID=2806",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2798.xml#SID=2805",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2786",
+          "source": "simulink/systems/system_2772.xml#SID=2786"
+        },
+        "measurement": {
+          "sid": "2797",
+          "source": "simulink/systems/system_2772.xml#SID=2797",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2774",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2786#out:1"
+            ],
+            "3": [
+              "2779#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2802",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2803",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2801",
+          "source": "simulink/systems/system_2798.xml#SID=2801",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2800",
+          "source": "simulink/systems/system_2798.xml#SID=2800",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2797#out:2",
+          "dst": "2786#in:2"
+        },
+        {
+          "src": "2797#out:1",
+          "dst": "2786#in:1"
+        },
+        {
+          "src": "2798#out:1",
+          "dst": "2784#in:1"
+        },
+        {
+          "src": "2782#out:1",
+          "dst": "2798#in:1"
+        },
+        {
+          "src": "2774#out:1",
+          "dst": "2782#in:1"
+        },
+        {
+          "src": "2795#out:1",
+          "dst": "2788#in:2"
+        },
+        {
+          "src": "2794#out:1",
+          "dst": "2789#in:2"
+        },
+        {
+          "src": "2789#out:1",
+          "dst": "2778#in:1"
+        },
+        {
+          "src": "2798#out:2",
+          "dst": "2793#in:1"
+        },
+        {
+          "src": "2798#out:2",
+          "dst": "2775#in:1"
+        },
+        {
+          "src": "2798#out:2",
+          "dst": "2776#in:1"
+        },
+        {
+          "src": "2798#out:2",
+          "dst": "2783#in:1"
+        },
+        {
+          "src": "2793#out:1",
+          "dst": "2787#in:2"
+        },
+        {
+          "src": "2788#out:1",
+          "dst": "2777#in:1"
+        },
+        {
+          "src": "2776#out:1",
+          "dst": "2795#in:1"
+        },
+        {
+          "src": "2779#out:1",
+          "dst": "2774#in:3"
+        },
+        {
+          "src": "2780#out:1",
+          "dst": "2787#in:1"
+        },
+        {
+          "src": "2780#out:1",
+          "dst": "2789#in:1"
+        },
+        {
+          "src": "2780#out:1",
+          "dst": "2788#in:1"
+        },
+        {
+          "src": "2787#out:1",
+          "dst": "2773#in:1"
+        },
+        {
+          "src": "2786#out:2",
+          "dst": "2796#in:1"
+        },
+        {
+          "src": "2775#out:1",
+          "dst": "2794#in:1"
+        },
+        {
+          "src": "2781#out:1",
+          "dst": "2775#in:2"
+        },
+        {
+          "src": "2781#out:1",
+          "dst": "2776#in:2"
+        },
+        {
+          "src": "2786#out:1",
+          "dst": "2774#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2804#out:1",
+          "dst": "2803#in:2"
+        },
+        {
+          "src": "2801#out:1",
+          "dst": "2803#in:1"
+        },
+        {
+          "src": "2801#out:1",
+          "dst": "2805#in:1"
+        },
+        {
+          "src": "2803#out:1",
+          "dst": "2807#in:1"
+        },
+        {
+          "src": "2803#out:1",
+          "dst": "2800#in:1"
+        },
+        {
+          "src": "2799#out:1",
+          "dst": "2802#in:2"
+        },
+        {
+          "src": "2805#out:1",
+          "dst": "2802#in:1"
+        },
+        {
+          "src": "2806#out:1",
+          "dst": "2801#in:1"
+        },
+        {
+          "src": "2800#out:1",
+          "dst": "2808#in:1"
+        },
+        {
+          "src": "2802#out:1",
+          "dst": "2806#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2773",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2777",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2778",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "name": "VSG2,277.3MW",
+      "sid": "2336",
+      "source": "simulink/systems/system_root.xml#SID=2336",
+      "external_connections": [
+        {
+          "terminal": "2336#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "50#lconn:1",
+              "name": "9.2",
+              "sid": "50"
+            },
+            {
+              "terminal": "2725#lconn:1",
+              "name": "Three-Phase Fault",
+              "sid": "2725"
+            },
+            {
+              "terminal": "28#rconn:1",
+              "name": "31",
+              "sid": "28"
+            }
+          ]
+        },
+        {
+          "terminal": "2336#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "50#lconn:2",
+              "name": "9.2",
+              "sid": "50"
+            },
+            {
+              "terminal": "2725#lconn:2",
+              "name": "Three-Phase Fault",
+              "sid": "2725"
+            },
+            {
+              "terminal": "28#rconn:2",
+              "name": "31",
+              "sid": "28"
+            }
+          ]
+        },
+        {
+          "terminal": "2336#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "50#lconn:3",
+              "name": "9.2",
+              "sid": "50"
+            },
+            {
+              "terminal": "2725#lconn:3",
+              "name": "Three-Phase Fault",
+              "sid": "2725"
+            },
+            {
+              "terminal": "28#rconn:3",
+              "name": "31",
+              "sid": "28"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M2",
+          "value": 0.02,
+          "source": "simulink/systems/system_2336.xml#SID=2362/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:205"
+        },
+        "D": {
+          "expression": "D2",
+          "value": 0.02,
+          "source": "simulink/systems/system_2336.xml#SID=2362/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:206"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.02,
+      "parameters": {
+        "Pset_W": {
+          "expression": "277.303e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2336.xml#SID=2343",
+          "value": 277303000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2336.xml#SID=2346",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2336.xml#SID=2344",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2336.xml#SID=2345",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2362.xml#SID=2368",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2362.xml#SID=2370",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2362.xml#SID=2369",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2350",
+          "source": "simulink/systems/system_2336.xml#SID=2350"
+        },
+        "measurement": {
+          "sid": "2361",
+          "source": "simulink/systems/system_2336.xml#SID=2361",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2338",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2350#out:1"
+            ],
+            "3": [
+              "2343#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2366",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2367",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2365",
+          "source": "simulink/systems/system_2362.xml#SID=2365",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2364",
+          "source": "simulink/systems/system_2362.xml#SID=2364",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2361#out:2",
+          "dst": "2350#in:2"
+        },
+        {
+          "src": "2361#out:1",
+          "dst": "2350#in:1"
+        },
+        {
+          "src": "2362#out:1",
+          "dst": "2348#in:1"
+        },
+        {
+          "src": "2346#out:1",
+          "dst": "2362#in:1"
+        },
+        {
+          "src": "2338#out:1",
+          "dst": "2346#in:1"
+        },
+        {
+          "src": "2359#out:1",
+          "dst": "2352#in:2"
+        },
+        {
+          "src": "2358#out:1",
+          "dst": "2353#in:2"
+        },
+        {
+          "src": "2353#out:1",
+          "dst": "2342#in:1"
+        },
+        {
+          "src": "2362#out:2",
+          "dst": "2357#in:1"
+        },
+        {
+          "src": "2362#out:2",
+          "dst": "2339#in:1"
+        },
+        {
+          "src": "2362#out:2",
+          "dst": "2340#in:1"
+        },
+        {
+          "src": "2362#out:2",
+          "dst": "2347#in:1"
+        },
+        {
+          "src": "2357#out:1",
+          "dst": "2351#in:2"
+        },
+        {
+          "src": "2352#out:1",
+          "dst": "2341#in:1"
+        },
+        {
+          "src": "2340#out:1",
+          "dst": "2359#in:1"
+        },
+        {
+          "src": "2343#out:1",
+          "dst": "2338#in:3"
+        },
+        {
+          "src": "2344#out:1",
+          "dst": "2351#in:1"
+        },
+        {
+          "src": "2344#out:1",
+          "dst": "2353#in:1"
+        },
+        {
+          "src": "2344#out:1",
+          "dst": "2352#in:1"
+        },
+        {
+          "src": "2351#out:1",
+          "dst": "2337#in:1"
+        },
+        {
+          "src": "2350#out:2",
+          "dst": "2360#in:1"
+        },
+        {
+          "src": "2339#out:1",
+          "dst": "2358#in:1"
+        },
+        {
+          "src": "2345#out:1",
+          "dst": "2339#in:2"
+        },
+        {
+          "src": "2345#out:1",
+          "dst": "2340#in:2"
+        },
+        {
+          "src": "2350#out:1",
+          "dst": "2338#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2368#out:1",
+          "dst": "2367#in:2"
+        },
+        {
+          "src": "2365#out:1",
+          "dst": "2367#in:1"
+        },
+        {
+          "src": "2365#out:1",
+          "dst": "2369#in:1"
+        },
+        {
+          "src": "2367#out:1",
+          "dst": "2371#in:1"
+        },
+        {
+          "src": "2367#out:1",
+          "dst": "2364#in:1"
+        },
+        {
+          "src": "2363#out:1",
+          "dst": "2366#in:2"
+        },
+        {
+          "src": "2369#out:1",
+          "dst": "2366#in:1"
+        },
+        {
+          "src": "2370#out:1",
+          "dst": "2365#in:1"
+        },
+        {
+          "src": "2364#out:1",
+          "dst": "2372#in:1"
+        },
+        {
+          "src": "2366#out:1",
+          "dst": "2370#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2337",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2341",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2342",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "name": "VSG3,750MW",
+      "sid": "2376",
+      "source": "simulink/systems/system_root.xml#SID=2376",
+      "external_connections": [
+        {
+          "terminal": "2376#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "29#rconn:3",
+              "name": "32",
+              "sid": "29"
+            }
+          ]
+        },
+        {
+          "terminal": "2376#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "29#rconn:2",
+              "name": "32",
+              "sid": "29"
+            }
+          ]
+        },
+        {
+          "terminal": "2376#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "29#rconn:1",
+              "name": "32",
+              "sid": "29"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M3",
+          "value": 0.2,
+          "source": "simulink/systems/system_2376.xml#SID=2402/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:207"
+        },
+        "D": {
+          "expression": "D3",
+          "value": 0.2,
+          "source": "simulink/systems/system_2376.xml#SID=2402/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:208"
+        }
+      },
+      "effective_M": 0.2,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "750e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2376.xml#SID=2383",
+          "value": 750000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2376.xml#SID=2386",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2376.xml#SID=2384",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2376.xml#SID=2385",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2402.xml#SID=2408",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2402.xml#SID=2410",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2402.xml#SID=2409",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2390",
+          "source": "simulink/systems/system_2376.xml#SID=2390"
+        },
+        "measurement": {
+          "sid": "2401",
+          "source": "simulink/systems/system_2376.xml#SID=2401",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2378",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2390#out:1"
+            ],
+            "3": [
+              "2383#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2406",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2407",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2405",
+          "source": "simulink/systems/system_2402.xml#SID=2405",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2404",
+          "source": "simulink/systems/system_2402.xml#SID=2404",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2401#out:2",
+          "dst": "2390#in:2"
+        },
+        {
+          "src": "2401#out:1",
+          "dst": "2390#in:1"
+        },
+        {
+          "src": "2402#out:1",
+          "dst": "2388#in:1"
+        },
+        {
+          "src": "2386#out:1",
+          "dst": "2402#in:1"
+        },
+        {
+          "src": "2378#out:1",
+          "dst": "2386#in:1"
+        },
+        {
+          "src": "2399#out:1",
+          "dst": "2392#in:2"
+        },
+        {
+          "src": "2398#out:1",
+          "dst": "2393#in:2"
+        },
+        {
+          "src": "2393#out:1",
+          "dst": "2382#in:1"
+        },
+        {
+          "src": "2402#out:2",
+          "dst": "2397#in:1"
+        },
+        {
+          "src": "2402#out:2",
+          "dst": "2379#in:1"
+        },
+        {
+          "src": "2402#out:2",
+          "dst": "2380#in:1"
+        },
+        {
+          "src": "2402#out:2",
+          "dst": "2387#in:1"
+        },
+        {
+          "src": "2397#out:1",
+          "dst": "2391#in:2"
+        },
+        {
+          "src": "2392#out:1",
+          "dst": "2381#in:1"
+        },
+        {
+          "src": "2380#out:1",
+          "dst": "2399#in:1"
+        },
+        {
+          "src": "2383#out:1",
+          "dst": "2378#in:3"
+        },
+        {
+          "src": "2384#out:1",
+          "dst": "2391#in:1"
+        },
+        {
+          "src": "2384#out:1",
+          "dst": "2393#in:1"
+        },
+        {
+          "src": "2384#out:1",
+          "dst": "2392#in:1"
+        },
+        {
+          "src": "2391#out:1",
+          "dst": "2377#in:1"
+        },
+        {
+          "src": "2390#out:2",
+          "dst": "2400#in:1"
+        },
+        {
+          "src": "2379#out:1",
+          "dst": "2398#in:1"
+        },
+        {
+          "src": "2385#out:1",
+          "dst": "2379#in:2"
+        },
+        {
+          "src": "2385#out:1",
+          "dst": "2380#in:2"
+        },
+        {
+          "src": "2390#out:1",
+          "dst": "2378#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2408#out:1",
+          "dst": "2407#in:2"
+        },
+        {
+          "src": "2405#out:1",
+          "dst": "2407#in:1"
+        },
+        {
+          "src": "2405#out:1",
+          "dst": "2409#in:1"
+        },
+        {
+          "src": "2407#out:1",
+          "dst": "2411#in:1"
+        },
+        {
+          "src": "2407#out:1",
+          "dst": "2404#in:1"
+        },
+        {
+          "src": "2403#out:1",
+          "dst": "2406#in:2"
+        },
+        {
+          "src": "2409#out:1",
+          "dst": "2406#in:1"
+        },
+        {
+          "src": "2410#out:1",
+          "dst": "2405#in:1"
+        },
+        {
+          "src": "2404#out:1",
+          "dst": "2412#in:1"
+        },
+        {
+          "src": "2406#out:1",
+          "dst": "2410#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2377",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2381",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2382",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "name": "VSG4,632MW",
+      "sid": "2457",
+      "source": "simulink/systems/system_root.xml#SID=2457",
+      "external_connections": [
+        {
+          "terminal": "2457#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "14#lconn:2",
+              "name": "21",
+              "sid": "14"
+            }
+          ]
+        },
+        {
+          "terminal": "2457#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "14#lconn:1",
+              "name": "21",
+              "sid": "14"
+            }
+          ]
+        },
+        {
+          "terminal": "2457#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "14#lconn:3",
+              "name": "21",
+              "sid": "14"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M4",
+          "value": 0.02,
+          "source": "simulink/systems/system_2457.xml#SID=2483/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:209"
+        },
+        "D": {
+          "expression": "D4",
+          "value": 0.2,
+          "source": "simulink/systems/system_2457.xml#SID=2483/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:210"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "632e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2457.xml#SID=2464",
+          "value": 632000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2457.xml#SID=2467",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2457.xml#SID=2465",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2457.xml#SID=2466",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2483.xml#SID=2489",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2483.xml#SID=2491",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2483.xml#SID=2490",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2471",
+          "source": "simulink/systems/system_2457.xml#SID=2471"
+        },
+        "measurement": {
+          "sid": "2482",
+          "source": "simulink/systems/system_2457.xml#SID=2482",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2459",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2471#out:1"
+            ],
+            "3": [
+              "2464#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2487",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2488",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2486",
+          "source": "simulink/systems/system_2483.xml#SID=2486",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2485",
+          "source": "simulink/systems/system_2483.xml#SID=2485",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2482#out:2",
+          "dst": "2471#in:2"
+        },
+        {
+          "src": "2482#out:1",
+          "dst": "2471#in:1"
+        },
+        {
+          "src": "2483#out:1",
+          "dst": "2469#in:1"
+        },
+        {
+          "src": "2467#out:1",
+          "dst": "2483#in:1"
+        },
+        {
+          "src": "2459#out:1",
+          "dst": "2467#in:1"
+        },
+        {
+          "src": "2480#out:1",
+          "dst": "2473#in:2"
+        },
+        {
+          "src": "2479#out:1",
+          "dst": "2474#in:2"
+        },
+        {
+          "src": "2474#out:1",
+          "dst": "2463#in:1"
+        },
+        {
+          "src": "2483#out:2",
+          "dst": "2478#in:1"
+        },
+        {
+          "src": "2483#out:2",
+          "dst": "2460#in:1"
+        },
+        {
+          "src": "2483#out:2",
+          "dst": "2461#in:1"
+        },
+        {
+          "src": "2483#out:2",
+          "dst": "2468#in:1"
+        },
+        {
+          "src": "2478#out:1",
+          "dst": "2472#in:2"
+        },
+        {
+          "src": "2473#out:1",
+          "dst": "2462#in:1"
+        },
+        {
+          "src": "2461#out:1",
+          "dst": "2480#in:1"
+        },
+        {
+          "src": "2464#out:1",
+          "dst": "2459#in:3"
+        },
+        {
+          "src": "2465#out:1",
+          "dst": "2472#in:1"
+        },
+        {
+          "src": "2465#out:1",
+          "dst": "2474#in:1"
+        },
+        {
+          "src": "2465#out:1",
+          "dst": "2473#in:1"
+        },
+        {
+          "src": "2472#out:1",
+          "dst": "2458#in:1"
+        },
+        {
+          "src": "2471#out:2",
+          "dst": "2481#in:1"
+        },
+        {
+          "src": "2460#out:1",
+          "dst": "2479#in:1"
+        },
+        {
+          "src": "2466#out:1",
+          "dst": "2460#in:2"
+        },
+        {
+          "src": "2466#out:1",
+          "dst": "2461#in:2"
+        },
+        {
+          "src": "2471#out:1",
+          "dst": "2459#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2489#out:1",
+          "dst": "2488#in:2"
+        },
+        {
+          "src": "2486#out:1",
+          "dst": "2488#in:1"
+        },
+        {
+          "src": "2486#out:1",
+          "dst": "2490#in:1"
+        },
+        {
+          "src": "2488#out:1",
+          "dst": "2492#in:1"
+        },
+        {
+          "src": "2488#out:1",
+          "dst": "2485#in:1"
+        },
+        {
+          "src": "2484#out:1",
+          "dst": "2487#in:2"
+        },
+        {
+          "src": "2490#out:1",
+          "dst": "2487#in:1"
+        },
+        {
+          "src": "2491#out:1",
+          "dst": "2486#in:1"
+        },
+        {
+          "src": "2485#out:1",
+          "dst": "2493#in:1"
+        },
+        {
+          "src": "2487#out:1",
+          "dst": "2491#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2458",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2462",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2463",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "name": "VSG5,508MW",
+      "sid": "2417",
+      "source": "simulink/systems/system_root.xml#SID=2417",
+      "external_connections": [
+        {
+          "terminal": "2417#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "31#rconn:1",
+              "name": "34",
+              "sid": "31"
+            }
+          ]
+        },
+        {
+          "terminal": "2417#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "31#rconn:2",
+              "name": "34",
+              "sid": "31"
+            }
+          ]
+        },
+        {
+          "terminal": "2417#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "31#rconn:3",
+              "name": "34",
+              "sid": "31"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M5",
+          "value": 0.02,
+          "source": "simulink/systems/system_2417.xml#SID=2443/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:211"
+        },
+        "D": {
+          "expression": "D5",
+          "value": 0.2,
+          "source": "simulink/systems/system_2417.xml#SID=2443/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:212"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "508e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2417.xml#SID=2424",
+          "value": 508000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2417.xml#SID=2427",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2417.xml#SID=2425",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2417.xml#SID=2426",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2443.xml#SID=2449",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2443.xml#SID=2451",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2443.xml#SID=2450",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2431",
+          "source": "simulink/systems/system_2417.xml#SID=2431"
+        },
+        "measurement": {
+          "sid": "2442",
+          "source": "simulink/systems/system_2417.xml#SID=2442",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2419",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2431#out:1"
+            ],
+            "3": [
+              "2424#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2447",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2448",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2446",
+          "source": "simulink/systems/system_2443.xml#SID=2446",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2445",
+          "source": "simulink/systems/system_2443.xml#SID=2445",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2442#out:2",
+          "dst": "2431#in:2"
+        },
+        {
+          "src": "2442#out:1",
+          "dst": "2431#in:1"
+        },
+        {
+          "src": "2443#out:1",
+          "dst": "2429#in:1"
+        },
+        {
+          "src": "2427#out:1",
+          "dst": "2443#in:1"
+        },
+        {
+          "src": "2419#out:1",
+          "dst": "2427#in:1"
+        },
+        {
+          "src": "2440#out:1",
+          "dst": "2433#in:2"
+        },
+        {
+          "src": "2439#out:1",
+          "dst": "2434#in:2"
+        },
+        {
+          "src": "2434#out:1",
+          "dst": "2423#in:1"
+        },
+        {
+          "src": "2443#out:2",
+          "dst": "2438#in:1"
+        },
+        {
+          "src": "2443#out:2",
+          "dst": "2420#in:1"
+        },
+        {
+          "src": "2443#out:2",
+          "dst": "2421#in:1"
+        },
+        {
+          "src": "2443#out:2",
+          "dst": "2428#in:1"
+        },
+        {
+          "src": "2438#out:1",
+          "dst": "2432#in:2"
+        },
+        {
+          "src": "2433#out:1",
+          "dst": "2422#in:1"
+        },
+        {
+          "src": "2421#out:1",
+          "dst": "2440#in:1"
+        },
+        {
+          "src": "2424#out:1",
+          "dst": "2419#in:3"
+        },
+        {
+          "src": "2425#out:1",
+          "dst": "2432#in:1"
+        },
+        {
+          "src": "2425#out:1",
+          "dst": "2434#in:1"
+        },
+        {
+          "src": "2425#out:1",
+          "dst": "2433#in:1"
+        },
+        {
+          "src": "2432#out:1",
+          "dst": "2418#in:1"
+        },
+        {
+          "src": "2431#out:2",
+          "dst": "2441#in:1"
+        },
+        {
+          "src": "2420#out:1",
+          "dst": "2439#in:1"
+        },
+        {
+          "src": "2426#out:1",
+          "dst": "2420#in:2"
+        },
+        {
+          "src": "2426#out:1",
+          "dst": "2421#in:2"
+        },
+        {
+          "src": "2431#out:1",
+          "dst": "2419#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2449#out:1",
+          "dst": "2448#in:2"
+        },
+        {
+          "src": "2446#out:1",
+          "dst": "2448#in:1"
+        },
+        {
+          "src": "2446#out:1",
+          "dst": "2450#in:1"
+        },
+        {
+          "src": "2448#out:1",
+          "dst": "2452#in:1"
+        },
+        {
+          "src": "2448#out:1",
+          "dst": "2445#in:1"
+        },
+        {
+          "src": "2444#out:1",
+          "dst": "2447#in:2"
+        },
+        {
+          "src": "2450#out:1",
+          "dst": "2447#in:1"
+        },
+        {
+          "src": "2451#out:1",
+          "dst": "2446#in:1"
+        },
+        {
+          "src": "2445#out:1",
+          "dst": "2453#in:1"
+        },
+        {
+          "src": "2447#out:1",
+          "dst": "2451#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2418",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2422",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2423",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "name": "VSG6,650MW",
+      "sid": "2537",
+      "source": "simulink/systems/system_root.xml#SID=2537",
+      "external_connections": [
+        {
+          "terminal": "2537#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "17#rconn:2",
+              "name": "24",
+              "sid": "17"
+            }
+          ]
+        },
+        {
+          "terminal": "2537#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "17#rconn:1",
+              "name": "24",
+              "sid": "17"
+            }
+          ]
+        },
+        {
+          "terminal": "2537#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "17#rconn:3",
+              "name": "24",
+              "sid": "17"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M6",
+          "value": 0.02,
+          "source": "simulink/systems/system_2537.xml#SID=2563/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:213"
+        },
+        "D": {
+          "expression": "D6",
+          "value": 0.2,
+          "source": "simulink/systems/system_2537.xml#SID=2563/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:214"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "650e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2537.xml#SID=2544",
+          "value": 650000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2537.xml#SID=2547",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2537.xml#SID=2545",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2537.xml#SID=2546",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2563.xml#SID=2569",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2563.xml#SID=2571",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2563.xml#SID=2570",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2551",
+          "source": "simulink/systems/system_2537.xml#SID=2551"
+        },
+        "measurement": {
+          "sid": "2562",
+          "source": "simulink/systems/system_2537.xml#SID=2562",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2539",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2551#out:1"
+            ],
+            "3": [
+              "2544#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2567",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2568",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2566",
+          "source": "simulink/systems/system_2563.xml#SID=2566",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2565",
+          "source": "simulink/systems/system_2563.xml#SID=2565",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2562#out:2",
+          "dst": "2551#in:2"
+        },
+        {
+          "src": "2562#out:1",
+          "dst": "2551#in:1"
+        },
+        {
+          "src": "2563#out:1",
+          "dst": "2549#in:1"
+        },
+        {
+          "src": "2547#out:1",
+          "dst": "2563#in:1"
+        },
+        {
+          "src": "2539#out:1",
+          "dst": "2547#in:1"
+        },
+        {
+          "src": "2560#out:1",
+          "dst": "2553#in:2"
+        },
+        {
+          "src": "2559#out:1",
+          "dst": "2554#in:2"
+        },
+        {
+          "src": "2554#out:1",
+          "dst": "2543#in:1"
+        },
+        {
+          "src": "2563#out:2",
+          "dst": "2558#in:1"
+        },
+        {
+          "src": "2563#out:2",
+          "dst": "2540#in:1"
+        },
+        {
+          "src": "2563#out:2",
+          "dst": "2541#in:1"
+        },
+        {
+          "src": "2563#out:2",
+          "dst": "2548#in:1"
+        },
+        {
+          "src": "2558#out:1",
+          "dst": "2552#in:2"
+        },
+        {
+          "src": "2553#out:1",
+          "dst": "2542#in:1"
+        },
+        {
+          "src": "2541#out:1",
+          "dst": "2560#in:1"
+        },
+        {
+          "src": "2544#out:1",
+          "dst": "2539#in:3"
+        },
+        {
+          "src": "2545#out:1",
+          "dst": "2552#in:1"
+        },
+        {
+          "src": "2545#out:1",
+          "dst": "2554#in:1"
+        },
+        {
+          "src": "2545#out:1",
+          "dst": "2553#in:1"
+        },
+        {
+          "src": "2552#out:1",
+          "dst": "2538#in:1"
+        },
+        {
+          "src": "2551#out:2",
+          "dst": "2561#in:1"
+        },
+        {
+          "src": "2540#out:1",
+          "dst": "2559#in:1"
+        },
+        {
+          "src": "2546#out:1",
+          "dst": "2540#in:2"
+        },
+        {
+          "src": "2546#out:1",
+          "dst": "2541#in:2"
+        },
+        {
+          "src": "2551#out:1",
+          "dst": "2539#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2569#out:1",
+          "dst": "2568#in:2"
+        },
+        {
+          "src": "2566#out:1",
+          "dst": "2568#in:1"
+        },
+        {
+          "src": "2566#out:1",
+          "dst": "2570#in:1"
+        },
+        {
+          "src": "2568#out:1",
+          "dst": "2572#in:1"
+        },
+        {
+          "src": "2568#out:1",
+          "dst": "2565#in:1"
+        },
+        {
+          "src": "2564#out:1",
+          "dst": "2567#in:2"
+        },
+        {
+          "src": "2570#out:1",
+          "dst": "2567#in:1"
+        },
+        {
+          "src": "2571#out:1",
+          "dst": "2566#in:1"
+        },
+        {
+          "src": "2565#out:1",
+          "dst": "2573#in:1"
+        },
+        {
+          "src": "2567#out:1",
+          "dst": "2571#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2538",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2542",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2543",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "name": "VSG7,560MW",
+      "sid": "2497",
+      "source": "simulink/systems/system_root.xml#SID=2497",
+      "external_connections": [
+        {
+          "terminal": "2497#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "32#rconn:1",
+              "name": "35",
+              "sid": "32"
+            }
+          ]
+        },
+        {
+          "terminal": "2497#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "32#rconn:2",
+              "name": "35",
+              "sid": "32"
+            }
+          ]
+        },
+        {
+          "terminal": "2497#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "32#rconn:3",
+              "name": "35",
+              "sid": "32"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M7",
+          "value": 0.02,
+          "source": "simulink/systems/system_2497.xml#SID=2523/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:215"
+        },
+        "D": {
+          "expression": "D7",
+          "value": 0.2,
+          "source": "simulink/systems/system_2497.xml#SID=2523/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:216"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "560e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2497.xml#SID=2504",
+          "value": 560000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2497.xml#SID=2507",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2497.xml#SID=2505",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2497.xml#SID=2506",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2523.xml#SID=2529",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2523.xml#SID=2531",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2523.xml#SID=2530",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2511",
+          "source": "simulink/systems/system_2497.xml#SID=2511"
+        },
+        "measurement": {
+          "sid": "2522",
+          "source": "simulink/systems/system_2497.xml#SID=2522",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2499",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2511#out:1"
+            ],
+            "3": [
+              "2504#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2527",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2528",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2526",
+          "source": "simulink/systems/system_2523.xml#SID=2526",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2525",
+          "source": "simulink/systems/system_2523.xml#SID=2525",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2522#out:2",
+          "dst": "2511#in:2"
+        },
+        {
+          "src": "2522#out:1",
+          "dst": "2511#in:1"
+        },
+        {
+          "src": "2523#out:1",
+          "dst": "2509#in:1"
+        },
+        {
+          "src": "2507#out:1",
+          "dst": "2523#in:1"
+        },
+        {
+          "src": "2499#out:1",
+          "dst": "2507#in:1"
+        },
+        {
+          "src": "2520#out:1",
+          "dst": "2513#in:2"
+        },
+        {
+          "src": "2519#out:1",
+          "dst": "2514#in:2"
+        },
+        {
+          "src": "2514#out:1",
+          "dst": "2503#in:1"
+        },
+        {
+          "src": "2523#out:2",
+          "dst": "2518#in:1"
+        },
+        {
+          "src": "2523#out:2",
+          "dst": "2500#in:1"
+        },
+        {
+          "src": "2523#out:2",
+          "dst": "2501#in:1"
+        },
+        {
+          "src": "2523#out:2",
+          "dst": "2508#in:1"
+        },
+        {
+          "src": "2518#out:1",
+          "dst": "2512#in:2"
+        },
+        {
+          "src": "2513#out:1",
+          "dst": "2502#in:1"
+        },
+        {
+          "src": "2501#out:1",
+          "dst": "2520#in:1"
+        },
+        {
+          "src": "2504#out:1",
+          "dst": "2499#in:3"
+        },
+        {
+          "src": "2505#out:1",
+          "dst": "2512#in:1"
+        },
+        {
+          "src": "2505#out:1",
+          "dst": "2514#in:1"
+        },
+        {
+          "src": "2505#out:1",
+          "dst": "2513#in:1"
+        },
+        {
+          "src": "2512#out:1",
+          "dst": "2498#in:1"
+        },
+        {
+          "src": "2511#out:2",
+          "dst": "2521#in:1"
+        },
+        {
+          "src": "2500#out:1",
+          "dst": "2519#in:1"
+        },
+        {
+          "src": "2506#out:1",
+          "dst": "2500#in:2"
+        },
+        {
+          "src": "2506#out:1",
+          "dst": "2501#in:2"
+        },
+        {
+          "src": "2511#out:1",
+          "dst": "2499#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2529#out:1",
+          "dst": "2528#in:2"
+        },
+        {
+          "src": "2526#out:1",
+          "dst": "2528#in:1"
+        },
+        {
+          "src": "2526#out:1",
+          "dst": "2530#in:1"
+        },
+        {
+          "src": "2528#out:1",
+          "dst": "2532#in:1"
+        },
+        {
+          "src": "2528#out:1",
+          "dst": "2525#in:1"
+        },
+        {
+          "src": "2524#out:1",
+          "dst": "2527#in:2"
+        },
+        {
+          "src": "2530#out:1",
+          "dst": "2527#in:1"
+        },
+        {
+          "src": "2531#out:1",
+          "dst": "2526#in:1"
+        },
+        {
+          "src": "2525#out:1",
+          "dst": "2533#in:1"
+        },
+        {
+          "src": "2527#out:1",
+          "dst": "2531#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2498",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2502",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2503",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "name": "VSG8,540MW",
+      "sid": "2164",
+      "source": "simulink/systems/system_root.xml#SID=2164",
+      "external_connections": [
+        {
+          "terminal": "2164#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "34#lconn:2",
+              "name": "37",
+              "sid": "34"
+            }
+          ]
+        },
+        {
+          "terminal": "2164#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "34#lconn:3",
+              "name": "37",
+              "sid": "34"
+            }
+          ]
+        },
+        {
+          "terminal": "2164#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "34#lconn:1",
+              "name": "37",
+              "sid": "34"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M8",
+          "value": 0.02,
+          "source": "simulink/systems/system_2164.xml#SID=2196/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:217"
+        },
+        "D": {
+          "expression": "D8",
+          "value": 0.2,
+          "source": "simulink/systems/system_2164.xml#SID=2196/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:218"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "540e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2164.xml#SID=2173",
+          "value": 540000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2164.xml#SID=2179",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2164.xml#SID=2174",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2164.xml#SID=2175",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2196.xml#SID=2202",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2196.xml#SID=2204",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2196.xml#SID=2203",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2184",
+          "source": "simulink/systems/system_2164.xml#SID=2184"
+        },
+        "measurement": {
+          "sid": "2195",
+          "source": "simulink/systems/system_2164.xml#SID=2195",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2166",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2184#out:1"
+            ],
+            "3": [
+              "2173#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2200",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2201",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2199",
+          "source": "simulink/systems/system_2196.xml#SID=2199",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2198",
+          "source": "simulink/systems/system_2196.xml#SID=2198",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2184#out:1",
+          "dst": "2166#in:2"
+        },
+        {
+          "src": "2175#out:1",
+          "dst": "2170#in:2"
+        },
+        {
+          "src": "2175#out:1",
+          "dst": "2169#in:2"
+        },
+        {
+          "src": "2169#out:1",
+          "dst": "2192#in:1"
+        },
+        {
+          "src": "2184#out:2",
+          "dst": "2194#in:1"
+        },
+        {
+          "src": "2185#out:1",
+          "dst": "2165#in:1"
+        },
+        {
+          "src": "2174#out:1",
+          "dst": "2186#in:1"
+        },
+        {
+          "src": "2174#out:1",
+          "dst": "2187#in:1"
+        },
+        {
+          "src": "2174#out:1",
+          "dst": "2185#in:1"
+        },
+        {
+          "src": "2173#out:1",
+          "dst": "2166#in:3"
+        },
+        {
+          "src": "2170#out:1",
+          "dst": "2193#in:1"
+        },
+        {
+          "src": "2186#out:1",
+          "dst": "2171#in:1"
+        },
+        {
+          "src": "2191#out:1",
+          "dst": "2185#in:2"
+        },
+        {
+          "src": "2196#out:2",
+          "dst": "2181#in:1"
+        },
+        {
+          "src": "2196#out:2",
+          "dst": "2170#in:1"
+        },
+        {
+          "src": "2196#out:2",
+          "dst": "2169#in:1"
+        },
+        {
+          "src": "2196#out:2",
+          "dst": "2191#in:1"
+        },
+        {
+          "src": "2187#out:1",
+          "dst": "2172#in:1"
+        },
+        {
+          "src": "2192#out:1",
+          "dst": "2187#in:2"
+        },
+        {
+          "src": "2193#out:1",
+          "dst": "2186#in:2"
+        },
+        {
+          "src": "2166#out:1",
+          "dst": "2179#in:1"
+        },
+        {
+          "src": "2179#out:1",
+          "dst": "2196#in:1"
+        },
+        {
+          "src": "2196#out:1",
+          "dst": "2182#in:1"
+        },
+        {
+          "src": "2195#out:1",
+          "dst": "2184#in:1"
+        },
+        {
+          "src": "2195#out:2",
+          "dst": "2184#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2200#out:1",
+          "dst": "2204#in:1"
+        },
+        {
+          "src": "2198#out:1",
+          "dst": "2206#in:1"
+        },
+        {
+          "src": "2204#out:1",
+          "dst": "2199#in:1"
+        },
+        {
+          "src": "2203#out:1",
+          "dst": "2200#in:1"
+        },
+        {
+          "src": "2197#out:1",
+          "dst": "2200#in:2"
+        },
+        {
+          "src": "2201#out:1",
+          "dst": "2198#in:1"
+        },
+        {
+          "src": "2201#out:1",
+          "dst": "2205#in:1"
+        },
+        {
+          "src": "2199#out:1",
+          "dst": "2203#in:1"
+        },
+        {
+          "src": "2199#out:1",
+          "dst": "2201#in:1"
+        },
+        {
+          "src": "2202#out:1",
+          "dst": "2201#in:2"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2165",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2171",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2172",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "name": "VSG9,530MW",
+      "sid": "2577",
+      "source": "simulink/systems/system_root.xml#SID=2577",
+      "external_connections": [
+        {
+          "terminal": "2577#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "35#rconn:3",
+              "name": "38",
+              "sid": "35"
+            }
+          ]
+        },
+        {
+          "terminal": "2577#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "35#rconn:2",
+              "name": "38",
+              "sid": "35"
+            }
+          ]
+        },
+        {
+          "terminal": "2577#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "35#rconn:1",
+              "name": "38",
+              "sid": "35"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M9",
+          "value": 0.02,
+          "source": "simulink/systems/system_2577.xml#SID=2603/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:219"
+        },
+        "D": {
+          "expression": "D9",
+          "value": 0.2,
+          "source": "simulink/systems/system_2577.xml#SID=2603/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:220"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "530e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2577.xml#SID=2584",
+          "value": 530000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2577.xml#SID=2587",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2577.xml#SID=2585",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2577.xml#SID=2586",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2603.xml#SID=2609",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2603.xml#SID=2611",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2603.xml#SID=2610",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2591",
+          "source": "simulink/systems/system_2577.xml#SID=2591"
+        },
+        "measurement": {
+          "sid": "2602",
+          "source": "simulink/systems/system_2577.xml#SID=2602",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2579",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2591#out:1"
+            ],
+            "3": [
+              "2584#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2607",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2608",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2606",
+          "source": "simulink/systems/system_2603.xml#SID=2606",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2605",
+          "source": "simulink/systems/system_2603.xml#SID=2605",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2602#out:2",
+          "dst": "2591#in:2"
+        },
+        {
+          "src": "2602#out:1",
+          "dst": "2591#in:1"
+        },
+        {
+          "src": "2603#out:1",
+          "dst": "2589#in:1"
+        },
+        {
+          "src": "2587#out:1",
+          "dst": "2603#in:1"
+        },
+        {
+          "src": "2579#out:1",
+          "dst": "2587#in:1"
+        },
+        {
+          "src": "2600#out:1",
+          "dst": "2593#in:2"
+        },
+        {
+          "src": "2599#out:1",
+          "dst": "2594#in:2"
+        },
+        {
+          "src": "2594#out:1",
+          "dst": "2583#in:1"
+        },
+        {
+          "src": "2603#out:2",
+          "dst": "2598#in:1"
+        },
+        {
+          "src": "2603#out:2",
+          "dst": "2580#in:1"
+        },
+        {
+          "src": "2603#out:2",
+          "dst": "2581#in:1"
+        },
+        {
+          "src": "2603#out:2",
+          "dst": "2588#in:1"
+        },
+        {
+          "src": "2598#out:1",
+          "dst": "2592#in:2"
+        },
+        {
+          "src": "2593#out:1",
+          "dst": "2582#in:1"
+        },
+        {
+          "src": "2581#out:1",
+          "dst": "2600#in:1"
+        },
+        {
+          "src": "2584#out:1",
+          "dst": "2579#in:3"
+        },
+        {
+          "src": "2585#out:1",
+          "dst": "2592#in:1"
+        },
+        {
+          "src": "2585#out:1",
+          "dst": "2594#in:1"
+        },
+        {
+          "src": "2585#out:1",
+          "dst": "2593#in:1"
+        },
+        {
+          "src": "2592#out:1",
+          "dst": "2578#in:1"
+        },
+        {
+          "src": "2591#out:2",
+          "dst": "2601#in:1"
+        },
+        {
+          "src": "2580#out:1",
+          "dst": "2599#in:1"
+        },
+        {
+          "src": "2586#out:1",
+          "dst": "2580#in:2"
+        },
+        {
+          "src": "2586#out:1",
+          "dst": "2581#in:2"
+        },
+        {
+          "src": "2591#out:1",
+          "dst": "2579#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2609#out:1",
+          "dst": "2608#in:2"
+        },
+        {
+          "src": "2606#out:1",
+          "dst": "2608#in:1"
+        },
+        {
+          "src": "2606#out:1",
+          "dst": "2610#in:1"
+        },
+        {
+          "src": "2608#out:1",
+          "dst": "2612#in:1"
+        },
+        {
+          "src": "2608#out:1",
+          "dst": "2605#in:1"
+        },
+        {
+          "src": "2604#out:1",
+          "dst": "2607#in:2"
+        },
+        {
+          "src": "2610#out:1",
+          "dst": "2607#in:1"
+        },
+        {
+          "src": "2611#out:1",
+          "dst": "2606#in:1"
+        },
+        {
+          "src": "2605#out:1",
+          "dst": "2613#in:1"
+        },
+        {
+          "src": "2607#out:1",
+          "dst": "2611#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2578",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2582",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2583",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "name": "VSG10,250MW",
+      "sid": "2256",
+      "source": "simulink/systems/system_root.xml#SID=2256",
+      "external_connections": [
+        {
+          "terminal": "2256#rconn:1",
+          "peers_on_same_line": [
+            {
+              "terminal": "27#lconn:1",
+              "name": "30",
+              "sid": "27"
+            }
+          ]
+        },
+        {
+          "terminal": "2256#rconn:2",
+          "peers_on_same_line": [
+            {
+              "terminal": "27#lconn:2",
+              "name": "30",
+              "sid": "27"
+            }
+          ]
+        },
+        {
+          "terminal": "2256#rconn:3",
+          "peers_on_same_line": [
+            {
+              "terminal": "27#lconn:3",
+              "name": "30",
+              "sid": "27"
+            }
+          ]
+        }
+      ],
+      "mask_parameters": {
+        "M": {
+          "expression": "M10",
+          "value": 0.02,
+          "source": "simulink/systems/system_2256.xml#SID=2282/Mask/MaskParameter[@Name='M']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:221"
+        },
+        "D": {
+          "expression": "D10",
+          "value": 0.2,
+          "source": "simulink/systems/system_2256.xml#SID=2282/Mask/MaskParameter[@Name='D']/Value",
+          "script_assignment_source": "IEEEcase39_全VSG/NE39bus_data.m:222"
+        }
+      },
+      "effective_M": 0.02,
+      "effective_D": 0.2,
+      "parameters": {
+        "Pset_W": {
+          "expression": "250e6",
+          "unit": "W",
+          "source": "simulink/systems/system_2256.xml#SID=2263",
+          "value": 250000000.0
+        },
+        "power_gain": {
+          "expression": "1/1000e6",
+          "unit": "1/W",
+          "source": "simulink/systems/system_2256.xml#SID=2266",
+          "value": 1e-09
+        },
+        "voltage_peak_V": {
+          "expression": "(22000/1.732)*1.414",
+          "unit": "V",
+          "source": "simulink/systems/system_2256.xml#SID=2264",
+          "value": 17960.739030023095
+        },
+        "phase_shift_rad": {
+          "expression": "(2*pi)/3",
+          "unit": "rad",
+          "source": "simulink/systems/system_2256.xml#SID=2265",
+          "value": 2.0943951023931953
+        },
+        "omega_base_rad_s": {
+          "expression": "120*pi",
+          "unit": "rad/s",
+          "source": "simulink/systems/system_2282.xml#SID=2288",
+          "value": 376.99111843077515
+        },
+        "inertia_gain": {
+          "expression": "1/M",
+          "unit": "1/M",
+          "source": "simulink/systems/system_2282.xml#SID=2290",
+          "value": null
+        },
+        "damping_gain": {
+          "expression": "D",
+          "unit": "D",
+          "source": "simulink/systems/system_2282.xml#SID=2289",
+          "value": null
+        }
+      },
+      "blocks": {
+        "power": {
+          "sid": "2270",
+          "source": "simulink/systems/system_2256.xml#SID=2270"
+        },
+        "measurement": {
+          "sid": "2281",
+          "source": "simulink/systems/system_2256.xml#SID=2281",
+          "voltage_measurement": "phase-to-ground",
+          "current_measurement": "yes"
+        },
+        "power_sum": {
+          "sid": "2258",
+          "inputs": "--+",
+          "incoming": {
+            "1": [],
+            "2": [
+              "2270#out:1"
+            ],
+            "3": [
+              "2263#out:1"
+            ]
+          }
+        },
+        "inner_sums": {
+          "Add": {
+            "sid": "2286",
+            "inputs": "-+"
+          },
+          "Add2": {
+            "sid": "2287",
+            "inputs": "default ++"
+          }
+        },
+        "speed_integrator": {
+          "sid": "2285",
+          "source": "simulink/systems/system_2282.xml#SID=2285",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        },
+        "angle_integrator": {
+          "sid": "2284",
+          "source": "simulink/systems/system_2282.xml#SID=2284",
+          "numerator": null,
+          "denominator": "[1 0]",
+          "initial_states": null
+        }
+      },
+      "control_edges": [
+        {
+          "src": "2281#out:2",
+          "dst": "2270#in:2"
+        },
+        {
+          "src": "2281#out:1",
+          "dst": "2270#in:1"
+        },
+        {
+          "src": "2282#out:1",
+          "dst": "2268#in:1"
+        },
+        {
+          "src": "2266#out:1",
+          "dst": "2282#in:1"
+        },
+        {
+          "src": "2258#out:1",
+          "dst": "2266#in:1"
+        },
+        {
+          "src": "2279#out:1",
+          "dst": "2272#in:2"
+        },
+        {
+          "src": "2278#out:1",
+          "dst": "2273#in:2"
+        },
+        {
+          "src": "2273#out:1",
+          "dst": "2262#in:1"
+        },
+        {
+          "src": "2282#out:2",
+          "dst": "2277#in:1"
+        },
+        {
+          "src": "2282#out:2",
+          "dst": "2259#in:1"
+        },
+        {
+          "src": "2282#out:2",
+          "dst": "2260#in:1"
+        },
+        {
+          "src": "2282#out:2",
+          "dst": "2267#in:1"
+        },
+        {
+          "src": "2277#out:1",
+          "dst": "2271#in:2"
+        },
+        {
+          "src": "2272#out:1",
+          "dst": "2261#in:1"
+        },
+        {
+          "src": "2260#out:1",
+          "dst": "2279#in:1"
+        },
+        {
+          "src": "2263#out:1",
+          "dst": "2258#in:3"
+        },
+        {
+          "src": "2264#out:1",
+          "dst": "2271#in:1"
+        },
+        {
+          "src": "2264#out:1",
+          "dst": "2273#in:1"
+        },
+        {
+          "src": "2264#out:1",
+          "dst": "2272#in:1"
+        },
+        {
+          "src": "2271#out:1",
+          "dst": "2257#in:1"
+        },
+        {
+          "src": "2270#out:2",
+          "dst": "2280#in:1"
+        },
+        {
+          "src": "2259#out:1",
+          "dst": "2278#in:1"
+        },
+        {
+          "src": "2265#out:1",
+          "dst": "2259#in:2"
+        },
+        {
+          "src": "2265#out:1",
+          "dst": "2260#in:2"
+        },
+        {
+          "src": "2270#out:1",
+          "dst": "2258#in:2"
+        }
+      ],
+      "inner_edges": [
+        {
+          "src": "2288#out:1",
+          "dst": "2287#in:2"
+        },
+        {
+          "src": "2285#out:1",
+          "dst": "2287#in:1"
+        },
+        {
+          "src": "2285#out:1",
+          "dst": "2289#in:1"
+        },
+        {
+          "src": "2287#out:1",
+          "dst": "2291#in:1"
+        },
+        {
+          "src": "2287#out:1",
+          "dst": "2284#in:1"
+        },
+        {
+          "src": "2283#out:1",
+          "dst": "2286#in:2"
+        },
+        {
+          "src": "2289#out:1",
+          "dst": "2286#in:1"
+        },
+        {
+          "src": "2290#out:1",
+          "dst": "2285#in:1"
+        },
+        {
+          "src": "2284#out:1",
+          "dst": "2292#in:1"
+        },
+        {
+          "src": "2286#out:1",
+          "dst": "2290#in:1"
+        }
+      ],
+      "source_phases": {
+        "A1": {
+          "sid": "2257",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "0",
+            "Frequency": "60"
+          }
+        },
+        "B1": {
+          "sid": "2261",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "-120",
+            "Frequency": "60"
+          }
+        },
+        "C1": {
+          "sid": "2262",
+          "instance": {
+            "Initialize": "on",
+            "Amplitude": "220*sqrt(2)",
+            "Phase": "120",
+            "Frequency": "60"
+          }
+        }
+      },
+      "output_branches": {
+        "Series RLC Branch15": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch1": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        },
+        "Series RLC Branch2": {
+          "BranchType": "RL",
+          "Resistance": "0.01",
+          "Inductance": "1e-3",
+          "SetiL0": "off",
+          "InitialCurrent": "0"
+        }
+      }
+    }
+  ],
+  "equations_from_connections": [
+    "power_error_pu=(Pset_W-Pmeas_W)/1e9, conditional on unconnected Add1 input contributing zero",
+    "M*der(delta_omega)=power_error_pu-D*delta_omega",
+    "omega=delta_omega+120*pi",
+    "der(theta)=omega",
+    "v_a=A*sin(theta); v_b=A*sin(theta-2*pi/3); v_c=A*sin(theta+2*pi/3)"
+  ],
+  "unresolved": [
+    "Simulink execution semantics of unconnected Add1 input 1 (-) require compiled-model verification.",
+    "TransferFcn numerator and initial states are absent in SLX; R2022a documented defaults used, compiled source values not exported.",
+    "SPS instantaneous power sign and V-I measurement current direction require source test or library inspection.",
+    "Voltage amplitude expression uses 1.732 and 1.414 literals; source labels do not establish exact RMS interpretation.",
+    "Controlled Voltage Source Initialize=on with AC values may affect source_startup; verify in MATLAB."
+  ]
+}

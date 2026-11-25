@@ -1,0 +1,338 @@
+[
+  {
+    "pid": 2214856,
+    "process_cpu_cores": 0.7104450633260538,
+    "host_busy_fraction": 0.22589114859151793,
+    "host_busy_logical_cpus": 25.299808642250007,
+    "thread_count": 97,
+    "active_threads": 1,
+    "main_thread_cpu": 0.7104450633260538,
+    "states": {
+      "S": 9,
+      "R": 88
+    },
+    "wait_channels": {
+      "futex_wait_queue": 9,
+      "0": 88
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2214856,
+        "cpu_cores": 0.7104450633260538,
+        "state": "S",
+        "wchan": "futex_wait_queue",
+        "processor": 28
+      }
+    ],
+    "benchmark_latest": "完成 24 个配置"
+  },
+  {
+    "pid": 2214856,
+    "process_cpu_cores": 79.55736205483163,
+    "host_busy_fraction": 0.7327324647510263,
+    "host_busy_logical_cpus": 82.06603605211494,
+    "thread_count": 97,
+    "active_threads": 96,
+    "main_thread_cpu": 0.15454807768515982,
+    "states": {
+      "S": 71,
+      "R": 26
+    },
+    "wait_channels": {
+      "futex_wait_queue": 71,
+      "0": 26
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2272773,
+        "cpu_cores": 0.8375508726163501,
+        "state": "S",
+        "wchan": "futex_wait_queue",
+        "processor": 27
+      },
+      {
+        "tid": 2272798,
+        "cpu_cores": 0.8375508726163501,
+        "state": "S",
+        "wchan": "futex_wait_queue",
+        "processor": 56
+      },
+      {
+        "tid": 2272811,
+        "cpu_cores": 0.8375508726163501,
+        "state": "S",
+        "wchan": "futex_wait_queue",
+        "processor": 51
+      },
+      {
+        "tid": 2272742,
+        "cpu_cores": 0.8325654507555384,
+        "state": "R",
+        "wchan": "0",
+        "processor": 40
+      },
+      {
+        "tid": 2272745,
+        "cpu_cores": 0.8325654507555384,
+        "state": "R",
+        "wchan": "0",
+        "processor": 53
+      },
+      {
+        "tid": 2272751,
+        "cpu_cores": 0.8325654507555384,
+        "state": "S",
+        "wchan": "futex_wait_queue",
+        "processor": 0
+      },
+      {
+        "tid": 2272758,
+        "cpu_cores": 0.8325654507555384,
+        "state": "R",
+        "wchan": "0",
+        "processor": 57
+      },
+      {
+        "tid": 2272759,
+        "cpu_cores": 0.8325654507555384,
+        "state": "R",
+        "wchan": "0",
+        "processor": 96
+      }
+    ],
+    "benchmark_latest": "完成 24 个配置"
+  },
+  {
+    "pid": 2214856,
+    "process_cpu_cores": 78.61428443806923,
+    "host_busy_fraction": 0.7241440958255118,
+    "host_busy_logical_cpus": 81.10413873245732,
+    "thread_count": 97,
+    "active_threads": 96,
+    "main_thread_cpu": 0.16455892080280907,
+    "states": {
+      "S": 1,
+      "R": 96
+    },
+    "wait_channels": {
+      "futex_wait_queue": 1,
+      "0": 96
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2272732,
+        "cpu_cores": 0.8277812379777667,
+        "state": "R",
+        "wchan": "0",
+        "processor": 6
+      },
+      {
+        "tid": 2272741,
+        "cpu_cores": 0.8277812379777667,
+        "state": "R",
+        "wchan": "0",
+        "processor": 95
+      },
+      {
+        "tid": 2272770,
+        "cpu_cores": 0.8277812379777667,
+        "state": "R",
+        "wchan": "0",
+        "processor": 15
+      },
+      {
+        "tid": 2272814,
+        "cpu_cores": 0.8277812379777667,
+        "state": "R",
+        "wchan": "0",
+        "processor": 70
+      },
+      {
+        "tid": 2272819,
+        "cpu_cores": 0.8277812379777667,
+        "state": "R",
+        "wchan": "0",
+        "processor": 104
+      },
+      {
+        "tid": 2272761,
+        "cpu_cores": 0.8227946040140452,
+        "state": "R",
+        "wchan": "0",
+        "processor": 16
+      },
+      {
+        "tid": 2272765,
+        "cpu_cores": 0.8227946040140452,
+        "state": "R",
+        "wchan": "0",
+        "processor": 100
+      },
+      {
+        "tid": 2272767,
+        "cpu_cores": 0.8227946040140452,
+        "state": "R",
+        "wchan": "0",
+        "processor": 71
+      }
+    ],
+    "benchmark_latest": "完成 24 个配置"
+  },
+  {
+    "pid": 2214856,
+    "process_cpu_cores": 79.63044825090563,
+    "host_busy_fraction": 0.7354276052327133,
+    "host_busy_logical_cpus": 82.3678917860639,
+    "thread_count": 97,
+    "active_threads": 96,
+    "main_thread_cpu": 0.1491951940748919,
+    "states": {
+      "S": 1,
+      "R": 96
+    },
+    "wait_channels": {
+      "futex_wait_queue": 1,
+      "0": 96
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2272731,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 81
+      },
+      {
+        "tid": 2272739,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 22
+      },
+      {
+        "tid": 2272744,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 58
+      },
+      {
+        "tid": 2272751,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 57
+      },
+      {
+        "tid": 2272774,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 46
+      },
+      {
+        "tid": 2272776,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 102
+      },
+      {
+        "tid": 2272778,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 88
+      },
+      {
+        "tid": 2272781,
+        "cpu_cores": 0.8354930868193946,
+        "state": "R",
+        "wchan": "0",
+        "processor": 91
+      }
+    ],
+    "benchmark_latest": "完成 24 个配置"
+  },
+  {
+    "pid": 2214856,
+    "process_cpu_cores": 77.63441385166402,
+    "host_busy_fraction": 0.7181919394344244,
+    "host_busy_logical_cpus": 80.43749721665553,
+    "thread_count": 97,
+    "active_threads": 96,
+    "main_thread_cpu": 0.16411092544391218,
+    "states": {
+      "S": 1,
+      "R": 96
+    },
+    "wait_channels": {
+      "futex_wait_queue": 1,
+      "0": 96
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2272801,
+        "cpu_cores": 0.8205546272195607,
+        "state": "R",
+        "wchan": "0",
+        "processor": 92
+      },
+      {
+        "tid": 2272739,
+        "cpu_cores": 0.8155815688727756,
+        "state": "R",
+        "wchan": "0",
+        "processor": 62
+      },
+      {
+        "tid": 2272763,
+        "cpu_cores": 0.8155815688727756,
+        "state": "R",
+        "wchan": "0",
+        "processor": 69
+      },
+      {
+        "tid": 2272824,
+        "cpu_cores": 0.8155815688727756,
+        "state": "R",
+        "wchan": "0",
+        "processor": 70
+      },
+      {
+        "tid": 2272735,
+        "cpu_cores": 0.8106085105259904,
+        "state": "R",
+        "wchan": "0",
+        "processor": 90
+      },
+      {
+        "tid": 2272737,
+        "cpu_cores": 0.8106085105259904,
+        "state": "R",
+        "wchan": "0",
+        "processor": 26
+      },
+      {
+        "tid": 2272742,
+        "cpu_cores": 0.8106085105259904,
+        "state": "R",
+        "wchan": "0",
+        "processor": 33
+      },
+      {
+        "tid": 2272743,
+        "cpu_cores": 0.8106085105259904,
+        "state": "R",
+        "wchan": "0",
+        "processor": 44
+      }
+    ],
+    "benchmark_latest": "完成 24 个配置"
+  }
+]

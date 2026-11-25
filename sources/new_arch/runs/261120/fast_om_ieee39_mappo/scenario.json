@@ -1,0 +1,36 @@
+{
+  "scenario_id": "ieee39_bus31_fault50ms_mappo_v1",
+  "map_id": "GRID39-A10",
+  "events": [
+    {
+      "event_id": "bus31_fault",
+      "kind": "three_phase_ground_fault",
+      "target": 31,
+      "on_s": 10.0,
+      "off_s": 10.05,
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01
+    }
+  ],
+  "task": {
+    "mode": "rated_frequency",
+    "end_s": 20.0,
+    "confirmation_s": 2.0,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0
+  },
+  "decision_s": 0.01,
+  "integration_s": 0.001,
+  "initialization": "map_default",
+  "provenance": "work2_single_scenario_mappo_baseline",
+  "assumptions": [
+    "original39_zero_state_startup",
+    "fixed_bus_and_fault_command_timing",
+    "no_calibrated_current_or_voltage_safety_envelope"
+  ],
+  "schema_version": 1
+}

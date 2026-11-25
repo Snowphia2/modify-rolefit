@@ -1,0 +1,326 @@
+{
+  "scope": "original39_feasibility_only_not_Cordova_not_training_not_independent_solver_validation",
+  "timing": "one warmup plus three repeats; reset/export excluded; full native state return and finite checks included",
+  "step_method": "dense harmonic FOH electrical transitions with VSG predictor-corrector",
+  "contact_clock_s": 0.0001,
+  "extension_sha256": "33d4a7782a621999c8e7a251f38c2b95e3aaffc9a428e745e8b243b51ec004c3",
+  "native_source_sha256": {
+    "vsg_bench/components/gfl_bank.h": "8cddf2cce3f727f100835dbf59b0e96bbc5a0b3f7cac1ba758e5f9174f4bc292",
+    "vsg_bench/components/gfl_pll.h": "072283283a8dfaac69eeb1111f68aa1eeb7e54fb9bfe8852df0f2493eb0ea568",
+    "vsg_bench/envpool_native/CMakeLists.txt": "7c43ca100a672e70611c03eebf1cd105b700959a0e94aa9031a69bcc5238827f",
+    "vsg_bench/envpool_native/envpool/openmodelica/data.h": "676aadf3bfb7339b465ea03e33505c19fd3d8497a280e9f00773435718204f50",
+    "vsg_bench/envpool_native/envpool/openmodelica/dense.h": "febc35236c09bd8d6ea0627caa5ee43b2b54e994b0a5ddc68a9ee59719eafc06",
+    "vsg_bench/envpool_native/envpool/openmodelica/sparse.h": "c20852d5b2ce97632d88f1d1471b2b4c21af1da56ff868efed5040df6e2aecf1",
+    "vsg_bench/envpool_native/pool.cc": "75d501974f0508ac3701f90bac89f34c50b2499d0860662143901e0ea5bb872e"
+  },
+  "records": [
+    {
+      "phase": "steady",
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "simulated_s": 0.2,
+      "internal_steps": 20000,
+      "num_envs": 1,
+      "num_threads": 1,
+      "cpu_affinity": [
+        0
+      ],
+      "wall_s": [
+        1.1982906982302666,
+        1.191044170409441,
+        1.1923170424997807
+      ],
+      "cpu_s": [
+        1.1980856549999999,
+        1.1909361809999996,
+        1.1921910860000002
+      ],
+      "median_wall_s": 1.1923170424997807,
+      "simulated_ms_per_wall_s": 167.74062004572647,
+      "mean_wall_ms_per_10ms": 59.61585212498903,
+      "preparation_s": 1.404782485216856,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "initialization": {
+        "initialization": "periodic_original39_common_frequency_droop_balance",
+        "buses": 39,
+        "agents": 10,
+        "electrical_states": 282,
+        "frequency_hz": 60.09805735768444,
+        "theta_rad": [
+          0.0,
+          0.34316836628261754,
+          0.8776660106603204,
+          1.0202143473555658,
+          0.9514316273142791,
+          0.9592336173449479,
+          0.9148091702623057,
+          0.5723107179191793,
+          0.4829874700305658,
+          0.22080831889001404
+        ],
+        "generation_power_mw": [
+          -23.22250981274091,
+          264.9807490187381,
+          626.7774901872231,
+          508.77749018720584,
+          384.7774901873209,
+          526.7774901870803,
+          436.77749018736193,
+          416.777490187262,
+          406.7774901872818,
+          126.77749018725198
+        ],
+        "absorbing_source_slots": [
+          0
+        ],
+        "maximum_swing_residual_w": 0.00017337501049041748,
+        "electrical_relative_residual": 1.9103083973725832e-13,
+        "matrix_sha256": "6a964b3412a8e8cc61a7bd6cdec5c5797a4cfbf3ee22a7792cff9839ff7f7cf7",
+        "manifest_sha256": "fa1918ab79e29dc1daaf5d32ffc12bf08a0a246a366059196de0c37b7aa351b5",
+        "scope": "algebraic_periodic_candidate_requires_dynamic_and_native_initialization_gates",
+        "exclusions": [
+          "rated_frequency_60Hz_guarantee",
+          "source_capacity_SOC_feasibility",
+          "standard_IEEE39_equivalence"
+        ]
+      }
+    },
+    {
+      "phase": "steady",
+      "integration_s": 5e-06,
+      "decision_s": 0.01,
+      "simulated_s": 0.2,
+      "internal_steps": 40000,
+      "num_envs": 1,
+      "num_threads": 1,
+      "cpu_affinity": [
+        0
+      ],
+      "wall_s": [
+        2.3580434806644917,
+        2.36440647020936,
+        2.3684020042419434
+      ],
+      "cpu_s": [
+        2.357878102999999,
+        2.3642001560000008,
+        2.3682213659999967
+      ],
+      "median_wall_s": 2.36440647020936,
+      "simulated_ms_per_wall_s": 84.58782469085811,
+      "mean_wall_ms_per_10ms": 118.220323510468,
+      "preparation_s": 1.3294588327407837,
+      "model_sha256": "14fe41b8695f70d06ee634a358255f12aa0ce257a6c0c9acf90d4f772990d560",
+      "initialization": {
+        "initialization": "periodic_original39_common_frequency_droop_balance",
+        "buses": 39,
+        "agents": 10,
+        "electrical_states": 282,
+        "frequency_hz": 60.09805735768444,
+        "theta_rad": [
+          0.0,
+          0.34316836628261754,
+          0.8776660106603204,
+          1.0202143473555658,
+          0.9514316273142791,
+          0.9592336173449479,
+          0.9148091702623057,
+          0.5723107179191793,
+          0.4829874700305658,
+          0.22080831889001404
+        ],
+        "generation_power_mw": [
+          -23.22250981274091,
+          264.9807490187381,
+          626.7774901872231,
+          508.77749018720584,
+          384.7774901873209,
+          526.7774901870803,
+          436.77749018736193,
+          416.777490187262,
+          406.7774901872818,
+          126.77749018725198
+        ],
+        "absorbing_source_slots": [
+          0
+        ],
+        "maximum_swing_residual_w": 0.00017337501049041748,
+        "electrical_relative_residual": 1.9103083973725832e-13,
+        "matrix_sha256": "6a964b3412a8e8cc61a7bd6cdec5c5797a4cfbf3ee22a7792cff9839ff7f7cf7",
+        "manifest_sha256": "fa1918ab79e29dc1daaf5d32ffc12bf08a0a246a366059196de0c37b7aa351b5",
+        "scope": "algebraic_periodic_candidate_requires_dynamic_and_native_initialization_gates",
+        "exclusions": [
+          "rated_frequency_60Hz_guarantee",
+          "source_capacity_SOC_feasibility",
+          "standard_IEEE39_equivalence"
+        ]
+      }
+    },
+    {
+      "phase": "fault",
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "simulated_s": 0.2,
+      "internal_steps": 20000,
+      "num_envs": 1,
+      "num_threads": 1,
+      "cpu_affinity": [
+        0
+      ],
+      "wall_s": [
+        1.1912954486906528,
+        1.183986335992813,
+        1.1852440647780895
+      ],
+      "cpu_s": [
+        1.191128636000002,
+        1.1839142110000012,
+        1.1851315269999994
+      ],
+      "median_wall_s": 1.1852440647780895,
+      "simulated_ms_per_wall_s": 168.74161697442926,
+      "mean_wall_ms_per_10ms": 59.262203238904476,
+      "preparation_s": 1.3427852988243103,
+      "model_sha256": "31b8e894b945eeead429a29e0510c297d1cc1a87b6d0178f2616c1182595691f",
+      "initialization": {
+        "initialization": "periodic_original39_common_frequency_droop_balance",
+        "buses": 39,
+        "agents": 10,
+        "electrical_states": 282,
+        "frequency_hz": 60.09805735768444,
+        "theta_rad": [
+          0.0,
+          0.34316836628261754,
+          0.8776660106603204,
+          1.0202143473555658,
+          0.9514316273142791,
+          0.9592336173449479,
+          0.9148091702623057,
+          0.5723107179191793,
+          0.4829874700305658,
+          0.22080831889001404
+        ],
+        "generation_power_mw": [
+          -23.22250981274091,
+          264.9807490187381,
+          626.7774901872231,
+          508.77749018720584,
+          384.7774901873209,
+          526.7774901870803,
+          436.77749018736193,
+          416.777490187262,
+          406.7774901872818,
+          126.77749018725198
+        ],
+        "absorbing_source_slots": [
+          0
+        ],
+        "maximum_swing_residual_w": 0.00017337501049041748,
+        "electrical_relative_residual": 1.9103083973725832e-13,
+        "matrix_sha256": "6a964b3412a8e8cc61a7bd6cdec5c5797a4cfbf3ee22a7792cff9839ff7f7cf7",
+        "manifest_sha256": "fa1918ab79e29dc1daaf5d32ffc12bf08a0a246a366059196de0c37b7aa351b5",
+        "scope": "algebraic_periodic_candidate_requires_dynamic_and_native_initialization_gates",
+        "exclusions": [
+          "rated_frequency_60Hz_guarantee",
+          "source_capacity_SOC_feasibility",
+          "standard_IEEE39_equivalence"
+        ]
+      }
+    },
+    {
+      "phase": "fault",
+      "integration_s": 5e-06,
+      "decision_s": 0.01,
+      "simulated_s": 0.2,
+      "internal_steps": 40000,
+      "num_envs": 1,
+      "num_threads": 1,
+      "cpu_affinity": [
+        0
+      ],
+      "wall_s": [
+        2.3829944245517254,
+        2.3786225244402885,
+        2.389946959912777
+      ],
+      "cpu_s": [
+        2.382759126,
+        2.378451069999997,
+        2.389747610999997
+      ],
+      "median_wall_s": 2.3829944245517254,
+      "simulated_ms_per_wall_s": 83.92801843740058,
+      "mean_wall_ms_per_10ms": 119.14972122758627,
+      "preparation_s": 1.29440101608634,
+      "model_sha256": "b2c32da662da93b53dc54617965f52646d9b576cf30e8cbfd863d586c629a069",
+      "initialization": {
+        "initialization": "periodic_original39_common_frequency_droop_balance",
+        "buses": 39,
+        "agents": 10,
+        "electrical_states": 282,
+        "frequency_hz": 60.09805735768444,
+        "theta_rad": [
+          0.0,
+          0.34316836628261754,
+          0.8776660106603204,
+          1.0202143473555658,
+          0.9514316273142791,
+          0.9592336173449479,
+          0.9148091702623057,
+          0.5723107179191793,
+          0.4829874700305658,
+          0.22080831889001404
+        ],
+        "generation_power_mw": [
+          -23.22250981274091,
+          264.9807490187381,
+          626.7774901872231,
+          508.77749018720584,
+          384.7774901873209,
+          526.7774901870803,
+          436.77749018736193,
+          416.777490187262,
+          406.7774901872818,
+          126.77749018725198
+        ],
+        "absorbing_source_slots": [
+          0
+        ],
+        "maximum_swing_residual_w": 0.00017337501049041748,
+        "electrical_relative_residual": 1.9103083973725832e-13,
+        "matrix_sha256": "6a964b3412a8e8cc61a7bd6cdec5c5797a4cfbf3ee22a7792cff9839ff7f7cf7",
+        "manifest_sha256": "fa1918ab79e29dc1daaf5d32ffc12bf08a0a246a366059196de0c37b7aa351b5",
+        "scope": "algebraic_periodic_candidate_requires_dynamic_and_native_initialization_gates",
+        "exclusions": [
+          "rated_frequency_60Hz_guarantee",
+          "source_capacity_SOC_feasibility",
+          "standard_IEEE39_equivalence"
+        ]
+      }
+    }
+  ],
+  "step_refinement": [
+    {
+      "phase": "steady",
+      "maximum_absolute_differences": {
+        "time": 7.038813976123492e-14,
+        "frequency": 1.7621459846850485e-12,
+        "theta": 5.665867774951039e-11,
+        "power": 0.003986477851867676,
+        "voltage": 1.0622316040098667e-06,
+        "actual_open": 0.0
+      }
+    },
+    {
+      "phase": "fault",
+      "maximum_absolute_differences": {
+        "time": 7.038813976123492e-14,
+        "frequency": 1.1761718390346232e-05,
+        "theta": 6.306184303639384e-06,
+        "power": 3896.0446747541428,
+        "voltage": 0.07975326268933713,
+        "actual_open": 4.860001290296623e-14
+      }
+    }
+  ]
+}

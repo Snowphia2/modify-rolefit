@@ -1,0 +1,56 @@
+{
+  "scenario_id": "original39_reduction45_validation_v1",
+  "map_id": "GRID39-A10",
+  "events": [
+    {
+      "event_id": "reduce8",
+      "kind": "load_z",
+      "target": 8,
+      "on_s": 2.0,
+      "off_s": 7.0,
+      "amplitude": -26.1,
+      "unit": "MW",
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01,
+      "open_resistance_ohm": 1000000.0
+    },
+    {
+      "event_id": "reduce4",
+      "kind": "load_z",
+      "target": 4,
+      "on_s": 2.0,
+      "off_s": 7.0,
+      "amplitude": -10.0,
+      "unit": "MW",
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01,
+      "open_resistance_ohm": 1000000.0
+    }
+  ],
+  "task": {
+    "mode": "synchronize",
+    "end_s": 45.0,
+    "confirmation_s": 2.0,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0,
+    "safety_frequency_error_hz": null,
+    "safety_current_rms_a": null,
+    "safety_min_voltage_v": null,
+    "allow_fault_low_voltage": true
+  },
+  "decision_s": 0.01,
+  "integration_s": 2.5e-05,
+  "initialization": "periodic_original39",
+  "provenance": "bench_extension",
+  "assumptions": [
+    "nominal_MW_at_periodic_original_bus_voltage",
+    "existing_passive_load_reduction_restore_after5s",
+    "independent_native_gate_required"
+  ],
+  "schema_version": 1
+}

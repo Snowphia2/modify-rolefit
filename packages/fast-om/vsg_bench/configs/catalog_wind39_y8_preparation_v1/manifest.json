@@ -1,0 +1,16 @@
+{
+  "map": "GRID39-Y8",
+  "counts": {
+    "train": 6,
+    "validation": 4,
+    "test": 7
+  },
+  "status": "registered_preparation_not_executable",
+  "execution_gate": "requires_EnvPool_GFL_PLL_states_snapshot_observation_and_native_wind_reference",
+  "exclusions": [
+    "communication_faults",
+    "charging_station",
+    "formal_effectiveness",
+    "exact_paper_reproduction"
+  ]
+}

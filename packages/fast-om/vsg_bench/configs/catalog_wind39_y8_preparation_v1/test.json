@@ -1,0 +1,334 @@
+{
+  "suite_id": "grid39_y8_wind_preparation_v1_test",
+  "split": "test",
+  "scenarios": [
+    {
+      "scenario_id": "wind39_test_load37_10MW",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 37,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 10.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_load37_50MW",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 37,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 50.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_fault37_125ms",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 37,
+          "on_s": 10.0,
+          "off_s": 10.125,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_fault37_150ms",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 37,
+          "on_s": 10.0,
+          "off_s": 10.15,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_wind_exit_0.5s",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "wind_exit",
+          "kind": "source_trip",
+          "target": 30,
+          "on_s": 10.5,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_wind_exit_2.5s",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "wind_exit",
+          "kind": "source_trip",
+          "target": 30,
+          "on_s": 12.5,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "wind39_test_fault_wind_exit",
+      "map_id": "GRID39-Y8",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 37,
+          "on_s": 10.0,
+          "off_s": 10.125,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        },
+        {
+          "event_id": "wind_exit",
+          "kind": "source_trip",
+          "target": 30,
+          "on_s": 12.0,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "wind39_declared_pll_prepared",
+      "provenance": "wind39_catalog_preparation_v1",
+      "assumptions": [
+        "GRID39-Y8_wind39_preparation_only",
+        "2SG_at38_39_8GFL_and_8storageVSG_at30_31_32_34_33_35_36_37",
+        "GFL_PLL10Hz_voltage5ms_current2ms_power100ms",
+        "wind_exit_stops_Norton_injection_retains_terminal_filter",
+        "scenario_registered_not_executable_until_EnvPool_wind_adapter"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

@@ -1,0 +1,525 @@
+---
+title: "评估任务"
+description: "评估任务"
+---
+
+# 评估任务
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面内容的上下文：
+
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+**目的**：本文档解释如何定义评估任务，以便在不同场景下系统性地比较已训练模型。评估任务将 Checkpoint 注册表（[7.1](#7.1)）中的 checkpoints 与环境配置相结合，以生成全面的对比矩阵。关于任务如何执行以及结果如何聚合，请参见[批处理](#7.3)。关于临时创建任务，请参见[交互式 Checkpoint 选择](#7.4)。
+
+---
+
+## 任务配置类型
+
+checkpoint 评估系统为不同的对比场景提供两种任务配置类型：
+
+| 任务类型 | 类 | 使用场景 | 输出格式 |
+|-----------|-------|----------|---------------|
+| **单环境** | `EvalTaskConfig` | 在一个环境中比较 N 个 checkpoints | CSV（checkpoints 作为列） |
+| **交叉乘积** | `CrossProductEvalConfig` | 跨 M 个环境比较 N 个 checkpoints（N×M 矩阵） | Excel（每个环境一张 sheet） |
+
+### EvalTaskConfig：单环境对比
+
+`EvalTaskConfig` 定义一个任务，用于在单个环境配置中评估多个 checkpoints。这对于在相同测试条件下比较不同训练方法很有用。
+
+<Mermaid
+  chart={`graph TB
+    Task["EvalTaskConfig<br/>task_name='terrain_comparison'"]
+    Module["module_path<br/>'...transient_continuous_phase2.config'"]
+    
+    CP1["TrainedCheckpointSpec<br/>baseline_normal"]
+    CP2["TrainedCheckpointSpec<br/>transient_reward_best"]
+    CP3["TrainedCheckpointSpec<br/>phase2_20m"]
+    
+    Overrides["extra_overrides<br/>['eval_episodes=100']"]
+    
+    Task --> Module
+    Task --> CP1
+    Task --> CP2
+    Task --> CP3
+    Task --> Overrides
+    
+    CMD1["uv run -m ...config<br/>mode=EVAL<br/>checkpoint.path=...baseline<br/>+run_group.manual_path=..."]
+    CMD2["uv run -m ...config<br/>mode=EVAL<br/>checkpoint.path=...transient<br/>+run_group.manual_path=..."]
+    CMD3["uv run -m ...config<br/>mode=EVAL<br/>checkpoint.path=...phase2<br/>+run_group.manual_path=..."]
+    
+    CP1 --> CMD1
+    CP2 --> CMD2
+    CP3 --> CMD3
+    Module --> CMD1
+    Module --> CMD2
+    Module --> CMD3
+    Overrides --> CMD1
+    Overrides --> CMD2
+    Overrides --> CMD3
+    
+    CSV["summary.csv<br/>Checkpoints as columns"]
+    
+    CMD1 --> CSV
+    CMD2 --> CSV
+    CMD3 --> CSV`}
+/>
+**配置结构：**
+
+[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47)
+
+```python
+@dataclass
+class EvalTaskConfig:
+    task_name: str              # Task identifier (e.g., "terrain_comparison")
+    module_path: str            # Python module to execute
+    checkpoints: list[TrainedCheckpointSpec]  # Checkpoints to evaluate
+    extra_overrides: list[str]  # Additional Hydra overrides
+    parallel: bool = True       # Execute in parallel
+    n_threads: int = 15         # Threads per evaluation
+```
+
+**关键字段：**
+
+- **`task_name`**：用于输出路径的标识符（`eval_runs/{task_name}/{checkpoint_name}`）
+- **`module_path`**：包含环境配置的 Python 模块（例如 `"sources.new_arch.runs.260107.transient_continuous_phase2.config"`）
+- **`checkpoints`**：来自 checkpoint 注册表的 `TrainedCheckpointSpec` 对象列表
+- **`extra_overrides`**：应用于所有评估的任务级 Hydra 参数
+- **`parallel`**：是否并发生成评估
+- **`n_threads`**：每个 checkpoint 的评估线程数（控制每次评估内的并行度）
+
+**来源：** [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47)
+
+---
+
+### CrossProductEvalConfig：多环境矩阵
+
+`CrossProductEvalConfig` 定义一个任务，用于跨 M 个环境评估 N 个 checkpoints，生成一个 N×M 的对比矩阵。这对于评估模型在不同场景下的泛化能力很有用。
+
+<Mermaid
+  chart={`graph TB
+    Task["CrossProductEvalConfig<br/>task_name='cross_env_comparison'"]
+    
+    subgraph Environments
+        E1["EnvSpec<br/>baseline_env"]
+        E2["EnvSpec<br/>transient_continuous_env"]
+    end
+    
+    subgraph Checkpoints
+        CP1["TrainedCheckpointSpec<br/>baseline_normal"]
+        CP2["TrainedCheckpointSpec<br/>transient_reward_best"]
+    end
+    
+    Overrides["extra_overrides<br/>['eval_episodes=100']"]
+    
+    Task --> E1
+    Task --> E2
+    Task --> CP1
+    Task --> CP2
+    Task --> Overrides
+    
+    subgraph "Execution Matrix"
+        CMD11["E1 × CP1<br/>baseline_env + baseline_normal"]
+        CMD12["E1 × CP2<br/>baseline_env + transient_reward_best"]
+        CMD21["E2 × CP1<br/>transient_env + baseline_normal"]
+        CMD22["E2 × CP2<br/>transient_env + transient_reward_best"]
+    end
+    
+    E1 --> CMD11
+    E1 --> CMD12
+    E2 --> CMD21
+    E2 --> CMD22
+    
+    CP1 --> CMD11
+    CP1 --> CMD21
+    CP2 --> CMD12
+    CP2 --> CMD22
+    
+    Excel["summary.xlsx<br/>Sheet: baseline_env<br/>Sheet: transient_continuous_env"]
+    
+    CMD11 --> Excel
+    CMD12 --> Excel
+    CMD21 --> Excel
+    CMD22 --> Excel`}
+/>
+**配置结构：**
+
+[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62)
+
+```python
+@dataclass
+class CrossProductEvalConfig:
+    task_name: str              # Task identifier
+    envs: list[EnvSpec]         # M environments to test
+    checkpoints: list[TrainedCheckpointSpec]  # N checkpoints to test
+    extra_overrides: list[str]  # Global overrides
+    parallel: bool = True       # Execute in parallel
+    n_threads: int = 10         # Threads per evaluation
+```
+
+**与 EvalTaskConfig 的关键差异：**
+
+| 特性 | EvalTaskConfig | CrossProductEvalConfig |
+|---------|----------------|------------------------|
+| **环境指定** | 单个 `module_path` | `EnvSpec` 对象列表 |
+| **评估次数** | N（每个 checkpoint 一次） | N × M（全部组合） |
+| **输出格式** | CSV（每个 checkpoint 一列） | Excel（每个环境一个 sheet） |
+| **覆写组合** | `checkpoint.default + task.extra` | `env.default + checkpoint.default + task.extra` |
+
+**来源：** [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62)
+
+---
+
+## 覆写组合层级
+
+两种任务类型都使用**分层覆写系统**，其中后面的覆写具有更高优先级。理解这一层级对于控制评估行为至关重要。
+
+### EvalTaskConfig 覆写层级
+
+<Mermaid
+  chart={`graph LR
+    CP["checkpoint.default_overrides"]
+    Task["task.extra_overrides"]
+    Final["Final Command"]
+    
+    CP -->|"merged into"| Final
+    Task -->|"overwrites"| Final
+    
+    style Final fill:#f9f9f9`}
+/>
+**示例：**
+
+```python
+checkpoint = TrainedCheckpointSpec(
+    name="baseline_normal",
+    path="/path/to/models",
+    default_overrides=["eval_env_cfg.baseline_compatible_obs=True"]
+)
+
+task = EvalTaskConfig(
+    task_name="terrain_test",
+    module_path="sources.new_arch.runs.260107.transient_continuous_phase2.config",
+    checkpoints=[checkpoint],
+    extra_overrides=["eval_env_cfg.terrain_roughness=0.5"]
+)
+
+# Resulting command includes both:
+# eval_env_cfg.baseline_compatible_obs=True
+# eval_env_cfg.terrain_roughness=0.5
+```
+
+**命令构造：** [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86)
+
+---
+
+### CrossProductEvalConfig 覆写层级
+
+<Mermaid
+  chart={`graph LR
+    Env["env.default_overrides"]
+    CP["checkpoint.default_overrides"]
+    Task["task.extra_overrides"]
+    Final["Final Command"]
+    
+    Env -->|"merged into"| Final
+    CP -->|"overwrites"| Final
+    Task -->|"overwrites"| Final
+    
+    style Final fill:#f9f9f9`}
+/>
+**示例：**
+
+```python
+env = EnvSpec(
+    name="baseline_env",
+    module_path="sources.new_arch.runs.251225.baseline_gamma999.config",
+    default_overrides=["eval_env_cfg.baseline_compatible_obs=True"]
+)
+
+checkpoint = TrainedCheckpointSpec(
+    name="transient_model",
+    path="/path/to/models",
+    default_overrides=["eval_env_cfg.extended_obs_enabled=True"]
+)
+
+task = CrossProductEvalConfig(
+    task_name="cross_test",
+    envs=[env],
+    checkpoints=[checkpoint],
+    extra_overrides=["eval_env_cfg.terrain_roughness=0"]
+)
+
+# Resulting command includes all three layers:
+# eval_env_cfg.baseline_compatible_obs=True (from env)
+# eval_env_cfg.extended_obs_enabled=True (from checkpoint)
+# eval_env_cfg.terrain_roughness=0 (from task)
+```
+
+**命令构造：** [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566)
+
+**来源：** 
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566)
+
+---
+
+## 任务定义示例
+
+### 示例 1：地形对比（EvalTaskConfig）
+
+此示例在相同环境上对比多种训练方法，但地形粗糙度不同。
+
+[/sources/new_arch/eval_runs/260108/terrain_comparison.py#L1](/sources/new_arch/eval_runs/260108/terrain_comparison.py#L1)
+
+```python
+@dataclass
+class TerrainComparisonConfig(EvalTaskConfig):
+    task_name: str = "terrain_comparison"
+    module_path: str = "sources.new_arch.runs.260107.transient_continuous_phase2.config"
+    checkpoints: list = field(default_factory=lambda: [
+        BASELINE_NORMAL,
+        PHASE2_20M,
+        TRANSIENT_REWARD_BEST,
+        TRANSIENT_CONTINUOUS_ABLATION,
+        FIXED_HYPER_NORMAL_OBS_NORMAL_REWARD,
+        FIXED_HYPER_EXT_OBS_NORMAL_REWARD,
+        FIXED_HYPER_EXT_OBS_PHASE_REWARD,
+    ])
+    extra_overrides: list[str] = field(default_factory=lambda: [
+        "eval_algo_cfg.eval.eval_episodes=100",
+        "eval_algo_cfg.eval.n_eval_rollout_threads=10"
+    ])
+    parallel: bool = True
+    n_threads: int = 10
+```**目的**：在相同的连续瞬态环境中比较 7 个不同的 Checkpoint（基线、阶段自适应、消融研究）。
+
+**输出结构**：
+```
+sources/new_arch/eval_runs/logs/terrain_comparison/YYMMDD/HHmm/
+├── summary_YYMMDD_HHMM.csv  # Comparison table
+└── reproduce.sh              # Reproducibility script
+```
+
+**来源：** [/sources/new_arch/eval_runs/260108/terrain_comparison.py#L1](/sources/new_arch/eval_runs/260108/terrain_comparison.py#L1)
+
+---
+
+### 示例 2：跨环境比较（CrossProductEvalConfig）
+
+此示例会跨不同的环境配置评估 Checkpoint，以评估泛化能力。
+
+[/sources/new_arch/eval_runs/260108/cross_env_comparison.py#L1](/sources/new_arch/eval_runs/260108/cross_env_comparison.py#L1)
+
+```python
+@dataclass
+class CrossEnvComparisonConfig(CrossProductEvalConfig):
+    task_name: str = "cross_env_comparison"
+    envs: list = field(default_factory=lambda: [
+        BASELINE_ENV,
+        TRANSIENT_CONTINUOUS_ENV,
+    ])
+    checkpoints: list = field(default_factory=lambda: [
+        BASELINE_RUN_FAST,
+        BASELINE_NORMAL,
+        PHASE2_20M,
+        TRANSIENT_REWARD_BEST,
+        TRANSIENT_CONTINUOUS_ABLATION,
+        FIXED_HYPER_NORMAL_OBS_NORMAL_REWARD,
+        FIXED_HYPER_EXT_OBS_NORMAL_REWARD,
+        FIXED_HYPER_EXT_OBS_PHASE_REWARD,
+    ])
+    extra_overrides: list[str] = field(default_factory=lambda: [
+        "eval_algo_cfg.eval.eval_episodes=100",
+        "eval_algo_cfg.eval.n_eval_rollout_threads=10"
+    ])
+    parallel: bool = True
+    n_threads: int = 10
+```
+
+**目的**：在 2 个环境中测试 8 个 Checkpoint（8 × 2 = 共 16 次评估）。评估使用瞬态感知特性的模型在基线环境中是否表现良好，反之亦然。
+
+**输出结构**：
+```
+sources/new_arch/eval_runs/logs/cross_env_comparison/YYMMDD/HHmm/
+├── summary_YYMMDD_HHMM.xlsx  # Multi-sheet Excel
+│   ├── Sheet: baseline_env
+│   └── Sheet: transient_continuous_env
+└── reproduce.sh
+```
+
+**来源：** [/sources/new_arch/eval_runs/260108/cross_env_comparison.py#L1](/sources/new_arch/eval_runs/260108/cross_env_comparison.py#L1)
+
+---
+
+## 任务执行工作流
+
+下图展示了任务配置如何被转换为可执行命令以及汇总结果：
+
+<Mermaid
+  chart={`graph TB
+    TaskDef["Task Definition<br/>(Python @dataclass)"]
+    Registry["Checkpoint & Env<br/>Registries"]
+    
+    TaskDef -->|"references"| Registry
+    
+    Runner["EvalRunner or<br/>CrossProductEvalRunner"]
+    
+    TaskDef -->|"passed to"| Runner
+    
+    subgraph "Command Generation"
+        Build["_build_command()"]
+        Merge["Merge Overrides<br/>(env + checkpoint + task)"]
+        RunGroup["Add +run_group.manual_path"]
+        
+        Build --> Merge
+        Merge --> RunGroup
+    end
+    
+    Runner --> Build
+    
+    subgraph "Parallel Execution"
+        CMD1["uv run -m module<br/>mode=EVAL<br/>checkpoint.path=..."]
+        CMD2["uv run -m module<br/>mode=EVAL<br/>checkpoint.path=..."]
+        CMD3["uv run -m module<br/>mode=EVAL<br/>checkpoint.path=..."]
+    end
+    
+    RunGroup --> CMD1
+    RunGroup --> CMD2
+    RunGroup --> CMD3
+    
+    subgraph "Results Collection"
+        JSON1["metrics.json"]
+        JSON2["metrics.json"]
+        JSON3["metrics.json"]
+        
+        Parse["_parse_metrics()"]
+        
+        JSON1 --> Parse
+        JSON2 --> Parse
+        JSON3 --> Parse
+    end
+    
+    CMD1 --> JSON1
+    CMD2 --> JSON2
+    CMD3 --> JSON3
+    
+    Output["CSV or Excel<br/>Summary"]
+    Reproduce["reproduce.sh"]
+    
+    Parse --> Output
+    RunGroup --> Reproduce`}
+/>
+**关键步骤：**
+
+1. **任务定义**：用户使用 `EvalTaskConfig` 或 `CrossProductEvalConfig` 定义任务
+2. **注册表查找**：任务通过名称从注册表引用 Checkpoint 和环境（[7.1](#7.1)）
+3. **命令构建**：对每个 Checkpoint（或 Checkpoint×环境组合）：
+   - 按层级合并覆写
+   - 添加 `+run_group.manual_path` 以组织输出
+   - 生成 `uv run` 命令
+4. **并行执行**：生成子进程（如果 `parallel=True`）
+5. **结果收集**：解析每次评估生成的 `metrics.json` 文件
+6. **输出生成**：创建 CSV（单环境）或 Excel（多环境）汇总
+
+有关执行与结果聚合的详细信息，请参见 [批处理](#7.3)。
+
+**来源：** 
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L86)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L323](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L323)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L566)
+
+---
+
+## 运行组路径构建
+
+任务通过 `+run_group.manual_path` 覆写来控制输出组织，该覆写决定评估结果存储的位置。
+
+### 路径结构
+
+| 任务类型 | 路径模式 |
+|-----------|--------------|
+| **EvalTaskConfig** | `eval_runs/{task_name}/{checkpoint_name}` |
+| **CrossProductEvalConfig** | `eval_runs/{task_name}/{env_name}/{checkpoint_name}` |
+
+**EvalTaskConfig 示例：**
+```
++run_group.manual_path="eval_runs/terrain_comparison/baseline_normal"
+```
+
+这会在以下位置创建输出：
+```
+sources/new_arch/runs/{date}/{time}/{run_id}/logs/
+└── eval_runs/
+    └── terrain_comparison/
+        └── baseline_normal/
+            └── eval/
+                └── results/
+                    └── metrics.json
+```
+
+**CrossProductEvalConfig 示例：**
+```
++run_group.manual_path="eval_runs/cross_env_comparison/baseline_env/baseline_normal"
+```
+
+这会在以下位置创建输出：
+```
+sources/new_arch/runs/{date}/{time}/{run_id}/logs/
+└── eval_runs/
+    └── cross_env_comparison/
+        └── baseline_env/
+            └── baseline_normal/
+                └── eval/
+                    └── results/
+                        └── metrics.json
+```
+
+运行器在收集结果时会搜索这些模式。
+
+**来源：** 
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L114](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L114)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L595](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L595)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L145](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L145)
+
+---
+
+## 汇总表：任务配置对比
+
+| 特性 | EvalTaskConfig | CrossProductEvalConfig |
+|---------|----------------|------------------------|
+| **目的** | 在单个环境中比较 N 个 Checkpoint | 跨 M 个环境比较 N 个 Checkpoint |
+| **评估次数** | N | N × M |
+| **环境指定** | 单个 `module_path` 字符串 | `EnvSpec` 对象列表 |
+| **覆写层** | 2（Checkpoint + 任务） | 3（环境 + Checkpoint + 任务） |
+| **输出格式** | CSV（Checkpoint 作为列） | Excel（每个环境一个工作表） |
+| **运行组路径** | `eval_runs/{task}/{checkpoint}` | `eval_runs/{task}/{env}/{checkpoint}` |
+| **使用场景** | 测试不同训练方法 | 评估跨场景的泛化能力 |
+| **执行类** | `EvalRunner` | `CrossProductEvalRunner` |
+
+**来源：** 
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L47)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L62)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L75](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L75)
+- [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L555](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L555)

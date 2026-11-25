@@ -1,0 +1,29 @@
+{
+  "source": {
+    "path": "IEEEcase39_全VSG/NE39bus.slx",
+    "sha256": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+    "read_utc": "2026-10-08T08:20:13.979150+00:00"
+  },
+  "powergui": {
+    "SimulationMode": "Discrete",
+    "SampleTime": "1e-4",
+    "SolverType": "Tustin",
+    "Interpol": "off",
+    "NonlinearTolerance": "1e-4"
+  },
+  "simulink": {
+    "SolverName": "ode23tb",
+    "RelTol": "1e-2",
+    "AbsTol": "1e-1",
+    "AutoScaleAbsTol": "off",
+    "MaxStep": "1/60",
+    "InitialStep": "auto"
+  },
+  "openmodelica_reference_policy": {
+    "solver": "dassl",
+    "relative_tolerance": 0.01,
+    "max_step_s": 0.0001,
+    "automatic_precision_refinement": false,
+    "note": "Coupled continuous EMT uses the source electrical sampling interval as maximum step. Source ode23tb AbsTol and MaxStep belong to continuous control; they are not a one-to-one mapping to DASSL state tolerances. No cross-solver equivalence claimed."
+  }
+}

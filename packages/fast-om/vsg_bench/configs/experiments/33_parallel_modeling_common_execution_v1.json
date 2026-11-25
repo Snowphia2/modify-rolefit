@@ -1,0 +1,59 @@
+{
+  "experiment_id": "33_parallel_modeling_common_execution_v1",
+  "purpose": "execution_probe",
+  "track": "MODELING",
+  "train_source": "33_execution_train_v1.json",
+  "validation": "33_execution_validation_v1.json",
+  "test": "33_execution_test_v1.json",
+  "seeds": [
+    7,
+    11
+  ],
+  "candidate_joint_steps": [
+    12,
+    24
+  ],
+  "bootstrap_repeats": 100,
+  "methods": {
+    "mappo_tracking": {
+      "rollout_steps": 4,
+      "batch": 2,
+      "hidden_dim": 8,
+      "deviation_window_s": 0.02,
+      "information_mode": "common_causal",
+      "num_envs": 3,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2
+    },
+    "mappo_stab_obs_tracking": {
+      "rollout_steps": 4,
+      "batch": 2,
+      "hidden_dim": 8,
+      "deviation_window_s": 0.02,
+      "information_mode": "common_causal",
+      "num_envs": 3,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2
+    },
+    "mappo_stab_reward": {
+      "rollout_steps": 4,
+      "batch": 2,
+      "hidden_dim": 8,
+      "deviation_window_s": 0.02,
+      "information_mode": "common_causal",
+      "num_envs": 3,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2
+    },
+    "mappo_stab": {
+      "rollout_steps": 4,
+      "batch": 2,
+      "hidden_dim": 8,
+      "deviation_window_s": 0.02,
+      "information_mode": "common_causal",
+      "num_envs": 3,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2
+    }
+  }
+}

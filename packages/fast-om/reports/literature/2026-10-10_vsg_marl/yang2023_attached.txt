@@ -1,0 +1,1577 @@
+
+--- PAGE 1 ---
+5598
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+A Distributed Dynamic Inertia-Droop Control
+Strategy Based on Multi-Agent Deep Reinforcement
+Learning for Multiple Paralleled VSGs
+Qiufan Yang
+, Linfang Yan
+, Xia Chen
+, Senior Member, IEEE, Yin Chen
+, and Jinyu Wen
+, Member, IEEE
+Abstract—The virtual synchronous generator (VSG) control
+method for energy storage is a promising way to improve the
+frequency stability of the power system with large-scale renewable
+energy. However, due to the mismatch parameters, power oscil-
+lations may occur when multiple VSGs are connected in parallel
+to the grid. In this paper, the relationship between oscillation and
+the inertia-droop parameters distribution of multiple paralleled
+VSGs is derived by the simpliﬁed frequency response model. Fur-
+thermore, to coordinate the inertia-droop parameters of paralleled
+VSGs for oscillation damping, this paper formulates the parameter
+tuning problem as a Markov game with an unknown transition
+function and proposes a distributed dynamic inertia-droop con-
+trol strategy based on multi-agent deep reinforcement learning
+(MADRL). Based on the local and adjacent VSG information,
+each agent learns the optimal inertia-droop control parameters
+independently by interacting with the environment. The soft-actor-
+critic (SAC) framework is introduced to train each agent. The
+well-trained agent can modify the parameters of VSG dynami-
+cally to suppress the power oscillation under different operating
+conditions. Finally, several time-domain results demonstrate the
+effectiveness and robustness of the proposed approach.
+Index Terms—Energy storage, inertia control, droop control,
+multi-agent reinforcement learning, oscillation damping.
+I. INTRODUCTION
+T
+O COMBAT climate change and reduce carbon emissions,
+massive renewable energy units such as wind turbines
+and photovoltaics, gradually replace the traditional synchronous
+generators to penetrate the power system [1]. Despite climate
+change can be mitigated, the large-scale integration of renewable
+energy will bring great challenges to the stability of the power
+system [2]. The frequency stability has been a specially raised
+concern [3], [4]. The converter-interfaced renewable energy
+Manuscript received 2 May 2022; revised 29 September 2022; accepted 4
+November 2022. Date of publication 11 November 2022; date of current version
+20 October 2023. This work was supported by the National Natural Science
+FoundationofChinaunderGrantsU22A6007and52222703.Paperno.TPWRS-
+00646-2022. (Corresponding author: Yin Chen.)
+Qiufan Yang, Xia Chen, Yin Chen, and Jinyu Wen are with the State Key
+Laboratory of Advanced Electromagnetic Engineering and Technology, and
+School of Electrical and Electronic Engineering, Huazhong University of Sci-
+ence and Technology, Wuhan 430074, China (e-mail: yangqiufan@hust.edu.cn;
+cxhust@foxmail.com; 313862091cy@gmail.com; jinyu.wen@hust.edu.cn).
+Linfang Yan is with the State Grid (Suzhou) City and Energy Research
+Institute, Suzhou, Jiangsu 215000, China (e-mail: linfyan@hust.edu.cn).
+Color versions of one or more ﬁgures in this article are available at
+https://doi.org/10.1109/TPWRS.2022.3221439.
+Digital Object Identiﬁer 10.1109/TPWRS.2022.3221439
+generation cannot provide rotor inertia and governor damping as
+conventional generators. Moreover, the ﬂuctuating output power
+of renewable energy sources causes a great disturbance in the
+system. These factors cause the decline of frequency stability.
+Several studies have been carried out to solve the problem of
+decreasing frequency stability caused by a lack of rotational
+inertia and damping. The most widely studied strategies are
+using converters to mimic synchronous machine characteristics
+[5], such as virtual inertia control [3], droop control [6], and
+VSG [7]. VSG combines the advantages of both inertia control
+and droop control and has attracted more attention than others
+[8]. In [7], an extended virtual synchronous generator (EVSG)
+is proposed to stabilize the system frequency by combining
+the concept of the virtual rotor, the virtual primary, and the
+virtual secondary controllers, whose parameters are designed
+by the H robust control method. A practical parameter de-
+sign principle for VSG has been proposed in [9]. The model
+predictive control-based VSG control strategy is proposed in
+[10] to enhance voltage and frequency stability. However, these
+strategies focus on enhancing robust and frequency dynamics of
+VSG control for a single energy storage system in an isolated
+system.
+As the number of energy storage systems supporting the
+frequency increases, there will be multiple paralleled VSGs in
+practical applications. Although VSG provides the alternative
+grid-friendly mode for the converter to support system fre-
+quency, the dynamics of the VSGs may interact with each other
+in the paralleled VSGs system and causes power oscillation.
+Some studies [11], [12] have shown that the distribution of
+inertia and droop parameters in a power system has an important
+inﬂuence on the frequency dynamics of each bus.
+There are also some literatures on VSG optimization to
+improve the frequency dynamics by adjusting virtual inertia
+and damping coefﬁcient in recent years. Based on the system
+frequency response (SFR) model, a linear quadratic regulator
+(LQR) [13] is adopted to adaptively adjust the emulated inertia
+and damping constants according to the frequency disturbance
+in the system. But the model cannot consider the difference in
+the frequency response of different nodes. The particle swarm
+optimization [14] is used to calculate VSG parameters based on
+the detailed small signal model of multiple VSGs. The residue
+index and hybrid PSO are adopted in [15] to achieve opti-
+mal damping characteristics. However, the optimization method
+of these multiple inverter parameters is non-real-time and
+0885-8950 © 2022 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5599
+centralized based on the ﬁxed operating condition. The opti-
+mization objective is the eigenvalues of the system. The eigen-
+values do not change with the position and size of the system
+disturbance. These methods are not suitable for time-varying
+operations.
+To solve the optimization operation for multiple inverter-
+based resources under different operating conditions, the real-
+time cooperative control strategy is an effective way. In [16],
+the simultaneous complex power sharing and voltage regula-
+tion among multiple voltage source inverters are achieved in
+distributed control manner. Nevertheless, each controller needs
+to know the information of all other inverters. A uniﬁed fully
+distributed cooperative secondary voltage control method has
+been proposed in [17] to converge the voltages to a range.
+For the problem in distributed control, such as convergence
+rate, communication delays, and sensor/actuator faults, ref.
+[18], [19], [20], [21] have proposed novel strategies to address
+these problems. However, these voltage source inverter control
+methods are based on droop-based control methods rather than
+VSG. These cooperative control strategies for multiple inverters
+focus on the accuracy of the power sharing and the secondary
+control, rather than the system dynamics. The power oscillation
+of multiple VSGs cannot be suppressed by these cooperative
+control strategies.
+Researchers have established some methods to suppress the
+power oscillation in the paralleled VSGs system. The methods of
+oscillation suppression can be summarized into two categories.
+The ﬁrst is to adjust the power during the secondary control
+process. In [22], a novel secondary frequency control strategy
+for distributed VSGs with the consensus algorithm based on
+the event-triggered mechanism is proposed to suppress the os-
+cillations and restore the frequency. However, this approach
+adopts linear control and is not suitable for complex nonlin-
+ear power systems. The model-free distributed adaptive fuzzy
+control approach is achieved for the multi-generator system to
+address the system’s uncertain nonlinear dynamics and enhance
+the frequency stability [23]. Nevertheless, not all energy storage
+should be involved in the secondary frequency recovery process
+due to limited energy storage capacity. The second method is
+to adjust the swing equation of VSGs in the primary control.
+An additional damping strategy is designed by the acceleration
+control with a disturbance compensation in [24]. In [8], [25], the
+inertia switching strategy is adopted to obtain a better frequency
+dynamic. However, the effect of power oscillation suppression
+is greatly inﬂuenced by the parameter of the inertia adjustment,
+which is hard to determine. The virtual reactance adjustment is
+applied in [26] to weaken the power oscillations. But the virtual
+reactance required is also difﬁcult to determine [22].
+Based on an accurate dynamic system model, the above
+model-based methods can design the optimal control parame-
+ters and achieve good frequency performance. However, many
+uncertainties are difﬁcult to obtain in the actual system. For
+example, the system parameters and mathematical model of the
+system cannot be accurately obtained. Moreover, the operating
+conditions are diverse. These factors greatly affect the effective-
+ness of the above methods. Recently, the model-free approaches
+do not depend on the accurate model and have attracted more
+attention in smart grid applications [27]. A top-quality control
+strategy can be learned by interacting with the environment
+based on deep reinforcement learning (DRL). In recent years, the
+DRL algorithms can be divided into two categories. The ﬁrst is
+the value-based method, such as Deep Q-Network (DQN) [28].
+And many extended DQN algorithms have been proposed to
+improve the performance of DQN, such as Double DQN [29].
+However, the action space of the value-based DRL is discrete.
+The second category is the policy gradient method, which is
+suitable for continuous and high-dimensional action space.
+There is a growing body of literature that adopts the DRL
+based on policy gradient to enhance frequency stability. Ref.
+[30] proposes a multi-band power system stabilizer based on the
+proximal policy optimization (PPO) algorithm to dampen multi-
+mode oscillations. Asynchronous advantage actor-critic (A3C)
+is introduced to provide optimal real-time parameters for the
+proposed PR-PSS [31]. The soft-actor-critic (SAC) algorithm
+is adopted [32] for the real-time control parameters of energy
+storage to dampen the power oscillation. As for VSG, the deep
+deterministic policy gradient (DDPG) algorithm is introduced
+to obtain the optimal virtual inertia and damping factor [33].
+However, the control objective of the above DRL-based
+method is a single device. In [34], the DDPG algorithm is
+adopted for multiple devices to dampen low-frequency oscilla-
+tions. The training method is a centralized way by a single agent.
+As a large number of energy storage power stations supporting
+power grid frequency are connected to the system, the calcula-
+tion dimension and training time using the centralized training
+method of a single agent will increase exponentially [35]. Due
+to its scalability, the multi-agent DRL (MADRL) approach is
+an effective way to solve problems involving multiple agents.
+The MADRL has been applied in load frequency control [36]
+through centralized learning and decentralized implementation.
+Based on multi-agent quantum deep reinforcement learning, the
+adaptive optimal cooperative control strategy is proposed in [37]
+for distributed frequency control. A MADRL approach is also
+applied in the decentralized inverter-based secondary voltage
+control [38], volt-var control in active distribution networks
+[39], and nonconvex economic dispatch [40]. Compared with
+DRL algorithms adopted by each agent in the aforementioned
+MADRL during the training process, SAC is a heterogeneous
+strategy action-evaluation algorithm based on the maximum
+entropy RL framework. SAC adds the entropy value of the policy
+to the original objective function to improve the exploration
+efﬁciency, making the control performance superior. However,
+to the best of the author’s knowledge, this is the ﬁrst study to
+apply MADRL based on SAC for cooperative control of multiple
+energy storages with inertia and droop control to suppress the
+power oscillation.
+Inspired by these studies, a MADRL-based distributed control
+strategy is proposed to coordinate the real-time optimal inertia
+and droop parameters of multiple energy storages with VSG.
+Especially, the control objective is to suppress the power oscil-
+lation, and avoid excessive inertia and droop parameter adjust-
+ments of the entire system caused by the collective parameter
+adjustments. In other words, under the condition that the total in-
+ertia and droop coefﬁcient of the system is not changed as much
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+5600
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+as possible, the power oscillation is suppressed by changing the
+parameter distribution in real time. The main contributions of
+this paper are summarized as follows.
+1) By establishing a simpliﬁed system model with multiple
+inertial and droop support energy storages, the mechanism
+offrequencyoscillationisrevealed,andtheidealcondition
+of the same frequency dynamics of all energy storage
+nodes is given.
+2) The coordination adjustment of inertia and droop parame-
+ters of multiple energy storages is formulated as a Markov
+Game without knowing the transition function. Compared
+with the non-real-time parameter optimization method of
+VSG in [13], [14], a novel MADRL-based distributed
+control strategy is proposed to coordinate the real-time
+inertia and droop parameters adjustments for power os-
+cillation suppression. Compared with the model-based
+adaptive control [8], [25], the proposed control strategy
+has strong robustness and can achieve better frequency
+oscillation suppression under communication delay and
+communication link interruption.
+3) Compared with the centralized DRL [34], the proposed
+method only requires local observation and neighboring
+information during the training and control process. The
+fully distributed control framework makes the proposed
+method scalable. Besides, because the dimensions of the
+neural network of each agent will not increase with the
+increase of the energy storage scale, the proposed control
+has better training stability. Compared with the DDPG
+adopted in existing MADRL literature [39], the inde-
+pendent learner adopts the SAC algorithm to learn the
+real-time optimal parameters for energy storage, which
+can realize the continuous adjustment of parameters and
+have better online control performance.
+The rest of this paper is organized as follows. The mechanism
+analysis of multiple energy storage systems to support frequency
+is presented in Section II. Section III proposes the distributed
+dynamic inertia-droop control strategy. Section IV carries out
+several simulation studies to validate the effectiveness of the
+proposed distributed control strategy. Finally, Section V con-
+cludes the paper.
+II. SYSTEM MODEL AND ANALYSIS
+A. System Model
+This paper focuses on the control parameter coordination
+problem of multiple energy storage systems with an inertia-
+droop control strategy to enhance frequency stability. We con-
+sider a system including N energy storage systems and they are
+coupled through an AC network.
+The control strategies for energy storage to enhance frequency
+can be generally divided into two categories: grid-following and
+grid-forming. The grid-following control strategy is to control
+the active power of energy storage proportional to the rate of
+change of estimated frequency and the estimated frequency
+deviation. On the contrary, the grid-forming control strategy is
+to control the frequency of the bus voltage where the energy
+storageislocatedaccordingtoitsoutputactivepower.According
+to research results in [41], the grid-forming device improves
+the frequency dynamics better than the grid-following device.
+Moreover, since there are many synchronous generators in the
+real power system, the frequency change rate of the rotor of
+the synchronous generators should not be too large. The inertial
+part in VSG directly affects the frequency change rate. The dis-
+tribution of inertia has a great inﬂuence on the system dynamics
+[11], [12]. Thus, this paper mainly considers energy storage with
+grid-forming control based on VSG. The dynamic equation of
+the energy storage to enhance frequency can be written as
+HesiΔ ˙ωi + DesiΔωi = Δui −ΔPesi
+(1)
+where Δωi is the virtual angle frequency deviation of the voltage
+bus i; Δ ˙ωi is the derivative of Δωi; Hesi and Desi denote the
+virtual inertia constant and virtual droop constant of energy
+storage i, respectively; Δui is the outside disturbance such as
+local load; ΔPesi is the output active power of energy storage i to
+support grid frequency. Although the inner loop control can also
+affect the stability of the system, it should be specially noted
+that this paper mainly studies the relatively slow dynamics of
+the electromechanical transient. Therefore, the dynamics of the
+inner loop can be neglected referring to [42].
+For the i-th bus in the grid, considering the purely inductive
+lines, the output power Pi can be expressed as
+Pi =
+N
+
+j=1
+ViVjbij sin (θi −θj)
+(2)
+where Vi is the voltage magnitude of bus i; bij is the line
+susceptance between bus i and bus j; θi is the voltage angle
+deviation from the synchronously rotating reference of bus i.
+Assuming that the voltage magnitudes are constant and lin-
+earizing the model at the equilibrium, the electrical power of
+energy storage can be given as
+ΔPesi =
+N
+
+j=1
+lij (Δθi −Δθj)
+(3)
+wherelij =
+∂
+∂θj
+n
+k=1 ViVkbik sin(θi −θk).L=[lij]ࢠRN×N is
+the undirected weighted network Laplacian matrix. The system
+dynamics can be rewritten in matrix form as
+
+Δ ˙θ = Δω
+Δ ˙ω = H−1
+es Δu −H−1
+es LΔθ −H−1
+es DesΔω
+(4)
+where Δω, Δθ, and Δu are the column vector of frequency
+deviations, voltage angle deviations, and outside disturbances;
+Hes = diag{Hesi} and Des = diag{Desi} are the diagonal
+matrix of virtual inertia and virtual droop constant.
+Remark 1: The model (4) adopts Kron reduction and elimi-
+nates the bus with no energy storage, which can be referred to
+[44]. Therefore, Δu can not only represent the power distur-
+bance at the energy storage bus, but also can denote the power
+disturbance at the bus without any energy storage. When the dis-
+turbance occurs at the non-energy storage bus, Δu is the power
+disturbance vector converted to each energy storage bus accord-
+ing to the admittance matrix. The sum of the elements in Δu is
+equal to the power disturbance at the non-energy storage bus.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5601
+B. Mechanism Analysis for Multiple Energy Storage Systems
+This paper focuses on the inﬂuence of disturbance on the
+frequency variation of each energy storage bus. From (4), it can
+be easily found that the frequency of each energy storage bus
+will be affected by inertia distribution Hes, droop distribution
+Des, disturbance distribution Δu, and network L. The dynamics
+of frequency at the energy storage bus will be inﬂuenced by
+other buses through the network L. When the frequencies of
+the distributed energy storages are quite different, large power
+and frequency oscillations will occur. However, appropriate Hes
+and Des can make all energy storage node frequencies identical
+during the transient process. The proposition and proof are as
+follows.
+Proposition 1: When the inertia parameters, droop parameters
+and equivalent disturbances of the energy storage nodes are all
+proportional to ki, i.e., Hesi = kiHes0, Desi = kiDes0, and Δui
+= kiΔu0, the frequency dynamics of all nodes are completely
+consistent.
+It should be noted that Hes0, Des0, and Δu0 have no actual
+physical meanings and can be regarded as the representative
+values of all nodes. The values of each energy storage node are
+proportional to the representative values and the proportion coef-
+ﬁcients are all ki. Equivalently, the ratios Hesi/Desi = Hes0/Des0,
+Desi/Δui = Des0/Δu0 are uniform over node i.
+Proof: It can be seen from [43] that for the units with propor-
+tional inertia parameters and droop parameters, the dynamics
+of the system (4) can be diagonalized in the form of a transfer
+function as follows
+Δω (s) = K−1
+2 VH (s) VT K−1
+2 Δu (s)
+(5)
+where K = diag{ki} is the diagonal matrix of the proportional
+parameters. The column vectors of V are the unit orthogonal
+eigenvectors of the scaled Laplacian matrix K−1
+2 LK−1
+2 . H(s)
+is the diagonal matrix with the elements hk(s).
+hk (s) =
+g0 (s)
+1 + λk
+s g0 (s), k = 0, 1, . . . , N −1.
+(6)
+where g0(s) =
+1
+Hes0s+Des0 . λk is the eigenvalue of the scaled
+Laplacian matrix and λ0 = 0. The eigenvector corresponding to
+λ0 is v0 =
+N
+i=1 ki
+−1
+2 K
+1
+2 1N. The unitary matrix V can be
+rewritten as V=[ v0
+V1 ].
+For the disturbance Δu(s) = K1N 1
+sΔu0, the frequency re-
+sponse can be expressed as
+Δω (s) = K−1
+2 VH (s) VT K−1
+2 K1N
+1
+sΔu0
+= K−1
+2 
+v0
+V1
+ 	 h0 (s)
+˜H (s)
+
+×
+ v0
+V1
+T K−1
+2 K1N
+1
+sΔu0
+=K−1
+2
+
+v0vT
+0 h0 (s)+V1 ˜H (s) VT
+1
+
+K−1
+2 K1N
+1
+sΔu0
+(7)
+where ˜H(s) = diag{h1(s), . . . hN−1(s)}.
+Substitutingtheexpressionofv0 into(7)derivesthefollowing
+decomposition
+Δω (s) = K−1
+2
+ N
+
+i=1
+ki
+−1
+K
+1
+2 1N1T
+NK
+1
+2 h0 (s)
++ V1 ˜H (s) VT
+1
+
+K−1
+2 K1N
+1
+sΔu0
+= 1N1T
+N
+N
+i=1 ki
+K1N
+h0 (s)
+s
+Δu0
++ K−1
+2 V1 ˜H (s) VT
+1 K
+1
+2 1N
+1
+sΔu0
+= h0 (s)
+s
+Δu01N + K−1
+2 V1 ˜H (s) VT
+1 K
+1
+2 1N
+1
+sΔu0
+(8)
+Since the vectors of V are orthogonal VT
+1 v0 = 0N, the
+following equation can be derived as
+VT
+1 K
+1
+2 1N = 0N
+(9)
+Substituting (9) into (8) yields
+Δω (s) = h0 (s)
+s
+Δu01N
+(10)
+From (10), it reveals that the frequency dynamics of all energy
+storage buses are the same.
+From the derivation above, it can be concluded that for dif-
+ferent disturbances, appropriate distribution of Hes and Des
+can suppress the oscillation among grid-forming energy storage
+systems. Hence, adjusting the distribution of inertia and droop
+parameters of all supported energy storage systems in the system
+is one of the most effective ways to support the system frequency.
+Remark 2: Proposition 1 just provides an ideal inertia-droop
+parameter condition in which the frequency dynamics of all
+nodes can remain consistent. Since the location of the distur-
+bance is uncertain, the parameters of VSG cannot always be
+proportional to the equivalent disturbance of each node in prac-
+tice. However, it can be concluded from Proposition 1 that the
+root cause of the difference in frequency dynamics of different
+nodes is the mismatch between the inertia-droop parameters
+and the equivalent disturbances of each node. It illustrates the
+feasibility of the method of adjusting the inertia and droop
+parameters distribution to dampen the oscillations and improve
+the frequency dynamics.
+III. PROPOSED DISTRIBUTED CONTROL APPROACH
+Although the optimal distribution of virtual inertia and droop
+coefﬁcient for each energy storage to support the system fre-
+quencycanbeobtainedinaspeciﬁcdisturbancescenarioaccord-
+ing to the analysis in Section II, the disturbance location and size
+in a real power system are uncertain. Fixed virtual inertia and
+droop coefﬁcients deﬁnitely cannot meet the requirements of
+the oscillation damping under different disturbance scenarios.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+5602
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+Fig. 1.
+The proposed control architecture.
+Moreover, the centralized real-time parameter tuning method
+has the drawback of a single point of failure. Therefore, in this
+section, a distributed dynamic inertial- droop parameter tuning
+method is proposed.
+A. Problem Formulation
+To improve the dynamic characteristics of the system fre-
+quency and suppress oscillation under any possible disturbance,
+the cooperative optimization of the distribution of the inertia and
+droop coefﬁcients of energy storage systems can be regarded as
+a sequential decision-making problem. The proposed control
+structure is shown in Fig. 1. At time t, based on the local energy
+storage agent observation oi,t, including the energy storage out-
+put, the bus frequency, and the acquired adjacent bus frequency,
+each energy storage controller chooses to increase or decrease
+theinertiaanddroopparameters ai,t.Then,thefrequencyandthe
+inertia-droop parameters are changed to a new one under the
+joint action (a1,t, a2,t, a3,t …). To ensure the plug-and-play
+of the energy storage and reduce the burden of the centralized
+controller, each energy storage can only obtain the information
+of local and adjacent nodes. The above co-tuning problem of
+inertia and droop parameters can be expressed as a partially
+observable Markov game, which is the multiagent extension of
+the Markov decision process (MDP). It can be deﬁned by the
+tuple ⟨N, S, A, T, R, γ⟩. N is the number of agents. S denotes
+thesetofstatesobservedbyallagents.A=A1×…×AN denotes
+the set of actions of all agents. Ai is the action set of agent i.
+S × A represents the set of (s, a) for any state s ∈S under any
+joint action a ∈A. T : S × A →Δ(S) represents the transi-
+tion probability from any state s ∈S to any state s′ ∈S for any
+joint action a ∈A. S × A × S represents the set of (s, a, s′) for
+a transition from (s, a) to s′ ∈S. Ri : S × A × S →R. R is the
+set of reward functions that determines the possible immediate
+reward received by each agent for a transition from (s, a) to s′.
+γࢠ[0, 1] is the discount factor to trade off the current and future
+rewards.
+1) State: Each energy storage agent will make the inertia
+and droop parameters tuning decisions to suppress the
+frequency oscillation and avoid excessive reserve capac-
+ity adjustment based on the local observation oi,t. The
+observation of agent i at time step t is deﬁned as
+oi,t =
+
+ΔPesi,t, Δωi,t, Δ ˙ωi,t, Δωc
+i,1,t, . . . , Δωc
+i,m,t,
+Δ ˙ωc
+i,1,t, . . . , Δ ˙ωc
+i,m,t
+
+(11)
+where ΔPesi,t is the support power of local energy storage
+i at timestept; Δωi,t andΔ ˙ωi,t arethefrequencydeviation
+of the local bus i and its change rate at time step t, respec-
+tively; Δωc
+i,1,t, . . . , Δωc
+i,m,t and Δ ˙ωc
+i,1,t, . . . , Δ ˙ωc
+i,m,t are
+the acquired adjacent bus frequency deviations and their
+change rates through communication link at time step
+t, respectively; m is the number of the adjacent nodes.
+By combining the observations of all agents, the state
+of the system at time step t can be represented as st =
+(oi,t, . . . oN,t).
+It is worth noting that the observable of the controller
+cannot be empty. When the communication link from node
+j to i is broken, the variables Δωc
+i,j,t and Δ ˙ωc
+i,j,t are set to
+zero.
+2) Action: The local action ai,t = (ΔHesi,t, ΔDesi,t) rep-
+resents the inertia and droop parameter corrections for
+energy storage i at time step t. The action space of ai,t
+is assumed to be continuous and is restricted as follows
+
+ΔHesi,min ≤ΔHesi,t ≤ΔHesi,max
+ΔDesi,min ≤ΔDesi,t ≤ΔDesi,max
+(12)
+where ΔHesi,min and ΔHesi,max are the minimum and
+maximumvalueof theinertiacorrectionfor energystorage
+i, respectively; ΔDesi,min, and ΔDesi,max are the min-
+imum and maximum value of the droop correction for
+energy storage i, respectively. The action range can be ob-
+tained by the small signal analysis in advance to maintain
+the small signal stability of the system. The joint action
+at time step t can be expressed as at = (ai,t, . . . , aN,t).
+The corrected inertia and droop parameter of each energy
+storage can be expressed as
+
+Hesi,t = Hesi,0 + ΔHesi,t
+Desi,t = Desi,0 + ΔDesi,t
+(13)
+where Hesi,0 and Desi,0 are the initial inertia and droop
+parameters of the energy storage i, respectively.
+3) State transition: The system state transition process from
+st to st+1 with the joint action at can be denoted as
+st+1∼P(st, at, εt). The state transition is not only de-
+termined by the current state and the joint action, but
+also subject to various random factors εt, such as the
+communication delay, the communication link, and other
+generating units which cannot be observed. It is intractable
+to describe the transition model accurately. To address
+this issue, the paper adopts the model-free algorithm in
+Section III-B.
+4) Reward: Each energy storage agent i will receive a local
+reward ri,t when the system state changes from st to st+1.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5603
+Since the control objective is to suppress the frequency
+oscillation and avoid the excessive adjustment of the iner-
+tia and droop reserve capacity for the whole system, the
+reward function ri,t for each energy storage agent i at time
+step t can be divided into three parts: the penalty for the
+frequency deviation from synchrony rf
+i,t, the penalty for
+the global inertia parameter adjustment rh
+i,t and the penalty
+for the global droop parameter adjustment rd
+i,t. The reward
+function is deﬁned as
+ri,t = ϕfrf
+i,t + ϕhrh
+i,t + ϕdrd
+i,t
+(14)
+where ϕf, ϕh, and ϕd are the weight coefﬁcients.
+When the frequency of all energy storage nodes is consistent
+during the transient process Δωi,t=Δωj,t, there will be no
+oscillation and the penalty for the frequency deviation of each
+agent should also be zero. The frequency deviation cost from
+synchrony for the energy storage i can be designed as
+rf
+i,t = −(Δωi,t −Δ¯ωi,t)2 −
+m
+
+j=1
+
+Δωc
+i,j,t −Δ¯ωi,t
+2ηj,t
+(15)
+where ηj,t is used to judge whether the communication link j is
+broken(ηj,t = 0)ornot(ηj,t = 1);Δ¯ωi,t istheobservedaverage
+frequency for energy storage i at time step t, whose expression
+is as follows
+Δ¯ωi,t =
+⎛
+⎝Δωi,t +
+m
+
+j=1
+Δωc
+i,j,tηj,t
+⎞
+⎠
+⎛
+⎝1 +
+m
+
+j=1
+ηj,t
+⎞
+⎠
+(16)
+When the communication link from node j to node i at time
+step t is broken, the obtained frequency information Δωc
+i,j,t
+will be zero, which is incorrect. Hence, for the energy stor-
+age i at time step t, the number of neighboring nodes whose
+information can be correctly obtained is m
+j=1 ηj,t. The sum
+of the correct frequency obtained from the neighboring nodes
+is m
+j=1 Δωc
+i,j,tηj,t. Equation (16) represents the estimation of
+the global average frequency for energy storage i based on the
+obtained frequency of neighboring nodes and its frequency.
+It is worth emphasizing that the agent can only obtain neigh-
+boring frequency information, rather than the global frequency
+information. The designed frequency reward is only related to
+the observed frequency. If the observed Δωc
+i,j,t is inconsistent
+with the actual value Δωj,t, the frequency reward rf
+i,t will be
+wrong during the training process. To ensure that the reward
+function can correctly evaluate the action taken by the agent,
+complex communication conditions such as communication de-
+lay, data loss, and bad data, are not considered during the off-line
+training process. Only communication link outage is considered
+during the off-line training process, which is the most serious
+communication failure. During the online control process, the
+reward function is no longer necessary for the controller. When
+the most serious communication failures have been considered
+during the training, the other communication conditions can also
+be handled during the online control.
+Since the global inertia adjustment and the global droop
+adjustment are affected by all energy storage actions, the local
+information is not enough for the penalties for these adjustments.
+This paper assumes that there are distributed average inertia
+and droop adjustment estimators, similar to [45] in each energy
+storage agent. The energy storage agent can also obtain average
+parameter adjustments calculated by the grid operator. The
+penalty for the inertia adjustment rh
+i,t and droop adjustment rd
+i,t
+can be calculated as
+rh
+i,t = −(ΔHavgi,t)2
+(17)
+rd
+i,t = −(ΔDavgi,t)2
+(18)
+where ΔHavgi,t and ΔDavgi,t are the average inertia and droop
+adjustments for energy storage i at time step t, respectively.
+B. Multiagent Deep Reinforce Learning
+Faced with large-scale and complex sequential decision-
+making problems, a single-agent system cannot realize the co-
+operative or competitive relationship among multiple decision-
+makers. Therefore, based on DRL model, it is extended to a
+multiagentsystemthatcooperates,communicates,andcompetes
+among multiple agents.
+According to the multiagent learning structure, MARL algo-
+rithmscanbedividedintodecentralized,distributed,andcentral-
+ized. In decentralized learning, each agent regards other agents
+as part of the environment and directly applies the single-agent
+algorithm to interact with the environment [46]. Due to ignoring
+the nature of multiagent environments, independent learning
+methods cannot guarantee the stationarity of the environment
+and may fail to converge [47]. In centralized learning, it is
+assumed that there is a centralized controller that can collect
+the joint state, action, and reward information of all agents. It
+effectively alleviates the non-stationarity of multi-agent envi-
+ronments. However, with the increase in the number of agents,
+the state space and computational complexity of centralized
+learning will increase signiﬁcantly. Hence, this paper adopts
+a distributed learning architecture. In distributed learning, each
+agent can exchange information with neighboring nodes through
+a communication network. The distributed structure can not
+only maintain the scalability of decentralized learning but also
+alleviate the instability that may occur in independent learning.
+For each reinforcement learning agent, the current state-of-
+the-art continuous control model-free reinforcement learning
+algorithm, SAC [48], is adopted in this paper. SAC is a het-
+erogeneous strategy action-evaluation algorithm based on the
+maximum entropy RL framework, which aims to solve the prob-
+lems of high sample complexity and low stability of model-free
+DRL methods. In other words, its goal is to complete the task
+as randomly as possible. To improve exploration efﬁciency,
+the maximum entropy RL framework adopted by SAC adds
+the entropy value of the policy to the original reward item. The
+objective function is as follows
+max J (π) =
+
+t
+E(st,at)∼ρπγt [r (st, at) + α · H (π (·|st))]
+(19)
+where α is the entropy parameter, which determines the relative
+importance of entropy relative to reward. H(π(·|st)) is the
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 7 ---
+5604
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+Fig. 2.
+The framework of the proposed distributed dynamic inertia-droop control.
+entropy of the policy π. The policy is updated iteratively by
+alternately executing the policy actor and critic in SAC. The
+Q-value function in policy critic is calculated as follows
+Qπ (st, at) = r (st, at) +
+∞
+
+k=t+1
+E(st,at)∼ρπ
+
+γkr (sk, ak)
+
+(20)
+To adapt to continuous state space and action space, actor
+and critic functions are represented by the parameterized neural
+networks πφ(at|st) and Qθ(st, at), respectively. φ and θ are the
+neural network parameters. The parameter of the critic network
+is trained by minimizing the squared residual error as follows
+JQ (θ) = E(st,at)∼D
+	1
+2
+
+Qθ (st, at) −
+
+r (st, at)
++ γEst+1∼ρ [V¯θ (st+1)]
+2
+(21)
+where D is the data buffer pool of the experience playback mech-
+anism; V¯θ(st+1) is the target network to estimate the state-value
+function.
+The parameter of the actor network is trained by minimizing
+the expected Kullback-Leibler (KL) divergence as
+Jπ (φ) = Est∼D
+
+Eat∼πφ [α log πφ (at |st ) −Qθ (st, at)]
+
+(22)
+The learning objective for the parameter α is updated as
+follows
+J(α) = Eat∼πφ
+
+−α log πφ (at |st ) −α ¯H
+
+(23)
+where ¯H is the minimum policy entropy value.
+C. Proposed DDIC Algorithm
+Based on the above theory, the MADRAL-based distributed
+dynamic inertia-droop control (DDIC) strategy is proposed,
+which adopts the distributed learning architecture with SAC
+framework. The framework of the proposed DDIC is depicted
+in Fig. 2. Each energy storage agent obtains frequency informa-
+tion of adjacent nodes through the distributed communication
+network. The parameter tuning policy of each agent is trained
+with SAC algorithm based on the local and adjacent information.
+According to the analysis in Section II, the frequency dynamics
+of each node are different after disturbance. Thus, the current
+state can be estimated by considering the frequencies of local
+and neighboring nodes together as observation values oi,t. For
+simplicity, only one actor network and one critic network are
+shown in Fig. 2.
+Each energy storage agent learns the dynamic inertia-droop
+control strategy independently with the SAC algorithm. Based
+on oi,t, the actor network i takes the parameter tuning action
+ai,t. The joint action at = (a1,t,…, aN,t) and the current state
+determine the next state of the environment and the reward
+function of each agent. The observation oi,t, the action ai,t,
+the reward ri,t, and the next observation oi,t+1 are stored in the
+relay buffer Di to train each energy storage agent. By interacting
+with the environment, the critic network, the actor network, and
+the entropy parameter a in the SAC algorithm of each agent
+are updated in (21), (22), and (23). And each agent can better
+learn the dynamics of the distributed dynamic inertia and the
+droop control. Each energy storage agent only needs to acquire
+the neighboring frequency dynamics and local observations
+during the training process. The pseudocode of the proposed
+MADRL-based algorithm is shown in Algorithm 1. It indicates
+that the structure of the proposed dynamic inertia-droop control
+strategy is distributed. The method only requires a communi-
+cation network that exchanges frequency information between
+neighboring agents. As the number of energy storage increases,
+thecomputationalcomplexityforeachenergystorageagentdoes
+not increase. Hence, the proposed control can meet the needs of
+large-scale energy storage to support the power grid.
+It is easy to ﬁnd that the best reward ri,t for each agent is
+zero only when Δωi,t = Δ¯ωi,t, ΔHavgi,t = 0 and ΔDavgi,t =
+0 in (14). When each agent can obtain the information of at
+least one neighboring node, Δ¯ωi,t will consider the frequency
+of the neighboring node. If there are differences between node
+frequencies at time t, the reward ri,t of each agent is not the
+best. The agent will modify the parameters of the policy network
+to improve the reward until Δωi,t = Δ¯ωi,t, ΔHavgi,t = 0 and
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 8 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5605
+Algorithm 1: Training Process of the Proposed Algorithm.
+1: Input: φ, θ
+2: for each agent i do
+3:
+Initialize the parameters of actor network πφi
+randomly.
+4:
+Initialize the parameters of critic network Qθi
+randomly.
+5:
+Initialize the empty replay buffer Di.
+6: for each episode do:
+7:
+for each time step environment do:
+8:
+Obtain the parameter tuning action ai,t based on
+actor network for each agent i.
+9:
+Execute action at = (a1,t,…, aN,t).
+10:
+Obtain ri,t and oi,t+1 for each agent i.
+11:
+Store transition (oi,t,ai,t,ri,t,oi,t+1) into buffer Di
+for each agent i.
+12:
+for each gradient step do:
+13:
+for each agent i do:
+14:
+Update the weights of actor network πφi.
+15:
+Update the weights of critic network Qθi.
+16:
+Clear the buffer Di.
+17: Output: φ, θ
+ΔDavgi,t = 0 at every time of each episode during the training
+process. When the frequency of each agent can be obtained by at
+least another agent, the designed reward will guide the actions
+of the policy network of each agent to achieve the frequency
+dynamics of all nodes consistent during the training process.
+Remark 3: In this paper, each energy storage device partici-
+pating in the frequency regulation has an agent. However, with
+the scale of energy storage increasing, not all energy storage
+systems can receive information from neighboring nodes due to
+the limitations of practical conditions. It is necessary to choose
+theappropriateagentsandcommunicationlinkstoachievebetter
+power oscillation suppression. For the energy storage devices
+located close to each other and far away from the disturbance,
+the frequency dynamics of these energy storage nodes are very
+similar. Only one agent is necessary for these energy storage
+devices. It is also very important to determine the communica-
+tion link between agents for receiving neighboring information.
+Different communication graphs will have a great inﬂuence on
+the decision made by the agents. It is better for agents to observe
+as many nodes with large frequency differences as possible.
+Therefore, the state of the system can be determined more
+correctly by each agent with partial observation.
+IV. CASE STUDY
+In this section, the effectiveness of the proposed distributed
+dynamic inertia-droop control strategy is validated through the
+time-domain simulation analysis. The details about the simu-
+lation setup are provided in Section IV-A. Then, the training
+process is given in Section IV-B. The system dynamic results
+under multiple operation conditions are shown in Section IV-C
+to E. To demonstrate the practicability of the proposed method,
+the performances of the proposed method in weak grids and New
+England System are shown in Section IV-F to G.
+Fig. 3.
+The single-line diagram of the modiﬁed Kundur two-area system.
+TABLE I
+HYPER-PARAMETERS OF LEARNING ALGORITHM
+A. Simulation Setup
+The simulation is carried out on the modiﬁed Kundur two-area
+system, including two wind farms and four energy storage sys-
+tems. The line diagram of the modiﬁed system is shown in Fig. 3.
+Theparametersofthegeneratorscanbeobtainedfromtheclassic
+Kundur two-area system [49]. Generator 4 in Kundur two-area
+system is replaced by a wind farm with the same capacity.
+Besides, a 100MW wind farm is connected to bus 8. Four energy
+storage systems with loads are also separately connected to
+different areas in the system. The performance of the system
+is evaluated under the time-domain simulation. According to
+the analysis result in Section II, the power oscillation is caused
+by the mismatch between the position of the disturbance and
+the control parameters of energy storage. To train and test the
+agents of the proposed control method, the location and size of
+the disturbance are generated randomly according to the load
+and wind farm capability. Communication link failure is also
+generatedrandomly.100randomlygenerateddatasetisregarded
+as the training set. 50 randomly generated data set is regarded
+as the test set.
+The hyper-parameters of the independent learning algorithm
+and proposed approach for each energy storage system are the
+same, which are listed in Table I. Both the critic network and
+the actor network contain 4 fully connected layers. Each layer
+consists of 128 hidden units. The proposed controller is im-
+planted by Python with Pytorch. The time-domain simulation is
+executed by Matlab-Simulink and can be controlled by Python.
+The control step is set to 0.2 s and the total simulation time for
+each episode is set to 10 s. The hardware is a computer with an
+8-core Intel CoreTM i7-11370 CPU @ 3.30 GHz and 1 NVIDIA
+MX 450 GPU.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 9 ---
+5606
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+Fig. 4.
+Training performance of the multiagent learning. (a) Total episode
+reward; (b) ES1 episode reward; (c) ES2 episode reward; (d) ES3 episode reward;
+(e) ES4 episode reward.
+B. Training Performance
+In this case, the training process of the proposed distributed
+dynamic inertia-droop control for four energy storages is shown
+in Fig. 4. The darker curve and corresponding lighter shade
+represent the average and actual episode reward for each dis-
+turbance, respectively. The parameter range of inertia and droop
+for each energy storage is from −100 to 300 and from −200 to
+600, respectively. The weight coefﬁcients in the reward function
+for each energy storage are set as rf = 100, rh = 1, and rd = 1.
+As shown in Fig. 4(a), in the initial training stage, the penalty
+to frequency synchronization, average regulated inertia, and
+droop coefﬁcient are severely large due to the disorder of system
+inertia and droop parameter adjustment. As the training of the
+interaction between distributed controllers and the grid goes on,
+the distributed controllers gradually store better performance in
+the replay buffer and learn to improve the distributed dynamic
+inertia-droop control strategy. After 500 episodes, all the per-
+formance indexes gradually stabilize near the optimal value.
+The training reward curves of four energy storage distributed
+controllers are depicted in Fig. 4(b)∼(e). It can be observed that
+four distributed controllers can learn the dynamic inertia-droop
+control strategy simultaneously. Therefore, the training perfor-
+mance illustrates that the proposed approach can learn a stable
+distributed dynamic inertia-droop control strategy.
+C. Distributed Control Dynamics Under Load Step
+In this case, the well-trained agents in case B are adopted to
+demonstrate the proposed distributed control dynamics under
+different load steps. Fifty power step disturbances with different
+positions and sizes are randomly generated as a test set to
+simulate the disturbances that the power grid might face. To
+demonstratethesuperiorityoftheproposedstrategy,theadaptive
+Fig. 5.
+Cumulative reward on the test set.
+Fig. 6.
+System dynamics without the proposed control in load step 1.
+inertia control proposed in [25] is compared with the proposed
+strategy. The cumulative reward of frequency is shown in Fig. 5.
+It should be noted that to illustrate the global performance of the
+system, the frequency reward used in the test set is global, rather
+than the sum of four locally available frequency rewards. The
+frequency reward of each episode for all three control methods
+is calculated as −M
+t=1
+N
+i=1 (fi,t −¯ft)
+2. ¯ft = N
+i=1 fi,t/N
+is the average frequency of all energy storage nodes at time step
+t. M is the step number of each episode. The time step of each
+episode for the methods being compared is the same as that for
+the proposed control method. For the simulation case in this
+paper, M = 50, N = 4.
+It can be observed from Fig. 5 that the reward curve with the
+proposed control is always much higher than that with adaptive
+inertia control and without additional control. The frequency
+cumulative rewards for 50 test episodes are −8.04, −12.93,
+and −15.2, respectively. For the complex power system with
+synchronous generators and other devices, too many uncertain-
+ties are not observed. The adaptive inertia control [25] only
+linearly modifying the inertia has a limited effect on frequency
+improvement. From the frequency reward metrics, the proposed
+distributed dynamic inertia-droop control has generality and can
+greatly improve the frequency dynamic performance.
+To evaluate the transient performance of the proposed control
+strategy in detail, the time-domain simulation results of two
+different test episodes have been shown in Figs. 6∼9. Load step
+1 and load step 2 represent the sudden load reduction of 248MW
+at bus 14 and the sudden load increase of 188MW at bus 15,
+respectively. As shown in Figs. 6 and 8, due to the identical
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 10 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5607
+Fig. 7.
+System dynamics with the proposed control in load step 1.
+Fig. 8.
+System dynamics without the proposed control in load step 2.
+inertia and droop parameters of all ESs, the frequency of the bus
+which is the nearest to the disturbance bus changes the fastest.
+The frequency of the bus where ES1 and ES2 are located changes
+relatively slowly as they are relatively far from the disturbance
+bus. Frequency oscillations are caused by frequency changes
+that are out of synchronization.
+In comparison, the inertia and droop parameters of energy
+storage are dynamically adjusted according to the frequency of
+adjacent nodes and their frequency status information to keep
+the frequency as consistent as possible in Figs. 7 and 9. Before
+applying the proposed control method, the frequency rewards for
+load step 1 and load step 2 are −1.61 and −0.80, respectively.
+The frequency rewards have been increased to −0.68 and −0.52
+with the proposed dynamic inertia and droop control method,
+Fig. 9.
+System dynamics with the proposed control in load step 2.
+respectively. When the frequency change direction of the bus
+with a larger frequency deviation is in the direction of the aver-
+age frequency, the controller will reduce the inertia and droop
+parameters of energy storage and make the bus frequency close
+to the average frequency quickly. Moreover, the average values
+of the modiﬁed inertia and droop parameters are at a low level.
+It means that the rotation reserve and primary frequency reserve
+capacity of the whole system are basically unchanged. As a
+result, the oscillations in both the frequencies and powers can
+be obviously decreased with the proposed distributed dynamic
+inertia-droop control strategy.
+D. Performance Under Communication Failure
+In this case, the time simulation is conducted to verify the
+resiliency of the proposed distributed dynamic inertia-droop
+controller under the communication link failure. Based on the
+test set mentioned in Section IV-C, a random communication
+failure is set. The comparison of the cumulative reward of
+frequency is shown in Fig. 10. The comparison results demon-
+strate that communication failure has little inﬂuence on the
+cumulative reward for frequency. Moreover, the time-domain
+simulationwaveformof loadstep1under communicationfailure
+is shown in Fig. 11. The communication between ES1 and ES2
+is interrupted. Comparing Fig. 11 with Fig. 6, the frequency and
+power oscillations of the system can be suppressed effectively
+even if one communication channel is interrupted. Therefore,
+the proposed distributed control strategy has the resilience to
+communication failure.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 11 ---
+5608
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+Fig. 10.
+Cumulative reward comparison under communication failure.
+Fig. 11.
+System dynamics with the proposed control in load step 1 under
+communication failure.
+Fig. 12.
+Cumulative reward comparison under communication delay.
+E. Performance Under Communication Delay
+Communication delay is a non-negligible factor in distributed
+control, which may affect the stability of the system. This case
+investigates the impact of communication delay on the proposed
+distributed dynamic inertia-droop control performance. Based
+on the test set mentioned in Section IV-C, 0.2 s communication
+delay has been set between the neighbor ESs. The cumulative
+reward comparison under communication delay is depicted in
+Fig. 12. The frequency cumulative reward for 50 test episodes
+with the proposed control under communication delay is −9.53.
+It can be seen that the oscillation suppression effect is decreased
+when the communication delay occurs. However, the frequency
+stability has still been enhanced with the proposed approach.
+Fig. 13 illustrates the system dynamics under 0.2 s commu-
+nication delay. The oscillation is also effectively suppressed.
+Fig. 13.
+System dynamics with the proposed control in load step 1 under 0.2 s
+communication delay.
+It should be noted that communication delay is not considered
+during training. The above results demonstrate that the proposed
+control strategy is not strongly dependent on the real-time state
+information of neighbor ES and has strong robustness. The
+proposed controller can adapt to the complex communication
+environment.
+F. Performance in Weak Grids
+In this case, the systems supported only by energy storage
+systems are conducted to study the effectiveness of the proposed
+method in weak grids. The parameters can refer to [22]. Mean-
+while, to study the adaptability of the proposed method to the
+scale of energy storage systems, the number of energy storage
+systems is set to 2, 4, and 8, respectively. To demonstrate the
+optimality of the proposed method, the centralized DRL method
+with SAC is compared with the proposed method. The central-
+ized DRL can receive the frequency and power information of
+all energy storage nodes accurately. Based on all energy storage
+information, the centralized DRL adjusts the inertia and droop
+parameters of all energy storage systems.
+The training performance of the proposed DRL method and
+centralized method is shown in Fig. 14 when the number of
+energy storage systems is 2, 4, and 8, respectively. The training
+resulthasillustratedthatasthenumberofenergystoragesystems
+increases, it is difﬁcult for the centralized DRL control to obtain
+stable results in 2000 training episodes due to the increase in the
+dimensions of the policy network and critic network. However,
+since the dimension of the network of the proposed strategy will
+not increase with the number of energy storage, the proposed
+control can still converge to stability.
+Fig. 15 shows the cumulative rewards of the centralized DRL
+control and the proposed control under different number of en-
+ergy storage systems. It should be mentioned that the cumulative
+reward of the centralized DRL control is not shown in Fig. 15(c)
+due to its unstable training performance in Fig. 14(c). When
+the amount of energy storage is 2, the cumulative value of the
+centralized DRL method is −34.69, which is slightly higher
+than the cumulative reward of the proposed control (−36.46).
+The control performance of the proposed method can be close
+to that of the centralized DRL method in a small-scale system.
+It illustrates the optimality of the proposed control method.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 12 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5609
+Fig. 14.
+Comparison of the training performance between the proposed
+method and centralized DRL under different amounts of energy storage systems.
+Fig. 15.
+Cumulative reward comparison under different amounts of energy
+storage systems.
+Fig. 16.
+The single-line diagram of the modiﬁed New England system.
+Fig. 17.
+Training performance of the proposed method in New England
+system.
+When the number of energy storage systems increases, the
+control performance of the centralized control deteriorates
+rapidly due to the increase in input and output dimensions of
+the network. On the contrary, the proposed control strategy has
+a higher cumulative reward and better control performance due
+to its scalability. The simulation result shows that the proposed
+method can adapt to the increase in the number of agents. The
+above results also show that the proposed control can adapt to
+the weak grid.
+G. Performance in New England System
+To verify the control performance of the proposed control in
+the practical system, the detailed full order model of the modiﬁed
+New England system has been established as shown in Fig. 16.
+Each energy storage agent can receive the frequency information
+of two neighboring nodes by communication links. The training
+performance in Fig. 17 demonstrates that the proposed method
+can still converge to stability in the practical system. Figs. 18, 19,
+and 20 show the frequency dynamics without additional control,
+with the adaptive inertia control proposed in [25] and with the
+proposed dynamic inertia and droop control method under the
+wind farm 2 fault trip, respectively. To demonstrate the effective-
+ness of the proposed method under time-varying communication
+delay, the communication delay is generated randomly by
+Gaussian distribution and the mean values of the communication
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 13 ---
+5610
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+Fig. 18.
+Frequency dynamics without additional control method.
+Fig. 19.
+Frequency dynamics with the adaptive inertia control proposed in
+[25]. (a) The communication period is 0.01 s; (b) the communication period is
+0.2 s.
+delay of different communication links are different. The com-
+munication delay between energy storage system 1 and energy
+storage system 8 is depicted in Fig. 20(a). Comparing Figs. 18
+with 20, it can be seen that the proposed method can effectively
+suppress the frequency oscillation caused by large active power
+disturbance under time-varying communication delay. It can be
+seen from Fig. 19 that although adaptive inertia can suppress
+oscillation at a lower communication period of 0.01 s, it cannot
+suppress oscillation at a higher communication period of 0.2 s.
+Because the action of the adaptive control method is remarkably
+correlated linearly with the frequency and the rate of change
+of frequency. This method requires high communication speed.
+Compared with the adaptive inertia control shown in Fig. 19, the
+proposed method shown in Fig. 20 can suppress the oscillation
+more quickly at a higher communication period of 0.2 s and the
+synchrony of each node frequency is better.
+To show the performance of the proposed method under the
+short circuit faults, a three-phase short circuit is applied at bus
+3 at t = 0.2 s. The line between bus 3 and bus 4 is tripped after
+100 ms. The frequency dynamics of energy storage 1 is shown
+in Fig. 21. The simulation result illustrates that the proposed
+methodcansuppressthepeakoftheoscillationandremainstable
+after a short circuit fault.
+Fig. 20.
+System dynamics with the proposed control method at the commu-
+nication period of 0.2 s under time-varying communication delay.
+Fig. 21.
+System dynamics under the short circuit fault.
+V. CONCLUSION
+In this paper, we have analyzed the relationship between the
+transient oscillation and the disturbances, as well as the rela-
+tionship between oscillation and the inertia-droop distributions
+of multiple VSGs. According to the simpliﬁed frequency model,
+when the inertia parameter, the droop parameter, and the equiv-
+alent disturbance of each VSG are proportional, the frequencies
+of all VSGs are synchronized. In other words, the oscillation can
+be damped by modifying the inertia and droop parameter distri-
+bution in terms of the different disturbances. To adapt to different
+operating conditions and disturbances, the distributed dynamic
+inertia-droop control strategy based on MADRL is proposed.
+The parameter dynamic tuning problem in a multi-agent envi-
+ronment is formulated as a Markov game. The optimal inertia-
+droop control strategy is learned by the SAC-based model-free
+method. The modiﬁed Kundur two-area system, including two
+wind farms and four energy storage systems, is built to test the
+effectiveness of the proposed control method. The time-domain
+simulation results show that the proposed control strategy can
+suppress the power oscillation by modifying the inertia and
+droop parameter distribution. The comparison with the central-
+ized DRL under different amounts of energy storage systems has
+shown that the proposed method is scalable for its distributed
+training and control structure. The comparison with the conven-
+tional adaptive inertia control demonstrates that the proposed
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 14 ---
+YANG et al.: DISTRIBUTED DYNAMIC INERTIA-DROOP CONTROL STRATEGY
+5611
+control strategy has a better oscillation suppression effect under
+complex operating conditions. Moreover, the proposed control
+is robust to communication interruption and time delay.
+Although extensive simulations show the advantages of the
+proposed distributed dynamic inertia-droop control strategy
+based on MADRL, the proposed MADRL method still faces
+several challenges due to its partial observability and controlla-
+bility. One challenge is non-stationarity. Multiple agents learn
+at the same time. The action taken by one agent affects the
+reward of other agents and the evolution of the state, which
+invalidates the stationarity assumption of single-agent DRL. The
+other challenge is theoretical analysis. Multiple agents usually
+cannot know the complete information about the state of the en-
+vironment. In these situations, the multiple agents should make
+the nearly optimal decision during each time step according to
+the partially observed information of the environment. It may
+also inﬂuence optimality. These challenges will be considered
+in our future work.
+REFERENCES
+[1] X. Chen et al., “Pathway toward carbon-neutral electrical systems in China
+by mid-century with negative CO2 abatement costs informed by high-
+resolution modeling,” Joule, vol. 5, no. 10, pp. 2715–2741, Oct. 2021.
+[2] Y. Chen, S. M. Mazhari, C. Y. Chung, S. O. Faried, and B. C. Pal, “Rotor
+angle stability prediction of power systems with high wind power pene-
+tration using a stability index vector,” IEEE Trans. Power Syst., vol. 35,
+no. 6, pp. 4632–4643, Nov. 2020.
+[3] N. Sockeel, J. Gafford, B. Papari, and M. Mazzola, “Virtual inertia
+emulator-based model predictive control for grid frequency regulation
+considering high penetration of inverter-based energy storage system,”
+IEEE Trans. Sustain. Energy, vol. 11, no. 4, pp. 2932–2939, Oct. 2020.
+[4] E. Alves, G. Bergna-Diaz, D. Brandao, and E. Tedeschi, “Sufﬁcient
+conditions for robust frequency stability of AC power systems,” IEEE
+Trans. Power Syst., vol. 36, no. 3, pp. 2684–2692, May 2021.
+[5] Q. C. Zhong and G. Weiss, “Synchronverters: Inverters that mimic
+synchronous generators,” IEEE Trans. Ind. Electron., vol. 58, no. 4,
+pp. 1259–1267, Apr. 2011.
+[6] X. Meng, J. Liu, and Z. Liu, “A generalized droop control for grid-
+supporting inverter based on comparison between traditional droop control
+and virtual synchronous generator control,” IEEE Trans. Power Electron.,
+vol. 34, no. 6, pp. 5416–5438, Jun. 2019.
+[7] A. Fathi, Q. Shaﬁee, and H. Bevrani, “Robust frequency control of mi-
+crogrids using an extended virtual synchronous generator,” IEEE Trans.
+Power Syst., vol. 33, no. 6, pp. 6289–6297, Nov. 2018.
+[8] M. Chen, D. Zhou, C. Wu, and F. Blaabjerg, “Characteristics of parallel
+inverters applying virtual synchronous generator control,” IEEE Trans.
+Smart Grid, vol. 12, no. 6, pp. 4690–4701, Nov. 2021.
+[9] K. Jiang, H. Su, H. Lin, K. He, H. Zeng, and Y. Che, “A practical secondary
+frequency control strategy for virtual synchronous generator,” IEEE Trans.
+Smart Grid, vol. 11, no. 3, pp. 2734–2736, May 2020.
+[10] B. Long, Y. Liao, K. T. Chong, J. Rodríguez, and J. M. Guerrero, “MPC-
+controlled virtual synchronous generator to enhance frequency and voltage
+dynamic performance in islanded microgrids,” IEEE Trans. Smart Grid,
+vol. 12, no. 2, pp. 953–964, Mar. 2021.
+[11] B. K. Poolla, S. Bolognani, and F. D¨orﬂer, “Optimal placement of virtual
+inertia in power grids,” IEEE Trans. Autom. Control, vol. 62, no. 12,
+pp. 6209–6220, Dec. 2017.
+[12] D. Groß, S. Bolognani, B. K. Poolla, and F. D¨orﬂer, “Increasing the
+resilience of low-inertia power systems by virtual inertia and damping,”
+in Proc. Int. Inst. Res. Educ. Power Syst. Dyn., 2017, Art. no. 64.
+[13] U. Markovic, Z. Chu, P. Aristidou, and G. Hug, “LQR-based adaptive
+virtual synchronous machine for power systems with high inverter pen-
+etration,” IEEE Trans. Sustain. Energy, vol. 10, no. 3, pp. 1501–1512,
+Jul. 2019.
+[14] B. Pournazarian, R. Sangrody, M. Lehtonen, G. B. Gharehpetian, and
+E. Pouresmaeil, “Simultaneous optimization of virtual synchronous gen-
+erators parameters and virtual impedances in islanded microgrids,”
+IEEE Trans. Smart Grid, vol. 13, no. 6, pp. 4202–4217, Nov. 2022,
+doi: 10.1109/TSG.2022.3186165.
+[15] P. Sun, J. Yao, Y. Zhao, X. Fang, and J. Cao, “Stability assessment
+and damping optimization control of multiple grid-connected virtual
+synchronous generators,” IEEE Trans. Energy Convers., vol. 36, no. 4,
+pp. 3555–3567, Dec. 2021.
+[16] J. Duarte, M. Velasco, P. Marti, A. Camacho, J. Miret, and C. Alfaro,
+“Decoupled simultaneous complex power sharing and voltage regulation
+in Islanded AC microgrids,” IEEE Trans. Ind. Electron., early access, Jun.
+07, 2022, doi: 10.1109/TIE.2022.3179553.
+[17] C. Zhang, X. Dou, L. Wang, Y. Dong, and Y. Ji, “Distributed cooperative
+voltage control for grid-following and grid-forming distributed generators
+in islanded microgrids,” IEEE Trans. Power Syst., early access, Mar.
+10, 2022, doi: 10.1109/TPWRS.2022.3158306.
+[18] R. Lu, J. Wang, and Z. Wang, “Distributed observer-based ﬁnite-time
+control of AC microgrid under attack,” IEEE Trans. Smart Grid, vol. 12,
+no. 1, pp. 157–168, Jan. 2021.
+[19] Y. Du, H. Tu, H. Yu, and S. Lukic, “Accurate consensus-based distributed
+averaging with variable time delay in support of distributed secondary con-
+trol algorithms,” IEEE Trans. Smart Grid, vol. 11, no. 4, pp. 2918–2928,
+Jul. 2020.
+[20] N. M. Dehkordi and S. Z. Moussavi, “Distributed resilient adaptive control
+of islanded microgrids under sensor/actuator faults,” IEEE Trans. Smart
+Grid, vol. 11, no. 3, pp. 2699–2708, May 2020.
+[21] M. A. Shahab, B. Mozafari, S. Soleymani, N. M. Dehkordi, H. M.
+Shourkaei, and J. M. Guerrero, “Distributed consensus-based fault tolerant
+control of Islanded microgrids,” IEEE Trans. Smart Grid, vol. 11, no. 1,
+pp. 37–47, Jan. 2020.
+[22] M. Shi, X. Chen, J. Zhou, Y. Chen, J. Wen, and H. He, “Frequency
+restoration and oscillation damping of distributed VSGs in microgrid with
+low bandwidth communication,” IEEE Trans. Smart Grid, vol. 12, no. 2,
+pp. 1011–1021, Mar. 2021.
+[23] Y. Xu, W. Zhang, M.-Y. Chow, H. Sun, H. B. Gooi, and J. Peng, “A
+distributed model-free controller for enhancing power system transient fre-
+quency stability,” IEEE Trans. Ind. Inform., vol. 15, no. 3, pp. 1361–1371,
+Mar. 2019.
+[24] M. Chen, D. Zhou, and F. Blaabjerg, “Active power oscillation damping
+based on acceleration control in paralleled virtual synchronous generators
+system,” IEEE Trans. Power Electron., vol. 36, no. 8, pp. 9501–9510,
+Aug. 2021.
+[25] S. Fu et al., “Power oscillation suppression in multi-VSG grid with
+adaptive virtual inertia,” Int. J. Elect. Power Energy Syst., vol. 135, 2022,
+Art. no. 107472.
+[26] J. Liu, Y. Miura, H. Bevrani, and T. Ise, “Enhanced virtual synchronous
+generator control for parallel inverters in microgrids,” IEEE Trans. Smart
+Grid, vol. 8, no. 5, pp. 2268–2277, Sep. 2017.
+[27] Y. Zhang, X. Shi, H. Zhang, Y. Cao, and V. Terzija, “Review on deep
+learning applications in frequency analysis and control of modern power
+system,” Int. J. Elect. Power Energy Syst., vol. 136, 2022, Art. no. 107744.
+[28] V. Mnih et alet al., “Human-level control through deep reinforcement
+learning,” Nature, vol. 518, no. 7540, pp. 529–533, 2015.
+[29] H. Van Hasselt, A. Guez, and D. Silver, “Deep reinforcement learn-
+ing with double Q-learning,” in Proc. AAAI Conf. Artif. Intell., 2016,
+pp. 2094–2100.
+[30] G. Zhang, W. Hu, J. Zhao, D. Cao, Z. Chen, and F. Blaabjerg, “A novel
+deep reinforcement learning enabled multi-band PSS for multi-mode os-
+cillation control,” IEEE Trans. Power Syst., vol. 36, no. 4, pp. 3794–3797,
+Jul. 2021.
+[31] G. Zhang et al., “Deep reinforcement learning-based approach for propor-
+tional resonance power system stabilizer to prevent ultra-low-frequency
+oscillations,” IEEE Trans. Smart Grid, vol. 11, no. 6, pp. 5260–5272,
+Nov. 2020.
+[32] T. Li et al., “Mechanism analysis and real-time control of energy storage
+based grid power oscillation damping: A soft actor-critic approach,” IEEE
+Trans. Sustain. Energy, vol. 12, no. 4, pp. 1915–1926, Oct. 2021.
+[33] Y. Li et al., “Data-driven optimal control strategy for virtual synchronous
+generator via deep reinforcement learning approach,” J. Modern Power
+Syst. Clean Energy, vol. 9, no. 4, pp. 919–929, Jul. 2021.
+[34] P. Gupta, A. Pal, and V. Vittal, “Coordinated wide-area damping control
+using deep neural networks and reinforcement learning,” IEEE Trans.
+Power Syst., vol. 37, no. 1, pp. 365–376, Jan. 2022.
+[35] H. Liu and W. Wu, “Online multi-agent reinforcement learning for decen-
+tralized inverter-based volt-var control,” IEEE Trans. Smart Grid, vol. 12,
+no. 4, pp. 2980–2990, Jul. 2021.
+[36] Z. Yan and Y. Xu, “A multi-agent deep reinforcement learning method for
+cooperative load frequency control of a multi-area power system,” IEEE
+Trans. Power Syst., vol. 35, no. 6, pp. 4599–4608, Nov. 2020.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 15 ---
+5612
+IEEE TRANSACTIONS ON POWER SYSTEMS, VOL. 38, NO. 6, NOVEMBER 2023
+[37] Y. Xu, R. Yan, Y. Wang, and D. Jiahong, “A multi-agent quantum deep re-
+inforcement learning method for distributed frequency control of islanded
+microgrids,” IEEE Trans. Control Netw. Syst., early access, Jan. 05, 2022,
+doi: 10.1109/TCNS.2022.3140702.
+[38] D. Chen et al., “PowerNet: Multi-agent deep reinforcement learning for
+scalable powergrid control,” IEEE Trans. Power Syst., vol. 37, no. 2,
+pp. 1007–1017, Mar. 2022.
+[39] X. Sun and J. Qiu, “Two-stage volt/var control in active distribution
+networks with multi-agent deep reinforcement learning method,” IEEE
+Trans. Smart Grid, vol. 12, no. 4, pp. 2903–2912, Jul. 2021.
+[40] L. Ding, Z. Lin, X. Shi, and G. Yan, “Target-value-competition-based
+multi-agent deep reinforcement learning algorithm for distributed non-
+convex economic dispatch,” IEEE Trans. Power Syst., early access, Mar.
+16, 2022, doi: 10.1109/TPWRS.2022.3159825.
+[41] B. K. Poolla, D. Groß, and F. Dörﬂer, “Placement and implementation
+of grid-forming and grid-following virtual inertia and fast frequency re-
+sponse,” IEEE Trans. Power Syst., vol. 34, no. 4, pp. 3035–3046, Jul. 2019.
+[42] Z. Wang, H. Yi, F. Zhuo, J. Wu, and C. Zhu, “Analysis of parameter
+inﬂuence on transient active power circulation among different generation
+units in microgrid,” IEEE Trans. Ind. Electron., vol. 68, no. 1, pp. 248–257,
+Jan. 2021.
+[43] F. Paganini and E. Mallada, “Global analysis of synchronization perfor-
+mance for power systems: Bridging the theory-practice gap,” IEEE Trans.
+Autom. Control, vol. 65, no. 7, pp. 3007–3022, Jul. 2020.
+[44] T. Ishizaki, A. Chakrabortty, and J. Imura, “Graph-theoretic analysis of
+power systems,” Proc. IEEE, vol. 106, no. 5, pp. 931–952, May 2018.
+[45] R. A. Freeman, P. Yang, and K. M. Lynch, “Stability and convergence
+properties of dynamic average consensus estimators,” in Proc. 45th IEEE
+Conf. Decis. Control, 2006, pp. 338–343.
+[46] M. Tan, “Multi-agent reinforcement learning: Independent vs. cooperative
+agents,” in Proc. 10th Int. Conf. Mach. Learn., 1993, pp. 330–337.
+[47] Y. Shoham, R. Powers, and T. Grenager, “If multi-agent learning is the
+answer, what is the question?,” Artif. Intell., vol. 171, no. 7, pp. 365–377,
+Mar. 2008.
+[48] T. Haarnoja et al., “Soft actor-critic: Off-policy maximum entropy deep
+reinforcement learning with a stochastic actor,” in Proc. Int. Conf. Mach.
+Learn., 2018, pp. 1861–1870.
+[49] P. Kundur, Power System Stability and Control. New York, NY, USA:
+McGraw-Hill 1994.
+Qiufan Yang received the B.S. degree in electrical
+engineering in 2019 from the Huazhong University
+of Science and Technology, Wuhan, China, where
+he is currently working toward the Ph.D. degree in
+electrical engineering. His research interests include
+microgrids, distributed control, and energy storage
+control technology.
+Linfang Yan received the B.S. and Ph.D. degrees in
+electrical engineering from the Huazhong University
+of Science and Technology, Wuhan, China, in 2017
+and 2022, respectively. He is currently a Researcher
+with the State Grid (Suzhou) City & Energy Research
+Institute, Suzhou, China. His research interests in-
+clude deep reinforcement learning, electric vehicle
+charging, smart home, P2P energy trading, distributed
+control, and hybrid energy storage.
+Xia Chen (Senior Member, IEEE) received the B.S.
+degree in power system and its automaton from the
+Wuhan University of Technology, Wuhan, China, in
+2006, and the M.S. and Ph.D. degrees in electrical
+engineeringfromtheHuazhongUniversityofScience
+and Technology (HUST), Wuhan, China, in 2008 and
+2012, respectively. From 2012 to 2015, she was a
+Postdoctoral Research Fellow with The University
+of Hong Kong, Hong Kong. In 2015, she joined the
+HUST and is currently an Associate Professor with
+the School of Electrical and Electronic Engineering,
+HUST. Her research interests include distributed control technology in micro-
+grid, renewable energy integration technologies, and new smart grid device.
+Yin Chen received the B.S. degree in electrical engi-
+neering from the Huazhong University of Science and
+Technology, Wuhan, China, in 2009, the M.S. degree
+in electrical engineering from Zhejiang University,
+Hangzhou, China, in 2014, and the Ph.D. degree in
+electrical engineering from the University of Strath-
+clyde, Glasgow, U.K., in 2020. He is currently a Post-
+doctoral Researcher. His research interests include
+the modeling of power electronic converters, grid
+integration of renewable power, and stability analysis
+of the HVDC transmission systems.
+Jinyu Wen (Member, IEEE) received the B.Eng.
+and Ph.D. degrees in electrical engineering from
+the Huazhong University of Science and Technology
+(HUST), Wuhan, China, in 1992 and 1998, respec-
+tively. He was a Visiting Student from 1996 to 1997
+and Research Fellow from 2002 to 2003 with the
+UniversityofLiverpool,Liverpool,U.K.,andaSenior
+Visiting Researcher with the University of Texas at
+Arlington, Arlington, TX, USA, in 2010. From 1998
+to 2002, he was a Director Engineer with XJ Electric
+Co. Ltd. in China. In 2003, he joined the HUST and
+is currently a Professor with HUST. His research interests include renewable
+energy integration, energy storage application, dc grid, and power system
+operation and control.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:29:26 UTC from IEEE Xplore.  Restrictions apply. 

@@ -1,0 +1,29 @@
+defaults:
+  - default
+  - _self_
+use_custom_eval_configs: True
+custom_eval_configs_folder: /root/proj/2507-multiwalker-harl/sources/skill/0.run/eval_all/eval_configs
+run_group: 250722_llm_env
+save_group: handpicked/sumo/max_reward # 0710/0322
+steps:
+  - type: eval
+    multirun: False
+    config_name: sumo
+    args:
+      - algorithm=mappo #,happo
+      - environment=sumo_llm
+      - ++environment.env_tweak.tweak_types=[]
+      - eval_scenario=sumo/lane_closed
+      - eval_settings.general.eval_episodes=10
+      - eval_settings.general.eval_threads=10
+  # - type: eval
+  #   multirun: False
+  #   config_name: sumo
+  #   args:
+  #     - algorithm=hasac
+  #     - environment=sumo
+  #     - ++environment.env_tweak.tweak_types=[]
+  #     - eval_scenario=sumo/lane_closed
+hydra:
+  searchpath: 
+    - file://sources/skill/0.run

@@ -1,0 +1,15 @@
+[
+  {
+    "event_id": "load",
+    "kind": "load_z",
+    "target": 30,
+    "on_s": 10.0,
+    "off_s": 15.0,
+    "amplitude": 20.0,
+    "unit": "MW",
+    "clear_mode": "remove_fault_keep_lines",
+    "phase_resistance_ohm": 0.001,
+    "ground_resistance_ohm": 0.01,
+    "open_resistance_ohm": 1000000.0
+  }
+]

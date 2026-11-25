@@ -1,0 +1,38 @@
+[
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/1-s2.0-S2352484722003948-main.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/1-s2.0-S2352484722003948-main.txt",
+    "pages": 8,
+    "sha256": "049c313fd4de79acf4e7ffe85ca92c405734177d960ab1eb17baaf7186ad659e"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/A_Data-Driven_Adaptive_Control_Approach_for_Enhancing_the_Dynamic_Response_of_VSGs_in_Varying_Grid_Conditions.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/A_Data-Driven_Adaptive_Control_Approach_for_Enhancing_the_Dynamic_Response_of_VSGs_in_Varying_Grid_Conditions.txt",
+    "pages": 13,
+    "sha256": "8f76f1e5a84be225de3774623186990018f98c71241c0513ffc2d6dd7cf61dc1"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/Addressing_Reactive_Power_Sharing_in_Parallel_Inverter_Islanded_Microgrid_Through_Deep_Reinforcement_Learning.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/Addressing_Reactive_Power_Sharing_in_Parallel_Inverter_Islanded_Microgrid_Through_Deep_Reinforcement_Learning.txt",
+    "pages": 8,
+    "sha256": "c63088e4c4cac74534e979f3ed69bd58abc8866b1f178a1af39dfce502074ed1"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/Deep Synchronization Control of Grid-Forming Converters_ A Reinforcement Learning Approach.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/Deep Synchronization Control of Grid-Forming Converters_ A Reinforcement Learning Approach.txt",
+    "pages": 3,
+    "sha256": "cd0d16b10b90cbd37cac3efb0e2ddf9ab2b91886fefe7fa50a8c023a472f42ef"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/Deep_Q-Network_based_Adaptive_Robustness_Parameters_for_Virtual_Synchronous_Generator.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/Deep_Q-Network_based_Adaptive_Robustness_Parameters_for_Virtual_Synchronous_Generator.txt",
+    "pages": 4,
+    "sha256": "b73d2c954a6015abf14df3a838acc94e064cd3d1472a03fe480a6d68a0d3bb9c"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers2/Simultaneous_Frequency_Regulation_and_Active_Power_Sharing_in_Islanded_Microgrid_Using_Deep_Reinforcement_Learning.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts2/Simultaneous_Frequency_Regulation_and_Active_Power_Sharing_in_Islanded_Microgrid_Using_Deep_Reinforcement_Learning.txt",
+    "pages": 6,
+    "sha256": "c2d062792bac07c449de45b153a0929955f9e23c3c99e83062e248040e18d9e6"
+  }
+]

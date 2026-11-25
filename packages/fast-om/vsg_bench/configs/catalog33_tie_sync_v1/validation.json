@@ -1,0 +1,239 @@
+{
+  "suite_id": "grid33_tie_synchronize_v1_validation",
+  "split": "validation",
+  "scenarios": [
+    {
+      "scenario_id": "33_tie_synchronize_validation_load28_3.75MW_step",
+      "map_id": "GRID33-K2-TIE",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 28,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 3.75,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension_33_v1",
+      "assumptions": [
+        "adapted_map_added_dispatch_1MW_per_VSG",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "ideal_voltage_sources_no_SOC_or_current_limit",
+        "100us_integration"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "33_tie_synchronize_validation_load28_3.75MW_pulse5s",
+      "map_id": "GRID33-K2-TIE",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 28,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 3.75,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension_33_v1",
+      "assumptions": [
+        "adapted_map_added_dispatch_1MW_per_VSG",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "ideal_voltage_sources_no_SOC_or_current_limit",
+        "100us_integration"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "33_tie_synchronize_validation_fault28_75ms",
+      "map_id": "GRID33-K2-TIE",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 28,
+          "on_s": 10.0,
+          "off_s": 10.075,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension_33_v1",
+      "assumptions": [
+        "adapted_map_added_dispatch_1MW_per_VSG",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "ideal_voltage_sources_no_SOC_or_current_limit",
+        "100us_integration"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "33_tie_synchronize_validation_island_preload0.2MW",
+      "map_id": "GRID33-K2-TIE",
+      "events": [
+        {
+          "event_id": "preload",
+          "kind": "load_z",
+          "target": 11,
+          "on_s": 5.0,
+          "off_s": null,
+          "amplitude": 0.2,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        },
+        {
+          "event_id": "grid_exit",
+          "kind": "source_trip",
+          "target": 1,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension_33_v1",
+      "assumptions": [
+        "adapted_map_added_dispatch_1MW_per_VSG",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "ideal_voltage_sources_no_SOC_or_current_limit",
+        "100us_integration"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "33_tie_synchronize_validation_source18_delta-0.2MW",
+      "map_id": "GRID33-K2-TIE",
+      "events": [
+        {
+          "event_id": "source",
+          "kind": "source_power",
+          "target": 18,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": -0.2,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension_33_v1",
+      "assumptions": [
+        "adapted_map_added_dispatch_1MW_per_VSG",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "ideal_voltage_sources_no_SOC_or_current_limit",
+        "100us_integration"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

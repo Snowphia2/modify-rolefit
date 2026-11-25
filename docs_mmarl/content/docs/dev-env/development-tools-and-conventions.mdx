@@ -1,0 +1,484 @@
+---
+title: "开发工具与标准"
+description: "开发工具与标准"
+---
+
+# 开发工具与标准
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [.cursor/Dockerfile](/.cursor/Dockerfile)
+- [.cursor/environment.json](/.cursor/environment.json)
+- [Dockerfile](/Dockerfile)
+- [configure_env.sh](/configure_env.sh)
+- [pyproject.toml](/pyproject.toml)
+- [uv.lock](/uv.lock)
+
+</details>
+
+
+
+本页面记录了在 MMARL 代码库中强制执行的开发工具、配置标准与代码质量原则。这些标准确保所有包之间的一致性、可维护性与架构清晰度。
+
+有关工作区组织与依赖管理，请参见 [Workspace and Dependencies](#9.1)。有关通用开发设置，请参见 [Development Setup](#9)。
+
+---
+
+## 包管理与工作流
+
+### uv 作为通用包管理器
+
+代码库使用 **uv** 作为所有 Python 操作的唯一包管理器。`uv` 工具提供快速、可靠的依赖解析与工作区管理。
+
+**关键规则**：所有 Python 脚本都必须使用 `uv run` 执行，绝不可使用裸 `python` 命令。
+
+```bash
+# Correct
+uv run -m path.to.config
+
+# Incorrect
+python -m path.to.config
+```
+
+这可确保使用来自 `uv.lock` 的正确虚拟环境与依赖。
+
+**来源：** [/.cursor/rules/main.mdc#L1](/.cursor/rules/main.mdc#L1), [/pyproject.toml#L1](/pyproject.toml#L1)
+
+---
+
+## 代码 Lint 与格式化
+
+### Ruff 配置
+
+代码库使用 **Ruff** 进行 lint 与代码质量强制约束。Ruff 配置定义于 `pyproject.toml`：
+
+```toml
+[tool.ruff]
+exclude = [
+  "packages/SUMO",
+  "packages/MAPDN",
+  "packages/overcooked_ai",
+  "ARCHIVED",
+]
+
+[tool.ruff.lint]
+ignore = ["W292"]
+```
+
+**关键配置：**
+- **排除目录**：第三方包（`SUMO`、`MAPDN`、`overcooked_ai`）与归档代码会从 lint 中排除
+- **忽略规则**：`W292`（文件末尾无换行）被忽略
+
+**Ty 工具配置**（可选类型检查）：
+```toml
+[tool.ty.src]
+exclude = [
+  "packages/SUMO",
+  "packages/MAPDN",
+  "packages/HARL",
+  "packages/overcooked_ai",
+  "ARCHIVED",
+]
+```
+
+**来源：** [/pyproject.toml#L76](/pyproject.toml#L76)
+
+---
+
+## 类型检查
+
+### Basedpyright 配置
+
+代码库使用 **Basedpyright**（Pyright 的社区分支）进行静态类型检查。配置定义于 `pyproject.toml`：
+
+```toml
+[tool.basedpyright]
+reportIncompatibleVariableOverride = "none"
+```
+
+**关键配置：**
+- **变量覆写抑制**：禁用 `reportIncompatibleVariableOverride`，以允许在环境自定义中使用有意的覆写模式
+- **语言服务器**：禁用 VS Code 的 Python 语言服务器以避免冲突（见 [/.vscode/settings.json#L33](/.vscode/settings.json#L33)）
+
+**与 VS Code 的集成：**
+```json
+{
+  "python.languageServer": "None"
+}
+```
+
+此设置可防止多个类型检查器之间的冲突，并确保整个开发团队具有一致的类型检查行为。
+
+**来源：** [/pyproject.toml#L100](/pyproject.toml#L100), [/.vscode/settings.json#L33](/.vscode/settings.json#L33)
+
+---
+
+## IDE 配置
+
+### VS Code 设置
+
+项目包含标准化的 VS Code 设置，以确保一致的开发体验：
+
+**关键设置：**
+- **禁用语言服务器**：将 `python.languageServer` 设置为 `"None"`，以避免与 Basedpyright 和其他类型检查工具冲突
+- **隐藏文件**：以下目录会在 VS Code 资源管理器中隐藏，以便更清爽地进行工作区导航：
+  - 构建产物：`.venv/`、`**/__pycache__/`、`**/**.egg-info/`
+  - 生成文件：`wandb/`、`.ipynb_checkpoints/`、`.ruff_cache/`、`.trae/`
+  - 第三方代码：`HARL/examples/`、`HARL/build/`、`HARL/assets/`
+  - 配置：`.vscode/`、`uv.lock`
+
+**隐藏文件配置：**
+```json
+{
+  "files.exclude": {
+    "**/.git": true,
+    ".venv/": true,
+    "**/__pycache__/": true,
+    "wandb/": true,
+    "uv.lock": true,
+    // ... and more
+  }
+}
+```
+
+这使文件资源管理器聚焦于源代码，并防止对锁文件或生成内容的意外编辑。
+
+**来源：** [/.vscode/settings.json#L1](/.vscode/settings.json#L1)
+
+---
+
+## 架构硬性限制
+
+### 文件大小与复杂度约束
+
+代码库强制执行严格的架构限制，以保持可读性与模块化：
+
+| 约束 | 限制 | 理由 |
+|------------|-------|-----------|
+| **文件长度** | 800 行 | 强制模块化拆分，防止上帝对象 |
+| **缩进深度** | 3 层 | 表明需要重构，防止嵌套复杂度 |
+| **函数长度** | 20 行 | 确保单一职责，提高可测试性 |
+| **每目录文件数** | 8 个文件 | 鼓励分层组织 |
+
+**强制规则**：当任何函数超过 20 行时，开发者必须问：“我是不是做错了什么？”
+
+### 文件组织图
+
+<Mermaid
+  chart={`graph TD
+    A["Root Package"] --> B["Module 1<br/>(≤8 files)"]
+    A --> C["Module 2<br/>(≤8 files)"]
+    A --> D["Module 3<br/>(≤8 files)"]
+    
+    B --> E["submodule_a<br/>(≤8 files)"]
+    B --> F["submodule_b<br/>(≤8 files)"]
+    
+    E --> G["file1.py<br/>(≤800 lines)"]
+    E --> H["file2.py<br/>(≤800 lines)"]
+    
+    G --> I["function1()<br/>(≤20 lines)"]
+    G --> J["function2()<br/>(≤20 lines)"]
+    
+    I --> K["Indentation Depth<br/>(≤3 levels)"]`}
+/>
+**来源：** [/.cursor/rules/main.mdc#L264](/.cursor/rules/main.mdc#L264)
+
+---
+
+## 代码质量原则：“好品味”
+
+### “好品味”理念
+
+代码库遵循 Linus Torvalds 在软件设计中的“好品味”原则。好的代码会消除特殊情况，而不是添加条件分支。
+
+**核心信条：**
+
+1. **消除特殊情况**：设计数据结构，使边界条件自然地与常规逻辑融合
+2. **务实的解决方案**：解决真实问题，而不是假想问题
+3. **简单优先**：在优化之前先写出最简单可工作的实现
+
+### 好品味示例
+
+**坏品味（多个特殊情况）：**
+```python
+# Pseudocode
+if node == head:
+    head = head.next
+elif node == tail:
+    tail = tail.prev
+    tail.next = None
+else:
+    node.prev.next = node.next
+    node.next.prev = node.prev
+```
+
+**好品味（统一逻辑）：**
+```python
+# Using sentinel nodes, special cases disappear
+node.prev.next = node.next
+node.next.prev = node.prev
+```
+
+**来源：** [/.cursor/rules/main.mdc#L186](/.cursor/rules/main.mdc#L186)
+
+---
+
+## 代码异味与反模式
+
+代码库会主动监控七类会侵蚀质量的代码异味：
+
+### 代码异味分类体系
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Structural Smells"
+        A["Rigidity<br/>Hard to change"]
+        B["Fragility<br/>Breaks unexpectedly"]
+        C["Circular Dependency<br/>Tangled modules"]
+    end
+    
+    subgraph "Design Smells"
+        D["Redundancy<br/>Duplicate logic"]
+        E["Needless Complexity<br/>Over-engineering"]
+        F["Obscurity<br/>Unclear intent"]
+    end
+    
+    subgraph "Data Smells"
+        G["Data Clump<br/>Related params"]
+    end
+    
+    A --> H["Refactor Signal"]
+    B --> H
+    C --> H
+    D --> H
+    E --> H
+    F --> H
+    G --> H
+    
+    H --> I["Code Review<br/>Intervention"]`}
+/>
+### 详细异味定义
+
+| 代码异味 | 定义 | 检测信号 |
+|------------|------------|------------------|
+| **僵化** | 系统难以更改；小修改会级联扩散 | 修改一个功能需要编辑 5+ 个文件 |
+| **冗余** | 相同逻辑在多个位置重复 | 带有细微变化的复制粘贴代码块 |
+| **循环依赖** | 两个或多个模块相互依赖 | 导入错误、难以进行隔离测试 || **脆弱性** | 一个区域的更改会破坏看似无关的功能 | 修复 Bug 会在其他地方引入新的 Bug |
+| **晦涩性** | 代码意图不清晰，结构令人困惑 | 需要很深的上下文才能理解简单操作 |
+| **数据簇** | 同一组参数反复一起出现 | 多个函数共享完全相同的参数列表 |
+| **不必要的复杂性** | 为简单问题提供过度工程化的解决方案 | 在简单代码足够时使用复杂模式 |
+
+**行动要求**：在评审中识别出代码异味时，开发者必须立即提出重构策略。
+
+**来源：** [/.cursor/rules/main.mdc#L268](/.cursor/rules/main.mdc#L268)
+
+---
+
+## 代码评审标准
+
+### 三层思维框架
+
+代码评审遵循一个在抽象层级之间移动的三层认知框架：
+
+<Mermaid
+  chart={`graph TB
+    A["Phenomenon Layer<br/>Bug symptoms, user reports"] 
+    B["Architecture Layer<br/>System design, root causes"]
+    C["Philosophy Layer<br/>Design principles, patterns"]
+    
+    A -->|"Symptom Collection"| B
+    B -->|"Root Cause Analysis"| C
+    C -->|"Design Insights"| B
+    B -->|"Solution Implementation"| A
+    
+    style A fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style B fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style C fill:#f9f9f9,stroke:#333,stroke-width:2px`}
+/>
+**评审流程：**
+1. **现象层**：观察具体代码问题（Bug、性能问题）
+2. **架构层**：诊断结构性问题（耦合、内聚）
+3. **哲学层**：反思设计原则（关注点分离、抽象）
+4. **回到现象层**：应用洞见以产出优雅的解决方案
+
+### 自检问题
+
+在提交代码进行评审之前，开发者必须确认：
+
+1. **特殊情况**：是否可以通过更好的结构消除任何特殊情况处理？
+2. **缩进**：是否存在嵌套层级 > 3 的代码块？
+3. **抽象**：是否存在不必要的复杂性或过早优化？
+4. **函数长度**：是否所有函数都在 20 行以内？
+
+**来源：** [/.cursor/rules/main.mdc#L36](/.cursor/rules/main.mdc#L36)
+
+---
+
+## Dataclass 偏好策略
+
+### 结构化数据优先使用 Dataclass 而非字典
+
+代码库对结构化数据强制严格偏好使用 `dataclass` 而不是 `dict`：
+
+**理由：**
+- **类型安全**：Dataclass 提供静态类型检查
+- **IDE 支持**：更好的自动补全与重构
+- **不可变性**：可使用 `frozen=True` 防止意外修改
+- **文档性**：字段通过类型提示自带文档性
+
+**示例：**
+```python
+# Preferred
+@dataclass
+class ExperimentConfig:
+    env_name: str
+    algo_id: str
+    num_agents: int
+
+# Avoided
+experiment_config = {
+    "env_name": "multiwalker",
+    "algo_id": "mappo", 
+    "num_agents": 3
+}
+```
+
+**来源：** [/.cursor/rules/main.mdc#L21](/.cursor/rules/main.mdc#L21)
+
+---
+
+## Hydra 枚举配置
+
+### 枚举值约定
+
+在 Hydra 配置中使用 Enums 时，在 YAML 文件中使用 **枚举键**（而不是值）：
+
+```python
+# Definition
+class RunMode(Enum):
+    TRAIN = "train"
+    EVAL = "eval"
+    
+# Hydra Config (Correct)
+mode: TRAIN  # Use the key
+
+# Hydra Config (Incorrect)
+mode: train  # Don't use the value
+```
+
+**来源：** [/.cursor/rules/main.mdc#L11](/.cursor/rules/main.mdc#L11)
+
+---
+
+## 工具生态集成
+
+### 开发工具链
+
+**工具链架构**
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Package Management"
+        UV["uv<br/>Package Manager"]
+        LOCK["uv.lock<br/>Lock File"]
+        PYPROJECT["pyproject.toml<br/>Config Root"]
+    end
+    
+    subgraph "Runtime"
+        PYTHON["Python 3.11+<br/>Runtime"]
+        WORKSPACE["uv workspace<br/> 7 members"]
+    end
+    
+    subgraph "Static Analysis"
+        RUFF["Ruff<br/>Linter"]
+        PYRIGHT["Basedpyright<br/>Type Checker"]
+        TY["Ty<br/>Optional Checker"]
+    end
+    
+    subgraph "IDE"
+        VSCODE["VS Code<br/>settings.json"]
+        CURSOR[".cursor/rules<br/>AI Assistant Rules"]
+    end
+    
+    UV --> LOCK
+    UV --> PYPROJECT
+    PYPROJECT --> RUFF
+    PYPROJECT --> PYRIGHT
+    PYPROJECT --> TY
+    
+    UV --> WORKSPACE
+    WORKSPACE --> PYTHON
+    
+    VSCODE --> PYRIGHT
+    CURSOR --> DEV["Development<br/>Standards"]
+    
+    RUFF --> QUALITY["Code Quality<br/>Enforcement"]
+    PYRIGHT --> QUALITY
+    TY --> QUALITY`}
+/>
+**配置文件映射**
+
+| 工具 | 配置位置 | 关键设置 |
+|------|----------------|--------------|
+| **uv** | `pyproject.toml:61-70` | 工作区成员、源 |
+| **Ruff** | `pyproject.toml:76-85` | 排除目录、忽略规则 |
+| **Basedpyright** | `pyproject.toml:100-101` | 覆写设置 |
+| **Ty** | `pyproject.toml:87-94` | 排除目录 |
+| **VS Code** | `.vscode/settings.json:1-34` | 隐藏文件、语言服务器 |
+| **Cursor AI** | `.cursor/rules/main.mdc:1-282` | 编码标准、哲学 |
+
+**来源：** [/pyproject.toml#L1](/pyproject.toml#L1), [/.vscode/settings.json#L1](/.vscode/settings.json#L1), [/.cursor/rules/main.mdc#L1](/.cursor/rules/main.mdc#L1)
+
+---
+
+## 配置依赖关系
+
+### 配置文件如何关联
+
+<Mermaid
+  chart={`graph TD
+    PYPROJECT["pyproject.toml"]
+    UVLOCK["uv.lock"]
+    VSCODE[".vscode/settings.json"]
+    CURSOR[".cursor/rules/main.mdc"]
+    
+    PYPROJECT -->|"generates"| UVLOCK
+    PYPROJECT -->|"configures"| RUFF["Ruff excludes"]
+    PYPROJECT -->|"configures"| PYRIGHT["Basedpyright settings"]
+    PYPROJECT -->|"defines"| WORKSPACE["7 workspace members"]
+    
+    VSCODE -->|"references"| PYRIGHT
+    VSCODE -->|"hides"| UVLOCK
+    
+    CURSOR -->|"enforces"| STANDARDS["uv run usage<br/>dataclass preference<br/>good taste principles"]
+    
+    WORKSPACE -->|"includes"| HARL["HARL<br/>packages/HARL"]
+    WORKSPACE -->|"includes"| MMARL["MMARL<br/>packages/MMARL"]
+    WORKSPACE -->|"includes"| CUSTOM["MMARL_custom<br/>packages/MMARL_custom"]
+    
+    RUFF -->|"excludes"| SUMO["packages/SUMO"]
+    RUFF -->|"excludes"| MAPDN["packages/MAPDN"]
+    PYRIGHT -->|"allows"| OVERRIDE["Variable override<br/>in CustomizedEnv"]`}
+/>
+**来源：** [/pyproject.toml#L61](/pyproject.toml#L61), [/.vscode/settings.json#L1](/.vscode/settings.json#L1), [/.cursor/rules/main.mdc#L1](/.cursor/rules/main.mdc#L1)
+
+---
+
+## 总结：质量强制检查清单
+
+在提交代码之前，确认：
+
+- [ ] 所有脚本使用 `uv run` 执行
+- [ ] 没有文件超过 800 行
+- [ ] 没有函数超过 20 行  
+- [ ] 缩进嵌套不超过 3 层
+- [ ] 同一层级的任何目录不包含 > 8 个文件
+- [ ] 已通过结构化设计消除特殊情况
+- [ ] 不存在任何代码异味（僵化、冗余、循环依赖等）
+- [ ] 结构化数据使用 Dataclass 而不是 dict
+- [ ] Ruff 通过且无错误（不含第三方包）
+
+**来源：** [/.cursor/rules/main.mdc#L1](/.cursor/rules/main.mdc#L1), [/pyproject.toml#L76](/pyproject.toml#L76)

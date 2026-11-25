@@ -1,0 +1,563 @@
+---
+title: "交互式检查点选择"
+description: "交互式检查点选择"
+---
+
+# Interactive Checkpoint Selection
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+本文档描述了交互式 Checkpoint 选择系统，该系统提供一个菜单驱动的接口，用于临时的 Checkpoint 评估。`InteractiveSelector` 类使用户能够从注册表中选择已训练的模型，并在无需编写自定义评估脚本的情况下执行评估任务。
+
+有关 Checkpoint 评估基础设施（包括批处理和自动报告生成）的完整信息，请参见 [Checkpoint Evaluation System](#7)。有关中心 Checkpoint 注册表的详细信息，请参见 [Checkpoint Registry](#7.1)。
+
+---
+
+## 目的与范围
+
+`InteractiveSelector` 为快速 Checkpoint 评估场景提供了一个用户友好的接口，在这些场景中，编写完整评估脚本（如 [Evaluation Tasks](#7.2) 中所述）会带来不必要的开销。它尤其适用于：
+
+- **临时测试**：快速测试特定 Checkpoint，而无需创建 `eval.py` 文件
+- **探索式评估**：尝试不同的 Checkpoint 组合与参数
+- **一次性对比**：在少量模型之间进行快速对比
+
+交互式选择器会创建临时 `EvalTaskConfig` 实例，并将执行委派给 `EvalRunner`，从而确保与批处理工作流一致的评估基础设施。
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534)
+
+---
+
+## 系统架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "User Interface"
+        User[User]
+        TerminalMenu[TerminalMenu<br/>Multi-select UI]
+        InputFallback[Input Fallback<br/>Comma-separated]
+    end
+    
+    subgraph "Interactive Selector"
+        IS[InteractiveSelector]
+        SelectCPs[select_checkpoints]
+        GetModule[get_module_path]
+        GetOverrides[get_extra_overrides]
+        RunInteractive[run_interactive]
+    end
+    
+    subgraph "Checkpoint Registry"
+        CheckpointsFile[checkpoints.py]
+        AllCheckpoints[all_checkpoints dict]
+        CPSpec[TrainedCheckpointSpec]
+    end
+    
+    subgraph "Evaluation Execution"
+        TaskConfig[EvalTaskConfig]
+        ER[EvalRunner]
+        RunMethod[run method]
+    end
+    
+    subgraph "Results"
+        CSV[summary CSV]
+        Metrics[metrics JSON files]
+        ReprodScript[reproduce.sh]
+    end
+    
+    User -->|launches| IS
+    IS -->|checks availability| TerminalMenu
+    TerminalMenu -->|if available| SelectCPs
+    InputFallback -->|if unavailable| SelectCPs
+    
+    AllCheckpoints -->|provided to| IS
+    CPSpec -->|defines| AllCheckpoints
+    CheckpointsFile -->|contains| AllCheckpoints
+    
+    SelectCPs -->|selected checkpoints| RunInteractive
+    GetModule -->|module_path| RunInteractive
+    GetOverrides -->|extra_overrides| RunInteractive
+    
+    RunInteractive -->|creates| TaskConfig
+    TaskConfig -->|passed to| ER
+    ER -->|executes| RunMethod
+    
+    RunMethod -->|generates| CSV
+    RunMethod -->|collects| Metrics
+    RunMethod -->|creates| ReprodScript`}
+/>
+**架构概述**
+
+交互式选择器遵循类似向导的流程：
+
+1. **Checkpoint 选择**：用户通过多选菜单（或在回退情况下使用逗号分隔输入）从可用 Checkpoint 中选择
+2. **模块路径输入**：用户指定要运行的配置模块（例如，`sources.new_arch.runs.260118.mapdn_case141.config`）
+3. **覆写输入**：用户可选地提供 Hydra 覆写（例如，`eval_env_cfg.extended_obs_enabled=False`）
+4. **任务创建**：创建一个临时 `EvalTaskConfig`，其任务名基于时间戳
+5. **执行**：将任务委派给 `EvalRunner` 以进行标准批处理
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534)
+
+---
+
+## 核心组件
+
+### InteractiveSelector 类
+
+交互式 Checkpoint 选择的主要入口点。
+
+| 组件 | 类型 | 目的 |
+|-----------|------|---------|
+| `all_checkpoints` | `dict[str, TrainedCheckpointSpec]` | 可用 Checkpoint 的注册表 |
+| `task_base_dir` | `Path` | 用于存储评估结果的基础目录 |
+| `select_checkpoints()` | 方法 | 显示菜单并返回所选 Checkpoint |
+| `get_module_path()` | 方法 | 提示用户输入模块路径 |
+| `get_extra_overrides()` | 方法 | 提示用户输入 Hydra 覆写 |
+| `run_interactive()` | 方法 | 执行完整的交互式工作流 |
+
+**初始化**
+
+```python
+selector = InteractiveSelector(
+    all_checkpoints={
+        "baseline_model": TrainedCheckpointSpec(...),
+        "phase_reward_model": TrainedCheckpointSpec(...),
+        ...
+    },
+    task_base_dir="sources/new_arch/eval_runs/interactive"
+)
+```
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L536](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L536)
+
+### Checkpoint 选择接口
+
+选择器支持两种模式，具体取决于 `simple_term_menu` 是否可用：
+
+**交互式菜单模式**（推荐）
+
+使用 `TerminalMenu` 提供一个多选界面：
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant User
+    participant Selector as InteractiveSelector
+    participant Menu as TerminalMenu
+    participant Checkpoints as all_checkpoints
+    
+    User->>Selector: select_checkpoints()
+    Selector->>Checkpoints: Get checkpoint names
+    Selector->>Menu: Create menu with checkpoint list
+    Menu->>User: Display multi-select menu
+    User->>Menu: Select checkpoints (space to toggle)
+    User->>Menu: Press Enter to confirm
+    Menu-->>Selector: Return selected indices
+    Selector->>Checkpoints: Retrieve TrainedCheckpointSpec instances
+    Selector-->>User: Return selected checkpoints`}
+/>
+**回退输入模式**
+
+当 `TerminalMenu` 不可用时，回退为简单输入：
+
+```
+📦 可用的 Checkpoints:
+  1. baseline_model
+  2. phase_reward_model
+  3. curriculum_model
+
+请选择要评估的 checkpoint（逗号分隔的数字，如 1,3,5）: 
+```
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L554](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L554)
+
+### 用户输入方法
+
+#### 模块路径输入
+
+提示用户指定配置模块：
+
+```
+📝 请输入 module_path（运行的 module，如 sources.new_arch.runs.260102.transient_baseline.config）:
+> 
+```
+
+模块路径决定：
+- 使用哪种环境配置
+- 实例化哪个入口点 bundle
+- 默认算法与环境设置
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L598](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L598)
+
+#### 额外覆写输入
+
+允许用户提供 Hydra 参数覆写：
+
+```
+📝 请输入额外参数（空格分隔，直接回车跳过）:
+> 
+```
+
+示例输入：
+- `eval_env_cfg.extended_obs_enabled=False`
+- `eval_algo_cfg.eval.eval_episodes=20 eval_algo_cfg.eval.n_eval_rollout_threads=10`
+
+在构建评估命令时，这些覆写会被追加到 Checkpoint 的 `default_overrides`。
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L614](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L614)
+
+---
+
+## 交互式工作流
+
+<Mermaid
+  chart={`stateDiagram-v2
+    [*] --> ShowHeader: run_interactive()
+    ShowHeader --> SelectCheckpoints: Display banner
+    
+    SelectCheckpoints --> ValidateSelection: User selects
+    ValidateSelection --> ErrorNoSelection: No checkpoints
+    ValidateSelection --> GetModulePath: Valid selection
+    
+    ErrorNoSelection --> [*]: Exit
+    
+    GetModulePath --> GetExtraOverrides: User inputs module
+    GetExtraOverrides --> GenerateTaskName: User inputs overrides (optional)
+    
+    GenerateTaskName --> CreateTaskConfig: timestamp-based name
+    CreateTaskConfig --> ExecuteEval: EvalTaskConfig created
+    
+    ExecuteEval --> GenerateResults: EvalRunner.run()
+    GenerateResults --> DisplaySuccess: Summary CSV + metrics
+    DisplaySuccess --> [*]: Exit`}
+/>
+**工作流步骤**
+
+1. **显示标题**：显示带有“Checkpoint 批量评估工具 - 交互模式”的横幅2. **选择 Checkpoints**：展示菜单或提示以选择 checkpoint  
+3. **输入模块路径**：提示输入配置模块路径  
+4. **输入覆写**：可选地收集 Hydra 参数覆写  
+5. **生成任务名称**：创建基于时间戳的任务名称（格式：`interactive_YYYYMMDD_HHMMSS`）  
+6. **创建任务配置**：使用收集到的参数实例化 `EvalTaskConfig`  
+7. **执行评估**：将配置传递给 `EvalRunner.run()`  
+8. **显示结果**：显示包含结果目录的完成消息  
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L629](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L629)
+
+### 任务配置生成
+
+交互式选择器会创建一个临时的 `EvalTaskConfig`：
+
+| 字段 | 值 | 来源 |
+|-------|-------|--------|
+| `task_name` | `interactive_YYYYMMDD_HHMMSS` | 从 `time.strftime()` 生成 |
+| `module_path` | 用户输入 | 来自 `get_module_path()` |
+| `checkpoints` | 用户选择 | 来自 `select_checkpoints()` |
+| `extra_overrides` | 用户输入 | 来自 `get_extra_overrides()` |
+| `parallel` | `True` | 固定（启用并行执行） |
+
+该配置在功能上等同于在一个 `eval.py` 文件中手动定义一个 `EvalTaskConfig`。
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L655](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L655)
+
+---
+
+## 与 Checkpoint Registry 的集成
+
+交互式选择器在一个由 `TrainedCheckpointSpec` 实例组成的字典上运行，通常从中心 registry 导入：
+
+```python
+# Example usage pattern
+from sources.new_arch.eval_runs.checkpoints import (
+    MAPDN_CURR_PHASE_0118,
+    MAPDN_CURR_BASELINE_MAPPO_0118,
+    MAPDN_CURR_BASELINE_HAPPO_0118,
+    # ... other checkpoints
+)
+
+# Construct registry
+all_checkpoints = {
+    "mapdn_phase_0118": MAPDN_CURR_PHASE_0118,
+    "mapdn_baseline_mappo_0118": MAPDN_CURR_BASELINE_MAPPO_0118,
+    "mapdn_baseline_happo_0118": MAPDN_CURR_BASELINE_HAPPO_0118,
+}
+
+# Create selector
+selector = InteractiveSelector(
+    all_checkpoints=all_checkpoints,
+    task_base_dir="sources/new_arch/eval_runs/interactive"
+)
+```
+
+**Registry 结构**
+
+该 registry 将显示名称映射到 checkpoint 规格：
+
+<Mermaid
+  chart={`classDiagram
+    class TrainedCheckpointSpec {
+        +str name
+        +str path
+        +AlgoId? algo_id
+        +str? module_path
+        +list~str~ default_overrides
+    }
+    
+    class CheckpointRegistry {
+        +dict~str, TrainedCheckpointSpec~ entries
+    }
+    
+    class InteractiveSelector {
+        +dict~str, TrainedCheckpointSpec~ all_checkpoints
+        +select_checkpoints() list~TrainedCheckpointSpec~
+    }
+    
+    CheckpointRegistry "1" --o "*" TrainedCheckpointSpec : contains
+    InteractiveSelector --> CheckpointRegistry : uses
+    InteractiveSelector --> TrainedCheckpointSpec : returns`}
+/>
+每个 `TrainedCheckpointSpec` 包含：
+- **name**：面向人类可读的标识符（例如：`"mapdn_curr_phase_0118"`）
+- **path**：checkpoint 目录的绝对路径（例如：`/root/proj/2512-mmarl/mmarl_models/...`）
+- **algo_id**：算法标识符（例如：`AlgoId.HAPPO`），触发多算法评估模式
+- **module_path**：覆写模块路径（如果与任务默认值不同）
+- **default_overrides**：checkpoint 专用的 Hydra 覆写（例如：`["eval_env_cfg.extended_obs_enabled=False"]`）
+
+来源：[/sources/new_arch/eval_runs/checkpoints.py#L43](/sources/new_arch/eval_runs/checkpoints.py#L43), [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L536](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L536)
+
+---
+
+## 命令构建
+
+交互式选择器生成的评估命令与 `EvalRunner._build_command()` 生成的命令相同：
+
+```
+uv run -m <module_path> \
+    mode=EVAL_EVERY \
+    checkpoint.path="<checkpoint_path>" \
+    <checkpoint.default_overrides...> \
+    <extra_overrides...> \
+    algo_id=<algo_id> \
+    +run_group.manual_path="eval_runs/<task_name>/<checkpoint_name>"
+```
+
+**命令组装流程**
+
+<Mermaid
+  chart={`flowchart TD
+    Start[User Inputs Collected]
+    
+    Start --> Base[Base Command:<br/>uv run -m module_path<br/>mode=EVAL_EVERY]
+    Base --> AddPath[Add: checkpoint.path]
+    AddPath --> AddDefaults[Add: checkpoint.default_overrides]
+    AddDefaults --> CheckAlgo{checkpoint.algo_id<br/>specified?}
+    
+    CheckAlgo -->|Yes| TransformOverrides[Transform: eval_algo_cfg.*<br/>→ multi_algo_eval.algo_name.*]
+    CheckAlgo -->|No| AddExtra[Add: extra_overrides]
+    TransformOverrides --> AddExtra
+    
+    AddExtra --> AddAlgoId{algo_id present?}
+    AddAlgoId -->|Yes| AddAlgoParam[Add: algo_id=ALGO_NAME]
+    AddAlgoId -->|No| AddRunGroup[Add: +run_group.manual_path]
+    AddAlgoParam --> AddRunGroup
+    
+    AddRunGroup --> Execute[Execute via<br/>subprocess.Popen]`}
+/>
+**多算法评估处理**
+
+当指定 `checkpoint.algo_id` 时，命令构建会应用特殊转换：
+
+1. **覆写路径转换**：将 `eval_algo_cfg.*` 路径重写为 `multi_algo_eval.{algo_name}.*`  
+   - 示例：`eval_algo_cfg.eval.eval_episodes=10` → `multi_algo_eval.happo.eval.eval_episodes=10`
+   
+2. **算法参数注入**：向命令中添加 `algo_id=ALGO_NAME`  
+   - 触发配置系统通过 `multi_algo_eval.get_by_algo()` 选择算法专用设置
+
+该机制使得可以使用单一模块路径对使用不同算法（HAPPO、HASAC、MADDPG）训练的 checkpoint 进行评估。
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L107](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L107)
+
+---
+
+## 输出结构
+
+交互式选择器遵循与批量评估任务相同的输出结构：
+
+```
+sources/new_arch/results/eval_runs/
+└── <task_name>/                       # e.g., interactive_20250119_143052
+    └── <checkpoint_name>/              # e.g., mapdn_phase_0118
+        └── eval_every/
+            └── result/
+                └── metrics.json        # Evaluation metrics
+```
+
+完成后，结果会收集到任务日志目录：
+
+```
+<task_base_dir>/
+└── logs/
+    └── <run_group>/                    # Generated by PathManager
+        ├── summary_<timestamp>.csv     # Aggregated metrics
+        ├── reproduce.sh                # Command reproduction script
+        └── metrics/
+            └── <checkpoint>_metrics.json
+```
+
+**生成的产物**
+
+| 文件 | 内容 | 用途 |
+|------|---------|---------|
+| `summary_*.csv` | 指标对比表 | 便于导入电子表格工具 |
+| `reproduce.sh` | Shell 命令 | 重新运行完全一致的评估命令 |
+| `metrics/*.json` | 原始指标文件 | 详细的逐 checkpoint 指标 |
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L665](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L665), [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L468](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L468)
+
+---
+
+## 使用示例
+
+### 基础交互式评估
+
+```python
+from pathlib import Path
+from sources.new_arch.eval_runs.checkpoints import (
+    MAPDN_CURR_PHASE_0118,
+    MAPDN_CURR_BASELINE_MAPPO_0118,
+    MAPDN_CURR_BASELINE_HAPPO_0118,
+)
+from mmarl.framework.tools.checkpoint_eval import InteractiveSelector
+
+# Define checkpoint registry
+checkpoints = {
+    "phase": MAPDN_CURR_PHASE_0118,
+    "mappo_baseline": MAPDN_CURR_BASELINE_MAPPO_0118,
+    "happo_baseline": MAPDN_CURR_BASELINE_HAPPO_0118,
+}
+
+# Create selector
+selector = InteractiveSelector(
+    all_checkpoints=checkpoints,
+    task_base_dir=Path("sources/new_arch/eval_runs/interactive")
+)
+
+# Run interactive workflow
+selector.run_interactive()
+```
+
+### 编程式选择（非交互）
+
+也可以通过调用各个独立方法以编程方式使用该选择器：
+
+```python
+# Manual checkpoint selection (bypass menu)
+selected = [
+    checkpoints["phase"],
+    checkpoints["mappo_baseline"],
+]
+
+# Create task config
+from mmarl.framework.tools.checkpoint_eval import EvalTaskConfig
+import time
+
+config = EvalTaskConfig(
+    task_name=f"interactive_{time.strftime('%Y%m%d_%H%M%S')}",
+    module_path="sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase",
+    checkpoints=selected,
+    extra_overrides=["eval_algo_cfg.eval.eval_episodes=10"],
+    parallel=True,
+)
+
+# Execute
+from mmarl.framework.tools.checkpoint_eval import EvalRunner
+runner = EvalRunner(task_base_dir=selector.task_base_dir)
+runner.run(config)
+```
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L629](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L629)
+
+---
+
+## 与批量评估对比
+
+| 方面 | 交互式选择器 | 批量评估脚本 |
+|--------|---------------------|--------------------------|
+| **使用场景** | 临时测试、探索 | 系统化测试、可复现实验 |
+| **设置** | 无需脚本 | 需要 `eval.py` 文件 |
+| **Checkpoint 选择** | 菜单驱动 | 在脚本中硬编码 |
+| **任务命名** | 基于时间戳 | 手动/描述性 |
+| **可复现性** | 通过 `reproduce.sh` | 通过受版本控制的 `eval.py` |
+| **并行化** | 始终启用 | 可通过 `parallel` 参数配置 |
+| **最适合** | 快速测试、调试 | 生产评估运行 |
+
+**何时使用各自方案**
+
+- **交互式选择器**：  
+  - 快速验证 checkpoint 行为
+  - 测试不同参数组合
+  - 调试评估配置
+  
+- **批量评估脚本**：  
+  - 系统化模型对比（例如：[eval.py examples](#7.2)）
+  - 交叉乘积评估（多个环境 × 多个 checkpoint）
+  - 受版本控制、可重复的实验
+  - 与 CI/CD 流水线集成
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L534), [/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+
+---
+
+## 依赖项
+
+交互式选择器有一个可选依赖：
+
+**simple_term_menu**
+
+- **用途**：提供多选终端菜单接口
+- **安装**：`uv add simple-term-menu`
+- **回退**：如果不可用，选择器使用逗号分隔输入模式
+
+```python
+try:
+    from simple_term_menu import TerminalMenu
+except ImportError:
+    TerminalMenu = None  # Falls back to input()
+```
+
+该回退机制确保即使没有可选依赖，交互式选择器仍然可用，但用户体验会下降。来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L19](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L19), [/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L560](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L560)
+
+---
+
+## 相关系统
+
+- **[Checkpoint Registry](#7.1)**：`TrainedCheckpointSpec` 实例的中央仓库
+- **[Evaluation Tasks](#7.2)**：使用 `EvalTaskConfig` 的结构化评估配置
+- **[Batch Processing](#7.3)**：`EvalRunner` 与并行执行基础设施
+- **[Configuration System](#2.3)**：Hydra 配置与覆写机制
+- **[入口点 System](#2.2)**：模块加载与实验执行
+
+来源：[/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L1](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py#L1)
+
+---

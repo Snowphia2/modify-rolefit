@@ -1,0 +1,364 @@
+
+--- PAGE 1 ---
+Available online at www.sciencedirect.com
+ScienceDirect
+Energy Reports 8 (2022) 219–226
+www.elsevier.com/locate/egyr
+2021 The 2nd International Conference on Power Engineering (ICPE 2021), December 09–11,
+2021, Nanning, Guangxi, China
+Deep reinforcement learning based parameter self-tuning control
+strategy for VSG
+Kang Xionga, Weihao Hua,∗, Guozhou Zhanga, Zhenyuan Zhanga, Zhe Chenb
+a Sichuan Provincial Key Lab of Power System Wide Area Measurement and Control, School of Mechanical and Electrical Engineering, University
+of Electronic Science and Technology of China, Chengdu, China
+b Department of Energy Technology, Aalborg University, Aalborg, Denmark
+Received 24 January 2022; accepted 12 February 2022
+Available online 26 February 2022
+Abstract
+With the development of new energy technology, the distributed generation has attracted more and more attention. In order
+to enhance the inertia of distributed generator system to improve its stability, the control technology of virtual synchronous
+generator (VSG) is proposed. However, the traditional VSG control technology often has poor flexibility and long dynamic
+adjustment time. In this context, a deep deterministic policy gradient (DDPG) algorithm based adaptive controller is designed to
+realize the adaptive control of inertia and damping coefficient in the system, so that the parameters can be adjusted adaptively
+under different operating conditions. Next, a simulation model of VSG isolated island single machine operation model is built
+in MATLAB Simulink, and the implementation of DDPG algorithm is given and verified by simulation. The results show
+that the VSG parameter adaptive system controlled by DDPG has stronger ability to resist disturbance and achieves better
+performance than the traditional VSG adaptive system. The DRL model only takes 0.448 s to return to stable, but the other
+two models need 0.632 s and 0.818 s respectively.
+© 2022 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY-NC-ND license
+(http://creativecommons.org/licenses/by-nc-nd/4.0/).
+Peer-review under responsibility of the scientific committee of the 2021 The 2nd International Conference on Power Engineering, ICPE, 2021.
+Keywords: Distributed generation; Virtual synchronous generator; Adaptive control; Deep deterministic policy gradient
+1. Introduction
+In recent decades, due to the shortage of resources and environmental problems caused by fossil energy,
+renewable energy has attracted more and more attention [1]. In this context, the distributed generation technology
+matching with renewable energy is developed rapidly. Different from the traditional large-scale grid with syn-
+chronous generators as the main body, most distributed generation systems adopt power electronic converters to
+connect to the grid. Thus, the distributed generation system does not have the characteristics of large inertia and
+∗Corresponding author.
+E-mail address:
+whu@uestc.edu.cn (W. Hu).
+https://doi.org/10.1016/j.egyr.2022.02.147
+2352-4847/© 2022 The Author(s).
+Published by Elsevier Ltd. This is an open access article under the CC BY-NC-ND license (http:
+//creativecommons.org/licenses/by-nc-nd/4.0/).
+Peer-review under responsibility of the scientific committee of the 2021 The 2nd International Conference on Power Engineering, ICPE,
+2021.
+
+
+--- PAGE 2 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+strong damping of the traditional large-scale grid, which would poor the resisting disturbance performance of the
+system. In order to solve this problem, researchers put forward an inverter control strategy called virtual synchronous
+generator (VSG). VSG enables the inverter to simulate the external characteristics of synchronous generator, which
+can make distributed generation system have virtual inertia and damping characteristics. However, the limitation of
+traditional fixed-parameters VSG control makes the system difficult to meet the requirements of microgrid and off
+grid operation. The combination of VSG and adaptive control technology can improve the flexibility and reliability
+of VSG [2].
+Several different VSG parameter adaptive models are proposed in previous researches. In [3], an adaptive rotary
+inertia control method is proposed to improve the stability of the system. However, this paper ignored the damping
+characteristics of system, which cannot obtain the optimal regulation performance. To solve this problem, authors
+in [4] established the parameter adaptive model of the coordinated control of moment of inertia and damping
+coefficient, which realized the coordinated control of rotary inertia and damping coefficient. However, in the above
+studies, the parameters are selected by the regional judgment method, which is cumbersome and the adjustable
+range of parameters is too small.
+In this paper, a DDPG algorithm based VSG parameter adaptive control strategy is proposed to ensure the
+rationality of parameter selection and enhance the flexibility of the selection process [5]. DDPG algorithm is a
+deep reinforcement learning (DRL) algorithm, which takes into account both the perception ability of deep learning
+and the decision-making ability of reinforcement learning, and is suitable for engineering control [6]. The main
+contributions of this research are shown as follows:
+• An DRL based adaptive controller is designed, which makes the moment of inertia and damping coefficient
+can be adjusted flexibly with the change of operating conditions [7].
+• Compared with the traditional VSG control method, the proposed method achieves better stability performance
+against the disturbance and change of operating conditions.
+The paper is organized as follows. The basic structure and control principle of VSG are introduced in Section 2, and
+the adaptive control method of VSG is analyzed. Section 3 introduces the principle and implementation of DDPG
+algorithm. In Section 4, the VSG parameter adaptive model is built in Matlab combined with DDPG algorithm to
+verify the effectiveness and stability of the proposed control strategy.
+2. Virtual synchronous generator
+2.1. VSG equivalent model
+The inverter system controlled by VSG is equivalent to the synchronous generator. As shown in Fig. 1, the
+inverter system controlled by VSG is equivalent to the synchronous generator. The DC side power supply simulates
+the function of prime mover such as gasoline engine and provides input power for the system; The operation
+characteristics of inverter controlled by VSG are similar to those of synchronous generator; The DC side capacitor
+can also provide inertial power, so the inverter controlled by VSG and DC side capacitor can be equivalent to
+synchronous generator [8].
+VSG is a kind of control strategy that enables inverter to better simulate the operation performance of
+synchronous generator on the basis of droop control:
+Tm −Te = J dω
+dt + D∆ω
+Pref
+ω0 −P0
+ω0 = J dω
+dt + D∆ω
+(1)
+where Pref and P0 are input active power and output active power, respectively; J is moment of inertia; D is
+damping coefficient; ω0 and ω are rated angular frequency and output angular frequency of the system, respectively.
+By simulating rotor motion Eq. (1), the inverter under VSG control can simulate virtual moment of inertia and
+damping coefficient to control the output of active power and frequency. So the rotor motion equation is also the
+active-frequency droop control equation [9].
+In addition, the reactive power–voltage droop control model is combined with the inverter control to make the
+inverter system have the ability of one-time voltage regulation.
+Uref = U0 + Dq(Q0 −Q)
+(2)
+where Uref and U0 is the voltage command value and rated value, respectively; Dq is the voltage droop coefficient,
+Q and Q0 is the reactive power output value and rated value respectively.
+220
+
+
+--- PAGE 3 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+Fig. 1. VSG equivalent structure diagram.
+2.2. Dynamic response analysis
+Transient stability refers to the ability of power system to keep synchronization when it suffers from transient
+disturbance [10]. In the process of VSG control, the value of moment of inertia or damping coefficient is usually
+adjusted in real time according to the working conditions to improve the transient stability of the system. This
+control method is called VSG parameter adaptive control.
+Then, we analyze the dynamic response process of the system when the moment of inertia and damping
+coefficient change. The power response transfer function of VSG is shown as follows:
+G(s) = P∗
+e (s)
+P∗m(s) =
+ω0SE
+H
+s2 + Dp
+H s + ω0SE
+H
+(3)
+When the active and reactive power are preset, SE is constant; P∗
+e (s) is the standard unit value of electromagnetic
+power; P∗
+m(s) is the standard unit value of mechanical power. Sn is the rated capacity, which is set to the rated active
+power. Dp is the damping coefficient.
+The system damping ratio and undamped natural frequency can be calculated from the automatic control
+principles, and shown as follows:
+⎧
+⎨
+⎩
+ωn =
+√
+ω0SE
+H
+ξ = 0.5Dp
+√
+1
+ω0SE H
+(4)
+When the damping parameter is selected as Dp = √2ω0SEH, the system damping ratio can be set to optimal
+damping ratio 0.707 during the adjustment process. In this case, the root locus of the active control loop is shown
+in Fig. 2.
+As shown in Fig. 2, it shows the root locus of the damping coefficient increasing when the moment of inertia is
+0.2, 0.5 and 1 respectively. S1 and S2 are conjugate complex radicals. From the analysis of root locus change trend,
+when the damping coefficient is small, the root locus of the system is distributed in the right half plane, which means
+that the stability of the system is poor. When the damping coefficient increases, the root locus gradually transits
+to the left half plane of the complex plane, and the stability of the system becomes better; According to automatic
+control principle, the system is in the state of under damping, the overshoot is large and increases with the increase
+of D; When the damping coefficient increases more than a certain degree, the root locus will converge to the real
+axis, and the response time of the system becomes longer and the dynamic performance is poor. Therefore, the
+choice of damping coefficient should consider both the lower limit and the upper limit. In addition, for the moment
+of inertia, it can be seen from the graph analysis that with the increase of the moment of inertia, the adjustment
+time of the system increases, the response speed slows down, and the performance becomes worse. Therefore, the
+moment of inertia in the system is generally less than 1. According to the Ref. [11], in order to ensure the reliability,
+the rotary inertia of the system is generally limited within 0.8.
+221
+
+
+--- PAGE 4 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+Fig. 2. Root locus with different J and D.
+It can be concluded that the adjustment of the VSG parameters contributes to enhance the transition response of
+the VSG. Especially, the coordination self-tuning of the moment of inertia and the damping coefficient jointly can
+further achieve better performance.
+3. DDPG
+This paper applies DDPG algorithm to train an agent for the adaptive control of VSG, and this section will
+introduce the principle of DDPG algorithm.
+Almost all reinforcement learning problems can be modeled as a Markov Decision Process (MDP), so the VSG
+parameter adaptive control process is also described as MDP [12]. MDP can usually be indicated by a four-tuple
+<S, A, P, R>, where:
+• S stands for the state space. It refers to the environmental state observed by the agent at time t. In this paper,
+the state of each time step St is defined as (Pt1, . . . , Ptn, Qt1, . . . , Qtn, ωt1, . . . , ωtn) [13].
+• A stands for action space. It refers to the action produced by agent decision at t time. After each action, the
+environment will enter the next state. The action of each step at can be defined as the value of moment of
+inertia J and damping coefficient D in different states.
+• P represents the transfer probability function, which is related to the action value and the uncertainty of
+the system. Generally, the transition of a system from one state to another can be expressed by a formula
+St+1 ∼P(St+1|St, at).
+• R is the reward function. After the environment performs the action at in the state St, the reward value Rt of
+the environment feedback. The reward value will be used to evaluate the VSG parameters provided by the
+agent.
+The ultimate goal of the DDPG algorithm is to learn a strategy π(strategy is a function that maps the state to the
+action) to maximize the benefits in the environment [14]. And the reward value is:
+Rt =
+∞
+∑
+k=0
+γ krt+1+k
+(5)
+where γ represents the discount factor, which reflects the influence of the future reward value on the current action.
+Action-value function Qπ (st, at) is generally used to evaluate the long-term benefits of performing action at in
+the environment St.
+Qπ (st, at) = Eπ
+[
+R (st, at) + γ Eat+1∼
+[
+Qπ (st+1, al+1)
+]]
+(6)
+222
+
+
+--- PAGE 5 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+The specific implementation process of the algorithm is shown in Fig. 3. In order to find the optimal action-
+value function, two convolutional neural networks are designed in the DDPG algorithm: an action network (Actor)
+and an evaluation network (Critic). The action network is used to approximate the strategy function π(the action
+network can be represented by Qµ and the parameter is µ), and the evaluation network is used to approximate the
+action-value function Qπ (St, at)(the evaluation network can be represented by Qω and the parameter is ω) [15].
+Fig. 3. DDPG algorithm implementation process chart.
+The training of evaluation network is to minimize the loss function:
+L (θw) = Ew′
+[
+(Q (st, at | θw) −R (st, at) + γ Q (st+1, u (st+1) | θw))2]
+(7)
+wt+1 = wt + nc∇µL (θw)
+(8)
+where nc is the training parameter of the evaluation network.
+Besides, the updating of action network parameters needs the strategy gradient algorithm, and the gradient
+updating direction is shown as follows:
+∇θµ J = Esi ∼ρu [
+∇a Q (s, a | θw) |s−si ,a−µ(si ) · ∇θµµ (s | θw) |s−si
+]
+(9)
+where na is the training parameter of action network.
+To ensure the stability of the training process, the target network method is adopted, which includes both target
+action network and target evaluation network [16]. Using the soft update method, the update process is:
+sof t update =
+{θw′ ←τθw + (1 −τ)θw′
+θµ′ ←τθµ + (1 −τ)θµ′
+(10)
+where θw′ is the parameters of the target action network; θµ′ is the parameters of the target evaluation network; τ
+is the update rate.
+4. Simulation results
+To verify the effectiveness of proposed DRL-based agent, a VSG model under islanding operation is built on
+Simulink platform and it is applied to act as test system. The detail parameters of this system are listed in Table 1.
+Before the training, the simulation time of each episode is set as 10 s, and the sampling time is set as 0.005
+s. In addition, in order to help the model to find the optimal action decision mechanism and verify the robustness
+of the model, it is necessary to introduce random disturbance into the environment. In the simulation process, an
+active load disturbance with an amplitude of 1500 kW is applied at 6 s to observe the change of output frequency.
+The training process is shown in Fig. 4. The blue circle represents the reward of each episode during the training
+223
+
+
+--- PAGE 6 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+Table 1. Simulation parameters.
+Simulation parameter
+Value
+Unit
+Training episode
+700
+–
+Simulation time Ts
+8
+s
+Sample time Tf
+0.0005
+s
+Rated active power P0
+10000
+kW
+Rated frequency f0
+50
+Hz
+Fig. 4. Episode reward for DDPG agent training.
+process, and the red dot represents the average reward of each episode from the beginning of training to the end of
+this episode. It can be seen from Fig. 4 that in the first 100 episodes of training, the reward value fluctuates between
+−30 and −5, and the corresponding output frequency fluctuates greatly. With the increase of training episodes, the
+reward value gradually converges to between −1 and 0. It means that the proposed agent has learn the optimal
+adaptive control policy.
+In order to verify the performance of the proposed DRL model, both the fixed parameter VSG control model
+and the traditional control method based VSG control model are employed as comparison cases. At 6 s, a 1500 kW
+active disturbance is applied to test the dynamic performance of these models. The comparison results of frequency
+response are given as follows:
+As shown in Fig. 5, it is frequency adjustment process of the three models after suffering from active disturbance.
+It can be seen from the graph that the DRL model has the best dynamic performance and the fastest response speed,
+it only takes 0.448 s to return to the stable state, and the other two take 0.632 s and 0.818 s respectively. In addition,
+the frequency deviation of DRL model in the dynamic response process is the smallest, only 0.035 Hz. Therefore, it
+can be concluded that the proposed DRL method can make VSG system have stronger ability to against disturbance.
+To further investigate the performance of the proposed method, this study compares the frequency response of
+proposed method and traditional method under different operating conditions, and the specific results are shown in
+the following figures.
+Fig. 6 shows the frequency fluctuation curves of different load conditions. As shown in the figure, when the
+DRL model operates under different active load conditions, both the fluctuation of frequency and dynamic response
+224
+
+
+--- PAGE 7 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+Fig. 5. Comparison results of frequency response.
+Fig. 6. The output frequency changes under active power P=12000 kW. (b) The output frequency changes under active power P=14000 kW.
+(c) The output frequency changes under active power P=16000 kW.
+time of frequency is small, which indicates that the performance of the proposed model is good and it can adapt
+to different operating conditions. However, for the traditional adaptive control method and parameter fixed model,
+when the active load changes, the frequency of the systems have a larger fluctuation than the proposed DRL model
+and their dynamic response time of frequency will longer than before, which indicates that the proposed method
+has better robustness than traditional method against uncertainty of operating condition.
+5. Conclusions
+In this paper, a novel DDPG algorithm based agent is designed for the VSG to synergistically adjust the rotary
+inertia and damping coefficient, which contributes to further improve the transient performance and operational
+stability of the system. Simulation results show that the proposed method achieves better effectiveness and
+superiority in comparison with other traditional methods. For example, the DRL model only takes 0.448 s to return
+to stable, but the other two models need 0.632 s and 0.818 s respectively. However, this model is based on the
+grid connected inverter control under the off grid operation mode of single machine. In the future, we can try to
+integrate this method into the inverter control under the grid connected operation mode of multiple machines
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could
+have appeared to influence the work reported in this paper.
+225
+
+
+--- PAGE 8 ---
+K. Xiong, W. Hu, G. Zhang et al.
+Energy Reports 8 (2022) 219–226
+Acknowledgments
+This work was supported by the Science and Technology Support Program of Sichuan Province (19ZDYF1887).
+References
+[1] Wei W, Lin J, Yi C, Yong L. A parameter alternating VSG controller of VSC-MTDC systems for low frequency oscillation damping.
+IEEE Trans Power Syst 2020;35(6):4609–21. http://dx.doi.org/10.1109/TPWRS.2020.2997859.
+[2] Oluleke B, Zhen L, Zhen Z. Distributed secondary frequency and voltage control of parallel-connected vscs in microgrids: A predictive
+VSG-based solution. CPSS Trans Power Electron Appl 2020;5(4):342–51. http://dx.doi.org/10.24295/CPSSTPEA.2020.00028.
+[3] Jaber A, Yushi M, Toshifumi I. Power system stabilization using virtual synchronous generator with alternating moment of inertia.
+IEEE J Emerg Sel Top Power Electron 2015;3(2):451–8. http://dx.doi.org/10.1109/JESTPE.2014.2362530.
+[4] Dong Li, Qian Z, Shun L, Bian XY. A self-adaptive inertia and damping combination control of VSG to support frequency stability.
+IEEE Trans. Energy Convers. 2017;32(1):397–8. http://dx.doi.org/10.1109/TEC.2016.2623982.
+[5] Zhang G, et al. Deep reinforcement learning-based approach for proportional resonance power system stabilizer to prevent
+ultra-low-frequency oscillations. IEEE Trans. Smart Grid 2020;11(6):5260–72. http://dx.doi.org/10.1109/TSG.2020.2997790.
+[6] Zhang G, et al. Data-driven optima; energy manegement or a wind-solar-diesel-battery-reverse osmosis hybrid energy system using a
+deep reinforcement learning approach. Energy Convers Manag 2021;227:113608.
+[7] Cao D, et al. Reinforcement learning and its applications in modern power and energy systems: A review. J Modern Power Syst Clean
+Energy 2020;8(6):1029–42. http://dx.doi.org/10.35833/MPCE.2020.000552.
+[8] Zhou L, et al. Impedance-based harmonic current suppression method for VSG connected to distorted grid. IEEE Trans Ind Electron
+2020;67(7):5490–502. http://dx.doi.org/10.1109/TIE.2019.2934084.
+[9] Mahdi C, Seyed HH, Behrooz V. New transient stability and LVRT improvement of multi-VSG grids using the frequency of the center
+of inertia. IEEE Trans. Power Syst. 2020;35(1):527–38. http://dx.doi.org/10.1109/TPWRS.2019.2928319.
+[10] Jun C, Terence OD. Parameter constraints for virtual synchronous generator considering stability. IEEE Trans Power Syst
+2019;34(3):2479–81. http://dx.doi.org/10.1109/TPWRS.2019.2896853.
+[11] Zi Q, Jimmy C, Huan Y, Dipti S. Modeling and analysis of inner controls effects on damping and synchronizing torque components
+in VSG-controlled converter. IEEE Trans Energy Convers 2021;36(1):488–99. http://dx.doi.org/10.1109/TEC.2020.3010049.
+[12] Ming Z, Yi Z, Zheng G, Xiao H. An improved DDPG and its application based on the double-layer BP neural network. IEEE Access
+2020;8:177734–44. http://dx.doi.org/10.1109/ACCESS.2020.3020590.
+[13] Zhang G, et al. A data-driven approach for designing STATCOM additional damping controller for wind farms. Int. J. Electr. Power
+Energy Syst. 2020;117:1–13.
+[14] Feng K. An efficient and accurate DDPG-based recurrent attention model for object localization. IEEE Access 2020;8:129709–16.
+http://dx.doi.org/10.1109/ACCESS.2020.3008171.
+[15] Yun L, Feng Q, Zhi W, Xiu Y, Su S. Distributed edge computing offloading algorithm based on deep reinforcement learning. IEEE
+Access 2020;8:85204–15. http://dx.doi.org/10.1109/ACCESS.2020.2991773.
+[16] Cao D, Hu W, Zhao J, Huang Q, Chen Z, Blaabjerg F. A multi-agent deep reinforcement learning based voltage regulation using
+coordinated PV inverters. IEEE Trans Power Syst 2020;35(5):4120–3. http://dx.doi.org/10.1109/TPWRS.2020.3000652.
+226

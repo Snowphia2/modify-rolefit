@@ -1,0 +1,32 @@
+[
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers/76712.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts/76712.txt",
+    "pages": 11,
+    "sha256": "7d85726b9990f3cc242469d558f3c10ec83f8c75059c0f9bc03ef2f8376eeffd"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers/Investigation_on_Transient_Stability_Enhancement_of_Multi-VSG_System_Incorporating_Resistive_SFCLs_Based_on_Deep_Reinforcement_Learning.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts/Investigation_on_Transient_Stability_Enhancement_of_Multi-VSG_System_Incorporating_Resistive_SFCLs_Based_on_Deep_Reinforcement_Learning.txt",
+    "pages": 14,
+    "sha256": "9005eddcfad75f106e1fe92ade17e2e116abde15ba3255c4e81f3d5c456bee3b"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers/Multi-Agent_Graph_Reinforcement_Learning_for_Autonomous_Cooperative_Control_Under_Communication_Failures.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts/Multi-Agent_Graph_Reinforcement_Learning_for_Autonomous_Cooperative_Control_Under_Communication_Failures.txt",
+    "pages": 6,
+    "sha256": "3eae6205fd3ef3ce57e7086ffe4e507df87b8b85597efd7734c3c1857932cc77"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers/Reinforcement_Learning-Based_Virtual_Inertia_Pinning_Control_for_Heterogeneous_VSGs.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts/Reinforcement_Learning-Based_Virtual_Inertia_Pinning_Control_for_Heterogeneous_VSGs.txt",
+    "pages": 15,
+    "sha256": "a221982a529828618e3009c94d81667a7e5878462f3429fb62d1a5e60524879e"
+  },
+  {
+    "pdf": "reports/literature/2026-10-10_vsg_marl/papers/electronics-14-03503-v4.pdf",
+    "text": "reports/literature/2026-10-10_vsg_marl/paper_texts/electronics-14-03503-v4.txt",
+    "pages": 27,
+    "sha256": "644b7a04a1a242a2443a0d80e9eefab87b558225d47a619d074d814feba9484f"
+  }
+]

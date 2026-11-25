@@ -1,0 +1,524 @@
+---
+title: "6.3 渲染与可视化"
+description: "6.3 渲染与可视化"
+---
+
+# 6.3 渲染与可视化
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [packages/HARL/harl/envs/env_wrappers.py](/packages/HARL/harl/envs/env_wrappers.py)
+- [packages/MMARL/mmarl/framework/core/entrypoint_base.py](/packages/MMARL/mmarl/framework/core/entrypoint_base.py)
+- [packages/MMARL/mmarl/framework/core/env/enhanced_env.py](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py)
+- [packages/MMARL/mmarl/framework/core/env/interface_factory.py](/packages/MMARL/mmarl/framework/core/env/interface_factory.py)
+- [packages/MMARL/mmarl/framework/core/env/metrics/time_series_metric.py](/packages/MMARL/mmarl/framework/core/env/metrics/time_series_metric.py)
+- [packages/MMARL/mmarl/framework/core/eval_entrypoint.py](/packages/MMARL/mmarl/framework/core/eval_entrypoint.py)
+- [packages/MMARL/mmarl/framework/core/visualization/__init__.py](/packages/MMARL/mmarl/framework/core/visualization/__init__.py)
+- [packages/MMARL/mmarl/framework/core/visualization/steady_state_analyzer.py](/packages/MMARL/mmarl/framework/core/visualization/steady_state_analyzer.py)
+
+</details>
+
+
+
+## 目的与范围
+
+本页说明如何渲染训练好的智能体，以进行可视检查和视频生成。渲染会加载一个 Checkpoint，使用训练后的策略运行若干回合，并捕获可视化输出。有关在不进行可视化的情况下评估性能指标的信息，请参见 [评估实验](#6.2)。有关训练工作流，请参见 [训练实验](#6.1)。
+
+---
+
+## 概览
+
+渲染系统通过以下方式实现对训练后智能体行为的可视化：
+- 加载训练得到的模型 Checkpoint
+- 使用确定性或随机性策略运行回合
+- 生成可视输出（视频、交互式显示或帧序列）
+- 同时支持串行（一次一个）与并行（多线程）渲染模式
+
+渲染与评估共享相同的 Checkpoint 解析基础设施，但会在启用可视化后端的情况下配置环境。
+
+---
+
+## 渲染执行流程
+
+### 高层架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Configuration Layer"
+        CONFIG["HydraRunConfig<br/>mode=RENDER"]
+        CHECKPOINT["CheckpointConfig<br/>path/from_experiment"]
+        RENDER_CFG["RenderConfig<br/>render_episodes<br/>n_render_threads"]
+    end
+    
+    subgraph "Entrypoint Layer"
+        CUSTOMENV["BaseCustomizedEnv.run()"]
+        RENDER_EP["BaseRenderEntrypoint"]
+        RESOLVE["_resolve_checkpoint()"]
+    end
+    
+    subgraph "Runner Layer"
+        HARL_CFG["_to_harl_config()<br/>mode='render'"]
+        RUNNER["OnPolicyBaseRunner /<br/>OffPolicyBaseRunner"]
+        MAKE_ENV["make_render_env()"]
+    end
+    
+    subgraph "Execution Layer"
+        RESET["envs.reset()"]
+        LOOP["Episode Loop"]
+        GET_ACT["get_actions()<br/>add_random=False"]
+        STEP["envs.step()"]
+        RENDER["env.render()"]
+        SAVE["Save frames/video"]
+    end
+    
+    CONFIG --> CUSTOMENV
+    CHECKPOINT --> CUSTOMENV
+    RENDER_CFG --> CUSTOMENV
+    
+    CUSTOMENV --> RENDER_EP
+    RENDER_EP --> RESOLVE
+    RESOLVE --> HARL_CFG
+    HARL_CFG --> RUNNER
+    
+    RUNNER --> MAKE_ENV
+    RUNNER --> RESET
+    RESET --> LOOP
+    LOOP --> GET_ACT
+    GET_ACT --> STEP
+    STEP --> RENDER
+    RENDER --> SAVE
+    SAVE --> LOOP
+    
+    style CONFIG fill:#f9f9f9
+    style RENDER_EP fill:#e8f4f8
+    style RUNNER fill:#fff4e6
+    style LOOP fill:#f0f8e6`}
+/>
+**来源：** [/packages/MMARL/mmarl/framework/core/customized_env.py#L122](/packages/MMARL/mmarl/framework/core/customized_env.py#L122), [/packages/HARL/harl/runners/off_policy_base_runner.py#L109](/packages/HARL/harl/runners/off_policy_base_runner.py#L109), [/packages/HARL/harl/runners/off_policy_base_runner.py#L268](/packages/HARL/harl/runners/off_policy_base_runner.py#L268)
+
+### 模式选择与入口点分发
+
+当在配置中指定 `mode=RENDER` 时，框架会将执行路由到渲染管线：
+
+| 配置键 | 值 | 作用 |
+|-------------------|-------|--------|
+| `mode` | `RunMode.RENDER` | 从入口点 bundle 中选择 `BaseRenderEntrypoint` |
+| `checkpoint.path` | 模型目录路径 | 直接加载 Checkpoint |
+| `checkpoint.from_experiment` | 实验名称 | 从训练运行中自动定位 Checkpoint |
+| `render.use_render` | `True` | 在运行器中激活渲染模式 |
+| `render.render_episodes` | 整数 | 要渲染的回合数 |
+| `render.n_render_threads` | 整数 (≥1) | 并行渲染线程数 |
+
+**来源：** [/packages/MMARL/mmarl/framework/core/hydra_config.py#L35](/packages/MMARL/mmarl/framework/core/hydra_config.py#L35), [/packages/MMARL/mmarl/framework/core/customized_env.py#L199](/packages/MMARL/mmarl/framework/core/customized_env.py#L199)
+
+---
+
+## 入口点系统
+
+### BaseRenderEntrypoint 类
+
+`BaseRenderEntrypoint` 类用于编排渲染工作流：
+
+<Mermaid
+  chart={`classDiagram
+    class BaseEntrypoint {
+        +ExperimentConfig experiment
+        +_runner: Runner
+        +_wandb_initialized: bool
+        +_build_runner(mode, exp_name)
+        +_to_harl_config(mode, exp_name)
+        +_setup_results_dir()
+    }
+    
+    class BaseRenderEntrypoint {
+        +CheckpointConfig checkpoint
+        +__init__(experiment, checkpoint)
+        +run(exp_name)
+        +_resolve_checkpoint()
+        +_build_runner_with_checkpoint()
+    }
+    
+    class RenderEntrypoint {
+        +__init__(experiment, checkpoint)
+    }
+    
+    BaseEntrypoint <|-- BaseRenderEntrypoint
+    BaseRenderEntrypoint <|-- RenderEntrypoint`}
+/>
+**职责：**
+- 解析 Checkpoint 路径（与 `BaseEvalEntrypoint` 相同的逻辑）
+- 使用 `use_render=True` 配置运行器
+- 将 Checkpoint 注入到 `algo_args["train"]["model_dir"]`
+- 执行渲染循环
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62), [/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L66](/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L66)
+
+### Checkpoint 解析
+
+渲染使用与评估相同的 Checkpoint 解析系统：
+
+<Mermaid
+  chart={`graph LR
+    A["CheckpointConfig"] --> B{"Resolution Method"}
+    B -->|"path != None"| C["Direct Path"]
+    B -->|"from_experiment != None"| D["_find_checkpoint_from_experiment()"]
+    B -->|"relative_path != None"| E["Relative to Experiment Dir"]
+    
+    C --> F["Absolute Path String"]
+    D --> F
+    E --> F
+    
+    F --> G["algo_args['train']['model_dir']"]
+    G --> H["Runner.__init__()<br/>calls restore()"]`}
+/>
+**来源：** [/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L66](/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L66), [/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L96](/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L96)
+
+---
+
+## 并行渲染架构
+
+### 串行 vs 并行模式
+
+`n_render_threads` 参数控制渲染并行化：
+
+| 模式 | `n_render_threads` | 行为 | 使用场景 |
+|------|-------------------|----------|----------|
+| **串行** | 1（默认） | 按顺序渲染回合 | 交互式可视化、调试 |
+| **并行** | > 1 | 并发渲染多个回合 | 批量视频生成、性能 |
+
+### 线程管理逻辑
+
+```python
+# Automatic thread adjustment
+n_render_threads = self.algo_args["render"].get("n_render_threads", 1)
+render_episodes = self.algo_args["render"]["render_episodes"]
+
+if n_render_threads > render_episodes:
+    # Avoid spawning more threads than needed
+    self.logger.info(
+        "n_render_threads (%d) > render_episodes (%d), adjusting to %d",
+        n_render_threads,
+        render_episodes,
+        render_episodes,
+    )
+    n_render_threads = render_episodes
+```
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L110](/packages/HARL/harl/runners/off_policy_base_runner.py#L110)
+
+### 带并行化的环境创建
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Runner
+    participant make_render_env
+    participant VecEnv
+    participant SubprocessEnv
+    participant Environment
+    
+    Runner->>make_render_env: n_render_threads=4
+    make_render_env->>VecEnv: Create vectorized environment
+    
+    alt n_render_threads > 1
+        VecEnv->>SubprocessEnv: Spawn 4 subprocess workers
+        loop For each thread
+            SubprocessEnv->>Environment: Create env instance
+            Environment-->>SubprocessEnv: env_i
+        end
+    else n_render_threads == 1
+        VecEnv->>Environment: Create single env
+    end
+    
+    VecEnv-->>make_render_env: envs, manual_render, manual_expand_dims, manual_delay, env_num
+    make_render_env-->>Runner: Configured VecEnv`}
+/>
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L124](/packages/HARL/harl/runners/off_policy_base_runner.py#L124)
+
+### make_render_env 的返回值
+
+```python
+(
+    self.envs,           # VecEnv wrapper with n_render_threads environments
+    self.manual_render,  # bool: Whether to manually call render()
+    self.manual_expand_dims,  # bool: Dimension handling flag
+    self.manual_delay,   # float: Delay between frames (seconds)
+    self.env_num,        # int: Actual number of parallel environments
+) = make_render_env(
+    args["env"], 
+    algo_args["seed"]["seed"], 
+    env_args, 
+    n_render_threads
+)
+```
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L124](/packages/HARL/harl/runners/off_policy_base_runner.py#L124)
+
+---
+
+## 渲染循环执行
+
+### 运行器.render() 方法结构
+
+当检测到 `use_render=True` 时，将执行渲染循环：
+
+<Mermaid
+  chart={`graph TD
+    A["Runner.run()"] --> B{"algo_args['render']<br/>['use_render']?"}
+    B -->|"True"| C["self.render()"]
+    B -->|"False"| D["self.train()"]
+    
+    C --> E["obs, share_obs, available_actions<br/>= self.envs.reset()"]
+    E --> F["episode_count = 0"]
+    
+    F --> G["Episode Loop"]
+    G --> H{"episode_count <<br/>render_episodes?"}
+    
+    H -->|"Yes"| I["actions = get_actions()<br/>add_random=False"]
+    I --> J["obs, rewards, dones, infos<br/>= envs.step(actions)"]
+    J --> K{"manual_render?"}
+    
+    K -->|"True"| L["envs.render()"]
+    K -->|"False"| M["Skip explicit render"]
+    
+    L --> N{"manual_delay > 0?"}
+    M --> N
+    
+    N -->|"True"| O["time.sleep(manual_delay)"]
+    N -->|"False"| P["Continue"]
+    O --> P
+    
+    P --> Q{"any(dones)?"}
+    Q -->|"Yes"| R["episode_count += 1"]
+    Q -->|"No"| G
+    R --> H
+    
+    H -->|"No"| S["End Rendering"]
+    
+    style C fill:#e8f4f8
+    style G fill:#fff4e6
+    style L fill:#f0f8e6`}
+/>
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L268](/packages/HARL/harl/runners/off_policy_base_runner.py#L268)
+
+### 确定性动作选择
+
+在渲染期间，动作通常以确定性方式选择（无探索噪声）：
+
+```python
+actions = self.get_actions(
+    obs, 
+    available_actions=available_actions, 
+    add_random=False  # Deterministic policy evaluation
+)
+```
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L539](/packages/HARL/harl/runners/off_policy_base_runner.py#L539)
+
+---
+
+## 配置参数
+
+### 渲染配置结构
+
+```python
+@dataclass
+class RenderConfig:
+    use_render: bool = True
+    render_episodes: int = 10
+    n_render_threads: int = 1  # Serial by default
+    manual_render: bool = True  # Explicit render() calls
+    manual_delay: float = 0.01  # 10ms delay per frame
+```
+
+### 与 ExperimentConfig 的集成
+
+渲染配置被嵌入到算法配置的 render 部分中：
+
+```yaml
+algo_cfg:
+  render:
+    use_render: true
+    render_episodes: 5
+    n_render_threads: 1
+```
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L72](/packages/HARL/harl/runners/off_policy_base_runner.py#L72), [/packages/HARL/harl/runners/off_policy_base_runner.py#L109](/packages/HARL/harl/runners/off_policy_base_runner.py#L109)
+
+---
+
+## 可视化输出机制
+
+### 环境特定渲染
+
+不同环境通过各种后端实现渲染：
+
+| 环境 | 渲染后端 | 输出格式 |
+|-------------|------------------|---------------|
+| **MultiWalker**（PettingZoo） | Pygame | RGB 帧、窗口显示 |
+| **MAPDN** | Matplotlib | 网络图、绘图 |
+| **SUMO** | SUMO-GUI | 交通仿真 GUI || **Overcooked** | Pygame | 游戏状态可视化 |
+
+### 帧捕获与视频生成
+
+支持渲染的环境通常提供：
+- `render(mode='rgb_array')`：以 numpy 数组形式返回帧
+- `render(mode='human')`：在 GUI 窗口中显示
+- 与视频录制库集成（例如，`cv2.VideoWriter`）
+
+---
+
+## 自定义环境的实现模式
+
+### 第 1 步：定义 RenderEntrypoint
+
+```python
+from mmarl.framework.core.render_entrypoint import BaseRenderEntrypoint
+from mmarl.framework.core.configs import ExperimentConfig, CheckpointConfig
+
+class RenderEntrypoint(BaseRenderEntrypoint):
+    def __init__(
+        self, 
+        experiment: ExperimentConfig, 
+        checkpoint: CheckpointConfig
+    ) -> None:
+        # Apply custom overrides if needed
+        override_cfg = CustomOverrideConfig()
+        override_cfg.configure()
+        
+        super().__init__(experiment, checkpoint)
+```
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62)
+
+### 第 2 步：在 EntrypointBundle 中注册
+
+```python
+class CustomizedEnv(BaseCustomizedEnv):
+    @classmethod
+    def get_entrypoints(cls) -> EntrypointBundle:
+        from .entrypoint import TrainEntrypoint, EvalEntrypoint, RenderEntrypoint
+        return EntrypointBundle(
+            train=TrainEntrypoint,
+            eval=EvalEntrypoint,
+            render=RenderEntrypoint,  # Register render entrypoint
+        )
+```
+
+**来源：** [/packages/MMARL/mmarl/framework/core/customized_env.py#L90](/packages/MMARL/mmarl/framework/core/customized_env.py#L90)
+
+### 第 3 步：配置渲染参数
+
+```python
+@dataclass
+class CustomRunConfig(HydraRunConfig):
+    mode: RunMode = RunMode.RENDER
+    
+    checkpoint: CheckpointConfig = field(
+        default_factory=lambda: CheckpointConfig(
+            from_experiment="my_training_run"
+        )
+    )
+    
+    # Render-specific algorithm config
+    @dataclass
+    class RenderAlgoConfig(BaseAlgoConfig):
+        render: dict = field(default_factory=lambda: {
+            "use_render": True,
+            "render_episodes": 10,
+            "n_render_threads": 1,
+        })
+```
+
+---
+
+## 实际使用示例
+
+### 基础串行渲染
+
+```bash
+# Run single-threaded rendering with GUI display
+uv run -m sources.new_arch.runs.260107.my_experiment.config \
+    mode=RENDER \
+    checkpoint.from_experiment=baseline_run
+```
+
+### 并行批量渲染
+
+```bash
+# Render 20 episodes using 5 parallel threads
+uv run -m sources.new_arch.runs.260107.my_experiment.config \
+    mode=RENDER \
+    checkpoint.path=/path/to/models \
+    algo_cfg.render.render_episodes=20 \
+    algo_cfg.render.n_render_threads=5
+```
+
+### Checkpoint 路径覆写
+
+```bash
+# Direct checkpoint path specification
+uv run -m sources.new_arch.runs.260107.my_experiment.config \
+    mode=RENDER \
+    checkpoint.path=/root/proj/results/.../models
+```
+
+**来源：** [/sources/new_arch/runs/260107/transient_continuous_phase2/config.py#L117](/sources/new_arch/runs/260107/transient_continuous_phase2/config.py#L117)
+
+---
+
+## 渲染期间的日志记录与监控
+
+### Logger 集成
+
+在渲染时，logger 通常是最精简的（不收集指标），但仍可提供：
+- Episode 完成通知
+- 帧率统计
+- Checkpoint 加载确认
+
+```python
+self.logger.info(
+    "n_render_threads (%d) > render_episodes (%d), adjusting to %d",
+    n_render_threads,
+    render_episodes,
+    render_episodes,
+)
+```
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L116](/packages/HARL/harl/runners/off_policy_base_runner.py#L116)
+
+### 默认不进行 Wandb 日志记录
+
+渲染模式默认不会初始化 Wandb（不同于训练和评估），因为重点在可视化而非指标收集。
+
+---
+
+## 对比：Render 与 Eval 模式
+
+| 方面 | Render 模式 | Eval 模式 |
+|--------|-------------|-----------|
+| **目的** | 可视化 | 指标收集 |
+| **输出** | 视频、帧 | 统计信息、JSON 文件 |
+| **策略** | 确定性 | 确定性或随机性 |
+| **Wandb** | 不初始化 | 如果已配置则初始化 |
+| **并行化** | 多线程渲染 | 多线程 Episode |
+| **环境创建** | `make_render_env()` | `make_eval_env()` |
+| **运行器方法** | `runner.render()` | `runner.eval()` |
+
+**来源：** [/packages/HARL/harl/runners/off_policy_base_runner.py#L109](/packages/HARL/harl/runners/off_policy_base_runner.py#L109), [/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L190](/packages/MMARL/mmarl/framework/core/eval_entrypoint.py#L190)
+
+---
+
+## 关键文件参考
+
+| 文件路径 | 用途 |
+|-----------|---------|
+| [/packages/MMARL/mmarl/framework/core/render_entrypoint.py](/packages/MMARL/mmarl/framework/core/render_entrypoint.py) | 基础渲染入口点类 |
+| [/packages/MMARL/mmarl/framework/core/customized_env.py#L199](/packages/MMARL/mmarl/framework/core/customized_env.py#L199) | 模式分发逻辑 |
+| [/packages/HARL/harl/runners/off_policy_base_runner.py#L109](/packages/HARL/harl/runners/off_policy_base_runner.py#L109) | `make_render_env()` 调用与线程管理 |
+| [/packages/HARL/harl/runners/off_policy_base_runner.py#L268](/packages/HARL/harl/runners/off_policy_base_runner.py#L268) | `runner.run()` 渲染分支 |
+| [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous/entrypoint.py#L62) | 示例 `RenderEntrypoint` 实现 |
+
+---

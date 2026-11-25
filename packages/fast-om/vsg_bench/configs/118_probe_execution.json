@@ -1,0 +1,74 @@
+{
+  "suite_id": "118_probe_execution",
+  "split": "probe",
+  "scenarios": [
+    {
+      "scenario_id": "118_probe_load",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 59,
+          "on_s": 0.2,
+          "off_s": 0.4,
+          "amplitude": 10,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 1,
+        "confirmation_s": 0.2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "interface_probe",
+      "assumptions": [],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_probe_source",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "source",
+          "kind": "source_power",
+          "target": 69,
+          "on_s": 0.2,
+          "off_s": 0.4,
+          "amplitude": -10,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 1,
+        "confirmation_s": 0.2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "interface_probe",
+      "assumptions": [],
+      "schema_version": 1
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "workers": 8,
+  "num_envs": 8,
+  "phase": "fault",
+  "cpu_topology": [
+    {
+      "cpu": 0,
+      "package": 0,
+      "core": 0
+    },
+    {
+      "cpu": 1,
+      "package": 0,
+      "core": 1
+    },
+    {
+      "cpu": 2,
+      "package": 0,
+      "core": 2
+    },
+    {
+      "cpu": 3,
+      "package": 0,
+      "core": 3
+    },
+    {
+      "cpu": 4,
+      "package": 0,
+      "core": 4
+    },
+    {
+      "cpu": 5,
+      "package": 0,
+      "core": 5
+    },
+    {
+      "cpu": 6,
+      "package": 0,
+      "core": 6
+    },
+    {
+      "cpu": 7,
+      "package": 0,
+      "core": 8
+    }
+  ],
+  "physical_cores": 8,
+  "integration_s": 1e-05,
+  "decision_s": 0.01,
+  "physical_s_per_environment": 0.2,
+  "total_simulated_ms": 1600,
+  "total_10ms_advances": 160,
+  "wall_s": [
+    1.396777257323265,
+    1.3943902291357517,
+    1.402189690619707
+  ],
+  "process_cpu_s": [
+    10.163759521000003,
+    10.143342895000004,
+    10.226586131000005
+  ],
+  "median_wall_s": 1.396777257323265,
+  "median_effective_cpu_count": 7.276578615317288,
+  "simulated_ms_per_wall_s": 1145.4940231960707,
+  "aggregate_wall_ms_per_10ms": 8.729857858270407,
+  "allocated_cpu_ms_per_10ms": 69.83886286616325,
+  "cpu_time_ms_per_10ms": 63.523497006250025,
+  "endpoint_maximum_absolute_difference_from_single_core": {
+    "frequency": 0.0,
+    "theta": 0.0,
+    "power": 0.0,
+    "voltage": 0.0,
+    "actual_open": 0.0
+  },
+  "setup_s": 0.046223849058151245,
+  "model_sha256": "31b8e894b945eeead429a29e0510c297d1cc1a87b6d0178f2616c1182595691f"
+}

@@ -1,0 +1,2126 @@
+
+--- PAGE 1 ---
+ 
+ 
+ 
+Sensors 2025, 25, 2855 
+https://doi.org/10.3390/s25092855 
+Article 
+Distributed Virtual Inertia Control Strategy for  
+Multi-Virtual Synchronous Machine Parallel System  
+Based on Neighbor Communication 
+Ge Cao 1, Hanbing Wu 1,*, Yao Liu 2 and Qiang Ren 2 
+1 School of Electrical Engineering, Xi’an University of Technology, Xi’an 710054, China; gcao@xaut.edu.cn 
+2 Electric Power Research Institute, State Grid Shaanxi Electric Power Co., Ltd., Xi’an 710100, China; 
+liuyaoseu@163.com (Y.L.); 15376800333@163.com (Q.R.) 
+* Correspondence: 2231920059@stu.xaut.edu.cn 
+Abstract: As a typical grid-forming control method, virtual synchronous generator (VSG) 
+control enhances system inertia but introduces frequency oscillation issues. This problem 
+becomes particularly severe in multi-VSG parallel systems when inconsistent virtual in-
+ertia exists among power sources, signiﬁcantly compromising the security and stability of 
+power system operation. Virtual inertia control can directly regulate the rate of change of 
+frequency (RoCoF) under constant torque diﬀerence conditions to suppress frequency os-
+cillations, oﬀering faster response characteristics. Therefore, this paper proposes a distrib-
+uted virtual inertia control strategy for multi-VSG parallel systems. First, a small-signal 
+model of the multi-machine parallel system is established, and its small-signal stability is 
+demonstrated. Second, a neighbor-communication-based distributed virtual inertia coor-
+dination control method is proposed. Through neighbor information exchange and local 
+decision-making, this method enables dynamic adjustment of each unit’s virtual inertia, 
+driving frequency synchronization among all units in the system. This eﬀectively sup-
+presses post-disturbance frequency oscillations and enhances the dynamic performance 
+of low-inertia power systems. Furthermore, the stability of the proposed control strategy 
+is rigorously proven through the construction of a Lyapunov energy function. Finally, 
+MATLAB/Simulink simulations verify that the proposed virtual inertia control strategy 
+can eﬀectively mitigate frequency oscillations while reducing their seĴling time. 
+Keywords: virtual synchronous machine; frequency oscillation; small signal model;  
+virtual inertia control; energy function method 
+ 
+1. Introduction 
+The integration of distributed generation (DG) systems, primarily wind and solar 
+power, into the grid has significantly reduced the inertia of power systems [1]. This reduc-
+tion makes the system more susceptible to frequency oscillations when subjected to disturb-
+ances, presenting new challenges to the safe and stable operation of power systems [2]. 
+In conventional power systems, synchronous machines provide inertia support. In 
+modern power systems, grid-forming converter-based DG autonomously establishes 
+voltage and frequency to provide grid support capabilities [3]. Among these technologies, 
+the virtual synchronous generator (VSG) control [4] introduces rotor motion equations 
+into the converter to emulate the external characteristics of synchronous generators, 
+thereby endowing DG with corresponding inertia and damping [5]. While this enhances 
+Academic Editor: Xiaofeng Wang 
+Received: 29 March 2025 
+Revised: 20 April 2025 
+Accepted: 28 April 2025 
+Published: 30 April 2025 
+Citation: Cao, G.; Wu, H.; Liu, Y.; 
+Ren, Q. Distributed Virtual Inertia 
+Control Strategy for Multi-Virtual 
+Synchronous Machine Parallel  
+System Based on Neighbor  
+Communication. Sensors 2025, 25, 
+2855. hĴps://doi.org/10.3390/ 
+s25092855 
+Copyright: © 2025 by the authors. 
+Licensee MDPI, Basel, Swiĵerland. 
+This article is an open access article 
+distributed under the terms and con-
+ditions of the Creative Commons At-
+tribution (CC BY) license (hĴps://cre-
+ativecommons.org/licenses/by/4.0/). 
+
+--- PAGE 2 ---
+Sensors 2025, 25, 2855 
+2 of 17 
+ 
+ 
+power system inertia, it simultaneously introduces active power–frequency oscillations 
+[6]. Compared to single-machine systems, parallel-operated multi-VSG systems exhibit 
+more severe active power–frequency oscillations during disturbances [7]. 
+The stability analysis of multi-VSG systems is typically conducted using state–space 
+methods [8]. The state–space approach employs root locus techniques for systematic stabil-
+ity analysis of the control parameters. Reference [9] simplified the model to develop a novel 
+third-order control model that demonstrates high accuracy in power system stability anal-
+ysis. A comprehensive state–space model was established in [10], while [11] developed a 
+small-signal model for parallel multi-VSG systems to investigate the mechanism of active 
+power output oscillations. Furthermore, [12] proposed a generalized small-signal model for 
+multi-machine VSG systems, enabling precise analysis of how control parameters influence 
+frequency stability. Research indicates that virtual inertia [13], damping coefficients, active 
+power droop coefficients, outer-loop control parameters, and line impedance characteristics 
+[14] collectively impact the stability of multi-machine systems [15]. 
+Current research on frequency oscillation suppression in multi-VSG parallel systems 
+has primarily focused on two control strategy categories: power control strategies and 
+dynamic damping/inertia adjustment approaches. Power control strategies achieve oscil-
+lation suppression through active power output regulation, though their eﬀectiveness is 
+limited by the inherent time delay between control signal initiation and power output 
+adjustment, particularly during rapid load transitions where they may fail to meet oscil-
+lation suppression requirements. A centralized control method based on the center of in-
+ertia concept was proposed in [16] to adjust VSG input power for suppressing power ﬂuc-
+tuations and mitigating frequency oscillations. A distributed communication framework 
+is developed in [17] to establish angular frequency references through load factor interac-
+tion among multiple VSGs, where active power compensation is generated from fre-
+quency deviations for frequency restoration purposes. Through system impedance mod-
+eling, it is demonstrated in [18] that the fundamental oscillation mechanism is constituted 
+by the interplay between system inertia and damping characteristics, which leads to the 
+classiﬁcation of existing suppression methods into damping control and inertia control 
+categories. A decentralized mutual damping approach is introduced in [19], where damp-
+ing terms are enhanced through power derivatives, while frequency diﬀerences among 
+units are incorporated via consensus control to accelerate transient frequency conver-
+gence. A dynamic virtual damping control technique is presented in [20], where damped 
+low-frequency oscillation components are superimposed onto electromagnetic torque to 
+enhance system damping during transient conditions for active power–frequency oscilla-
+tion suppression. A novel control strategy combining consensus-based mutual damping 
+with model predictive control is proposed in [21] to simultaneously achieve oscillation 
+suppression and optimal economic active power dispatch. 
+The damping control method indirectly regulates the rate of frequency change 
+through torque diﬀerence compensation, thereby suppressing the magnitude of fre-
+quency oscillations. In contrast to damping control, virtual inertia control directly modu-
+lates the frequency change rate through dynamic virtual inertia adjustment without re-
+quiring torque compensation. This approach enables faster response to smooth frequency 
+ﬂuctuations while maintaining a relatively simpler control architecture that is more re-
+newable-energy-friendly. Regarding dynamic inertia adjustment, a fuzzy control-based 
+technique is developed in [22], where governor output power is adaptively regulated 
+through fuzzy logic to reinforce system inertia for eﬀective load ﬂuctuation mitigation. 
+An adaptive virtual inertia control scheme is developed in [23], which employs decentral-
+ized local control to dynamically adjust rotational inertia during load variations, achiev-
+ing eﬀective frequency oscillation suppression while inherently lacking global system co-
+ordination capability due to its decentralized architecture. 
+
+--- PAGE 3 ---
+Sensors 2025, 25, 2855 
+3 of 17 
+ 
+ 
+The remainder of this paper is structured as follows: Section II presents the small-
+signal modeling method of the multi-VSG parallel system, establishing the theoretical 
+foundation for the proposed control strategy. Section III introduces the distributed virtual 
+inertia control strategy based on neighbor communication, describing its fundamental 
+principles and implementation details. Section IV provides a rigorous stability analysis 
+for the proposed strategy, utilizing the Lyapunov energy function method. Section V 
+demonstrates the eﬀectiveness and advantages of the proposed strategy through compre-
+hensive simulation studies in MATLAB/Simulink, including performance comparisons 
+under various scenarios. Finally, Section VI summarizes the main ﬁndings and conclu-
+sions of this research. 
+2. Small-Signal Modeling of Multi-Virtual Synchronous Machine 
+(VSG) Parallel System 
+2.1. Virtual Synchronous Generator (VSG) Parallel System 
+The multi-machine parallel system based on VSG technology adopts a common bus 
+parallel architecture, as illustrated in Figure 1. In this system, N VSG units (i = 1, 2, …, N) 
+operate in parallel on an AC bus through distributed connection lines. The output termi-
+nal of each VSG unit is connected to the point of common coupling via an equivalent im-
+pedance. The output currents Ii of all VSG units are vectorially summed at the PCC, form-
+ing the total system current as Itotal = ∑Ii. 
+ 
+Figure 1. Multi-VSG parallel system. 
+In a multi-VSG parallel system, uIabci and iIabci represent the port output voltage and 
+output current of the ith VSG unit, respectively, while uabci and iabci denote the ﬁltered out-
+put voltage and current after passing through the LC ﬁlter. The parameters Li and Ci cor-
+respond to the ﬁlter inductance and capacitance of the ith VSG unit, which are designed 
+to suppress high-frequency harmonic components and improve power quality. Rline,i and 
+Lline,i represent the equivalent resistance and inductance of the transformer and transmis-
+sion line between the output terminal of the ith VSG unit and the point of common cou-
+pling (PCC), which signiﬁcantly impact power ﬂow distribution and system stability. Ad-
+ditionally, Rload and Lload denote the equivalent resistance and inductance of the load, de-
+termining the overall impedance characteristics of the system. The PCC voltage Upcc serves 
+as a critical indicator for evaluating the system’s voltage regulation capability and stabil-
+ity. 
+L1
+C1
+Rline1
+Lline1
+iIabc1
+uIabc1
+uabc1
+iabc1
+VSG1
+Rload
+VSG2
+iIabc2
+uIabc2
+uabc2
+iabc2
+iIabci
+uIabci
+uabci
+iabci
+L2
+Li
+C2
+Ci
+VSGi
+Rline2
+Lline2
+Rlinei
+Llinei
+Lload
+PCC
+Upcc
+
+--- PAGE 4 ---
+Sensors 2025, 25, 2855 
+4 of 17 
+ 
+ 
+A typical control structure of a VSG is illustrated in Figure 2. The control strategy 
+primarily consists of power calculation, active power–frequency control, voltage–current 
+dual-loop control, and pulse width modulation technology. The power outer-loop control 
+of the VSG comprises two critical components: the active power–frequency control for 
+system frequency regulation and dynamic response enhancement and the reactive power–
+voltage control responsible for maintaining bus voltage stability and optimizing reactive 
+power distribution. The VSG’s active power–frequency regulation is achieved by incor-
+porating the rotor motion equation of synchronous generators, along with the P-ω droop 
+control strategy. The rotor motion equation describes the inertia and damping character-
+istics of synchronous machines, with its mathematical formulation given in Equation (1). 
+Simultaneously, the system’s mechanical power regulation is provided by the ω-P droop 
+control strategy, and its mathematical expression is presented in Equation (2): 
+e
+T
+0
+0
+d
+d
+d
+d
+P
+P
+J
+D
+t
+t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(1)
+T
+0
+0
+(
+)
+P
+P
+K
+
+
+
+
+ 
+(2)
+In this context, P0 and ω0 represent the reference power and reference angular fre-
+quency of the VSG under rated operating conditions, while PT and ω denote the mechan-
+ical power and actual output angular frequency during the VSG’s real-time operation. Kω 
+is the active power–frequency droop coeﬃcient of the VSG. The parameter J represents 
+the virtual rotational inertia of the VSG, which reﬂects the system’s capability to respond 
+to frequency disturbances, while D is the virtual damping coeﬃcient, responsible for reg-
+ulating the dynamic characteristics and stability of the system. Pe denotes the electromag-
+netic power output of the VSG, which is obtained by measuring the three-phase output 
+voltage and current and performing active power calculations. Additionally, δ represents 
+the phase angle of the VSG, Δω is the angular frequency deviation, and t denotes the sys-
+tem’s operational time. 
+ 
+Figure 2. Single-VSG control structure. 
+The reactive power–voltage control of the VSG simulates the reactive voltage regu-
+lation characteristics of an exciter by introducing Q-U droop control. This reactive power–
+voltage control strategy can be speciﬁcally expressed by Equation (3): 
+0
+0
+(
+)
+Q
+U
+U
+Q
+Q K
+
+
+
+ 
+(3)
+where U0 and Q0 represent the terminal voltage and reactive power output of the VSG 
+under rated operating conditions, respectively. U and Q denote the terminal voltage and 
+reactive power output during actual operation, while KQ is the reactive power droop co-
+eﬃcient of the VSG. 
+ 
+ 
+
+--- PAGE 5 ---
+Sensors 2025, 25, 2855 
+5 of 17 
+ 
+ 
+2.2. VSG Parallel System Small-Signal Modeling 
+Based on the topology of the multi-VSG parallel system, small-signal modeling was 
+conducted. Considering that the dq reference coordinate systems of diﬀerent VSGs are 
+not identical, one VSG unit’s coordinate system was selected as the reference coordinate 
+system DQ. The coordinate systems of the other VSG units were then transformed into 
+this reference frame. The coordinate transformation from the dq axis to the DQ axis is 
+illustrated in Figure 3. The transformation process of the rotating dq coordinate system of 
+the ith VSG unit to the reference DQ coordinate system is expressed as: 
+d
+D
+q
+Q
+cos
+sin
+sin
+cos
+i
+i
+i
+i
+i
+i
+x
+x
+x
+x
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(4)
+The small-signal model corresponding to Equation (4) is expressed as: 
+d
+D
+q
+Q
+d
+q
+d
+q
+cos
+sin
+sin
+cos
+sin
+cos
+cos
+sin
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+x
+x
+x
+x
+X
+X
+X
+X
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(5)
+The inverse transformation process from the reference DQ coordinate system to the 
+rotating dq coordinate system of the ith VSG unit is expressed as: 
+d
+D
+q
+Q
+cos
+sin
+sin
+cos
+i
+i
+i
+i
+i
+i
+X
+X
+X
+X
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(6)
+The small-signal model corresponding to Equation (6) is expressed as: 
+d
+D
+q
+Q
+D
+Q
+D
+Q
+cos
+sin
+sin
+cos
+sin
+cos
+cos
+sin
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+x
+x
+x
+x
+X
+X
+X
+X
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(7)
+ 
+Figure 3. Reference coordinate transformation. 
+Taking the rotating coordinate system of the ﬁrst VSG unit as the reference coordi-
+nate system, the phase angle diﬀerence between the other VSG units and the ﬁrst VSG 
+unit is expressed as: 
+1
+(
+)
+i
+i
+dt
+
+
+
+
+
+
+ 
+(8)
+The small-signal model after processing Equation (8) is expressed as: 
+1
+i
+i
+
+
+
+
+
+
+ 
+(9)
+The power control loop of the VSG consists of a power calculation, as well as active 
+power–frequency control and reactive power–voltage control in VSG regulation. The 
+
+--- PAGE 6 ---
+Sensors 2025, 25, 2855 
+6 of 17 
+ 
+ 
+power calculation process is expressed by Equation (10), and its linearized form is given 
+by Equation (11). The implementation of the VSG control strategy is represented by Equa-
+tions (1)–(3), while its linearized form is expressed by Equation (12): 
+q
+d d
+q
+q d
+d q
+3 (
+)
+2
+3 (
+)
+2
+P
+u i
+u i
+Q
+u i
+u i
+
+
+
+
+
+
+
+
+ 
+(10)
+In the equation, P and Q represent the average active power and reactive power, re-
+spectively. ud and uq denote the output voltages of the inverter transformed to the d-axis 
+and q-axis through the park transformation. id and iq are the output currents of the inverter 
+in the d-axis and q-axis, respectively: 
+
+
+
+
+d d
+d
+d
+q q
+q
+q
+q d
+q
+d
+d
+q
+d
+q
+3
+2
+3
+2
+P
+u I
+U
+i
+u I
+U
+i
+Q
+u I
+U
+i
+u I
+U
+i
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(11)
+0
+0
+0
+d
+q
+1
+Δ
+Δ
+Δ
+Δ
+Δ
+Δ
+0
+Q
+D
+K
+P
+J
+J
+E
+K
+Q
+E
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(12)
+Considering that the dual-loop voltage and current control has fast response and 
+high accuracy, small-signal modeling of the voltage and current loops was not performed. 
+It was assumed that the reference voltage output from the power control loop is approxi-
+mately equal to the modulation voltage output from the voltage and current control loops, 
+which is also approximately equal to the output voltage of the VSG unit. 
+The rationale behind this simpliﬁcation lies in the fact that the inner control loops are 
+typically designed with high-bandwidth controllers (often in the kiloherĵ range), which 
+enables them to respond almost instantaneously. Compared to the outer-loop dynamics 
+of power and frequency control, which typically operate at frequencies of a few herĵ, the 
+inner loops can be regarded as being in a quasi-steady-state. 
+Moreover, the main focus of this study is on the analysis and suppression of fre-
+quency oscillations and active power dynamics, which predominantly occur in the low- 
+to mid-frequency range. Within this frequency range, the inﬂuence of the voltage and cur-
+rent inner control loops on system-level stability is relatively limited. Therefore, to sim-
+plify the modeling process and concentrate on the dominant dynamics related to the con-
+trol objectives, the inner loops were omiĴed from the small-signal model. 
+Nevertheless, to ensure that the essential electromagnetic dynamics between the con-
+verter and the external grid/load were preserved, the diﬀerential equations of the LC out-
+put ﬁlter were explicitly incorporated into the state–space model (see Equation (13)). This 
+allowed for an accurate representation of the dynamic behavior at the converter output 
+interface: 
+Id
+Iq
+Id
+d
+Iq
+Id
+Id
+q
+d
+q
+Id
+d
+q
+d
+Iq
+q
+d
+d
+d
+d
+d
+d
+d
+d
+i
+L
+L i
+u
+u
+t
+i
+L
+L i
+u
+u
+t
+u
+C
+C u
+i
+i
+t
+u
+C
+C u
+i
+i
+t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(13)
+
+--- PAGE 7 ---
+Sensors 2025, 25, 2855 
+7 of 17 
+ 
+ 
+The mathematical model of the line impedance is expressed as: 
+d
+line
+line d
+line
+q
+d
+pccd
+q
+line
+line q
+line
+d
+q
+pccq
+d
+d
+d
+d
+i
+L
+R
+i
+L
+i
+u
+u
+t
+i
+L
+R
+i
+L
+i
+u
+u
+t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(14)
+Considering an RL load as a typical load in a microgrid, the mathematical model 
+representing the connection from the PCC to the load is expressed as: 
+loadD
+load
+load gD
+load
+l loadQ
+pccD
+loadQ
+load
+load gQ
+load
+l loadD
+pccQ
+d
+d
+d
+d
+i
+L
+R
+i
+L
+i
+u
+t
+i
+L
+R
+i
+L
+i
+u
+t
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(15)
+In the equation, iloadDQ represents the current ﬂowing through the RL load in the DQ 
+reference coordinate system. 
+By combining Equations (9) and (11)–(15), the state variable matrix for a single VSG 
+is deﬁned as Δxi, which is expressed as: 
+sys
+sys
+sys
+=
+x
+A
+x
+
+
+
+ 
+(16)
+where the state variable matrix for multiple VSGs, Δxsys, is expressed as: 
+1
+2
+3
+D
+sy
+load
+loa Q
+s
+d
+Δ
+]
+Δ
+ Δ
+ Δ
+Δ
+[
+ Δ
+ Δ
+i
+x
+x
+x
+x
+x
+i
+i
+
+
+ 
+(17)
+For a VSG parallel system with i = 5, all eigenvalues of the ﬁve-VSG parallel system 
+under this operating condition are located in the left half-plane of the coordinate system, 
+indicating that the system is stable under small disturbances. 
+The small-signal model developed in this section provides a detailed state–space rep-
+resentation of the multi-VSG parallel system, incorporating the control loops, power cir-
+cuit components, and inter-unit coupling. This model serves as a theoretical foundation 
+for analyzing the system’s dynamic behavior and forms the structural basis for the subse-
+quent control design. In the next section, a distributed virtual inertia control strategy is 
+proposed, building upon the modeled dynamics to enhance frequency coordination and 
+suppress oscillations in a fully decentralized manner. 
+3. Distributed Virtual Inertia Control Strategy 
+This paper proposes a distributed virtual inertia control strategy based on neighbor 
+communication. By leveraging neighbor communication, quasi-global sharing of fre-
+quency information is achieved, allowing the introduction of an additional inertia term to 
+adjust the virtual inertia of the local VSG. This helps suppress frequency oscillations after 
+disturbances. The control block diagram is shown in Figure 4. 
+ 
+Figure 4. Virtual inertia control strategy. 
+
+--- PAGE 8 ---
+Sensors 2025, 25, 2855 
+8 of 17 
+ 
+ 
+By introducing an additional inertia term, the improved rotor motion equation is ex-
+pressed as Equation (18): 
+T
+e
+x
+d
+(
+) d
+d
+ˆ
+(
+)sign(
+)
+d
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+P
+P
+J
+J
+D
+t
+J
+J
+t
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(18)
+In the equation, Ji represents the virtual inertia of the ith VSG (virtual synchronous 
+generator) unit in the system, and ΔJi denotes the introduced additional inertia term. Jxi is 
+deﬁned as the additional inertia coeﬃcient of the ith VSG, ωi is the angular frequency of 
+the ith VSG, and ωෝi is the reference value of the angular frequency of the ith VSG obtained 
+through neighbor information interaction. The function sign is the sign function, which 
+takes the value 1 when dωi/dt > 0, 0 when dωi/dt = 0, and −1 when dωi/dt < 0. By adjusting 
+the additional inertia term ΔJi, the virtual inertia of the ith VSG can be modiﬁed, thereby 
+altering dωi/dt to achieve frequency oscillation suppression. 
+In a multi-VSG parallel system, if each VSG aims to obtain an accurate reference value 
+of angular frequency for local computation of the additional inertia term, it is necessary 
+to acquire the angular frequency variations of neighboring VSGs in real time. To achieve 
+this goal, sensors were typically deployed in the system to observe the angular frequency 
+of each VSG. These sensors can measure the angular frequency ωi of each VSG in real time 
+and transmit the data to the distributed control network. 
+To improve the dynamic performance during the frequency variation process, a dis-
+tributed frequency state observer based on neighbor communication was designed within 
+the additional inertia control strategy, as shown in Equation (19). This observer utilizes 
+the angular frequency data collected by the sensors, combined with communication be-
+tween neighboring VSGs, to dynamically estimate the reference angular frequency ωෝi for 
+each VSG: 
+ˆ
+i
+j
+i
+j N N
+
+
+
+
+ 
+(19)
+In the equation, ωj represents the output angular frequency of the jth VSG adjacent 
+to the ith VSG, Ni denotes the set of neighbors deﬁned for the ith VSG, and N represents 
+the number of neighbors of the ith VSG. 
+Considering the neighbor communication architecture, which does not require a cen-
+tral control node and only relies on the exchange of angular frequency information ob-
+tained from sensors among VSGs, the angular frequency of each unit in the system can 
+converge to a consistent value. This architecture has low requirements for communication 
+and computational resources, requiring only minimal communication costs to observe 
+and process the angular frequency information of neighboring VSGs. To achieve the ob-
+servation of angular frequencies for multiple VSG units adjacent to the local VSG, this 
+study ensured that the communication topology in the neighbor communication frame-
+work aligned with the physical topology of the actual multi-VSG system, where the an-
+gular frequency information is directly sourced from sensors. By integrating real-time 
+data collected by sensors with neighbor communication, the system can achieve eﬃcient 
+and distributed frequency synchronization and control. 
+When a new load is connected to a multi-VSG parallel system during steady-state 
+operation, the changes in the local angular frequency ωi, the average neighbor angular 
+frequency ωෝi, the rate of change of angular frequency dωi/dt, and the virtual inertia Ji of 
+the ith unit over an oscillation cycle can be divided into the following four stages: 
+Stage I: The local angular frequency ωi and the average neighbor angular frequency 
+ωෝi satisfy ωi < ωෝi and dωi/dt < 0. To ensure that the output angular frequencies of all VSG 
+
+--- PAGE 9 ---
+Sensors 2025, 25, 2855 
+9 of 17 
+ 
+ 
+units converge to a consistent value, the virtual inertia Ji is increased to constrain the rate 
+of change of angular frequency dωi/dt. As a result, the local angular frequency ωi increases 
+compared to the case without control, the absolute deviation |Δωi| decreases compared 
+to the case without control, and ωi moves closer to the average neighbor angular frequency 
+ωෝi. 
+Stage II: The local angular frequency ωi and the average neighbor angular frequency 
+ωෝi satisfy ωi < ωෝi and dωi/dt > 0. To ensure that the output angular frequencies of all VSG 
+units converge to a consistent value, the virtual inertia Ji is decreased to increase the rate 
+of change of angular frequency dωi/dt. As a result, the local angular frequency ωi increases 
+compared to the case without control, the absolute deviation |Δωi| decreases compared 
+to the case without control, and ωi moves closer to the average neighbor angular frequency 
+ωෝi. 
+Stage III: The local angular frequency ωi and the average neighbor angular frequency 
+ ωෝi  satisfy ωi > ωෝi and dωi/dt > 0. To ensure that the output angular frequencies of all 
+VSG units converge to a consistent value, the virtual inertia Ji is increased to reduce the 
+rate of change of angular frequency dωi/dt. As a result, the local angular frequency ωi 
+decreases compared to the case without control, moving closer to the average neighbor 
+angular frequency ωෝi. 
+Stage IV: The local angular frequency ωi and the average neighbor angular frequency 
+ωෝi  satisfy ωi > ωෝi and dωi/dt < 0. To ensure that the output angular frequencies of all VSG 
+units converge to a consistent value, the virtual inertia Ji is decreased to increase the rate 
+of change of angular frequency dωi/dt. As a result, the local angular frequency ωi decreases 
+compared to the case without control, moving closer to the average neighbor angular fre-
+quency ωෝi. 
+After the system is subjected to a disturbance, a repeated oscillatory decay process 
+occurs. Each oscillation cycle repeats the aforementioned four stages. During the disturb-
+ance process of the system, the proposed control strategy can take eﬀect in all oscillatory 
+decay processes, thereby eﬀectively suppressing frequency oscillations. 
+4. Stability Analysis of the System Using the Energy Function Method 
+For an n-VSG parallel system, where each VSG is equivalent to a PV node, the active 
+power output of the ith VSG is given by: 
+1
+2
+e
+co
+(
+)
+s
+sin
+j n
+i
+i
+ii
+i
+j
+ij
+ij
+ij
+ij
+j i
+j
+P
+U G
+U
+U
+G
+B
+
+
+
+
+
+
+
+
+
+ 
+(20)
+Assuming δi − δj ≈ 0,and cosδij ≈ 1, and deﬁning the initial value of the output power 
+as Pei0, Equation (20) can be expressed as Equation (21): 
+1
+ei
+e 0
+2
+e 0
+1
+sin
+j n
+i
+i
+j
+ij
+ij
+j i
+j n
+i
+i
+ii
+i
+j
+j
+j
+i
+j
+j
+i
+P
+P
+U
+U B
+P
+U G
+U
+U G
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(21)
+Substituting Equation (21) into Equation (18) yields: 
+x
+0
+T
+1
+e
+0
+0
+d
+d
+ˆ
+(
+i
+s n
+(
+)s gn
+i
+)
+d
+d
+i
+i
+i
+i
+i
+i
+i
+i
+i
+i
+j n
+i
+j
+ij
+i
+j
+j
+j
+i
+P
+U
+U
+t
+B
+J
+J
+P
+t
+D
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(22)
+
+--- PAGE 10 ---
+Sensors 2025, 25, 2855 
+10 of 17 
+ 
+ 
+According to the Lyapunov stability theorem, the energy function V(δ, ω) = Ek + Ep is 
+constructed, where Ek represents the kinetic energy of the system and Ep represents the 
+potential energy of the system, as speciﬁcally shown in Equation (23): 
+2
+2
+0
+k
+0
+x
+1
+1
+1
+p
+T
+e
+0
+0
+1
+1
+1
+0
+d
+1
+(
+) sign
+2
+2
+d
+(
+)(
+)
+(cos
+cos
+)
+n
+n
+i
+i
+i
+i
+i
+j
+i
+i
+n
+n
+n
+i
+i
+i
+j
+ij
+ij
+ij
+i
+i
+j
+i
+E
+J
+J
+t
+E
+P
+U
+P
+U B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+-
+ 
+(23)
+The constructed Lyapunov energy function V(δ, ω) = Ek + Ep includes two distinct 
+energy components with clear physical meanings. Speciﬁcally, Ek represents the kinetic 
+energy stored in the rotating mass of the virtual synchronous generator, reﬂecting the 
+mechanical-like inertia characteristic of the system, which is analogous to the rotor kinetic 
+energy of a traditional synchronous machine. On the other hand, Ep corresponds to the 
+potential energy associated with electromagnetic interactions and power exchanges be-
+tween the VSG units and the electrical network, representing the electromagnetic energy 
+stored due to phase-angle deviations from the equilibrium point. Thus, the decrease in the 
+total energy V(δ, ω) over time ensures that the system oscillations decay, indicating stable 
+system operation under the proposed control strategy. 
+The derivative of the energy function is expressed as Equation (24). From Equation 
+(24), it can be concluded that the additional inertia control proposed in this paper is stable 
+when the damping coeﬃcient Di is greater than 0. Moreover, during the steady-state op-
+eration of the system, the additional inertia term is ΔJi = 0. Therefore, the additional inertia 
+control proposed in this paper does not aﬀect the steady-state operation process and only 
+suppresses frequency oscillations during transient processes: 
+p
+k
+0
+xi
+0
+1
+1
+T
+e 0
+1
+1
+x
+0
+1
+T
+e 0
+1
+1
+d
+d
+d
+( ,
+)
+d
+d
+d
+d
+d
+d
+(
+)sign
+d
+d
+d
+(
+)
+d
+d
+(
+(
+)sign
+)
+d
+d
+(
+)
+sin
+j n
+i
+n
+n
+i
+i
+i
+i
+i
+i
+j
+i
+i
+i
+i
+n
+i
+i
+i
+i
+i
+j
+n
+i
+i
+i
+i
+i
+j
+i
+i
+n
+j
+i
+i
+i
+j
+j
+ij
+i
+n
+i
+j
+j
+i
+j i
+U
+U B
+U
+U
+E
+E
+V
+V
+t
+t
+t
+J
+J
+t
+t
+t
+P
+P
+J
+J
+t
+t
+P
+P
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+-
+2
+T
+e 0
+0
+1
+1
+1
+T
+e 0
+1
+1
+2
+0
+1
+sin
+s
+i
+(
+)
+(
+)
+0
+in
+s n
+i
+n
+n
+i
+i
+i
+i
+i
+i
+i
+i
+j
+ij
+ij
+j n
+i
+j
+ij
+ij
+i
+j i
+j n
+i
+j
+ij
+i
+i
+j
+j
+j
+n
+i
+i
+i
+j
+i
+i
+n
+i
+i
+B
+U
+U B
+U
+P
+P
+D
+P
+P
+D
+U B
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
+-
+ 
+(24)
+5. Simulation Veriﬁcation 
+To verify the eﬀectiveness of the proposed virtual inertia control strategy, a parallel 
+system of ﬁve VSGs in an islanded mode was built in MATLAB/Simulink (Version: 
+R2022a). The topology of the system is shown in Figure 5, and the simulation parameters 
+are listed in Tables 1 and 2. The solid black lines in the topological diagram represent 
+power circuits, while the blue dashed lines indicate communication links. 
+
+--- PAGE 11 ---
+Sensors 2025, 25, 2855 
+11 of 17 
+ 
+ 
+ 
+Figure 5. Simulation diagram of multi-VSG parallel system. 
+Table 1. Main circuit simulation parameters of multi-machine parallel system. 
+Parameter 
+VSG1 
+VSG2 
+VSG3 
+VSG4 
+VSG5 
+Lf/mH 
+250 × 10−3 
+250 × 10−3 
+250 × 10−3 
+250 × 10−3 
+250 × 10−3 
+Cf/F 
+100 × 10−6 
+100 × 10−6 
+100 × 10−6 
+100 × 10−6 
+100 × 10−6 
+Re/Ω 
+0.15 
+0.15 
+0.15 
+0.09 
+0.05 
+Le/mH 
+0.54 
+0.32 
+0.44 
+0.44 
+0.38 
+Table 2. Control system simulation parameters of multi-machine parallel system. 
+Parameter 
+VSG1 
+VSG2 
+VSG3 
+VSG4 
+VSG5 
+J/(kg·m2) 
+2.5 
+5 
+4 
+3 
+2 
+Jmi/(kg·m2·s/rad) 
+150 
+150 
+150 
+150 
+150 
+D/(kW·s2/rad2) 
+10 
+10 
+10 
+10 
+10 
+Kω 
+2.5 × 104 
+5 × 104 
+4 × 104 
+3 × 104 
+2 × 104 
+KQ 
+10 × 10−4 
+10 × 10−4 
+10 × 10−4 
+10 × 10−4 
+10 × 10−4 
+5.1. Comparison with the Unimproved VSG Control Strategy 
+Five VSG units operated in parallel. At t = 0 s, Load1 = 100 kW + 50 kvar was con-
+nected, and the system operated under this condition for 2 s. At t = 2 s, Load2 = 200 kW + 
+100 kvar was added. The active power and frequency output using the unimproved con-
+trol strategy are shown in Figure 6. Under the conventional control strategy, signiﬁcant 
+oscillations in the output active power and frequency were observed. System frequency 
+signiﬁcantly aﬀected the power quality of the grid. During normal load switching, due to 
+the poor dynamic performance of the system, the frequency oscillations were severe, 
+which can harm the power quality of the grid and aﬀect its stability. In severe cases, it 
+may lead to system frequency collapse. 
+Ignoring the inﬂuence of the damping coeﬃcient on the improved inertia control 
+strategy, the damping coeﬃcient for all units was set to Di = 10, and the interaction inertia 
+coeﬃcient for all units was set to Jmi = 150. The remaining seĴings were the same as those 
+of the unimproved control strategy. The simulation results are shown in Figure 6. When 
+the system adopts the virtual inertia control strategy, the oscillations in active power and 
+frequency are signiﬁcantly suppressed. Comparing the output active power in Figures 6a 
+and 7a, when Load2 is connected to the system, the overshoot of active power oscillation 
+with the unimproved control strategy is 3.6%, while with the virtual inertia control strat-
+egy, it is 2%. The oscillation time for active power with the unimproved control strategy 
+is 1.07 s, whereas with the virtual inertia control strategy, it is 0.67 s, indicating an im-
+provement in the system’s dynamic performance. 
+
+--- PAGE 12 ---
+Sensors 2025, 25, 2855 
+12 of 17 
+ 
+ 
+Comparing the output frequencies in Figures 6b and 7b, when Load2 is connected at 
+t = 2 s, the maximum frequency without the control strategy is 49.8174 Hz, while with the 
+control strategy, it is 49.8052 Hz. The minimum frequency without the control strategy is 
+49.7924 Hz, while with the control strategy, it is 49.7988 Hz. The ﬁnal steady-state fre-
+quency in both cases is 49.801 Hz. The deviation from the maximum frequency with the 
+control strategy is reduced by 74.39% compared to the case without the control strategy, 
+and the deviation from the minimum frequency with the control strategy is reduced by 
+74.42% compared to the case without the control strategy. By applying the proposed vir-
+tual inertia control strategy during the frequency oscillation process, the deviation be-
+tween the extreme frequency values and the steady-state frequency is signiﬁcantly re-
+duced. Additionally, the frequency oscillation time is reduced. Without the control strat-
+egy, the output frequency process lasts for three oscillation cycles with a duration of 0.8 s, 
+while with the virtual inertia control strategy, the output frequency oscillation is signiﬁ-
+cantly suppressed after only one oscillation cycle, with a duration of 0.39 s. The detailed 
+quantitative comparison of the simulation results between the unimproved control strat-
+egy and the proposed virtual inertia control strategy is summarized in Table 3. 
+Table 3. Simulation performance comparison between the proposed strategy and the unimproved 
+strategy (Load1 connected at t = 0 s, Load2 connected at t = 2 s). 
+Performance Indices 
+Unimproved Control Strategy Proposed Virtual Inertia 
+Control Strategy 
+Active power overshoot 
+3.6% 
+2% 
+Active power oscillation dura-
+tion 
+1.07 s 
+0.67 s 
+Maximum frequency (Hz) 
+49.8174 
+49.8052 
+Minimum frequency (Hz) 
+49.7924 
+49.7988 
+Steady-state frequency (Hz) 
+49.801 
+49.801 
+Reduction of max frequency 
+deviation from steady-state 
+— 
+74.39% 
+Reduction of min frequency 
+deviation from steady-state 
+— 
+74.42% 
+Frequency oscillation duration
+0.8 s 
+0.39 s 
+Figure 8 shows the virtual inertia J variation curves of the ﬁve VSGs within the 0–4 s 
+time frame. When the system’s load changes, such as during the initial operation phase 
+when Load1 is connected and at t = 2 s when Load2 is connected, the improved virtual 
+inertia control strategy comes into eﬀect. Based on the angular frequency deviation be-
+tween the local VSG and its neighboring VSGs, as well as its own angular frequency rate 
+of change, the virtual inertia of the local unit is adjusted. This ensures that when the fre-
+quency deviates from the steady-state value, the virtual inertia is increased to reduce the 
+extent of the deviation, and when the frequency approaches the steady-state value, the 
+virtual inertia is decreased to accelerate the convergence. Under the improved virtual in-
+ertia control strategy, the variation of J corresponds to the characteristics of frequency os-
+cillations, increasing and decreasing as the oscillation process progresses. However, dur-
+ing steady-state operation, the virtual inertia output of the VSG units is 0, representing 
+the inherent virtual inertia of the units. 
+
+--- PAGE 13 ---
+Sensors 2025, 25, 2855 
+13 of 17 
+ 
+ 
+(a)
+(b)
+Figure 6. Simulation results of the unimproved control strategy: (a) output active power; (b) output 
+frequency. 
+(a)
+(b)
+Figure 7. Simulation results of virtual inertia control strategy: (a) output active power; (b) output 
+frequency. 
+ 
+Figure 8. Virtual inertia J variation curve. 
+5.2. Validation of Strategy Eﬀectiveness Under Load Fluctuation Conditions 
+Under load ﬂuctuation conditions, speciﬁcally when Load2 is disconnected at t = 4 s, 
+Load3 = 150 kW + 50 kvar is connected at t = 5 s, and Load3 is disconnected at t = 7 s, the 
+simulation results of the output active power and frequency using the proposed virtual 
+inertia control strategy are shown in Figure 9. The results demonstrate that the proposed 
+virtual inertia control provides dynamically varying virtual inertia to the system under 
+load ﬂuctuation conditions, eﬀectively suppressing oscillations in the output active power 
+and frequency. The speciﬁc changes in virtual inertia are illustrated in Figure 10. Even 
+under load ﬂuctuations, the virtual inertia control strategy dynamically adjusts the virtual 
+inertia of each unit through neighbor communication among the units, highlighting the 
+robustness of the proposed control strategy. After the dynamic process ends, the 
+
+--- PAGE 14 ---
+Sensors 2025, 25, 2855 
+14 of 17 
+ 
+ 
+additional inertia ΔJi of each VSG approaches zero, and the virtual inertia J converges to 
+its preset value, completing the adjustment. 
+ 
+(a)
+(b)
+Figure 9. Simulation results under load ﬂuctuation conditions: (a) output active power; (b) output 
+frequency. 
+ 
+Figure 10. Virtual inertia J variation curve under load ﬂuctuation. 
+5.3. Validation of Strategy Eﬀectiveness Under Communication Delay Conditions 
+The proposed virtual inertia control strategy in this paper relies on neighbor commu-
+nication for information exchange, adjusting the local virtual inertia based on neighboring 
+frequency information. Therefore, the eﬀectiveness of this control strategy signiﬁcantly 
+depends on communication transmission speed. In the MATLAB/Simulink (Version: 
+R2022a) simulation setup, the sampling time was set as Td = 50 ms, 25 ms, and 0 ms. Taking 
+VSG Unit 5 as an example and following the simulation scenario format with Load1 con-
+nected at 0 s and Load2 at 2 s, the impacts of the three communication delay scenarios on 
+system frequency oscillations under the proposed control strategy are presented in Figure 
+11. 
+ 
+Figure 11. VSG5 frequency waveform under communication delay. 
+f/Hz
+
+--- PAGE 15 ---
+Sensors 2025, 25, 2855 
+15 of 17 
+ 
+ 
+When the system operates without communication delay, it exhibits minimal fre-
+quency oscillations lasting approximately three cycles. With a 25 ms communication de-
+lay, the oscillation magnitude increases and persists for four cycles. When the delay in-
+creases further to 50 ms, the system shows maximum frequency deviation to 49.9341 Hz 
+with a steady-state frequency of 49.9203 Hz, resulting in a diﬀerence of 0.0138 Hz between 
+peak and steady-state frequencies. This represents a 55.6% increase compared to the 
+0.0054 Hz diﬀerence observed in the delay-free scenario. Furthermore, the 50 ms delay 
+case requires about 1 s (approximately six oscillation cycles) to regain stability, whereas 
+the delay-free system stabilizes within just 0.39 s. A detailed summary of the inﬂuence of 
+communication delays on frequency oscillation for VSG Unit 5 is presented in Table 4. 
+Table 4. Inﬂuence of communication delay on frequency oscillation of VSG Unit 5 (Load1 connected 
+at t = 0 s, Load2 connected at t = 2 s). 
+Performance Indices 
+No Delay (0 ms) 
+25 ms Delay 
+50 ms Delay 
+Steady-state frequency (Hz) 
+49.9203 
+49.9203 
+49.9203 
+Maximum frequency (Hz) 
+49.9257 
+— 
+49.9341 
+Max frequency deviation from 
+steady-state (Hz) 
+0.0054 
+— 
+0.0138 
+Increase in max frequency de-
+viation (relative to no delay) 
+— 
+Slight increase 
+55.6% 
+Number of oscillation cycles 
+3 cycles 
+4 cycles 
+6 cycles 
+Time required for system sta-
+bilization 
+0.39 s 
+Slightly > 0.39 s 
+1.0 s 
+6. Conclusions 
+This paper investigates the frequency oscillation issue in multi-VSG parallel systems 
+and proposes a dynamic virtual inertia control strategy based on neighbor communica-
+tion. First, a detailed state–space small-signal modeling of the multi-VSG parallel system 
+was conducted, demonstrating the system’s small-signal stability. Subsequently, a distrib-
+uted virtual inertia control strategy based on neighbor communication was proposed, in-
+corporating a frequency observer design. The control strategy utilizes the diﬀerence be-
+tween the local frequency and the average frequency of neighboring units as an adjust-
+ment term to regulate the additional inertia component. Furthermore, the stability of the 
+proposed control strategy was rigorously proven through the construction of a Lyapunov 
+energy function based on Lyapunov’s theorem. Finally, simulation results validate the 
+eﬀectiveness of the proposed control method. Compared with unmodiﬁed control strate-
+gies, the proposed virtual inertia control approach can eﬀectively suppress oscillations in 
+both active power output and frequency while reducing the duration of system oscilla-
+tions. Notably, this control strategy achieves its objectives with minimal communication 
+requirements. 
+Author Contributions: G.C.: conceptualization, methodology, mathematical modeling, writing—
+original draft, writing—review and editing. H.W.: methodology, data curation, writing—original 
+draft, writing—review and editing, validation. Y.L.: formal analysis, visualization. Q.R.: investiga-
+tion, resources. All authors have read and agreed to the published version of the manuscript. 
+Funding: This work is supported by the National Key Research and Development Program. 
+(2023YFE0114600). 
+Institutional Review Board Statement: Not applicable. 
+
+--- PAGE 16 ---
+Sensors 2025, 25, 2855 
+16 of 17 
+ 
+ 
+Informed Consent Statement: Informed consent was obtained from all subjects involved in this 
+study. 
+Data Availability Statement: The data used were shared in our paper. 
+Conﬂicts of Interest: Authors Yao Liu and Qiang Ren were employed by the company State Grid 
+Shaanxi Electric Power Co., Ltd. Electric Power Science Research Institute. The remaining authors 
+declare that the research was conducted in the absence of any commercial or ﬁnancial relationships 
+that could be construed as a potential conﬂict of interest. 
+References 
+1. 
+Ghosh, S.; Isbeih, Y.J.; El Moursi, M.S.; El-Saadany, E.F. An Eﬃcient Method for Estimating Inertia of a PV-Integrated Power 
+Grid for Enhanced Security. IEEE Trans. Smart Grid 2024, 15, 5885–5898. 
+2. 
+Aljarrah, R.; Fawaz, B.B.; Salem, Q.; Karimi, M.; Marzooghi, H. Issues and Challenges of Grid-Following Converters Interfacing 
+Renewable Energy Sources in Low Inertia Systems: A Review. IEEE Access. 2024, 12, 5534–5561. 
+3. 
+Su, Z.; Yang, G.; Yao, L. Transient Frequency Modeling and Characteristic Analysis of Virtual Synchronous Generator. Energies 
+2025, 18, 1098. 
+4. 
+Chen, S.; Sun, Y.; Hou, X.; Han, H.; Fu, S.; Su, M. Quantitative parameters design of VSG oriented to transient synchronization 
+stability. IEEE Trans. Power Syst. 2023, 38, 4978–4981. 
+5. 
+Yang, M.; Wang, Y.; Chen, S.; Xiao, X.; Li, Y. Comparative Studies on Damping Control Strategies for Virtual Synchronous 
+Generators. IEEE Trans. Power Deliv. 2024, 39, 859–873. 
+6. 
+Wang, Z.; Chen, Y.; Li, X.; Xu, Y.; Luo, C.; Li, Q.; He, Y. Active Power Oscillation Suppression Based on Decentralized Transient 
+Damping Control for Parallel Virtual Synchronous Generators. IEEE Trans. Smart Grid 2023, 14, 2582–2592. 
+7. 
+Qin, B.; Xu, Y.; Yuan, C.; Jia, J. A Uniﬁed Method of Frequency Oscillation Characteristic Analysis for Multi-VSG Grid-Con-
+nected System. IEEE Trans. Power Deliv. 2022, 37, 279–289. 
+8. 
+Khazaei, J.; Tu, Z.; Liu, W. Small-Signal Modeling and Analysis of Virtual Inertia-Based PV Systems. IEEE Trans. Energy Convers. 
+2020, 35, 1129–1138. 
+9. 
+Li, X.; Feng, P.; Tian, Z.; Huang, M.; Shu, S.; Zha, X.; Hu, P. Transient Stability Analysis for Grid-Tied VSG Considering High-
+Order Nonlinear Interactions Between Active and Reactive Power Control Loops. IEEE Trans. Power Electron. 2024, 39, 6974–
+6988. 
+10. 
+Wang, R.; Wang, Y.; Zhang, P.; Sun, Q.; Gui, Y.; Wang, P. System Modeling and Robust Stability Region Analysis for Multi-
+Inverters Based on VSG. IEEE J. Emerg. Sel. Top. Power Electron. 2024, 12, 6042–6052. 
+11. 
+Liu, J.; Miura, Y.; Ise, T. Comparison of Dynamic Characteristics Between Virtual Synchronous Generator and Droop Control 
+in Inverter-Based Distributed Generators. IEEE Trans. Power Electron. 2016, 31, 3600–3611. 
+12. 
+Lin, J.; Liu, S.; Wang, G. Stability Analysis and Control Parameter Optimization of Multi-VSG Parallel Grid-Connected System. 
+Electr. Power Syst. Res.2023, 221, 109478. 
+13. 
+Hou, X.; Sun, Y.; Zhang, X.; Lu, J.; Wang, P.; Guerrero, J.M. Improvement of Frequency Regulation in VSG-Based AC Microgrid 
+via Adaptive Virtual Inertia. IEEE Trans. Power Electron. 2020, 35, 1589–1602. 
+14. 
+Rathore, B.; Chakrabarti, S.; Srivastava, L. A Self-Regulated Virtual Impedance Control of VSG in a Microgrid. Electr. Power Syst. 
+Res. 2021, 197, 107289. 
+15. 
+Sun, P.; Yao, J.; Zhao, Y.; Fang, X.; Cao, J. Stability Assessment and Damping Optimization Control of Multiple Grid-connected 
+Virtual Synchronous Generators. IEEE Trans. Energy Convers. 2021, 36, 3555–3567. 
+16. 
+Choopani, M.; Hosseinain, S.H.; Vahidi, B. A Novel Comprehensive Method to Enhance Stability of Multi-VSG Grids. Int. J. 
+Electr. Power Energy Syst. 2019, 104, 502–514. 
+17. 
+Shuai, Z.; Huang, W.; Shen, X.; Li, Y.; Zhang, X.; Shen, Z.J. A Maximum Power Loading Factor (MPLF) Control Strategy for 
+Distributed Secondary Frequency Regulation of Islanded Microgrid. IEEE Trans. Power Electron. 2019, 34, 2275–2291. 
+18. 
+Liu, H.; Xie, X.; Liu, W. An Oscillatory Stability Criterion Based on the Uniﬁed dq-Frame Impedance Network Model for Power 
+Systems with High-Penetration Renewables. IEEE Trans. Power Syst. 2018, 33, 3472–3485. 
+19. 
+Fu, S.; Sun, Y.; Li, L.; Liu, Z.; Han, H.; Su, M. Power Oscillation Suppression of Multi-VSG Grid via Decentralized Mutual 
+Damping Control. IEEE Trans. Ind. Electron. 2022, 69, 10202–10214. 
+20. 
+Shuai, Z.; Huang, W.; Shen, Z.J.; Luo, A.; Tian, Z. Active Power Oscillation and Suppression Techniques between Two Parallel 
+Synchronverters during Load Fluctuations. IEEE Trans. Power Electron. 2023, 38, 4978–4981. 
+
+--- PAGE 17 ---
+Sensors 2025, 25, 2855 
+17 of 17 
+ 
+ 
+21. 
+Lin, J.; Liu, S.; Tian, M.; Huang, M.; Wang, G. Power Oscillation Suppression of Multi-VSG Based on Both Consensus and Model 
+Predictive Control. Int. J. Electr. Power Energy Syst. 2024, 155, 109459. 
+22. 
+Karimi, A.; Khayat, Y.; Naderi, M.; Dragicevic, T.; Mirzaei, R.; Blaabjerg, F.; Bevrani, H. Inertia Response Improvement in AC 
+Microgrids: A Fuzzy-Based Virtual Synchronous Generator Control. IEEE Trans. Power Electron.2020, 35, 4321-4331. 
+23. 
+Chang, G.W.; Nguyen, K.T. A New Adaptive Inertia-Based Virtual Synchronous Generator with Even Inverter Output Power 
+Sharing in Islanded Microgrid. IEEE Trans. Ind. Electron.2024, 71, 10693-10703. 
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual au-
+thor(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to 
+people or property resulting from any ideas, methods, instructions or products referred to in the content. 

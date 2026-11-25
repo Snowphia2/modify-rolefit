@@ -1,0 +1,53 @@
+{
+  "experiment_id": "33_sync_method_registered_v1",
+  "purpose": "formal_comparison",
+  "track": "METHOD",
+  "train_source": "../catalog33_sync_v1/train.json",
+  "validation": "../catalog33_sync_v1/validation.json",
+  "test": "../catalog33_sync_v1/test.json",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_joint_steps": [
+    4096,
+    16384,
+    65536
+  ],
+  "bootstrap_repeats": 2000,
+  "fixed_factors": [
+    1,
+    4
+  ],
+  "methods": {
+    "kang_ppo_adapted": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden": [
+        256,
+        256,
+        256
+      ]
+    },
+    "yang_sac_adapted": {
+      "batch": 128,
+      "hidden": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "replay_capacity": 65536
+    },
+    "mappo_stab": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2
+    }
+  }
+}

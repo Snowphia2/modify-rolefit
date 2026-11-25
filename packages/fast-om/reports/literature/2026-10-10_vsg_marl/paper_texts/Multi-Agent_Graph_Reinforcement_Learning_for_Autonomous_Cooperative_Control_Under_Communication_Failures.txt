@@ -1,0 +1,1491 @@
+
+--- PAGE 1 ---
+Multi-Agent Graph Reinforcement Learning for 
+Autonomous Cooperative Control under 
+Communication Failures 
+ 
+Bodi Liu  
+Data Analysis Department 
+Guizhou Power Grid Co., Ltd. 
+Operating Branch 
+Guiyang, China 
+248113946@qq.com 
+ 
+Ying He* 
+Data Analysis Department 
+Guizhou Power Grid Co., Ltd. 
+Operating Branch 
+Guiyang, China 
+heyingzy@163.com 
+ 
+Caike Xie 
+Data Analysis Department 
+Guizhou Power Grid Co., Ltd. 
+Operating Branch 
+Guiyang, China 
+907688489@qq.com 
+ 
+Xin Zhang 
+Data Analysis Department 
+Guizhou Power Grid Co., Ltd. 
+Operating Branch 
+Guiyang, China 
+1248430487@qq.com 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Kaile Chen 
+Data Analysis Department 
+Guizhou Power Grid Co., Ltd. 
+Operating Branch 
+Guiyang, China 
+271290415@qq.com 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Abstract—With the large-scale integration of massive 
+distributed renewable energy sources, the stable operation of 
+power systems increasingly relies on distributed collaborative 
+control architectures. However, under extreme disasters, the 
+vulnerability of communication networks can easily lead to 
+erroneous regulation commands from traditional intelligent 
+control algorithms due to information gaps, resulting in severe 
+frequency oscillations and system instability. To overcome this 
+bottleneck, this paper proposes a graph reinforcement learning-
+based autonomous collaborative control framework based on 
+GATv2-MAREDQ and applies it to the dynamic parameter tuning 
+of virtual synchronous generators (VSGs). This method first 
+utilizes a second-generation graph attention network (GATv2) to 
+deeply mine the underlying physical and electrical coupling 
+characteristics 
+of 
+the 
+system, 
+and 
+achieves 
+multimodal 
+reconstruction of the state space through adaptive attention weight 
+allocation, thereby compensating for the information blind spots 
+caused by communication gaps in the physical topology dimension. 
+Simultaneously, a multi-agent randomized ensemble dual Q-
+learning (MAREDQ) algorithm is introduced, which effectively 
+suppresses the Q-value overestimation disaster caused by state 
+abrupt changes through randomized ensemble sampling, ensuring 
+the robustness of control decisions in non-stationary environments. 
+Simulations were conducted on an improved IEEE 9-node system 
+under combined conditions of random load disturbances and 
+multi-link communication interruptions. The results show that the 
+proposed strategy can guide multiple VSG agents to autonomously 
+adjust virtual inertia and droop coefficients in real time, 
+significantly improving the frequency stability and operational 
+resilience of the system under extreme communication failures.  
+Keywords—Multi-agent 
+graph 
+reinforcement 
+learning, 
+communication 
+failures, 
+virtual 
+synchronous 
+generator, 
+autonomous cooperative control, frequency stability 
+I. INTRODUCTION 
+With the large-scale integration of renewable energy, 
+distributed collaborative control has become a key technology 
+for ensuring the stable operation of modern power systems. 
+However, such distributed control architectures inherently rely 
+on communication networks to achieve information exchange 
+between multiple nodes. In real-world scenarios, extreme 
+weather disasters can easily damage communication networks or 
+degrade channels, leading to communication delays, data packet 
+loss, and even complete interruptions of some communication 
+links. 
+Communication 
+failures 
+can 
+affect 
+information 
+transmission between nodes, causing local controllers to act 
+based on erroneous or outdated information, thereby triggering 
+severe oscillations in the power and frequency of the entire 
+system. Therefore, exploring robust collaborative control 
+strategies under non-ideal communication environments has 
+become a critical challenge that urgently needs to be addressed. 
+To address control problems with limited communication, 
+existing 
+research 
+has 
+proposed 
+various 
+compensation 
+mechanisms, such as using consensus theory[1] or distributed 
+predictive control[2-3] to mitigate the impact of communication 
+delays and packet loss on system stability. In recent years, deep 
+reinforcement learning (DRL) has shown great potential in 
+distributed control and economic dispatch of power systems due 
+to its powerful online interaction and adaptive decision-making 
+capabilities[4]. In addition, researchers have explored the 
+application of brain-inspired reinforcement learning in 
+automatic generation control[5], as well as distribution network 
+optimization strategies that take into account topological 
+security constraints[6] and robust voltage control methods for 
+state disturbances[7], further demonstrating the flexibility of 
+2026 8th International Conference on Energy Systems and Electrical Power (ICESEP)
+979-8-3195-4331-8/26/$31.00 ©2026 IEEE
+236
+2026 8th International Conference on Energy Systems and Electrical Power (ICESEP) | 979-8-3195-4331-8/26/$31.00 ©2026 IEEE | DOI: 10.1109/ICESEP70386.2026.11607972
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+DRL in dealing with complex grid control problems. However, 
+existing DRL-based cooperative control strategies still have 
+some shortcomings when faced with severe communication link 
+disruptions: First, they lack physical topology awareness and 
+compensation capabilities. Traditional algorithms only process 
+local transient measurement data, and once the network is down, 
+they cannot effectively reason using the underlying electrical 
+coupling relationships. Second, there is the catastrophe of Q-
+value overestimation caused by state abrupt changes. 
+Communication interruptions can cause drastic jumps in the 
+observed state of the agent. In a continuous action space, such 
+abrupt changes can easily trigger catastrophic Q-value 
+overestimation in traditional algorithms, leading to the output of 
+erroneous control commands and exacerbating system 
+instability. 
+This paper proposes a graph reinforcement learning-based 
+autonomous cooperative control method for communication 
+interruption scenarios, and validates it using frequency 
+cooperative control of multiple parallel virtual synchronous 
+generators (VSGs) as a typical application scenario. First, this 
+paper constructs a multimodal state space that integrates 
+physical and transient aspects, extracts high-order physical 
+features using GATv2, and effectively compensates for the lack 
+of neighbor information from the physical topology dimension 
+by adaptively adjusting attention weights. Second, a multi-agent 
+randomized ensemble dual Q-learning architecture is introduced, 
+borrowing the randomized ensemble and intra-objective 
+minimization mechanism from REDQ to suppress the 
+overestimation bias of Q-values when state changes are caused 
+by network outages[8]. Simulation results show that even under 
+severe communication interruption conditions involving 
+multiple links, the proposed method can still maintain 
+autonomous cooperation and has good robustness. 
+The rest of this paper is organized as follows. The system 
+modeling and MDP formulation are introduced in Section II. The 
+proposed distributed control based on GATv2-MAREDQ is 
+introduced in Section III. A case study is presented in Section 
+IV. Finally, the main contributions are concluded in Section V. 
+II. SYSTEM MODELING AND MDP FORMULATION 
+This section aims to lay the physical and mathematical 
+foundation for the proposed autonomous collaborative control 
+framework. First, a dynamic model of multiple parallel virtual 
+synchronous generators is established based on the control logic 
+of the grid-connected inverter, revealing its energy conversion 
+mechanism during frequency regulation. Second, addressing the 
+frequency stability problem under communication failure, the 
+control process is modeled as a multi-agent Markov game, 
+explicitly defining the observation space, action space, and 
+reward function, which include communication identifiers. 
+A. Multiple paralleled VSGs System Model 
+This study constructs a power system simulation 
+environment that includes energy storage units. The energy 
+storage system is connected to the grid via a grid-connected 
+inverter and employs a VSG control strategy. The frequency 
+dynamic equation of the energy storage is described as follows: 
+ 
+essi
+i
+i
+essi
+essi
+i
+J
+P
+P
+D
+ω
+ω
+Δ
+=
+−
+−
+Δ
+
+ 
+(1) 
+where
+0
+i
+i
+ω
+ω
+ω
+Δ
+=
+−
+is the virtual frequency deviation of the 
+voltage bus i;
+i
+ω
+Δ represents its corresponding rate of change; 
+essi
+J
+and
+essi
+D
+are the corresponding virtual inertia and droop 
+coefficient;
+iPis a given reference power;
+essi
+P
+Δ
+represents the 
+output active power of the i-th energy storage unit supporting 
+the grid frequency. 
+For the i-th bus in the power grid, assuming the line is purely 
+inductive, its output power can be expressed as 
+ 
+(
+)
+1
+sin
+N
+i
+i
+j
+ij
+i
+j
+j
+P
+V V b
+θ
+θ
+=
+=
+−
+
+ 
+(2) 
+where iVis the voltage amplitude of the i-th bus.; ijb is the line 
+susceptance between the i-th and j-th busbars.;
+iθ is the phase 
+angle deviation of the voltage of the i-th bus relative to the 
+synchronously rotating reference frame. 
+Considering all VSGs operating in parallel within the 
+system, after linearization near the equilibrium point, the 
+frequency deviation evolution of the entire system can be 
+described as the resultant force of the inertial support and 
+damping support at each node. The dynamic characteristics of 
+the energy storage system can be rewritten in the following 
+matrix form: 
+ 
+1
+1
+1
+essi
+essi
+essi
+essi
+J
+J
+J
+D
+i
+essi
+P
+P
+θ
+ω
+ω
+ω
+−
+−
+−
+Δ
+= Δ
+Δ
+=
+−
+−
+Δ
+
+
+
+ 
+(3) 
+where
+ω
+Δ
+is a column vector of node frequency deviations;
+Jessi and D essi are diagonal matrices formed by the virtual inertia 
+constant and droop constant of each VSG node, respectively. 
+This study employs four energy storage agents. This 
+configuration was chosen to provide a rigorous benchmark for 
+evaluating the cooperative control performance under severe 
+communication disruptions. This topology can simulate fault 
+scenarios such as non-adjacent link outages and isolated cluster 
+formation. 
+B. Problem Formulation 
+To achieve autonomous coordination of the four energy 
+storage units under non-ideal communication conditions, we 
+construct the parameter tuning problem as a multi-agent Markov 
+game, defined by tuple(
+)
+,
+,
+,
+,
+,
+N S A T R γ . Here, N=4 represents 
+the number of agents in the system. The detailed definitions of 
+its core elements are as follows: 
+1) Observation space: The raw observation
+,i t
+s
+of the i-th 
+agent at each time t includes the local operating status and 
+frequency information of reachable neighbors: 
+ 
+(
+)
+c
+c
+,
+ess ,
+,
+,
+,1,
+, ,
+c
+c
+,1,
+, ,
+,
+,
+,
+,
+,
+,
+        
+,
+,
+i t
+i t
+i t
+i t
+i
+t
+i m t
+i
+t
+i m t
+s
+P
+ω
+ω
+ω
+ω
+ω
+ω
+Δ
+Δ
+Δ
+… Δ
+=
+Δ
+… Δ
+
+
+
+ 
+(4) 
+where
+,
+essi t
+P
+is the local energy storage frequency regulation 
+output at time t;
+,i t
+ω
+Δ
+and
+,i t
+ω
+Δ 
+are the local bus frequency 
+deviation and its rate of change at time t;
+c
+c
+,1,
+,
+,
+,
+,
+i
+t
+i m t
+ω
+ω
+Δ
+… Δ
+and
+237
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+c
+c
+,1,
+,
+,
+,
+,
+i
+t
+i m t
+ω
+ω
+Δ
+… Δ
+
+
+are the adjacent bus frequency deviation and its 
+rate of change obtained through the communication link at time 
+t, respectively; m is the number of adjacent nodes. 
+Integrating all agents, the state of the entire system at time t 
+is as follows: 
+ 
+(
+)
+,
+,
+,
+,
+t
+i t
+N t
+s
+s
+s
+=
+
+ 
+(5) 
+As a special note, the controller needs observable 
+information, so when the communication link between nodes i 
+and j is interrupted,
+c
+, ,
+i j t
+ω
+Δ
+and
+c
+, ,
+i j t
+ω
+Δ 
+are set to zero. 
+2) Action Space: The joint action space of all agents at time 
+t is represented as
+,
+,
+(
+,
+,
+)
+t
+i t
+N t
+a
+a
+a
+=
+…
+. Here, the local action
+,
+,
+,
+(
+,
+)
+i t
+essi t
+essi t
+a
+H
+D
+= Δ
+Δ
+represents the inertia and droop 
+parameter correction of the i-th energy storage at time t. Local 
+actions are continuous actions and must satisfy the following 
+constraints: 
+ 
+,
+,
+,
+,
+,
+,
+essi min
+essi t
+essi max
+essi min
+essi t
+essi max
+H
+H
+H
+D
+D
+D
+Δ
+≤Δ
+≤Δ
+
+Δ
+≤Δ
+≤Δ
+
+ 
+(6) 
+In the formula,
+,
+essi min
+H
+Δ
+and
+,
+essi max
+H
+Δ
+are the upper and 
+lower limits of the energy storage inertia correction amount, 
+respectively; The meaning of the droop correction amount 
+parameter is the same. 
+The corrected inertia and droop coefficients for each energy 
+storage unit are expressed as 
+ 
+,
+,
+,
+,
+,
+,
+essi t
+essi B
+essi t
+essi t
+essi B
+essi t
+H
+H
+H
+D
+D
+D
+=
++ Δ
+
+
+=
++ Δ
+
+ 
+(7) 
+where
+,
+essi B
+H
+and
+,
+essi B
+D
+are the initial inertia and droop 
+parameter of the i-th energy storage, respectively. 
+3) Reward Function: The reward function is designed to 
+guide the four energy storage devices to work together to 
+suppress frequency oscillations while minimizing excessive 
+consumption of reserve capacity. The immediate reward ,itr for 
+the i-th agent is defined as 
+ 
+,
+,
+,
+,
+f
+h
+d
+i t
+i t
+i t
+i t
+r
+r
+br
+cr
+a
+=
++
++
+ 
+(8) 
+where ,
+f
+itr is the frequency synchronization deviation penalty 
+term. When the frequencies of all energy storage nodes remain 
+consistent during the transient process
+,
+,
+i t
+j t
+ω
+ω
+Δ
+= Δ
+, no system 
+oscillation occurs, and the frequency deviation penalty term for 
+each agent should be zero. Where a, b, c are the set weights. The 
+formula for the frequency synchronization deviation penalty 
+term of the i-th energy storage is as follows: 
+ 
+2
+2
+,
+,
+,
+, ,
+,
+,
+1
+(
+)
+(
+)
+m
+f
+c
+i t
+i t
+i t
+i j t
+i t
+j t
+j
+r
+ω
+ω
+ω
+ω
+η
+=
+= −Δ
+−Δ
+−
+Δ
+−Δ
+
+ 
+(9) 
+where
+,j t
+η
+is used to determine whether the j-th 
+communication link is interrupted, 
+,i t
+ω
+Δ
+is the average 
+frequency observed by the i-th energy storage at time t, 
+representing the estimated global average frequency of the 
+system based on the available frequencies of the i-th energy 
+storage and its neighboring nodes, as shown in the following 
+formula: 
+ 
+,
+0  Communication failure
+1
+Normal communication
+j t
+η
+
+= 
+
+，
+，
+ 
+(10) 
+ 
+,
+,
+, ,
+,
+,
+1
+1
+1
+m
+m
+c
+i t
+i t
+i j t
+j t
+j t
+j
+j
+ω
+ω
+ω
+η
+η
+=
+=
+
+
+
+
+Δ
+=
+Δ
++
+Δ
++
+
+
+
+
+
+
+
+
+
+
+ 
+(11) 
+where
+,
+h
+i tr and
+,
+d
+i tr are the global inertia parameter adjustment 
+penalty and the global droop parameter adjustment penalty, 
+respectively. The calculation formula for the penalty is as 
+follows: 
+ 
+2
+,
+,
+h
+avgi
+B
+t
+i t
+H
+r
+H
+Δ
+
+
+= −
+
+
+
+ 
+(12) 
+ 
+2
+,
+,
+avgi t
+i t
+B
+d
+D
+r
+D
+Δ
+
+
+= −
+
+
+
+ 
+(13) 
+where
+,
+avgi t
+H
+Δ
+and
+,
+avgi t
+D
+Δ
+are the average inertia adjustment 
+and average droop adjustment of the i-th energy storage at time 
+t, respectively.
+B
+H and
+B
+D are the baseline values. 
+III. PROPOSED DISTRIBUTED CONTROL BASED ON GATV2-
+MAREDQ 
+This chapter elaborates on the proposed autonomous 
+cooperative control architecture based on GATv2-MAREDQ. 
+This architecture aims to adaptively sense changes in the 
+physical topology of the power grid through a graph attention 
+mechanism and to suppress estimation biases caused by abrupt 
+changes in state observation due to communication failures 
+using a stochastic ensemble reinforcement learning mechanism, 
+thereby achieving real-time and accurate tuning of VSG 
+parameters under harsh communication environments. 
+A. Graph Attention Networks Version 2 
+Unlike the original GAT which utilizes static attention 
+mechanisms where the importance of neighbor nodes is 
+independent of the query node, we employ GATv2. GATv2 
+introduces a dynamic attention mechanism that allows for 
+universal approximation of the attention function. This 
+capability is critical in our framework, as it enables the 
+intelligent agent to dynamically reallocate attention weights and 
+compensate 
+for 
+information 
+loss 
+specifically 
+during 
+communication link failures. 
+The power system is abstracted as an undirected graph
+( , )
+G
+V E
+=
+, where V is the set of nodes and E is the set of 
+transmission line edges. A graph adjacency matrix A is 
+constructed based on the network's physical structure, and its 
+elements are determined by electrical connections:
+ij
+A is 1 if 
+nodes i and j are physically connected, and 0 otherwise. 
+For node i and its neighbor node j, the attention coefficient 
+of the k-th attention head is expressed as 
+ 
+,
+,
+(
+) LeakyReLU (
+[
+||
+])
+k
+k
+T
+k
+ij
+i t
+j t
+e
+x
+x
+= a
+W
+ 
+(14) 
+where
+k
+a
+is the trainable attention vector of the k-th 
+attention head;
+( )
+LeakyReLU 
+is the non-linear activation 
+238
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+function; || is the concatenation operation;
+k
+W is the trainable 
+weight parameter matrix of the k-th attention head, used to 
+perform linear transformation on the concatenated node feature 
+vector. 
+To compare the attention coefficients among different 
+neighboring nodes and improve the learning efficiency of the 
+GATv2 model in assessing the relative importance of nodes, 
+softmax function is used to regularize the attention coefficients. 
+A multi-head attention mechanism is then used to independently 
+repeat the aggregation process k times, followed by a 
+concatenation operation. The resulting high-order physical node 
+feature vector of node i is expressed as follows: 
+ 
+,
+1
+,
+i
+K
+k
+k
+i t
+k
+ij
+j t
+j N
+z
+x
+σ
+α
+=
+∈
+
+
+=
+
+
+
+
+
+
+
+W
+‖
+ 
+(15) 
+where K is the total number of attention heads;
+1
+||K
+k = represents 
+the concatenation operation of the output vectors of k 
+independent attention heads. 
+Finally, the high-order physical feature vectors 
+,i t
+z
+ of all 
+nodes are summarized to generate a node feature matrix 
+1,
+2,
+,
+{
+,
+,
+,
+}
+t
+t
+t
+N t
+Z
+z
+z
+z
+=
+…
+ that includes power grid physical 
+topology awareness. 
+B. Multiagent Randomized Ensembled Double Q-Learning 
+First, a state space reconstruction is performed using 
+multimodal information fusion. For the high-order node feature 
+matrix
+t
+Z
+ of the i-th agent at time t, the local high-order 
+physical feature vector
+,i t
+z
+ of node i is extracted. The vector is 
+then concatenated with the observation
+,i t
+s
+ containing the 
+communication fault identifier as defined in Chapter 2 to 
+construct the joint state input
+,
+,
+,
+||
+i t
+i t
+i t
+S
+z
+s
+
+
+=
+ of agent i at time 
+t. 
+For each reinforcement learning agent i, a randomized 
+ensemble dual Q-learning network structure is constructed, 
+including a policy network, M value networks, and a 
+corresponding target network with the same structure. When 
+updating the actor using the value function, the average of the 
+M critics is calculated. The critic part is updated by introducing 
+a parameter G. After each round of agent interaction with the 
+environment, G rounds of critic updates are performed, 
+updating the M critics sequentially in each round. The target 
+value used in updating the critics is calculated based on the 
+minimum value of two randomly sampled critics (in-target 
+minimization). 
+C. Training process 
+The specific training process of the GATv2 fusion MA-
+REDQ algorithm is as follows: Initialize the simulation 
+environment, policy network parametersθ for each agent, M 
+value network parameters
+(
+)
+1,
+,
+m
+k
+M
+ϕ
+=
+
+, and experience 
+replay pool D for each agent, and set the corresponding target 
+parameter
+,
+targ m
+m
+ϕ
+ϕ
+←
+, obtaining the initial joint state
+,
+,
+,
+||
+i t
+i t
+i t
+S
+z
+o
+
+
+=
+; For each time step in the environment, the 
+agent takes an action based on the current joint state, inputs it 
+into the policy network, outputs a continuous control action
+,
+,
+,
+(
+,
+)
+i t
+esi t
+esi t
+a
+H
+D
+= Δ
+Δ
+, 
+executes 
+the 
+joint 
+action
+(
+)
+1,
+,
+,
+,
+t
+t
+N t
+a
+a
+a
+=
+
+, obtains a reward
+,i t
+r
+ and the next state
+,
+1
+i t
+s
++ 
+for each agent i, and stores {
+}
+,
+,
+,
+,
+1
+,
+,
+,
+i t
+i t
+i t
+i t
+s
+a
+r s +
+ in the experience 
+replay pool; After each environmental interaction, repeat the 
+network update G times. For each round of update, randomly 
+sample a data batch of size B from the experience replay pool, 
+and randomly select two networks with different indices from 
+the M value networks to form a subset
+sub
+M
+, and calculate the Q 
+target value y. Specifically, the Q target value y of each agent is 
+based on the minimum value of this random subset, achieving 
+minimization within the target, and the calculation formula is as 
+follows: 
+ 
+(
+)
+,
+min
+(
+,
+)
+log
+(
+|
+)
+r
+sub
+ta g k
+k
+M
+y
+r
+Q
+s a
+a
+s
+ϕ
+θ
+γ
+α
+π
+′
+′
+′
+′
+∈
+=
++
+−
+
+
+ 
+(16) 
+where r is the current reward; γ is the discount factor;
+,
+min
+( ,
+)
+targ k
+sub
+k M Q
+s a
+ϕ
+′
+′
+∈
+
+ is the minimum value in the random subset;
+α is the temperature coefficient. This target value is shared 
+across all M value networks. 
+In the above process, when repeating the network update G 
+times for M value networks, the gradient descent method is used 
+to update the value network parameters as follows: 
+ 
+2
+( , , ,
+)
+1
+(
+( , )
+)
+|
+|
+m
+m
+s
+s
+m
+B
+m
+a r
+Q
+s a
+y
+B
+ϕ
+ϕ
+ϕ
+ϕ
+′ ∈
+←
+−∇
+−
+
+ 
+(17) 
+The target network is then updated as follows: 
+ 
+,
+,
+(1
+)
+m
+targ m
+targ m
+φ
+ρφ
+ρ φ
+←
++
+−
+ 
+(18) 
+Finally, the policy parameters are updated using gradient 
+ascent, where the gradient is represented as 
+ 
+)
+1
+1
+1
+( ,
+( ))
+|
+|
+       
+log
+(
+( )| )
+m
+M
+s B
+m
+M
+Q
+s a s
+B
+a s
+s
+θ
+φ
+θ
+θ
+θ
+θ
+θ
+α
+π
+∈
+=
+
+←+∇
+
+−
+
+
+
+
+ 
+(19) 
+IV. CASE STUDY 
+Simulations are conducted on an improved IEEE 9-node 
+system, verifying the effectiveness of the proposed method. 
+A. Training Performance 
+The parameter settings are as shown in TABLE I.  
+TABLE I.  
+HYPER-PARAMETERS 
+Parameters 
+Value 
+Learning rate for actor 
+4
+3 10−
+×
+ 
+Learning rate for critic 
+4
+3 10−
+×
+ 
+Training episodes 
+500 
+Step in each episode 
+50 
+Mini-batch size 
+256 
+239
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+To ensure robust control performance, the weights a, b, and 
+c in the reward function calculation are determined based on 
+control priority: frequency synchronization error is assigned the 
+highest weight a to ensure grid frequency stability. 
+Simultaneously, control variables are assigned the lowest 
+weight c to suppress excessive parameter oscillations and 
+prevent actuator jitter. 
+To train and test the proposed agent, perturbation locations 
+and amplitudes are randomly generated, along with a 
+communication link interruption scenario. One hundred 
+randomly generated datasets are used as the training set, and the 
+trained agent is then tested. 
+Fig. 1 shows the reward curves of the four energy storage 
+agents in the system throughout the entire training cycle. As can 
+be seen from the figure, in the early stages of training, due to 
+the agents' lack of effective collaborative cognition and frequent 
+disturbances caused by abrupt changes in observation states due 
+to random communication interruptions, their output virtual 
+inertia and droop adjustment strategies were poor, resulting in 
+low initial cumulative rewards and significant fluctuations. As 
+the training rounds progressed, thanks to the physical topology 
+feature compensation capability of GATv2 and the effective 
+suppression of abnormal Q-values by the MAREDQ 
+mechanism, the agents gradually adapted to the non-stationary 
+communication environment. It can be observed that after the 
+initial environmental exploration, the reward curves of the four 
+agents began to rise rapidly and synchronously, and basically 
+converged around the 200th round. In the later stages of training, 
+the reward curves all smoothly stabilized in the higher range. 
+This indicates that the energy storage agents learned the optimal 
+autonomous collaborative strategy to suppress system 
+frequency deviation and minimize control costs under 
+conditions of frequent communication failures, demonstrating 
+good learning efficiency and convergence stability. 
+ 
+ 
+Fig. 1. Training reward of the multiagent 
+B. Dynamic Performance and Robustness Analysis 
+This section verifies the robustness of the algorithm under 
+harsh environments by testing its dynamic response in two 
+scenarios: normal communication without control under the 
+same load step increase and communication failure with agent 
+control. The experiment is set up with a sudden load step 
+increase at t=9s, and the changes in frequency and output power 
+of each energy storage unit are analyzed. 
+As shown in Fig. 2 and Fig. 3, the results show that a sudden 
+increase in load causes a rapid drop in system frequency. 
+Traditional fixed-parameter control, unable to dynamically 
+provide inertia and damping support based on the rate of 
+frequency change, results in a long recovery time after the 
+frequency drop. In contrast, the proposed method can respond 
+quickly to disturbances, outputting real-time correction 
+commands for virtual inertia and droop coefficient. The transient 
+inertia of the system is effectively enhanced, significantly 
+reducing the frequency drop amplitude and frequency 
+stabilization time, while suppressing power oscillations, thus 
+verifying the effectiveness of the proposed method. 
+ 
+Fig. 2. Dynamic responses without the proposed control 
+ 
+Fig. 3. Dynamic responses with the proposed control 
+V. CONCLUSIONS 
+To address the challenge of distributed frequency 
+cooperative control in novel power systems under non-ideal 
+communication environments, this paper proposes a graph 
+reinforcement learning-based autonomous cooperative control 
+architecture 
+using 
+GATv2-MAREDQ. 
+This 
+method 
+innovatively utilizes GATv2 to extract the electrical coupling 
+characteristics of the underlying physical topology while 
+incorporating the MAREDQ algorithm. Validation on an 
+240
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+improved IEEE 9-bus system demonstrates that the proposed 
+control strategy exhibits excellent transient frequency support 
+and power allocation capabilities under normal load 
+disturbances, and also demonstrates robustness in extreme 
+conditions such as communication link disruptions. This 
+research effectively overcomes the dependence of traditional 
+distributed intelligent control on communication networks, 
+providing a solution for the robust cooperative operation of 
+power grids with a high proportion of renewable energy. 
+ACKNOWLEDGMENT 
+This research was funded by Guizhou Power Grid Co., Ltd., 
+Project Name: Research and Application of Autonomous 
+Coordination and Active Support Technologies for Massive 
+Distributed Resources under Extreme Events – Subject 2: 
+Research on Autonomous Coordination and Elastic Self-
+Organizing Network Technologies for Renewable Energy 
+(GZKJXM20240548). 
+REFERENCES 
+[1] Q. Li, D. W. Gao, H. Zhang, Z. Wu and F. -y. Wang, "Consensus-Based 
+Distributed Economic Dispatch Control Method in Power Systems," IEEE 
+Transactions on Smart Grid, vol. 10, no. 1, pp. 941-954, January. 2019. 
+[2] Y. Yu, G. -P. Liu and W. Hu, "Coordinated Distributed Predictive Control 
+for Voltage Regulation of DC Microgrids With Communication Delays 
+and Data Loss," IEEE Transactions on Smart Grid, vol. 14, no. 3, pp. 
+1708-1722, May 2023. 
+[3] X. Dai, G. -P. Liu, W. Hu, Q. Deng and Z. Lei, "Distributed Predictive 
+Control for Networked DC Microgrids With Communication Delays and 
+Packet Dropouts," IEEE Transactions on Industrial Informatics, vol. 21, 
+no. 3, pp. 2294-2303, March 2025. 
+[4] Q. Yang, L. Yan, X. Chen, Y. Chen, and J. Wen, “A Distributed Dynamic 
+Inertia-Droop 
+Control 
+Strategy 
+Based 
+on 
+Multi-Agent 
+Deep 
+Reinforcement Learning for Multiple Paralleled VSGs,” IEEE 
+Transactions on Power Systems, vol. 38, no. 6, pp. 5598-5612, November 
+2023. 
+[5] D. Liu, H. Huang, and L. Xi, “Brain-inspired automatic generation control: 
+A progressive brain-inspired twin delayed deep deterministic policy 
+gradient algorithm,” Protection and Control of Modern Power Systems, in 
+press. 
+[6] H. Zang et al., "Distribution Network Optimization Based on Topology 
+Security-Constrained Integrated Reinforcement Learning," Protection 
+and Control of Modern Power Systems, vol. 11, no. 2, pp. 48-61, March 
+2026. 
+[7] M. Tian, X. Li, Z. Zhu, Z. Dong, L. Gong and J. Lai, "Robust Voltage 
+Control for Active Distribution Networks via Safe Deep Reinforcement 
+Learning Against State Perturbations," Protection and Control of Modern 
+Power Systems, vol. 11, no. 1, pp. 192-207, January 2026. 
+[8] H. Yang, H. Tian, F. Guo and R. Deng, "Safety-Guaranteed Energy 
+Management in Networked Multienergy Microgrids: A Multi-Actor 
+Single-Critic 
+Deep 
+Reinforcement 
+Learning 
+Approach," 
+IEEE 
+Transactions on Industrial Informatics, vol. 22, no. 4, pp. 3126-3137, 
+April 2026. 
+ 
+ 
+ 
+241
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:22 UTC from IEEE Xplore.  Restrictions apply. 

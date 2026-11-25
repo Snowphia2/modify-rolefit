@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "map": {
+    "initialization": "periodic_original39_common_frequency_droop_balance",
+    "buses": 39,
+    "agents": 10,
+    "electrical_states": 282,
+    "frequency_hz": 60.09805735768444,
+    "theta_rad": [
+      0.0,
+      0.34316836628261754,
+      0.8776660106603204,
+      1.0202143473555658,
+      0.9514316273142791,
+      0.9592336173449479,
+      0.9148091702623057,
+      0.5723107179191793,
+      0.4829874700305658,
+      0.22080831889001404
+    ],
+    "generation_power_mw": [
+      -23.22250981274091,
+      264.9807490187381,
+      626.7774901872231,
+      508.77749018720584,
+      384.7774901873209,
+      526.7774901870803,
+      436.77749018736193,
+      416.777490187262,
+      406.7774901872818,
+      126.77749018725198
+    ],
+    "absorbing_source_slots": [
+      0
+    ],
+    "maximum_swing_residual_w": 0.00017337501049041748,
+    "electrical_relative_residual": 1.9103083973725832e-13,
+    "matrix_sha256": "6a964b3412a8e8cc61a7bd6cdec5c5797a4cfbf3ee22a7792cff9839ff7f7cf7",
+    "manifest_sha256": "fa1918ab79e29dc1daaf5d32ffc12bf08a0a246a366059196de0c37b7aa351b5",
+    "scope": "algebraic_periodic_candidate_requires_dynamic_and_native_initialization_gates",
+    "exclusions": [
+      "rated_frequency_60Hz_guarantee",
+      "source_capacity_SOC_feasibility",
+      "standard_IEEE39_equivalence"
+    ]
+  },
+  "task": "synchronize",
+  "last_command_s": 7.0,
+  "minimum_observation_after_last_command_s": 38.0,
+  "status": "registered_configuration_requires_whole_suite_native_qualification",
+  "exclusions": [
+    "line_or_source_trip_not_yet_supported",
+    "other_fault_buses",
+    "constant_PQ_ZIP",
+    "arbitrary_policy_numerical_qualification",
+    "communication_faults",
+    "charging_station"
+  ]
+}

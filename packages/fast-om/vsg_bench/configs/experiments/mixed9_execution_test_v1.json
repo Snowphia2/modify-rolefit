@@ -1,0 +1,61 @@
+{
+  "suite_id": "mixed9_execution_test",
+  "split": "test",
+  "scenarios": [
+    {
+      "scenario_id": "mixed9_test0",
+      "map_id": "GRID9-G4",
+      "events": [
+        {
+          "event_id": "test",
+          "kind": "load_z",
+          "target": 5,
+          "on_s": 0.0123,
+          "off_s": 0.0523,
+          "amplitude": 25.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        },
+        {
+          "event_id": "exit",
+          "kind": "source_trip",
+          "target": 4,
+          "on_s": 0.0623,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 0.1,
+        "confirmation_s": 0.02,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "execution_probe_not_effectiveness",
+        "IEEE9_3SG_4VSG_declared_adaptation"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

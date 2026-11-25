@@ -1,0 +1,392 @@
+{
+  "provenance": {
+    "checkpoint": "outputs-2609/261028/fast_om_mappo_smoke64/checkpoint.pt",
+    "checkpoint_sha256": "4343f7a09196da9b21ad4eb094528e917a3490078062f9f2625c0eaaf532500c",
+    "frozen_trace": "outputs-2609/261028/fast_om_mappo_frozen/signals.npz",
+    "new_simulation_or_training": false
+  },
+  "checkpoint_state": {
+    "time_s": 0.6400000000000005,
+    "n_agents": 54,
+    "actor_observation_shape": [
+      1,
+      54,
+      7175
+    ],
+    "critic_state_shape": [
+      1,
+      7651
+    ],
+    "first_agent_bus_id": 1,
+    "first_agent_physical_features": [
+      -4.119737695873482e-06,
+      2.9116610676283017e-05,
+      -0.23349177837371826,
+      0.972358763217926,
+      1.1893981536559295e-05,
+      0.9550021886825562,
+      0.07659301161766052,
+      -0.08754691481590271,
+      0.6399999856948853,
+      0.36000001430511475
+    ],
+    "first_agent_smoothed_command": [
+      0.0765930086533798,
+      -0.0875469115257354
+    ],
+    "first_agent_applied_MD": [
+      0.022240450590722993,
+      0.1771419833387439
+    ],
+    "team_deviation_d": 0.0,
+    "team_deviation_delta_d": 0.0
+  },
+  "agent_bus_mapping": [
+    {
+      "agent_index": 0,
+      "display_vsg_number": 1,
+      "bus_id": 1
+    },
+    {
+      "agent_index": 1,
+      "display_vsg_number": 2,
+      "bus_id": 4
+    },
+    {
+      "agent_index": 2,
+      "display_vsg_number": 3,
+      "bus_id": 6
+    },
+    {
+      "agent_index": 3,
+      "display_vsg_number": 4,
+      "bus_id": 8
+    },
+    {
+      "agent_index": 4,
+      "display_vsg_number": 5,
+      "bus_id": 10
+    },
+    {
+      "agent_index": 5,
+      "display_vsg_number": 6,
+      "bus_id": 12
+    },
+    {
+      "agent_index": 6,
+      "display_vsg_number": 7,
+      "bus_id": 15
+    },
+    {
+      "agent_index": 7,
+      "display_vsg_number": 8,
+      "bus_id": 18
+    },
+    {
+      "agent_index": 8,
+      "display_vsg_number": 9,
+      "bus_id": 19
+    },
+    {
+      "agent_index": 9,
+      "display_vsg_number": 10,
+      "bus_id": 24
+    },
+    {
+      "agent_index": 10,
+      "display_vsg_number": 11,
+      "bus_id": 25
+    },
+    {
+      "agent_index": 11,
+      "display_vsg_number": 12,
+      "bus_id": 26
+    },
+    {
+      "agent_index": 12,
+      "display_vsg_number": 13,
+      "bus_id": 27
+    },
+    {
+      "agent_index": 13,
+      "display_vsg_number": 14,
+      "bus_id": 31
+    },
+    {
+      "agent_index": 14,
+      "display_vsg_number": 15,
+      "bus_id": 32
+    },
+    {
+      "agent_index": 15,
+      "display_vsg_number": 16,
+      "bus_id": 34
+    },
+    {
+      "agent_index": 16,
+      "display_vsg_number": 17,
+      "bus_id": 36
+    },
+    {
+      "agent_index": 17,
+      "display_vsg_number": 18,
+      "bus_id": 40
+    },
+    {
+      "agent_index": 18,
+      "display_vsg_number": 19,
+      "bus_id": 42
+    },
+    {
+      "agent_index": 19,
+      "display_vsg_number": 20,
+      "bus_id": 46
+    },
+    {
+      "agent_index": 20,
+      "display_vsg_number": 21,
+      "bus_id": 49
+    },
+    {
+      "agent_index": 21,
+      "display_vsg_number": 22,
+      "bus_id": 54
+    },
+    {
+      "agent_index": 22,
+      "display_vsg_number": 23,
+      "bus_id": 55
+    },
+    {
+      "agent_index": 23,
+      "display_vsg_number": 24,
+      "bus_id": 56
+    },
+    {
+      "agent_index": 24,
+      "display_vsg_number": 25,
+      "bus_id": 59
+    },
+    {
+      "agent_index": 25,
+      "display_vsg_number": 26,
+      "bus_id": 61
+    },
+    {
+      "agent_index": 26,
+      "display_vsg_number": 27,
+      "bus_id": 62
+    },
+    {
+      "agent_index": 27,
+      "display_vsg_number": 28,
+      "bus_id": 65
+    },
+    {
+      "agent_index": 28,
+      "display_vsg_number": 29,
+      "bus_id": 66
+    },
+    {
+      "agent_index": 29,
+      "display_vsg_number": 30,
+      "bus_id": 69
+    },
+    {
+      "agent_index": 30,
+      "display_vsg_number": 31,
+      "bus_id": 70
+    },
+    {
+      "agent_index": 31,
+      "display_vsg_number": 32,
+      "bus_id": 72
+    },
+    {
+      "agent_index": 32,
+      "display_vsg_number": 33,
+      "bus_id": 73
+    },
+    {
+      "agent_index": 33,
+      "display_vsg_number": 34,
+      "bus_id": 74
+    },
+    {
+      "agent_index": 34,
+      "display_vsg_number": 35,
+      "bus_id": 76
+    },
+    {
+      "agent_index": 35,
+      "display_vsg_number": 36,
+      "bus_id": 77
+    },
+    {
+      "agent_index": 36,
+      "display_vsg_number": 37,
+      "bus_id": 80
+    },
+    {
+      "agent_index": 37,
+      "display_vsg_number": 38,
+      "bus_id": 85
+    },
+    {
+      "agent_index": 38,
+      "display_vsg_number": 39,
+      "bus_id": 87
+    },
+    {
+      "agent_index": 39,
+      "display_vsg_number": 40,
+      "bus_id": 89
+    },
+    {
+      "agent_index": 40,
+      "display_vsg_number": 41,
+      "bus_id": 90
+    },
+    {
+      "agent_index": 41,
+      "display_vsg_number": 42,
+      "bus_id": 91
+    },
+    {
+      "agent_index": 42,
+      "display_vsg_number": 43,
+      "bus_id": 92
+    },
+    {
+      "agent_index": 43,
+      "display_vsg_number": 44,
+      "bus_id": 99
+    },
+    {
+      "agent_index": 44,
+      "display_vsg_number": 45,
+      "bus_id": 100
+    },
+    {
+      "agent_index": 45,
+      "display_vsg_number": 46,
+      "bus_id": 103
+    },
+    {
+      "agent_index": 46,
+      "display_vsg_number": 47,
+      "bus_id": 104
+    },
+    {
+      "agent_index": 47,
+      "display_vsg_number": 48,
+      "bus_id": 105
+    },
+    {
+      "agent_index": 48,
+      "display_vsg_number": 49,
+      "bus_id": 107
+    },
+    {
+      "agent_index": 49,
+      "display_vsg_number": 50,
+      "bus_id": 110
+    },
+    {
+      "agent_index": 50,
+      "display_vsg_number": 51,
+      "bus_id": 111
+    },
+    {
+      "agent_index": 51,
+      "display_vsg_number": 52,
+      "bus_id": 112
+    },
+    {
+      "agent_index": 52,
+      "display_vsg_number": 53,
+      "bus_id": 113
+    },
+    {
+      "agent_index": 53,
+      "display_vsg_number": 54,
+      "bus_id": 116
+    }
+  ],
+  "frozen_evaluation_state": {
+    "time_s": 0.3000000000000002,
+    "agent_index": 0,
+    "bus_id": 1,
+    "frequency_hz": 59.9999971574289,
+    "theta_rad": 113.28891553194673,
+    "power_w": 6303.1226145432665,
+    "source_bus_voltage_v": 21010.008932195797,
+    "source_current_rms_a": 85.32632020513296,
+    "fault_active": false,
+    "active": true
+  },
+  "first_frozen_evaluation_action": {
+    "parameter_time_s": 0.0,
+    "physical_MD_first_three_agents": [
+      [
+        0.019658663100438747,
+        0.19845705193584484
+      ],
+      [
+        0.019656480776245537,
+        0.19845709867135714
+      ],
+      [
+        0.019653313077042173,
+        0.19843859206427675
+      ]
+    ]
+  },
+  "saved_trace_shapes": {
+    "time": [
+      101
+    ],
+    "frequency": [
+      101,
+      54
+    ],
+    "theta": [
+      101,
+      54
+    ],
+    "power": [
+      101,
+      54
+    ],
+    "voltage": [
+      101,
+      118
+    ],
+    "source_current_rms_a": [
+      101,
+      54
+    ],
+    "source_current_peak_a": [
+      101,
+      54
+    ],
+    "fault_active": [
+      101
+    ],
+    "active_agents": [
+      101,
+      54
+    ],
+    "control_source_indices": [
+      54
+    ],
+    "applied_parameters": [
+      100,
+      54,
+      2
+    ],
+    "parameter_time": [
+      100
+    ]
+  }
+}

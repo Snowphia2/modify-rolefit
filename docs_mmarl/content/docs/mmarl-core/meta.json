@@ -1,0 +1,14 @@
+{
+  "title": "MMARL 核心框架",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "mmarl-core-framework",
+    "experiment-lifecycle",
+    "entrypoint-system",
+    "configuration-system",
+    "customized-environments-and-overrides",
+    "environment-interface-system",
+    "enhanced-environment-system"
+  ]
+}

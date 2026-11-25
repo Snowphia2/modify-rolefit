@@ -1,0 +1,184 @@
+{
+  "status": "completed",
+  "scope": "B0 source-startup candidate, first 0.2 s only",
+  "not_claimed": "no 20 s convergence or MATLAB agreement inferred",
+  "output_interval_s": 0.0001,
+  "stop_s": 0.2,
+  "frozen_source_file_sha256": {
+    "modelica/VSG39/Components.mo": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+    "modelica/VSG39/Controls.mo": "6946861ce46797cc02e5364f128c84f88579dfe1f4131d5579f3d9105791c196",
+    "modelica/VSG39/Network.mo": "ff798bc3fdfb7f2d838fed3589e503bdb15a3d225d47c4971c41c5556d6e5084",
+    "data/extracted/topology.json": "adb3bf7550a874215eab8ffa48ec932292be4d61697df4f09709cc44a4cb42e0",
+    "data/extracted/components.json": "01cda942aecf6be9f0ad631362860909aeef04e56aae101c7122df316605e60f",
+    "data/extracted/controls.json": "16fcd5d7aeae80d711a28601dcf50ae26292a90be8637c7037887295d7603a44",
+    "data/cases/cases.json": "4cd57c705eca4c61e76dcc69b3acdea3b309eca336e3f3fd69fe74170aa54f8f",
+    "IEEEcase39_全VSG/NE39bus.slx": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+    "IEEEcase39_全VSG/NE39bus_data.m": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2"
+  },
+  "runs": [
+    {
+      "label": "100us",
+      "tag": "conv_637a285c3f_100us",
+      "max_step_s": 0.0001,
+      "tolerance": 1e-06,
+      "build": "build/network_B0_0.2_conv_637a285c3f_100us",
+      "canonical": "results/B0_0.2s_conv_637a285c3f_100us",
+      "raw_csv_sha256": "19a1502ad8231a5b6db4be1f01b93c2c545e6cd6adcd545e0a99fcee549ae075",
+      "canonical_csv_sha256": "fc7ca2d9b19d2c36a9b029b365311007dac7a1c983afd078ac676b52359e1d01",
+      "source_file_sha256": {
+        "modelica/VSG39/Components.mo": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+        "modelica/VSG39/Controls.mo": "6946861ce46797cc02e5364f128c84f88579dfe1f4131d5579f3d9105791c196",
+        "modelica/VSG39/Network.mo": "ff798bc3fdfb7f2d838fed3589e503bdb15a3d225d47c4971c41c5556d6e5084",
+        "data/extracted/topology.json": "adb3bf7550a874215eab8ffa48ec932292be4d61697df4f09709cc44a4cb42e0",
+        "data/extracted/components.json": "01cda942aecf6be9f0ad631362860909aeef04e56aae101c7122df316605e60f",
+        "data/extracted/controls.json": "16fcd5d7aeae80d711a28601dcf50ae26292a90be8637c7037887295d7603a44",
+        "data/cases/cases.json": "4cd57c705eca4c61e76dcc69b3acdea3b309eca336e3f3fd69fe74170aa54f8f",
+        "IEEEcase39_全VSG/NE39bus.slx": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+        "IEEEcase39_全VSG/NE39bus_data.m": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2"
+      }
+    },
+    {
+      "label": "50us",
+      "tag": "conv_637a285c3f_50us",
+      "max_step_s": 5e-05,
+      "tolerance": 1e-07,
+      "build": "build/network_B0_0.2_conv_637a285c3f_50us",
+      "canonical": "results/B0_0.2s_conv_637a285c3f_50us",
+      "raw_csv_sha256": "9b3d77b6d6e7b0db9d75157b03f4f8e70c72d6f80e006eed7f5e377a34bdc5e3",
+      "canonical_csv_sha256": "c935565bdfc190207bdb6776f6c3dadedba606df59c269000f986669eab036f2",
+      "source_file_sha256": {
+        "modelica/VSG39/Components.mo": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+        "modelica/VSG39/Controls.mo": "6946861ce46797cc02e5364f128c84f88579dfe1f4131d5579f3d9105791c196",
+        "modelica/VSG39/Network.mo": "ff798bc3fdfb7f2d838fed3589e503bdb15a3d225d47c4971c41c5556d6e5084",
+        "data/extracted/topology.json": "adb3bf7550a874215eab8ffa48ec932292be4d61697df4f09709cc44a4cb42e0",
+        "data/extracted/components.json": "01cda942aecf6be9f0ad631362860909aeef04e56aae101c7122df316605e60f",
+        "data/extracted/controls.json": "16fcd5d7aeae80d711a28601dcf50ae26292a90be8637c7037887295d7603a44",
+        "data/cases/cases.json": "4cd57c705eca4c61e76dcc69b3acdea3b309eca336e3f3fd69fe74170aa54f8f",
+        "IEEEcase39_全VSG/NE39bus.slx": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+        "IEEEcase39_全VSG/NE39bus_data.m": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2"
+      }
+    },
+    {
+      "label": "25us",
+      "tag": "conv_637a285c3f_25us",
+      "max_step_s": 2.5e-05,
+      "tolerance": 1e-08,
+      "build": "build/network_B0_0.2_conv_637a285c3f_25us",
+      "canonical": "results/B0_0.2s_conv_637a285c3f_25us",
+      "raw_csv_sha256": "ad208c2f3c0eb56e784c25416e6a5e11b247933ff175e1c38e270e81dc5ec316",
+      "canonical_csv_sha256": "7f78ea56076f33680a956833cc8466f2c286b7feee220008667a9c7d5bdbcec4",
+      "source_file_sha256": {
+        "modelica/VSG39/Components.mo": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+        "modelica/VSG39/Controls.mo": "6946861ce46797cc02e5364f128c84f88579dfe1f4131d5579f3d9105791c196",
+        "modelica/VSG39/Network.mo": "ff798bc3fdfb7f2d838fed3589e503bdb15a3d225d47c4971c41c5556d6e5084",
+        "data/extracted/topology.json": "adb3bf7550a874215eab8ffa48ec932292be4d61697df4f09709cc44a4cb42e0",
+        "data/extracted/components.json": "01cda942aecf6be9f0ad631362860909aeef04e56aae101c7122df316605e60f",
+        "data/extracted/controls.json": "16fcd5d7aeae80d711a28601dcf50ae26292a90be8637c7037887295d7603a44",
+        "data/cases/cases.json": "4cd57c705eca4c61e76dcc69b3acdea3b309eca336e3f3fd69fe74170aa54f8f",
+        "IEEEcase39_全VSG/NE39bus.slx": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+        "IEEEcase39_全VSG/NE39bus_data.m": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2"
+      }
+    }
+  ],
+  "pairwise": {
+    "100us_vs_50us": {
+      "frequency_Hz": {
+        "max_abs": 3.258194548718828e-07,
+        "rmse": 4.673251008268199e-08,
+        "worst": {
+          "signal": "vsg06_omega_rad_s",
+          "time_s": 0.0228
+        },
+        "points": 20010
+      },
+      "angle_rad": {
+        "max_abs": 1.015600048503984e-07,
+        "rmse": 2.9390897087219388e-08,
+        "worst": {
+          "signal": "vsg06_theta_rad",
+          "time_s": 0.1443
+        },
+        "points": 20010
+      },
+      "bus_line_voltage_V": {
+        "max_abs": 121.09005922707729,
+        "rmse": 3.538121382877495,
+        "worst": {
+          "signal": "bus10_vllabc_v_b",
+          "time_s": 0.01
+        },
+        "points": 234117
+      },
+      "angle_deg": {
+        "max_abs": 5.818959645255998e-06,
+        "rmse": 1.6839743592010155e-06
+      }
+    },
+    "50us_vs_25us": {
+      "frequency_Hz": {
+        "max_abs": 3.6021687838655433e-08,
+        "rmse": 4.631914565485237e-09,
+        "worst": {
+          "signal": "vsg06_omega_rad_s",
+          "time_s": 0.10070000000000001
+        },
+        "points": 20010
+      },
+      "angle_rad": {
+        "max_abs": 9.99840210624825e-09,
+        "rmse": 2.230101645491859e-09,
+        "worst": {
+          "signal": "vsg06_theta_rad",
+          "time_s": 0.2
+        },
+        "points": 20010
+      },
+      "bus_line_voltage_V": {
+        "max_abs": 25.355986666982062,
+        "rmse": 0.9159746682215146,
+        "worst": {
+          "signal": "bus10_vllabc_v_b",
+          "time_s": 0.026600000000000002
+        },
+        "points": 234117
+      },
+      "angle_deg": {
+        "max_abs": 5.728662425627377e-07,
+        "rmse": 1.2777541217186362e-07
+      }
+    },
+    "100us_vs_25us": {
+      "frequency_Hz": {
+        "max_abs": 3.254234625263899e-07,
+        "rmse": 4.526757632355322e-08,
+        "worst": {
+          "signal": "vsg06_omega_rad_s",
+          "time_s": 0.0228
+        },
+        "points": 20010
+      },
+      "angle_rad": {
+        "max_abs": 9.331652961463988e-08,
+        "rmse": 2.7800083225708476e-08,
+        "worst": {
+          "signal": "vsg06_theta_rad",
+          "time_s": 0.1432
+        },
+        "points": 20010
+      },
+      "bus_line_voltage_V": {
+        "max_abs": 139.16705932322657,
+        "rmse": 4.222671722353211,
+        "worst": {
+          "signal": "bus10_vllabc_v_a",
+          "time_s": 0.01
+        },
+        "points": 234117
+      },
+      "angle_deg": {
+        "max_abs": 5.3466433057264236e-06,
+        "rmse": 1.5928274389455313e-06
+      }
+    }
+  }
+}

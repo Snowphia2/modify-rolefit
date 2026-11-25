@@ -1,0 +1,54 @@
+[
+  {
+    "title": [
+      "Investigation on Transient Stability Enhancement of Multi-VSG System Incorporating Resistive SFCLs Based on Deep Reinforcement Learning"
+    ],
+    "DOI": "10.1109/tia.2023.3321264",
+    "abstract": null,
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "IEEE Transactions on Industry Applications"
+    ],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/28/10410107/10268991.pdf?arnumber=10268991",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  },
+  {
+    "title": [
+      "Multi-Agent Graph Reinforcement Learning for Autonomous Cooperative Control Under Communication Failures"
+    ],
+    "DOI": "10.1109/icesep70386.2026.11607972",
+    "abstract": null,
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          6
+        ]
+      ]
+    },
+    "container-title": [
+      "2026 8th International Conference on Energy Systems and Electrical Power (ICESEP)"
+    ],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx8/11607469/11607811/11607972.pdf?arnumber=11607972",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ]
+  }
+]

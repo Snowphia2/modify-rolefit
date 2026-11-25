@@ -1,0 +1,32 @@
+"""
+Gym 环境工厂
+"""
+
+from typing import Any
+
+from harl.utils.env_factories.base import BaseEnvFactory
+
+
+class GymEnvFactory(BaseEnvFactory):
+    """Gym 环境工厂"""
+
+    env_name = "gym"
+
+    def _create_train_instance(self, env_args: dict[str, Any]) -> Any:
+        from harl.envs.gym.gym_env import GYMEnv
+
+        return GYMEnv(env_args)
+
+    def _create_eval_instance(self, env_args: dict[str, Any]) -> Any:
+        from harl.envs.gym.gym_env import GYMEnv
+
+        return GYMEnv(env_args)
+
+    def _create_render_instance(
+        self, env_args: dict[str, Any]
+    ) -> tuple[Any, bool, bool, bool, int]:
+        from harl.envs.gym.gym_env import GYMEnv
+
+        env = GYMEnv(env_args)
+        return env, True, True, True, 1
+

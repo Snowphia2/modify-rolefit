@@ -1,0 +1,54 @@
+{
+  "scope": "1000_seconds_aggregate_physical_simulation_at_10us_short_window_throughput_extrapolation",
+  "measurements": [
+    {
+      "workers": 8,
+      "integration_s": 1e-05,
+      "aggregate_physical_seconds": 1000,
+      "estimated_wall_seconds_range": [
+        859.914836473763,
+        872.9857858270406
+      ],
+      "simulated_ms_per_wall_second_range": [
+        1145.4940231960707,
+        1162.905857166835
+      ],
+      "measurement_file": "reports/experiments/2026-10-16_cordova_10us_probe/parallel_8_100_v1/results.json",
+      "all_endpoints_match_single_core": true
+    },
+    {
+      "workers": 50,
+      "integration_s": 1e-05,
+      "aggregate_physical_seconds": 1000,
+      "estimated_wall_seconds_range": [
+        1442.8134318441153,
+        1449.0198861807585
+      ],
+      "simulated_ms_per_wall_second_range": [
+        690.1216536342654,
+        693.0903039361517
+      ],
+      "measurement_file": "reports/experiments/2026-10-16_cordova_10us_probe/parallel_50_v1/results.json",
+      "all_endpoints_match_single_core": true
+    }
+  ],
+  "naps_coder": {
+    "physical_seconds": 1000,
+    "estimated_wall_seconds": 36360,
+    "episode_physical_seconds": 100,
+    "episode_reported_wall_seconds": 3636,
+    "estimated_simulation_wall_seconds_under_99pct_assumption": 35996.4
+  },
+  "td3": {
+    "original_training_wall_seconds": 9000,
+    "requested_8core_extrapolated_training_wall_seconds": 4500,
+    "training_physical_seconds": null,
+    "estimated_wall_seconds_for_1000_physical_seconds": null,
+    "reason": "episode physical duration and electrical integration step not reported",
+    "estimated_8core_simulation_wall_seconds_for_original_training_workload_under_99pct_assumption": 4455.0
+  },
+  "paper_timing_assumption": {
+    "simulation_fraction_of_end_to_end": 0.99,
+    "provenance": "user_requested_comparison_assumption_not_measured_breakdown"
+  }
+}

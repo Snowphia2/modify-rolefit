@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "steady_frequency_hz": 60.09805683716082,
+    "postclear_10p5_20s_peak_to_peak_hz": 1.7252714014528294,
+    "postclear_10p5_20s_rms_deviation_hz": 0.2578885820580479,
+    "max_abs_deviation_hz": 0.9190213633224928,
+    "windowed_spectral_peak_hz": 0.9463722397498396,
+    "windowed_peak_amplitude_hz": 0.14015331253805108
+  },
+  "curriculum": {
+    "steady_frequency_hz": 60.09317517294575,
+    "postclear_10p5_20s_peak_to_peak_hz": 1.143808486148295,
+    "postclear_10p5_20s_rms_deviation_hz": 0.14690260146387954,
+    "max_abs_deviation_hz": 0.5767062582662206,
+    "windowed_spectral_peak_hz": 0.9463722397498396,
+    "windowed_peak_amplitude_hz": 0.016002641443708915
+  }
+}

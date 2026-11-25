@@ -1,0 +1,73 @@
+[
+  {
+    "query": "Reinforcement Learning-based Parameter Tuning for Virtual Synchronous Machine on Grid Transient Stability Enhancement",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "query": "Transient Stability Enhancement via a Scalable RL Method with VSG Parameter Tuning",
+    "works": [
+      {
+        "title": [
+          "Transient Stability Enhancement via a Scalable RL Method with VSG Parameter Tuning"
+        ],
+        "DOI": "10.1109/iecon55916.2024.10905298",
+        "URL": "https://doi.org/10.1109/iecon55916.2024.10905298",
+        "link": [
+          {
+            "URL": "http://xplorestaging.ieee.org/ielx8/10904979/10905066/10905298.pdf?arnumber=10905298",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              11,
+              3
+            ]
+          ]
+        },
+        "container-title": [
+          "IECON 2024 - 50th Annual Conference of the IEEE Industrial Electronics Society"
+        ]
+      }
+    ]
+  },
+  {
+    "query": "Enhancing frequency stability with decentralized adaptive control using multi-agent deep reinforcement learning of multi-VSGs",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "query": "A Distributed Dynamic Inertia-Droop Control Strategy Based on Multi-Agent Deep Reinforcement Learning for Multiple Paralleled VSGs",
+    "works": [
+      {
+        "title": [
+          "A Distributed Dynamic Inertia-Droop Control Strategy Based on Multi-Agent Deep Reinforcement Learning for Multiple Paralleled VSGs"
+        ],
+        "DOI": "10.1109/tpwrs.2022.3221439",
+        "URL": "https://doi.org/10.1109/tpwrs.2022.3221439",
+        "link": [
+          {
+            "URL": "http://xplorestaging.ieee.org/ielx7/59/10288290/09946410.pdf?arnumber=9946410",
+            "content-type": "unspecified",
+            "content-version": "vor",
+            "intended-application": "similarity-checking"
+          }
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              11
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Transactions on Power Systems"
+        ]
+      }
+    ]
+  }
+]

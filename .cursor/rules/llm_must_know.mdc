@@ -1,0 +1,74 @@
+---
+alwaysApply: true
+---
+这里面包含一些经常会错误的问题。
+
+
+## 1. 生成命令时，hydra里使用Enum的时候，值是Enum的键。
+比如
+class something(Enum):
+   ABCDD = "abcss"
+
+something=ABCDD ✅
+something=abcss ❌
+
+## 2. 在使用override的时候，就算是继承自某个customized_env,替换的对象也应该是mmarl里的标准env
+错误示例：
+```
+from mmarl_custom.customized_envs.mapdn_transient.overrides.interface import (
+    MapdnTransientInterface,
+)
+
+
+class MapdnTransientCurriculumOverrideConfig(OverrideConfig):
+    """
+    MAPDN Transient Curriculum Override 配置
+
+    注册 MapdnTransientCurriculumInterface 以替换 MapdnTransientInterface。
+    """
+
+    def configure(self) -> None:
+        self.register(MapdnTransientInterface, MapdnTransientCurriculumInterface)
+…………………………
+
+
+@override_candidate(MapdnTransientInterface)
+class MapdnTransientCurriculumInterface(MapdnTransientInterface):
+    """
+    MAPDN 暂态课程学习接口
+
+    在 MapdnTransientInterface 基础上：
+    1. 添加 outage_status（6 维布尔数组）
+    2. 在扩展观测中追加 outage one-hot（6 维）
+    3. 提供方法供 Playbook 更新 outage_status
+    """
+```
+
+正确示例：
+```
+from mmarl.framework.envs.mapdn.harl.mapdn_interface import MapdnEnvInterface
+
+
+class MapdnTransientCurriculumOverrideConfig(OverrideConfig):
+    """
+    MAPDN Transient Curriculum Override 配置
+
+    注册 MapdnTransientCurriculumInterface 以替换 MapdnTransientInterface。
+    """
+
+    def configure(self) -> None:
+        self.register(MapdnEnvInterface, MapdnTransientCurriculumInterface)
+…………………………
+
+
+@override_candidate(MapdnEnvInterface)
+class MapdnTransientCurriculumInterface(MapdnTransientInterface):
+    """
+    MAPDN 暂态课程学习接口
+
+    在 MapdnTransientInterface 基础上：
+    1. 添加 outage_status（6 维布尔数组）
+    2. 在扩展观测中追加 outage one-hot（6 维）
+    3. 提供方法供 Playbook 更新 outage_status
+    """
+```

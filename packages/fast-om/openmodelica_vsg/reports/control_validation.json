@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "omc_version": "OpenModelica 1.27.1",
+  "model": "VSG39.Controls.AnalyticStep",
+  "stop_time_s": 2,
+  "intervals": 2000,
+  "tolerance": 1e-09,
+  "samples": 2004,
+  "max_delta_omega_error_rad_s": 5.3797488963613915e-09,
+  "max_theta_error_rad": 5.387619239627384e-10,
+  "csv": "build/controls/VSG39.Controls.AnalyticStep_res.csv",
+  "log": "build/controls/omc.log"
+}

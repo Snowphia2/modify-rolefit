@@ -1,0 +1,79 @@
+{
+  "version": "v3",
+  "map": "GRID118-A54",
+  "counts": {
+    "train": 21,
+    "validation": 12,
+    "test": 21
+  },
+  "status": "configuration_only_requires_per_scenario_native_gates",
+  "exclusions": [
+    "communication",
+    "charging_station"
+  ],
+  "numeric_validation": "not_yet_all_cases",
+  "line_screening": [
+    {
+      "branch_index": 1,
+      "buses": [
+        1,
+        2
+      ],
+      "operational_connected_components": 1,
+      "proxy_power_flow_residual_pu": 5.928397677074112e-11,
+      "proxy_voltage_min_pu": 0.943,
+      "proxy_voltage_max_pu": 1.05,
+      "scope": "PQ_PV_proxy_finite_contact_PI_shunts_retained_not_EMT_droop_feasibility"
+    },
+    {
+      "branch_index": 2,
+      "buses": [
+        1,
+        3
+      ],
+      "operational_connected_components": 1,
+      "proxy_power_flow_residual_pu": 1.1065540172419848e-12,
+      "proxy_voltage_min_pu": 0.943,
+      "proxy_voltage_max_pu": 1.0500000000000003,
+      "scope": "PQ_PV_proxy_finite_contact_PI_shunts_retained_not_EMT_droop_feasibility"
+    },
+    {
+      "branch_index": 3,
+      "buses": [
+        4,
+        5
+      ],
+      "operational_connected_components": 1,
+      "proxy_power_flow_residual_pu": 8.589911544344914e-12,
+      "proxy_voltage_min_pu": 0.9429999999999998,
+      "proxy_voltage_max_pu": 1.05,
+      "scope": "PQ_PV_proxy_finite_contact_PI_shunts_retained_not_EMT_droop_feasibility"
+    },
+    {
+      "branch_index": 4,
+      "buses": [
+        3,
+        5
+      ],
+      "operational_connected_components": 1,
+      "proxy_power_flow_residual_pu": 2.4063913653965217e-11,
+      "proxy_voltage_min_pu": 0.943,
+      "proxy_voltage_max_pu": 1.0500000000000003,
+      "scope": "PQ_PV_proxy_finite_contact_PI_shunts_retained_not_EMT_droop_feasibility"
+    },
+    {
+      "branch_index": 5,
+      "buses": [
+        5,
+        6
+      ],
+      "operational_connected_components": 1,
+      "proxy_power_flow_residual_pu": 3.579547463534823e-12,
+      "proxy_voltage_min_pu": 0.943,
+      "proxy_voltage_max_pu": 1.05,
+      "scope": "PQ_PV_proxy_finite_contact_PI_shunts_retained_not_EMT_droop_feasibility"
+    }
+  ],
+  "minimum_observation_after_final_command_s": 30.0,
+  "switching_contact_resistance_ohm": 1000000.0
+}

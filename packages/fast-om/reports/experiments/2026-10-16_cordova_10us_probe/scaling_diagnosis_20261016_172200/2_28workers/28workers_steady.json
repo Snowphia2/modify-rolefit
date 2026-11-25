@@ -1,0 +1,178 @@
+{
+  "workers": 28,
+  "num_envs": 28,
+  "phase": "steady",
+  "cpu_topology": [
+    {
+      "cpu": 0,
+      "package": 0,
+      "core": 0
+    },
+    {
+      "cpu": 1,
+      "package": 0,
+      "core": 1
+    },
+    {
+      "cpu": 2,
+      "package": 0,
+      "core": 2
+    },
+    {
+      "cpu": 3,
+      "package": 0,
+      "core": 3
+    },
+    {
+      "cpu": 4,
+      "package": 0,
+      "core": 4
+    },
+    {
+      "cpu": 5,
+      "package": 0,
+      "core": 5
+    },
+    {
+      "cpu": 6,
+      "package": 0,
+      "core": 6
+    },
+    {
+      "cpu": 7,
+      "package": 0,
+      "core": 8
+    },
+    {
+      "cpu": 8,
+      "package": 0,
+      "core": 9
+    },
+    {
+      "cpu": 9,
+      "package": 0,
+      "core": 10
+    },
+    {
+      "cpu": 10,
+      "package": 0,
+      "core": 11
+    },
+    {
+      "cpu": 11,
+      "package": 0,
+      "core": 12
+    },
+    {
+      "cpu": 12,
+      "package": 0,
+      "core": 13
+    },
+    {
+      "cpu": 13,
+      "package": 0,
+      "core": 14
+    },
+    {
+      "cpu": 14,
+      "package": 0,
+      "core": 16
+    },
+    {
+      "cpu": 15,
+      "package": 0,
+      "core": 17
+    },
+    {
+      "cpu": 16,
+      "package": 0,
+      "core": 18
+    },
+    {
+      "cpu": 17,
+      "package": 0,
+      "core": 19
+    },
+    {
+      "cpu": 18,
+      "package": 0,
+      "core": 20
+    },
+    {
+      "cpu": 19,
+      "package": 0,
+      "core": 21
+    },
+    {
+      "cpu": 20,
+      "package": 0,
+      "core": 22
+    },
+    {
+      "cpu": 21,
+      "package": 0,
+      "core": 24
+    },
+    {
+      "cpu": 22,
+      "package": 0,
+      "core": 25
+    },
+    {
+      "cpu": 23,
+      "package": 0,
+      "core": 26
+    },
+    {
+      "cpu": 24,
+      "package": 0,
+      "core": 27
+    },
+    {
+      "cpu": 25,
+      "package": 0,
+      "core": 28
+    },
+    {
+      "cpu": 26,
+      "package": 0,
+      "core": 29
+    },
+    {
+      "cpu": 27,
+      "package": 0,
+      "core": 30
+    }
+  ],
+  "physical_cores": 28,
+  "integration_s": 1e-05,
+  "decision_s": 0.01,
+  "physical_s_per_environment": 0.2,
+  "total_simulated_ms": 5600,
+  "total_10ms_advances": 560,
+  "wall_s": [
+    4.291337672621012,
+    4.233017478138208,
+    4.253889348357916
+  ],
+  "process_cpu_s": [
+    110.549898778,
+    110.57881303900001,
+    110.365060788
+  ],
+  "median_wall_s": 4.253889348357916,
+  "median_effective_cpu_count": 25.9445067207973,
+  "simulated_ms_per_wall_s": 1316.4423287506784,
+  "aggregate_wall_ms_per_10ms": 7.5962309792105644,
+  "allocated_cpu_ms_per_10ms": 212.6944674178958,
+  "cpu_time_ms_per_10ms": 197.41053353214286,
+  "endpoint_maximum_absolute_difference_from_single_core": {
+    "frequency": 0.0,
+    "theta": 0.0,
+    "power": 0.0,
+    "voltage": 0.0,
+    "actual_open": 0.0
+  },
+  "setup_s": 0.04761520028114319,
+  "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9"
+}

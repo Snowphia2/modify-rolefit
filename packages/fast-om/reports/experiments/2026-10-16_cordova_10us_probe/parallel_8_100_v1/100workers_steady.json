@@ -1,0 +1,538 @@
+{
+  "workers": 100,
+  "num_envs": 100,
+  "phase": "steady",
+  "cpu_topology": [
+    {
+      "cpu": 0,
+      "package": 0,
+      "core": 0
+    },
+    {
+      "cpu": 1,
+      "package": 0,
+      "core": 1
+    },
+    {
+      "cpu": 2,
+      "package": 0,
+      "core": 2
+    },
+    {
+      "cpu": 3,
+      "package": 0,
+      "core": 3
+    },
+    {
+      "cpu": 4,
+      "package": 0,
+      "core": 4
+    },
+    {
+      "cpu": 5,
+      "package": 0,
+      "core": 5
+    },
+    {
+      "cpu": 6,
+      "package": 0,
+      "core": 6
+    },
+    {
+      "cpu": 7,
+      "package": 0,
+      "core": 8
+    },
+    {
+      "cpu": 8,
+      "package": 0,
+      "core": 9
+    },
+    {
+      "cpu": 9,
+      "package": 0,
+      "core": 10
+    },
+    {
+      "cpu": 10,
+      "package": 0,
+      "core": 11
+    },
+    {
+      "cpu": 11,
+      "package": 0,
+      "core": 12
+    },
+    {
+      "cpu": 12,
+      "package": 0,
+      "core": 13
+    },
+    {
+      "cpu": 13,
+      "package": 0,
+      "core": 14
+    },
+    {
+      "cpu": 14,
+      "package": 0,
+      "core": 16
+    },
+    {
+      "cpu": 15,
+      "package": 0,
+      "core": 17
+    },
+    {
+      "cpu": 16,
+      "package": 0,
+      "core": 18
+    },
+    {
+      "cpu": 17,
+      "package": 0,
+      "core": 19
+    },
+    {
+      "cpu": 18,
+      "package": 0,
+      "core": 20
+    },
+    {
+      "cpu": 19,
+      "package": 0,
+      "core": 21
+    },
+    {
+      "cpu": 20,
+      "package": 0,
+      "core": 22
+    },
+    {
+      "cpu": 21,
+      "package": 0,
+      "core": 24
+    },
+    {
+      "cpu": 22,
+      "package": 0,
+      "core": 25
+    },
+    {
+      "cpu": 23,
+      "package": 0,
+      "core": 26
+    },
+    {
+      "cpu": 24,
+      "package": 0,
+      "core": 27
+    },
+    {
+      "cpu": 25,
+      "package": 0,
+      "core": 28
+    },
+    {
+      "cpu": 26,
+      "package": 0,
+      "core": 29
+    },
+    {
+      "cpu": 27,
+      "package": 0,
+      "core": 30
+    },
+    {
+      "cpu": 28,
+      "package": 1,
+      "core": 0
+    },
+    {
+      "cpu": 29,
+      "package": 1,
+      "core": 1
+    },
+    {
+      "cpu": 30,
+      "package": 1,
+      "core": 2
+    },
+    {
+      "cpu": 31,
+      "package": 1,
+      "core": 3
+    },
+    {
+      "cpu": 32,
+      "package": 1,
+      "core": 4
+    },
+    {
+      "cpu": 33,
+      "package": 1,
+      "core": 5
+    },
+    {
+      "cpu": 34,
+      "package": 1,
+      "core": 6
+    },
+    {
+      "cpu": 35,
+      "package": 1,
+      "core": 8
+    },
+    {
+      "cpu": 36,
+      "package": 1,
+      "core": 9
+    },
+    {
+      "cpu": 37,
+      "package": 1,
+      "core": 10
+    },
+    {
+      "cpu": 38,
+      "package": 1,
+      "core": 11
+    },
+    {
+      "cpu": 39,
+      "package": 1,
+      "core": 12
+    },
+    {
+      "cpu": 40,
+      "package": 1,
+      "core": 13
+    },
+    {
+      "cpu": 41,
+      "package": 1,
+      "core": 14
+    },
+    {
+      "cpu": 42,
+      "package": 1,
+      "core": 16
+    },
+    {
+      "cpu": 43,
+      "package": 1,
+      "core": 17
+    },
+    {
+      "cpu": 44,
+      "package": 1,
+      "core": 18
+    },
+    {
+      "cpu": 45,
+      "package": 1,
+      "core": 19
+    },
+    {
+      "cpu": 46,
+      "package": 1,
+      "core": 20
+    },
+    {
+      "cpu": 47,
+      "package": 1,
+      "core": 21
+    },
+    {
+      "cpu": 48,
+      "package": 1,
+      "core": 22
+    },
+    {
+      "cpu": 49,
+      "package": 1,
+      "core": 24
+    },
+    {
+      "cpu": 50,
+      "package": 1,
+      "core": 25
+    },
+    {
+      "cpu": 51,
+      "package": 1,
+      "core": 26
+    },
+    {
+      "cpu": 52,
+      "package": 1,
+      "core": 27
+    },
+    {
+      "cpu": 53,
+      "package": 1,
+      "core": 28
+    },
+    {
+      "cpu": 54,
+      "package": 1,
+      "core": 29
+    },
+    {
+      "cpu": 55,
+      "package": 1,
+      "core": 30
+    },
+    {
+      "cpu": 56,
+      "package": 0,
+      "core": 0
+    },
+    {
+      "cpu": 57,
+      "package": 0,
+      "core": 1
+    },
+    {
+      "cpu": 58,
+      "package": 0,
+      "core": 2
+    },
+    {
+      "cpu": 59,
+      "package": 0,
+      "core": 3
+    },
+    {
+      "cpu": 60,
+      "package": 0,
+      "core": 4
+    },
+    {
+      "cpu": 61,
+      "package": 0,
+      "core": 5
+    },
+    {
+      "cpu": 62,
+      "package": 0,
+      "core": 6
+    },
+    {
+      "cpu": 63,
+      "package": 0,
+      "core": 8
+    },
+    {
+      "cpu": 64,
+      "package": 0,
+      "core": 9
+    },
+    {
+      "cpu": 65,
+      "package": 0,
+      "core": 10
+    },
+    {
+      "cpu": 66,
+      "package": 0,
+      "core": 11
+    },
+    {
+      "cpu": 67,
+      "package": 0,
+      "core": 12
+    },
+    {
+      "cpu": 68,
+      "package": 0,
+      "core": 13
+    },
+    {
+      "cpu": 69,
+      "package": 0,
+      "core": 14
+    },
+    {
+      "cpu": 70,
+      "package": 0,
+      "core": 16
+    },
+    {
+      "cpu": 71,
+      "package": 0,
+      "core": 17
+    },
+    {
+      "cpu": 72,
+      "package": 0,
+      "core": 18
+    },
+    {
+      "cpu": 73,
+      "package": 0,
+      "core": 19
+    },
+    {
+      "cpu": 74,
+      "package": 0,
+      "core": 20
+    },
+    {
+      "cpu": 75,
+      "package": 0,
+      "core": 21
+    },
+    {
+      "cpu": 76,
+      "package": 0,
+      "core": 22
+    },
+    {
+      "cpu": 77,
+      "package": 0,
+      "core": 24
+    },
+    {
+      "cpu": 78,
+      "package": 0,
+      "core": 25
+    },
+    {
+      "cpu": 79,
+      "package": 0,
+      "core": 26
+    },
+    {
+      "cpu": 80,
+      "package": 0,
+      "core": 27
+    },
+    {
+      "cpu": 81,
+      "package": 0,
+      "core": 28
+    },
+    {
+      "cpu": 82,
+      "package": 0,
+      "core": 29
+    },
+    {
+      "cpu": 83,
+      "package": 0,
+      "core": 30
+    },
+    {
+      "cpu": 84,
+      "package": 1,
+      "core": 0
+    },
+    {
+      "cpu": 85,
+      "package": 1,
+      "core": 1
+    },
+    {
+      "cpu": 86,
+      "package": 1,
+      "core": 2
+    },
+    {
+      "cpu": 87,
+      "package": 1,
+      "core": 3
+    },
+    {
+      "cpu": 88,
+      "package": 1,
+      "core": 4
+    },
+    {
+      "cpu": 89,
+      "package": 1,
+      "core": 5
+    },
+    {
+      "cpu": 90,
+      "package": 1,
+      "core": 6
+    },
+    {
+      "cpu": 91,
+      "package": 1,
+      "core": 8
+    },
+    {
+      "cpu": 92,
+      "package": 1,
+      "core": 9
+    },
+    {
+      "cpu": 93,
+      "package": 1,
+      "core": 10
+    },
+    {
+      "cpu": 94,
+      "package": 1,
+      "core": 11
+    },
+    {
+      "cpu": 95,
+      "package": 1,
+      "core": 12
+    },
+    {
+      "cpu": 96,
+      "package": 1,
+      "core": 13
+    },
+    {
+      "cpu": 97,
+      "package": 1,
+      "core": 14
+    },
+    {
+      "cpu": 98,
+      "package": 1,
+      "core": 16
+    },
+    {
+      "cpu": 99,
+      "package": 1,
+      "core": 17
+    }
+  ],
+  "physical_cores": 56,
+  "integration_s": 1e-05,
+  "decision_s": 0.01,
+  "physical_s_per_environment": 0.2,
+  "total_simulated_ms": 20000,
+  "total_10ms_advances": 2000,
+  "wall_s": [
+    30.908592876046896,
+    30.885658163577318,
+    30.877065047621727
+  ],
+  "process_cpu_s": [
+    2999.018088153,
+    2996.5334644469995,
+    2996.218584484999
+  ],
+  "median_wall_s": 30.885658163577318,
+  "median_effective_cpu_count": 97.02861919919805,
+  "simulated_ms_per_wall_s": 647.5497427989246,
+  "aggregate_wall_ms_per_10ms": 15.442829081788659,
+  "allocated_cpu_ms_per_10ms": 1544.282908178866,
+  "cpu_time_ms_per_10ms": 1498.2667322234997,
+  "endpoint_maximum_absolute_difference_from_single_core": {
+    "frequency": 0.0,
+    "theta": 0.0,
+    "power": 0.0,
+    "voltage": 0.0,
+    "actual_open": 0.0
+  },
+  "setup_s": 0.06925755739212036,
+  "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9"
+}

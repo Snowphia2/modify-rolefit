@@ -1,0 +1,561 @@
+
+=== PDF page 136; printed page 122 ===
+APPENDIX A.
+MATLAB, PYTHON CODE AND SIMULINK MODEL
+
+
+=== PDF page 137; printed page 123 ===
+123
+Figure 1. MATLAB-Python-Simulink Interaction
+The implementation of the adaptive TD3 VSG controller is achieved using two
+software tools: Python and MATLAB/Simulink. Although both belong to MathWorks,
+MATLAB and Simulink can be considered separate entities.
+Figure 1 illustrates the
+implementation process. State information generated in the microgrid (MG) environment is
+first passed to the MATLAB workspace. This data is then sent to Python, where the agent
+computes the actions and rewards. The computed actions are subsequently fed back through
+MATLAB into the Simulink MG environment, where they are applied to the VSG inertia
+and damping control parameters. This process is made possible by pausing the Simulink
+simulation using an assertion block, allowing the state data to be stored in the MATLAB
+workspace and transferred to Python for computation. Once the actions are computed and
+returned to Simulink, the assertion block is triggered to resume the simulation until the next
+timestep. This cycle repeats for each timestep, enabling continuous adaptive control. Details
+regarding the code and Simulink implementation are presented below.
+
+
+=== PDF page 138; printed page 124 ===
+124
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Mar
+4 16:33:28 2023
+@author: oogdq
+"""
+import numpy as np
+import tensorflow as tf
+from tensorflow.keras import layers
+import numpy as np
+import matplotlib.pyplot as plt
+import matlab.engine
+#from utils import plot_learning_curve
+num_states = 3
+print("Size of State Space ->
+{}".format(num_states))
+num_actions = 2
+print("Size of Action Space ->
+{}".format(num_actions))
+action_low =
+np.array([2 , 2])
+action_high = np.array([7 , 7])
+print(action_low)
+print(action_high)
+class RBuffer():
+def __init__(self, maxsize , statedim , naction):
+self.cnt = 0
+self.maxsize = maxsize
+self.state_memory = np.zeros((maxsize , *statedim), dtype=np.float32)
+self.action_memory = np.zeros((maxsize , naction), dtype=np.float32)
+self.reward_memory = np.zeros((maxsize ,), dtype=np.float32)
+self.next_state_memory = np.zeros((maxsize , *statedim), dtype=np.
+float32)
+def storexp(self, state, next_state , action, reward):
+index = self.cnt % self.maxsize
+self.state_memory[index] = state
+self.action_memory[index] = action
+self.reward_memory[index] = reward
+self.next_state_memory[index] = next_state
+self.cnt += 1
+def sample(self, batch_size):
+max_mem = min(self.cnt, self.maxsize)
+batch = np.random.choice(max_mem , batch_size , replace= False)
+states = self.state_memory[batch]
+next_states = self.next_state_memory[batch]
+rewards = self.reward_memory[batch]
+actions = self.action_memory[batch]
+return states, next_states , rewards , actions
+class Critic(tf.keras.Model):
+def __init__(self):
+super(Critic, self).__init__()
+self.f1 = tf.keras.layers.Dense(64, activation=’relu’)
+self.f2 = tf.keras.layers.Dense(64, activation=’relu’)
+
+
+=== PDF page 139; printed page 125 ===
+125
+self.v =
+tf.keras.layers.Dense(1, activation=None)
+def call(self, num_states , action):
+x = self.f1(tf.concat([num_states , action], axis=1))
+x = self.f2(x)
+x = self.v(x)
+return x
+class Actor(tf.keras.Model):
+def __init__(self, num_actions):
+super(Actor, self).__init__()
+self.f1 = tf.keras.layers.Dense(128, activation=’relu’)
+self.f2 = tf.keras.layers.Dense(128, activation=’relu’)
+self.mu =
+tf.keras.layers.Dense(num_actions , activation=’sigmoid’)
+def call(self, state):
+x = self.f1(state)
+x = self.f2(x)
+x = self.mu(x)
+return x
+class Agent():
+def __init__(self, n_action= len(action_high)):
+self.actor_main = Actor(n_action)
+self.actor_target = Actor(n_action)
+self.critic_main = Critic()
+self.critic_main2 = Critic()
+self.critic_target = Critic()
+self.critic_target2 = Critic()
+self.batch_size = 64
+self.n_actions = len(action_high)
+self.a_opt = tf.keras.optimizers.Adam(0.001)
+# self.actor_target = tf.keras.optimizers.Adam(.001)
+self.c_opt1 = tf.keras.optimizers.Adam(0.002)
+self.c_opt2 = tf.keras.optimizers.Adam(0.002)
+# self.critic_target = tf.keras.optimizers.Adam(.002)
+self.memory = RBuffer(1_00_000 , (3,), len(action_high))
+self.trainstep = 0
+#self.replace = 5
+self.gamma = 0.99
+self.min_action = action_low
+self.max_action = action_high
+self.actor_update_steps = 2
+self.warmup = 2000
+self.actor_target.compile(optimizer=self.a_opt)
+self.critic_target.compile(optimizer=self.c_opt1)
+self.critic_target2.compile(optimizer=self.c_opt2)
+self.tau = 0.005
+def act(self, state, evaluate=False):
+global check_a_sampled , check_a_noise , check_a_executed
+#calculate actor weight factor
+if episode < 20:
+w1 = 0
+else:
+w1 = (episode/20)*0.1
+print(f’w1 before check = {w1}’)
+#check if w1 exceeds 1, if it does, set w1 to 1
+if w1 > 1:
+
+
+=== PDF page 140; printed page 126 ===
+126
+w1 = 1
+else:
+w1 = w1
+print(f’w1 after check = {w1}’)
+#Generate noise weight (w2)
+if episode < 20:
+w2 = 1
+else:
+w2 = (20/episode)*0.99
+print(f’w2 before check = {w2}’)
+#check if w2 is greater than 1, if so, set to w2 to 1
+if w2 > 1:
+w2 = 1
+elif w2 <= 0.006:
+w2 = 0.01
+else:
+w2 = w2
+print(f’w2 after check = {w2}’)
+#Generate random action noise
+noise_ = (np.random.rand(2)*6) + 1
+noise_ = noise_ * w2
+print(f’noise = {noise_}’)
+#if self.trainstep > self.warmup:
+#evaluate = True
+state = tf.convert_to_tensor([state], dtype=tf.float32)
+actions = self.actor_main(state)*w1
+print(f’actor network actions = {actions}’)
+actions = actions[0] + noise_
+print(f’actions plus noise = {actions}’)
+# if not evaluate:
+#
+actions = noise_
+#
+print(f’random actions = {actions}’)
+# clipped_actions = self.max_action * (tf.clip_by_value(actions ,
+self.min_action , self.max_action))
+# print(f’clipped_actions = {clipped_actions}’)
+#save legal action to text file
+check_a_executed = np.append(check_a_executed , actions[None,:],
+axis=0)
+return actions
+def savexp(self,state, next_state , action, reward):
+self.memory.storexp(state, next_state , action, reward)
+def update_target(self, tau=None):
+if tau is None:
+tau = self.tau
+weights1 = []
+targets1 = self.actor_target.weights
+for i, weight in enumerate(self.actor_main.weights):
+
+
+=== PDF page 141; printed page 127 ===
+127
+weights1.append(weight * tau + targets1[i]*(1-tau))
+self.actor_target.set_weights(weights1)
+weights2 = []
+targets2 = self.critic_target.weights
+for i, weight in enumerate(self.critic_main.weights):
+weights2.append(weight * tau + targets2[i]*(1-tau))
+self.critic_target.set_weights(weights2)
+weights3 = []
+targets3 = self.critic_target2.weights
+for i, weight in enumerate(self.critic_main2.weights):
+weights3.append(weight * tau + targets3[i]*(1-tau))
+self.critic_target2.set_weights(weights3)
+def train(self):
+if self.memory.cnt < self.batch_size:
+return
+states, next_states , rewards , actions = self.memory.sample(self.
+batch_size)
+states = tf.convert_to_tensor(states, dtype= tf.float32)
+next_states = tf.convert_to_tensor(next_states , dtype= tf.float32)
+rewards = tf.convert_to_tensor(rewards , dtype= tf.float32)
+actions = tf.convert_to_tensor(actions , dtype= tf.float32)
+with tf.GradientTape() as tape1, tf.GradientTape() as tape2:
+target_actions = self.actor_target(next_states)
+#Generate noise weight (w2)
+if episode < 20:
+w3 = 1
+else:
+w3 = (20/episode)*0.99
+print(f’w3 before check = {w3}’)
+#check if w2 is greater than 1, if so, set to w2 to 1
+if w3 > 1:
+w3 = 1
+elif w3 <= 0.006:
+w3 = 0.01
+else:
+w3 = w3
+print(f’target noise regularization weight after check = {w3
+}’)
+#Generate random action noise
+#noise_ = np.array([12, 12]) * np.random.random_sample(2) -
+np.array([6, 6])
+target_noise = (np.random.rand(2) * 4) + 1
+target_noise = target_noise * w3
+target_actions = target_actions + target_noise
+# target_actions += tf.clip_by_value(tf.random.normal(shape
+=[*np.shape(target_actions)], mean=0.0, stddev=0.2), -0.5, 0.5)
+
+
+=== PDF page 142; printed page 128 ===
+128
+# target_actions = self.max_action * (tf.clip_by_value(
+target_actions , self.min_action , self.max_action))
+target_next_state_values = tf.squeeze(self.critic_target(
+next_states , target_actions), 1)
+target_next_state_values2 = tf.squeeze(self.critic_target2(
+next_states , target_actions), 1)
+critic_value = tf.squeeze(self.critic_main(states, actions),
+1)
+critic_value2 = tf.squeeze(self.critic_main2(states, actions
+), 1)
+next_state_target_value = tf.math.minimum(
+target_next_state_values , target_next_state_values2)
+target_values = rewards + self.gamma *
+next_state_target_value
+critic_loss1 = tf.keras.losses.MSE(target_values ,
+critic_value)
+critic_loss2 = tf.keras.losses.MSE(target_values ,
+critic_value2)
+grads1 = tape1.gradient(critic_loss1 , self.critic_main.
+trainable_variables)
+grads2 = tape2.gradient(critic_loss2 , self.critic_main2.
+trainable_variables)
+self.c_opt1.apply_gradients(zip(grads1, self.critic_main.
+trainable_variables))
+self.c_opt2.apply_gradients(zip(grads2, self.critic_main2.
+trainable_variables))
+self.trainstep +=1
+if self.trainstep % self.actor_update_steps == 0:
+with tf.GradientTape() as tape3:
+new_policy_actions = self.actor_main(states)
+actor_loss = -self.critic_main(states, new_policy_actions)
+actor_loss = tf.math.reduce_mean(actor_loss)
+grads3 = tape3.gradient(actor_loss , self.actor_main.
+trainable_variables)
+self.a_opt.apply_gradients(zip(grads3, self.actor_main.
+trainable_variables))
+#if self.trainstep % self.replace == 0:
+self.update_target()
+def get_reward(next_state):
+F = next_state[0] * 100
+dfdt = next_state[1] * 10
+t = next_state[2]
+F_ref = 60
+dfdt_limit = 2.5
+
+
+=== PDF page 143; printed page 129 ===
+129
+dfdt_low = -1.5
+dfdt_high = 1.5
+error_limit = 0.005
+error = F - F_ref
+F_low_limit = 59.90
+F_high_limit = 60.01
+#define error band
+error_up_limit = 0.003
+error_low_limit = -0.003
+if F < F_low_limit:
+alpha = 600
+elif F > F_high_limit:
+alpha = 600
+else:
+alpha = 0.1
+if np.absolute(dfdt) > dfdt_limit:
+beta = 2
+else:
+beta = 0.01
+reward = -alpha *(np.power((F-F_ref),2)) - beta * (np.power((dfdt),
+2))
+return reward
+class SaveNeuralNetwork:
+def __init__(self):
+pass
+def save_model(self, model, filename):
+# Save the Keras neural network model to an HDF5 file with the
+given filename
+model.save_weights(filename)
+# class Saving_Data:
+#
+def save_nn(self, actor_main , actor_target , critic_main ,
+critic_main2 , critic_target , critic_target2):
+#
+self.actor_main.save("action_main.h5")
+#
+self.actor_target.save("actor_target.h5")
+#
+self.critic_main.save("critic_main.h5")
+#
+self.critic_main2.save("critic_main2.h5")
+#
+self.critic_target.save("critic_target.h5")
+#
+self.critic_target2.save("critic_target2.h5")
+# Save actor/critic network
+# actor_model.save("actor_model.h5")
+# target_actor.save("target_actor.h5")
+# critic_model.save("critic_model.h5")
+# target_critic.save("target_critic.h5")
+def save_data():
+’’’save check matrix’’’
+np.savetxt(’check_a_sampled.txt’, check_a_sampled , fmt=’%f’)
+np.savetxt(’check_a_executed.txt’, check_a_executed , fmt=’%f’)
+
+
+=== PDF page 144; printed page 130 ===
+130
+#==============================Training Loop
+==================================#
+if __name__ == ’__main__’:
+#Load the episodic reward
+ep_reward = np.loadtxt(’episode_reward.txt’, dtype = float)
+ep_reward = ep_reward[:, None]
+episode = ep_reward.shape[0] - 1
+check_a_sampled = np.loadtxt(’check_a_sampled.txt’, dtype=float)
+check_a_executed = np.loadtxt(’check_a_executed.txt’, dtype=float)
+# ------------------------- Training loop
+------------------------------
+# Start Matlab engine and initialize sim model
+eng = matlab.engine.start_matlab()
+eng.ini_sim_DDPG(nargout=0)
+# Sim parameter
+start_time = 0.5
+# start time of Simulink
+stop_time = 1
+# stop time of Simulink
+step_time = (stop_time - start_time) / 100
+state_num = 3
+action_num = 2
+tf.random.set_seed(336699)
+agent = Agent(2)
+episods = 400
+#ep_reward = []
+total_avgr = []
+target = False
+reward_history = []
+# Train
+for s in range(episods):
+# start Simulink as initial state
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3/BESS/pause_time’, ’
+value’, str(start_time + 0.0001), nargout=0)
+eng.start_sim_DDPG(nargout=0)
+#Define the states
+#Bulid state matrix
+next_state_temp = np.array([eng.eval(’out.F(end)’)/100, eng.eval
+(’out.dfdt(end)’)/10, eng.eval(’out.t(end)’)])
+# flip dimension
+from (3, 0) to (1, 3)
+pause_time = start_time + step_time
+episode_reward = 0
+while True:
+# define current state
+state_temp = next_state_temp
+print(f’state temp = {state_temp}’)
+#get action based on current step
+action_temp = agent.act(state_temp)
+print(f’action_temp is {action_temp}’)
+
+
+=== PDF page 145; printed page 131 ===
+131
+#split action temp
+J = np.absolute(action_temp[0])
+print(f’virtual inertia = {J}’)
+D = np.absolute(action_temp[1])
+print(f’virtual damping = {D}’)
+#pass actions to simulink
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3/BESS/VSG/Inertia
+/Jp’, ’value’, str(J), nargout=0)
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3/BESS/VSG/Damping
+/Dp’, ’value’, str(D), nargout=0)
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3/BESS/pause_time’
+, ’value’, str(pause_time), nargout=0)
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3’, ’
+SimulationCommand’, ’continue’, nargout=0)
+t = eng.eval(’out.t(end)’)
+t = np.array([t])
+# Get next state
+#Build state matrix
+next_state_temp = np.array([eng.eval(’out.F(end)’)/100, eng.
+eval(’out.dfdt(end)’)/10, eng.eval(’out.t(end)’)])
+print(f’next state = {next_state_temp}’)
+#call get reward function to compute next state value
+if t <0.995:
+reward_temp = get_reward(next_state_temp)/10
+else:
+eng.getsettlingtime(nargout=0)
+settling_point = eng.eval(’settling_point’)
+print(f’settling point = {settling_point}’)
+#if settling_point > 0.8:
+zeta = 4
+reward_temp = (get_reward(next_state_temp) + (-zeta*(np.
+power(settling_point ,2)))/10)
+print(f’Zeta = {zeta}’)
+agent.savexp(state_temp , next_state_temp , action_temp ,
+reward_temp)
+agent.train()
+print(f’reward = {reward_temp}’)
+episode_reward += reward_temp
+print(f’cummulative reward = {episode_reward}’)
+save_data()
+#save neural networks
+save_nn = SaveNeuralNetwork()
+save_nn.save_model(agent.actor_main , ’actor_main.h5’)
+save_nn.save_model(agent.actor_target , ’actor_target.h5’)
+save_nn.save_model(agent.critic_main , ’critic_main.h5’)
+save_nn.save_model(agent.critic_main2 , ’critic_main2.h5’)
+save_nn.save_model(agent.critic_target , ’critic_target.h5’)
+
+
+=== PDF page 146; printed page 132 ===
+132
+save_nn.save_model(agent.critic_target2 , ’critic_target2.h5’
+)
+# episode done
+pause_time += step_time
+if pause_time > (stop_time + step_time):
+eng.set_param(’feeder_2_VSG_PQVFcontrol_TD3’, ’
+SimulationCommand’, ’stop’, nargout=0)
+done = True
+break
+ep_reward = np.append(ep_reward , episode_reward[None, None],
+axis =0)
+episode += 1
+np.savetxt(’episode_reward.txt’, ep_reward , fmt=’%f’)
+print(f’episode number = {episode}’)
+print(’Episode *{}* Reward == {}’.format(episode , episode_reward
+))
+reward_history.append(episode_reward)
+x = [i+1 for i in range(episods)]
+ts = eng.eval(’out.t’)
+t = ts
+t = np.resize(ts, 40990)
+Freq = eng.eval(’out.F’)
+Freq = np.resize(Freq ,40990)
+plt.plot(t, Freq)
+plt.title(’Frequency’)
+plt.show()
+ROCOF = eng.eval(’out.dfdt’)
+ROCOF = np.resize(ROCOF, 40990)
+plt.plot(t, ROCOF)
+plt.title(’ROCOF’)
+plt.show()
+Iner = eng.eval(’out.J’)
+Iner = np.resize(Iner, 40990)
+plt.plot(t, Iner)
+plt.title(’Virtual Inertia (shifted by 1e-5)’)
+plt.show()
+Damp = eng.eval(’out.D’)
+Damp = np.resize(Damp, 40990)
+plt.plot(t, Damp)
+plt.title(’Virtual Damping (shifted by 0.1)’)
+plt.show()
+# quit matlab engine
+eng.quit()
+#save training data
+
+
+=== PDF page 147; printed page 133 ===
+133
+save_data()
+#save neural networks
+save_nn = SaveNeuralNetwork()
+save_nn.save_model(agent.actor_main , ’actor_main.h5’)
+save_nn.save_model(agent.actor_target , ’actor_target.h5’)
+save_nn.save_model(agent.critic_main , ’critic_main.h5’)
+save_nn.save_model(agent.critic_main2 , ’critic_main2.h5’)
+save_nn.save_model(agent.critic_target , ’critic_target.h5’)
+save_nn.save_model(agent.critic_target2 , ’critic_target2.h5’)
+Listing A.1. Python Code for TD3 Agent
+
+
+=== PDF page 148; printed page 134 ===
+134
+Freq = out.freq;
+%find zero crossing
+zci = @(v) find(v(:).*circshift(v(:), [-1 0]) <= 0);
+%get high strike from zero crossing point
+tempH = Freq -60.01;
+indicesH = zci(tempH)
+%get low strike from zero crossing point
+tempL = Freq - 59.99;
+indicesL = zci(tempL)
+passval = 0;
+if (isempty(indicesH))
+passval = max(indicesL)
+elseif (isempty(indicesL))
+passval =max(indicesH)
+elseif (isempty(indicesH)) & (isempty(indicesL))
+passval = 1
+elseif max(indicesH) > max(indicesL)
+passval = max(indicesH);
+elseif max(indicesL) > max(indicesH)
+passval = max(indicesL);
+end
+%compute settling time
+if passval == 0
+settling_point = 1
+else
+settling_point = 0.5 + (passval*0.5)/50001
+end
+% figure
+% hold on
+% plot(Freq)
+% xline(passval);
+% yline(60.005);
+% yline(59.995);
+% axis tight
+Listing A.2. MATLAB Code for Computing Settling Time
+
+
+=== PDF page 149; printed page 135 ===
+135
+Figure 2. Banshee Microgrid Simulink Testbed
+Figure 3. VSG Active Power Loop With Dynamic J/D in Colored boxes

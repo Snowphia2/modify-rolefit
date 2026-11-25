@@ -1,0 +1,75 @@
+{
+  "experiment_id": "33_sync_modeling_envpool_qualified_registered_v3",
+  "purpose": "formal_comparison",
+  "track": "MODELING",
+  "train_source": "../../../outputs/vsg_bench/33_sync_train_test_numerical_qualification_v1/suite_0/qualified_suite.json",
+  "validation": "../../../outputs/vsg_bench/33_sync_validation_numerical_qualification_v1/suite_0/qualified_suite.json",
+  "test": "../../../outputs/vsg_bench/33_sync_train_test_numerical_qualification_v1/suite_1/qualified_suite.json",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_joint_steps": [
+    4096,
+    16384,
+    65536
+  ],
+  "bootstrap_repeats": 2000,
+  "fixed_factors": [
+    1,
+    4
+  ],
+  "methods": {
+    "mappo_tracking": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2,
+      "information_mode": "common_causal",
+      "electrical_backend": "envpool",
+      "envpool_threads": 4,
+      "num_envs": 8
+    },
+    "mappo_stab_obs_tracking": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2,
+      "information_mode": "common_causal",
+      "electrical_backend": "envpool",
+      "envpool_threads": 4,
+      "num_envs": 8
+    },
+    "mappo_stab_reward": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2,
+      "information_mode": "common_causal",
+      "electrical_backend": "envpool",
+      "envpool_threads": 4,
+      "num_envs": 8
+    },
+    "mappo_stab": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2,
+      "information_mode": "common_causal",
+      "electrical_backend": "envpool",
+      "envpool_threads": 4,
+      "num_envs": 8
+    }
+  },
+  "numerical_qualifications": [
+    "../../../outputs/vsg_bench/33_sync_train_test_numerical_qualification_v1",
+    "../../../outputs/vsg_bench/33_sync_validation_numerical_qualification_v1"
+  ]
+}

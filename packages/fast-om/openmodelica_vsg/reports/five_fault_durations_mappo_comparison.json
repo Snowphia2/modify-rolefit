@@ -1,0 +1,229 @@
+{
+  "checkpoint": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/survival_reset_0p77_0p80_seed7/training/checkpoint.pt",
+  "checkpoint_sha256": "257c217c7776b600a04681466d0e65373bb0e0715e0bd682eb671a5395f34405",
+  "environment": {
+    "horizon_s": 30.0,
+    "survival_only": true,
+    "window_s": 2.0,
+    "sync_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_deg": 0.5,
+    "action_factor": 4.0,
+    "smoothing": 0.2,
+    "failure_penalty": 1.0,
+    "gamma": 0.9995
+  },
+  "physics_step_s": 0.0001,
+  "continued_after_slip": true,
+  "comparisons": {
+    "baseline": [
+      {
+        "duration_s": 0.59,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.595199999988646,
+          10.591699999988654,
+          10.59729999998864
+        ],
+        "max_frequency_gap_hz": 1.1714669328105032,
+        "last5s_max_gap_hz": 0.0009801889562552901,
+        "last5s_max_individual_range_hz": 0.0016493902632959134,
+        "max_pair_displacement_deg": 178.15243274501285,
+        "final_mean_frequency_hz": 60.098066914792085,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/baseline_0.59s.npz",
+        "sha256": "fcbed1ee121256f753e0582c8753f77c5936311b19c70b52525bbdefac5309a7"
+      },
+      {
+        "duration_s": 0.64,
+        "success": false,
+        "first_slip_s": 11.256599999987104,
+        "actual_open_s": [
+          10.64479999998853,
+          10.641299999988538,
+          10.646899999988525
+        ],
+        "max_frequency_gap_hz": 2.096262872039752,
+        "last5s_max_gap_hz": 2.0952956179519617,
+        "last5s_max_individual_range_hz": 1.048929576618825,
+        "max_pair_displacement_deg": 10204.363979929352,
+        "final_mean_frequency_hz": 60.28937789088741,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/baseline_0.64s.npz",
+        "sha256": "0bf4ff6279d9d037b95a9b0c5272a99e4d45d04ff3f4a0f522e8213242f41a70"
+      },
+      {
+        "duration_s": 0.69,
+        "success": false,
+        "first_slip_s": 11.152599999987347,
+        "actual_open_s": [
+          10.694499999988414,
+          10.690999999988422,
+          10.69659999998841
+        ],
+        "max_frequency_gap_hz": 2.096096179060517,
+        "last5s_max_gap_hz": 2.095305504833483,
+        "last5s_max_individual_range_hz": 1.048976863668635,
+        "max_pair_displacement_deg": 10273.311485953476,
+        "final_mean_frequency_hz": 60.28439330845075,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/baseline_0.69s.npz",
+        "sha256": "b10d2d85fea3805398392f4b5879f28417968adaa3de25b9eb03102c42697ad5"
+      },
+      {
+        "duration_s": 0.74,
+        "success": false,
+        "first_slip_s": 11.111499999987442,
+        "actual_open_s": [
+          10.744399999988298,
+          10.740899999988306,
+          10.746599999988293
+        ],
+        "max_frequency_gap_hz": 2.0958617519038185,
+        "last5s_max_gap_hz": 2.095308534937203,
+        "last5s_max_individual_range_hz": 1.0489545207836741,
+        "max_pair_displacement_deg": 10311.456557206224,
+        "final_mean_frequency_hz": 60.30539258533656,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/baseline_0.74s.npz",
+        "sha256": "966aceb7fbf522ef3908f409cbaf841baecbda01770713467de73c3395607e44"
+      },
+      {
+        "duration_s": 0.79,
+        "success": false,
+        "first_slip_s": 11.097099999987476,
+        "actual_open_s": [
+          10.79509999998818,
+          10.791599999988188,
+          10.797399999988174
+        ],
+        "max_frequency_gap_hz": 2.122605552149736,
+        "last5s_max_gap_hz": 2.095305817696911,
+        "last5s_max_individual_range_hz": 1.0489181921588013,
+        "max_pair_displacement_deg": 10333.041195546899,
+        "final_mean_frequency_hz": 60.31919837201258,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/baseline_0.79s.npz",
+        "sha256": "e0426b3777f923185db6443a25ddd1a2c8a3fac02be60b622f79b4e24cafc24e"
+      }
+    ],
+    "mappo": [
+      {
+        "duration_s": 0.59,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.595399999988645,
+          10.591999999988653,
+          10.59759999998864
+        ],
+        "max_frequency_gap_hz": 0.8635564401132712,
+        "last5s_max_gap_hz": 0.000999466345398048,
+        "last5s_max_individual_range_hz": 0.0017101449876548713,
+        "max_pair_displacement_deg": 106.14042434525787,
+        "final_mean_frequency_hz": 60.100991737289974,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/mappo_0.59s.npz",
+        "sha256": "66f8c213f0c8555cf1985d9b7c8ab7564b5aa6387077c8e1f4fc47efa0e2c748"
+      },
+      {
+        "duration_s": 0.64,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.64509999998853,
+          10.641599999988538,
+          10.647199999988525
+        ],
+        "max_frequency_gap_hz": 0.9593619071117772,
+        "last5s_max_gap_hz": 0.0011451423534296623,
+        "last5s_max_individual_range_hz": 0.001920837595449143,
+        "max_pair_displacement_deg": 118.5544244329716,
+        "final_mean_frequency_hz": 60.1009880265315,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/mappo_0.64s.npz",
+        "sha256": "bfd84e1639178ffab8a23cbd426497f7bc89f48f01b416526b132fbcbbf87913"
+      },
+      {
+        "duration_s": 0.69,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.694699999988414,
+          10.691299999988422,
+          10.696899999988409
+        ],
+        "max_frequency_gap_hz": 1.0485020172584782,
+        "last5s_max_gap_hz": 0.0012463749366631305,
+        "last5s_max_individual_range_hz": 0.0020939825813357515,
+        "max_pair_displacement_deg": 132.50223816820804,
+        "final_mean_frequency_hz": 60.10098226543596,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/mappo_0.69s.npz",
+        "sha256": "d1d04a98ab91f2af2f3afb043fbf15ebadcbc7f25620ca260d394e36e7b700d9"
+      },
+      {
+        "duration_s": 0.74,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.744399999988298,
+          10.740899999988306,
+          10.746499999988293
+        ],
+        "max_frequency_gap_hz": 1.1285738637803746,
+        "last5s_max_gap_hz": 0.0013346701361811597,
+        "last5s_max_individual_range_hz": 0.0022451147647117864,
+        "max_pair_displacement_deg": 149.16507053185921,
+        "final_mean_frequency_hz": 60.10097558803293,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/mappo_0.74s.npz",
+        "sha256": "eb28f0fc8b47cefbad06def365eac03fe02dc53dc39f587bf40e19ca26b265ac"
+      },
+      {
+        "duration_s": 0.79,
+        "success": true,
+        "first_slip_s": null,
+        "actual_open_s": [
+          10.793999999988182,
+          10.79049999998819,
+          10.796099999988177
+        ],
+        "max_frequency_gap_hz": 1.1880820223847408,
+        "last5s_max_gap_hz": 0.0019448451408194956,
+        "last5s_max_individual_range_hz": 0.0032199966164867533,
+        "max_pair_displacement_deg": 173.971810562834,
+        "final_mean_frequency_hz": 60.10099208421747,
+        "trajectory": "/root/autodl-tmp/proj_elc/261008-100-vsg/openmodelica_vsg/results/marl_fault/five_duration_comparison_seed7/mappo_0.79s.npz",
+        "sha256": "4891339a004da4b96bcc69c328d2c5f2bc0eb8ed436beb1b37ff08ee87329e5b"
+      }
+    ]
+  },
+  "implementation_hashes": {
+    "fault_env.py": "99f56edbf185c4e5b0f2d7e200e0d561c9c012bd64ffae1e4032630b61591795",
+    "summarize_corrected_fault.py": "7526ed64ae6112149b045f27df3ae9ecf79a0142c8d6c7f2ae16c61d2f619b33",
+    "validate_fault.py": "3da7edf9d548386d27fd24b3f49570bd7f901ad7b5eb888fba453e6fa2d8d7ff",
+    "validate.py": "de7f2d53ec091b6f01a0475cc387c39f76b06a357c8839db25382c89279c3d76",
+    "evaluate_fault.py": "3662562880d402e8f5b096c55b6b1b7e6541d5bf914448d5759a9cb7feaeef64",
+    "fault_plant.py": "ee98436fb6951bbe6d98b46b08d2786bb87ea944be1c61ae5f85852bd159246b",
+    "report_survival_extension.py": "adf58965963759db714e84f57034b39d05709931dcf977aa8a7a0087600cb062",
+    "continue_fullbatch_on_failure.py": "1769c740d96977549864799954390921976a98c37364aca34fe7d0dc007db6d8",
+    "analyze_native_duration.py": "09e437d4235525264ee34d494ff98f6f35e11f9f017293d43c86609b073a8a4e",
+    "replay.py": "3620057e2cb70c08c5052a39eb293d0434cbd8f8818a2d02dc19185caa64e364",
+    "train.py": "e87e411c8f43520250ff383798133e9fff9400dbdcc9889977e02b68dbd61be9",
+    "report.py": "beb9390c27c26fca7131fda9ce3edfec8cf52139417073ac1ae84e77c2ccc678",
+    "report_survival_curriculum.py": "024d1cfcea268a3eb3a66c2e58e83959b4c42b367414e7e57f5f991a49ec841e",
+    "run_sliding_curriculum.py": "ebd5008c828aca1cda08cb026c612ba0c17c3dd8815140891600f4d76d90219a",
+    "run_survival_frontier.py": "46ec21bed41ebde637036700d100476814e0d2710483d5582ea9499a414750b4",
+    "mappo.py": "c6c2efd5b99c9f2acaad4dec5035bfe28d80dc0bd440a8daf029c8e863945483",
+    "evaluate_survival_rollouts.py": "cd3269b804cabe2e2be5504efc6e745b0fcc4b83cbb5037b1cb0eb147d991701",
+    "env.py": "20e51fff63c213bc7ab8bf617c48feebcdc5a5ce12ae76b053117351c3330f45",
+    "report_five_duration_comparison.py": "c4cfc9ddbeeb22b40941b6b60d9089929556c6ba036af70b27b3613619172731",
+    "plant.py": "f1d2a0cc8b772740971265baa378005cb7c3dc5cccd2a979bf7899ee35ddaf1b",
+    "run_narrow_reset.py": "0e4e0c47916be884728a31f0d3f9cfd5256684dbaccd4b7f82c070fa3454e622",
+    "report_fault.py": "6c174581bde3a295ace0132f682411906c27d113e8772c2bc6b023ee3748171a",
+    "recover_frontier_round.py": "7c4d1986ba33337d1a0dbb625b88e974caafb3d25c063d611572dfd0c12cfdb5",
+    "build_fmu.py": "aed31509cafee826f57cbdb675a56b5a74fac139cf4d9f3fd0bbc9e973bba06d",
+    "evaluate_checkpoint.py": "b0d7d6cc247d305d486edb374fa05c4aea0f7a848c0c583f6aa81ea7070ad374",
+    "build_fault.py": "dc2a577634273fd0afe91ab929f082b42acc1a61571f3847bcf42c76031938dd",
+    "report_random_duration.py": "6f61e7773f6edc5781da416022fe7d1a2c85c4741a70205edd93ed1fe23ba5fa",
+    "replay_fault_native.py": "53d455529de9afdc7c8c47fcb25a05dd0a8e8e4801f7e7d8fed02ce6641b1a9e",
+    "train_fault.py": "9d9074c4efc95c1e23fc29592cec80ff97c7061d155d3f3c4970e9943f6a7c2e",
+    "probe_fault_duration.py": "e85b53a74842a18a22a4f56ad81420426e0992f8e329c8c4a76018f5af040f35",
+    "reward.py": "9aca99f3a0699fd8efc61f86b7d016b4a25e05b6f3f12a0593b7ac145f7999e7",
+    "build_linear.py": "caa7c5ac353f72e046d70a11ba4915533a46cc28e6b20b2e2cb7a5e9c92cdee3",
+    "report_survival_frontier.py": "320aae91cb71a46c17de14bc3e8d62dbe4f9f07f827367dedee0ee949a7c29b8"
+  }
+}

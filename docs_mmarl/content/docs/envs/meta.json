@@ -1,0 +1,14 @@
+{
+  "title": "环境",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "environments",
+    "multiwalker-environment",
+    "multiwalker-transient-extension",
+    "mapdn-power-grid-environment",
+    "mapdn-transient-extension",
+    "sumo-traffic-environment",
+    "other-environments"
+  ]
+}

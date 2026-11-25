@@ -1,0 +1,448 @@
+{
+  "suite_id": "grid118_electrical_v2_test",
+  "split": "test",
+  "scenarios": [
+    {
+      "scenario_id": "118_test_bus21_load5MW_step",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 21,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 5.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus21_load5MW_pulse5s",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 21,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 5.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus21_load25MW_step",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 21,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 25.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus21_load25MW_pulse5s",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 21,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 25.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus80_load5MW_step",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 80,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 5.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus80_load5MW_pulse5s",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 80,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 5.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus80_load25MW_step",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 80,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": 25.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_bus80_load25MW_pulse5s",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 80,
+          "on_s": 10.0,
+          "off_s": 15.0,
+          "amplitude": 25.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "constant_impedance_nominal_MW_at_initial_voltage",
+        "all_VSG_Z0_equals_Z1"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_fault69_125ms",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 69,
+          "on_s": 10.0,
+          "off_s": 10.125,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_fault69_150ms",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "fault",
+          "kind": "three_phase_ground_fault",
+          "target": 69,
+          "on_s": 10.0,
+          "off_s": 10.15,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "118_test_source69_delta-40MW",
+      "map_id": "GRID118-A54",
+      "events": [
+        {
+          "event_id": "source",
+          "kind": "source_power",
+          "target": 69,
+          "on_s": 10.0,
+          "off_s": null,
+          "amplitude": -40.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45.0,
+        "confirmation_s": 2.0,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [],
+      "schema_version": 1
+    }
+  ]
+}

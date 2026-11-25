@@ -1,0 +1,11 @@
+{
+  "title": "HARL 集成",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "harl-integration",
+    "runner-system",
+    "algorithm-registration-and-configuration",
+    "logging-system"
+  ]
+}

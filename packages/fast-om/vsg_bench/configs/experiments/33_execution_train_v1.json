@@ -1,0 +1,45 @@
+{
+  "suite_id": "33_execution_train",
+  "split": "train",
+  "scenarios": [
+    {
+      "scenario_id": "execution_train",
+      "map_id": "GRID33-K2",
+      "events": [
+        {
+          "event_id": "load",
+          "kind": "load_z",
+          "target": 11,
+          "on_s": 0.01,
+          "off_s": null,
+          "amplitude": 1,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 0.04,
+        "confirmation_s": 0.01,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "map_default",
+      "provenance": "bench_extension",
+      "assumptions": [],
+      "schema_version": 1
+    }
+  ]
+}

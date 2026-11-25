@@ -1,0 +1,13 @@
+{
+  "status": "single_scenario_numerical_qualification_not_full_catalog",
+  "scenario_sha256": "0a0c83a59a160c408d3b32880ac64f2373d3f6bc363e3075a760b59110d7f677",
+  "integration_s": 2.5e-05,
+  "decision_s": 0.01,
+  "contact_clock_s": 0.0001,
+  "qualification_gate": "outputs/vsg_bench/33_fault28_75ms_45s_fine25us_gate_v1.json",
+  "qualification_gate_sha256": "dc2bcbce50be15a41bd9a08dd4dbd1acabfb383dbe1b21e5e7bfa89415f6c8c5",
+  "physical_outcome": "pole_slip_preserved",
+  "excludes": [
+    "other_cases_not_qualified_by_this_gate"
+  ]
+}

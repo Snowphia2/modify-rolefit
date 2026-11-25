@@ -1,0 +1,67 @@
+{
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "packages": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pybind11": "3.1.0",
+    "gymnasium": "1.4.0",
+    "dm-env": "1.6",
+    "optree": "0.20.0",
+    "fmpy": "0.3.32",
+    "pytest": "9.1.1"
+  },
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "openmodelica": "OpenModelica 1.27.1",
+  "envpool_source_commit": "197a3523552ddbe180b1733a3c70d49a5895c62f",
+  "models": {
+    "artifacts/load39_harmonic_foh_h0.0001_warmup20.bin": "054d93c43a7679664f00b4768458ce048c29f26b603b2fb6cb659b36ac3133c8",
+    "artifacts/load39_harmonic_foh_h0.001.bin": "343063d6a857619b6d87f3e74a260be3ac2dd57ce8f0a072670007a6c4c3d32e",
+    "artifacts/fault118_69.bin": "211a53fc9c3bde82a6376b1aeb5e330b43fed13ea580265e68527a483365f15f",
+    "artifacts/load39_foh_h0.001.bin": "e2208ced01f26bd8a261e985434928cecf63897ed21f7cd2d18b1e86c9b28648",
+    "artifacts/load39_tustin_h0.0001.bin": "82980c8a03297fcd5de05ec0505f9db508b8243ccb2ba1d138f169029ccbfaa3",
+    "artifacts/load39_harmonic_foh_h0.0001.bin": "690bffe8b3460f630a3de46932551c789a8dcb0b4bb5f725deb367697670bbbd",
+    "artifacts/load39_tustin_h0.001.bin": "f106ef280e2977f9504b0dad773e78cc79cbb8463c41a44c144b287c51a1be1d",
+    "artifacts/fault118_69_89.bin": "01a7ff3705278195c84c724460cc26d69e9d7cdbf90710bfc695a093358d3353",
+    "artifacts/load39_foh_h0.0001.bin": "f1037d64f0e70e82866acdc6de1591f1c2c6dcdfdc2695551ff300c058b7fec1",
+    "artifacts/fault39_h0.001.bin": "558ad53abed0fe804077d02be79604e9d6ac2e92436d37ad6e846d5f47098d83",
+    "artifacts/fmu39.bin": "aa4de50aac21d7fade9ca7987ddf60d5139cc6444a121044ce75c86c43c7ed38",
+    "artifacts/fault39_h0.0001.bin": "3bcd2243d335d4624f359b1b6d3c5af6f6807c9bcf8880521a9627ab54c3814a"
+  },
+  "native_sources": {
+    "native/adapter.py": "38adf3fb9b197b5661d0c3a332cf63eca99ce9df8e5d4b6bedbc1e30b858c703",
+    "native/native_probe.cc": "6955a4e7571906b86f24b4ee9e4746e024d0f3fea63e5c66676e4bd76def5ab9",
+    "native/envpool/openmodelica/sparse.h": "4222976d3b8d8ed7f10110d457b6f6598dfb5338f73681e840d13d43d980cbf2",
+    "native/envpool/openmodelica/data.h": "0c2751a51bd9e058f076e141d3bc4317feffd5d34d55de228b9259d150dfaf48",
+    "native/envpool/openmodelica/openmodelica.h": "a8bc9bb7a37ad011d0f9e967932d406120c258519703db8969b4a29652bfe261",
+    "native/envpool/openmodelica/dense.h": "4ab8b075d56198ec8926312e1dd0b405e9d3fbbde2a3dccbd6f8d1dc809085d1",
+    "native/envpool/openmodelica/fmu.h": "af930209daf9d5fb2c76b732b565d00793b7c7924bae19f848587bca277e684c",
+    "native/envpool/openmodelica/openmodelica.cc": "6ebdd2cd98c96955e8674454b00b7d160ddf9ca53bf5af5213374747d545b3e9",
+    "native/envpool/openmodelica/__init__.py": "a77dd60b61a30d8c1dd89a3447de03e7087ccbea89f0270cf285c6cf71708a7d",
+    "native/envpool/openmodelica/registration.py": "aa2cec4bbaed003e8bd73b42c2b16a3b22ff637910cbfeeef1bcfa7f87a04737",
+    "native/envpool/openmodelica/task.h": "56cc254de86c4e878e84001a1a11bbdebce59d4a17066fbe68f750bf23c418f6"
+  },
+  "envpool_core_sha256": {
+    "envpool/core/xla_template.h": "eafd53fc67dafbe44a4a02657d9c1ce7e321beae1b92fd2612d705dbde599bae",
+    "envpool/core/state_buffer.h": "0fbee728bfb4af9a3ead02cfdd1856d9c093186f19030d0cd0dfed9983f8466a",
+    "envpool/core/env.h": "11a060266775ae4959c3e568e4c406c9cc1ab35192cf75cf967f8efe82177d52",
+    "envpool/core/env_spec.h": "3ebabbfc7ec9d7751e152cd297f49bf923d797fb78a536fc615fba6fe73ef54f",
+    "envpool/core/buffer_pool.h": "b90f142879fec51f8c2be332c71520aad23ca121c0152ec34417ba556f368fea",
+    "envpool/core/envpool.h": "05876e528650430015bedeb702aac457ad57d78aa61ba79abe3a87bc01ce89b4",
+    "envpool/core/state_buffer_queue.h": "de5262209777ba9832cdad49adb736ae1c4d78fac2a1309d70da8f0f5230993e",
+    "envpool/core/xla.h": "1273dcf037b00498c20c00d0a14f7d0e6fb50a590d1f16f2d2e87448b870e6db",
+    "envpool/core/cuda_driver.h": "46beb3c59b2f95aab2e359cfc489005c0fe0c352ad085a63df7e82ef067ff133",
+    "envpool/core/py_envpool.h": "47b87e92f41523d872767d5bfa37631501e15cac51c37282a64e2c18d058ed0f",
+    "envpool/core/spec.h": "0ccb7ec3be677c55bcc8c48b1bf7c9ddec545db7e8fb8b9ce60023ea260644a5",
+    "envpool/core/action_buffer_queue.h": "b7e2bc3ea75347905b6b9fe5f4c0d4c79eb6ad2c5859518ffcd9d029127c9529",
+    "envpool/core/async_envpool.h": "069e258e9ee0ff3daec35dc1c3fa9e74d5af1b419ebe056109d6047211e083d5",
+    "envpool/core/type_utils.h": "1035e45d8fc99db43972ba05f37455b5732a78fc812562e898d71c7f73658988",
+    "envpool/core/circular_buffer.h": "8059b3a8486173c80e74584438434b9421197398a34aeb257f12d34ab84aff4a",
+    "envpool/core/tuple_utils.h": "efc6817cf0b82022ebed25c40058ef4b6b04e1bb5ea56ce388f26c05b15a8a12",
+    "envpool/core/dict.h": "9808f070cad6b6b8ef3d2c83e11aa225bae066c94c33e29b1e2d5bb603b1f60f",
+    "envpool/core/array.h": "f30ea9a59063d197f04883d632f1a55a334f1b6ad9bdf9b3e340f7df2446d5ea"
+  },
+  "compiled_artifacts": {
+    "vendor/envpool/envpool/openmodelica/openmodelica_envpool.cpython-312-x86_64-linux-gnu.so": "0e70a24b4a3b95548dd3c0bb50c22853ce36533676aa30aff02ea9d43be08c41",
+    "build/vsg_native_probe": "3d0a7a79ef64508960b9544ceb8bf89f60610fa15d390436eac9095e23b6b144"
+  }
+}

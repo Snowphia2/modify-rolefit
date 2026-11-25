@@ -1,0 +1,14 @@
+{
+  "title": "暂态检测框架",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "transient-detection-framework",
+    "theoretical-foundations",
+    "phase-adaptive-reward",
+    "multiwalker-transient-implementation",
+    "mapdn-transient-implementation",
+    "sumo-transient-implementation",
+    "migration-guide"
+  ]
+}

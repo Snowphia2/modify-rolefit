@@ -1,0 +1,10 @@
+signal,title,inflection_step,collapse_step,lead_time_steps,lead_time_seconds,meets_30,meets_50,meets_80
+system_total_running,Total running vehicles,53.0,82,29.0,870.0,False,False,False
+queued_vehicles,Queued vehicles,53.0,82,29.0,870.0,False,False,False
+system_mean_speed,Mean speed (m/s),74.0,82,8.0,240.0,False,False,False
+system_total_waiting_time,Total waiting time,53.0,82,29.0,870.0,False,False,False
+network_t_max,Network max waiting time,60.0,82,22.0,660.0,False,False,False
+bottleneck_queue,Bottleneck queue,74.0,82,8.0,240.0,False,False,False
+max_lane_queue_ratio_max,Max lane queue ratio (net),72.0,82,10.0,300.0,False,False,False
+pressure_abs_max,Node pressure |.| (net max),74.0,82,8.0,240.0,False,False,False
+max_lane_density_max,Max lane density (net),,82,,,False,False,False

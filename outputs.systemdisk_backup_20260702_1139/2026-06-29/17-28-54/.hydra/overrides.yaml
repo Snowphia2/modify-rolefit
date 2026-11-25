@@ -1,0 +1,3 @@
+- wandb.enabled=false
+- train_algo_cfg.train.num_env_steps=50000
+- train_algo_cfg.train.n_rollout_threads=4

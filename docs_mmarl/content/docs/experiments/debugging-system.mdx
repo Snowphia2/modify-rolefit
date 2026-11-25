@@ -1,0 +1,526 @@
+---
+title: "调试系统"
+description: "调试系统"
+---
+
+# 调试系统
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面的上下文：
+
+- [packages/MMARL/mmarl/framework/core/customized_env.py](/packages/MMARL/mmarl/framework/core/customized_env.py)
+- [packages/MMARL/mmarl/framework/core/debug/__init__.py](/packages/MMARL/mmarl/framework/core/debug/__init__.py)
+- [packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/__init__.py](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/__init__.py)
+- [packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/entrypoint.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/entrypoint.py)
+
+</details>
+
+
+
+## 目的与范围
+
+调试系统为 MMARL 环境提供交互式与自动化的调试能力，使研究人员能够检查环境内部状态、将自定义指标记录到 TensorBoard，并在 step 与 episode 边界实现自定义调试逻辑。该系统支持两种模式：基于处理器回调的**交互式调试**，以及使用预定义会话逻辑的**脚本化调试**。
+
+本页面记录调试框架基础设施。有关包括训练与评估在内的实验执行模式，请参见 [运行实验](#6)。有关特定环境的可视化与渲染，请参见 [渲染与可视化](#6.3)。
+
+---
+
+## 调试系统架构
+
+调试系统由三种互补机制组成：
+
+1. **调试处理器系统**：基于回调的交互式调试，自定义处理器响应 step 与 episode 事件
+2. **调试会话系统**：基于脚本的调试，执行预定义的逻辑序列
+3. **调试入口点**：特定模式的入口点类，用于编排调试执行
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Debug Mode Selection"
+        CLI["uv run -m config<br/>mode=debug/debug_session"]
+        CustomizedEnv["BaseCustomizedEnv.run()"]
+        ModeCheck{"mode?"}
+    end
+    
+    subgraph "Debug Handler Mode"
+        DebugHandler["BaseDebugHandler<br/>on_step/on_episode_end"]
+        DebugEntrypoint["BaseDebugEntrypoint<br/>run()"]
+        HandlerExecution["Handler Execution<br/>Callbacks at step/episode"]
+    end
+    
+    subgraph "Debug Session Mode"
+        SessionConfig["DebugSessionConfig<br/>n_episodes/tensorboard_dir"]
+        SessionEntrypoint["BaseDebugSessionEntrypoint<br/>run()"]
+        DebugSession["BaseDebugSession<br/>on_step/on_episode_end"]
+        TBWriter["TensorBoard Writer<br/>SummaryWriter"]
+    end
+    
+    subgraph "Environment-Specific"
+        MWHandler["MultiWalkerDebugHandler<br/>PackageState/WalkerState"]
+        MWSession["MultiWalkerDebugSession<br/>get_package_state()"]
+    end
+    
+    subgraph "Debug Context"
+        StepContext["DebugStepContext<br/>obs/actions/rewards"]
+        EpisodeContext["DebugEpisodeContext<br/>episode_metrics"]
+    end
+    
+    CLI --> CustomizedEnv
+    CustomizedEnv --> ModeCheck
+    
+    ModeCheck -->|"debug"| DebugHandler
+    ModeCheck -->|"debug_session"| SessionConfig
+    
+    DebugHandler --> DebugEntrypoint
+    DebugEntrypoint --> HandlerExecution
+    
+    SessionConfig --> SessionEntrypoint
+    SessionEntrypoint --> DebugSession
+    DebugSession --> TBWriter
+    
+    DebugHandler -.implements.-> MWHandler
+    DebugSession -.implements.-> MWSession
+    
+    HandlerExecution --> StepContext
+    HandlerExecution --> EpisodeContext
+    DebugSession --> StepContext
+    DebugSession --> EpisodeContext
+    
+    style DebugHandler fill:#ffcccc
+    style DebugSession fill:#ccffcc
+    style TBWriter fill:#ccccff`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/customized_env.py#L238](/packages/MMARL/mmarl/framework/core/customized_env.py#L238)
+- [/packages/MMARL/mmarl/framework/core/debug/__init__.py#L1](/packages/MMARL/mmarl/framework/core/debug/__init__.py#L1)
+
+---
+
+## 调试处理器系统
+
+### BaseDebugHandler
+
+`BaseDebugHandler` 定义了交互式调试的抽象接口。处理器在 step 与 episode 边界接收回调，从而允许自定义检查与记录逻辑。
+
+**核心接口：**
+
+| 方法 | 签名 | 目的 |
+|--------|-----------|---------|
+| `on_step` | `(context: DebugStepContext) -> None` | 在每次环境 step 之后调用 |
+| `on_episode_end` | `(context: DebugEpisodeContext) -> None` | 在 episode 终止时调用 |
+
+在以调试模式启动时，处理器会传递给 `BaseCustomizedEnv.run()`：
+
+```python
+# From config.py (debug mode)
+if __name__ == "__main__":
+    handler = MyCustomDebugHandler()
+    MyCustomizedEnv.run(cfg, debug_handler=handler)
+```
+
+[/packages/MMARL/mmarl/framework/core/customized_env.py#L238](/packages/MMARL/mmarl/framework/core/customized_env.py#L238) 验证在调试模式下必须提供处理器。
+
+### 环境特定处理器
+
+每个环境都可以实现专门的处理器，以暴露领域特定数据：
+
+**MultiWalkerDebugHandler** 提供：
+- `PackageState`：包裹位置、角度、速度
+- `WalkerState`：每个智能体的位置、角度、摔倒状态
+- 地形信息访问
+
+<Mermaid
+  chart={`graph LR
+    subgraph "Handler Hierarchy"
+        BaseHandler["BaseDebugHandler<br/>on_step/on_episode_end"]
+        MWHandler["MultiWalkerDebugHandler<br/>PackageState/WalkerState"]
+    end
+    
+    subgraph "Data Classes"
+        PackageState["PackageState<br/>x/y/angle/velocity"]
+        WalkerState["WalkerState<br/>agent_idx/x/y/angle/is_fallen"]
+    end
+    
+    BaseHandler -.implements.-> MWHandler
+    MWHandler --> PackageState
+    MWHandler --> WalkerState`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/__init__.py#L1](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/__init__.py#L1)
+
+---
+
+## 调试会话系统
+
+### BaseDebugSession
+
+`BaseDebugSession` 提供带自动 TensorBoard 集成的脚本化调试。与处理器不同，会话是自包含脚本，会在固定数量的 episode 内执行。
+
+**关键特性：**
+
+| 特性 | 描述 |
+|---------|-------------|
+| Episode 控制 | 在 `DebugSessionConfig` 中配置 `n_episodes` |
+| TensorBoard 记录 | 自动将标量/视频记录到 `tensorboard_dir` |
+| 环境访问 | 直接访问 `env` 与 `runner` 实例 |
+| 自定义标量 | 覆写 `_get_custom_scalars()` 以实现领域特定指标 |
+| 渲染支持 | 覆写 `_get_render_frame()` 以进行视频录制 |
+
+### 生命周期工作流
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Config as DebugSessionConfig
+    participant Entrypoint as BaseDebugSessionEntrypoint
+    participant Session as BaseDebugSession
+    participant TBWriter as TensorBoard Writer
+    participant Env as Environment
+    
+    Config->>Entrypoint: n_episodes, tensorboard_dir
+    Entrypoint->>Session: Initialize (env, runner, tensorboard_dir)
+    Session->>TBWriter: Create SummaryWriter
+    
+    loop For n_episodes
+        Session->>Env: reset()
+        Env-->>Session: observations
+        
+        loop Until episode ends
+            Session->>Session: on_step(context)
+            Session->>Session: _get_custom_scalars()
+            Session->>TBWriter: add_scalars(step)
+            Session->>Env: step(actions)
+            Env-->>Session: obs, rewards, dones
+        end
+        
+        Session->>Session: on_episode_end(context)
+        Session->>Session: _get_render_frame()
+        Session->>TBWriter: add_video(episode)
+    end
+    
+    Session->>TBWriter: flush() and close()`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/customized_env.py#L248](/packages/MMARL/mmarl/framework/core/customized_env.py#L248)
+
+---
+
+## 调试上下文对象
+
+调试回调会接收结构化的上下文对象，其中包含 step 或 episode 数据：
+
+### DebugStepContext
+
+包含单个环境 step 的数据：
+
+| 字段 | 类型 | 描述 |
+|-------|------|-------------|
+| `step` | `int` | 全局 step 计数器 |
+| `episode` | `int` | Episode 计数器 |
+| `env` | `Any` | 环境实例 |
+| `runner` | `Any` | 运行器实例 |
+| `obs` | `dict` | 智能体观测 |
+| `actions` | `dict` | 智能体动作 |
+| `rewards` | `dict` | 智能体奖励 |
+| `dones` | `dict` | 智能体 done 标志 |
+| `infos` | `dict` | 智能体 info 字典 |
+
+### DebugEpisodeContext
+
+包含 episode 级别的汇总数据：
+
+| 字段 | 类型 | 描述 |
+|-------|------|-------------|
+| `episode` | `int` | Episode 计数器 |
+| `env` | `Any` | 环境实例 |
+| `runner` | `Any` | 运行器实例 |
+| `episode_length` | `int` | episode 中的 step 数 |
+| `episode_metrics` | `dict` | 聚合指标 |
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/debug/__init__.py#L10](/packages/MMARL/mmarl/framework/core/debug/__init__.py#L10)
+
+---
+
+## MultiWalker 调试实现
+
+MultiWalker 环境展示了全面的调试支持：
+
+### MultiWalkerDebugSession
+
+`MultiWalkerDebugSession` 在 `BaseDebugSession` 的基础上扩展了领域特定访问器：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "MultiWalkerDebugSession Methods"
+        Session["MultiWalkerDebugSession"]
+        
+        subgraph "Package Inspection"
+            GetPkgState["get_package_state()<br/>→ PackageState"]
+            GetPkgAngle["get_package_angle_deg()<br/>→ float"]
+            GetPkgX["get_package_x()<br/>→ float"]
+            GetPkgY["get_package_y()<br/>→ float"]
+        end
+        
+        subgraph "Walker Inspection"
+            GetWalkerStates["get_walker_states()<br/>→ list[WalkerState]"]
+            GetWalkerCount["get_walker_count()<br/>→ int"]
+            GetWalkerState["get_walker_state(idx)<br/>→ WalkerState"]
+        end
+        
+        subgraph "Terrain Analysis"
+            GetTerrainHeight["get_terrain_height(x)<br/>→ float"]
+            GetSlopeAngle["get_current_slope_angle()<br/>→ float"]
+        end
+        
+        Session --> GetPkgState
+        Session --> GetPkgAngle
+        Session --> GetPkgX
+        Session --> GetPkgY
+        Session --> GetWalkerStates
+        Session --> GetWalkerCount
+        Session --> GetWalkerState
+        Session --> GetTerrainHeight
+        Session --> GetSlopeAngle
+    end`}
+/>
+### 自定义标量
+
+[/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L193](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L193) 实现了 `_get_custom_scalars()` 以暴露：
+
+**包裹指标：**
+- `package/x`、`package/y`、`package/angle`
+- `package/velocity_x`、`package/velocity_y`
+- `package/angular_velocity`、`package/angular_acceleration`
+
+**Walker 指标**（前 3 个智能体）：
+- `walker_{i}/x`、`walker_{i}/y`、`walker_{i}/angle`**地形指标：**
+- `terrain/slope_angle`
+
+**阶段检测调试信息**（如果可用）：
+- `phase/mean_velocity`, `phase/mean_velocity_abs`
+- `phase/jerk_magnitude`
+- `phase/var_early`, `phase/var_recent`
+- 布尔标志：`oscillation_decaying`, `jerk_stable`, `velocity_low`, `out_of_bounds`, `high_velocity`
+
+### 根环境访问
+
+[/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L40](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L40) 展示了如何通过包装器层访问底层模拟器：
+
+```python
+def _get_root_env(self) -> Any:
+    """Get the underlying PettingZoo environment"""
+    env = self.env
+    if hasattr(env, "root_env"):  # EnhancedMMARLEnv wrapper
+        return env.root_env
+    return env
+```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L1](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L1)
+
+---
+
+## TensorBoard 集成
+
+调试会话会自动创建 TensorBoard 日志以用于可视化：
+
+<Mermaid
+  chart={`graph LR
+    subgraph "TensorBoard Logging"
+        Session["BaseDebugSession"]
+        Writer["SummaryWriter"]
+        
+        subgraph "Logged Data"
+            Scalars["Custom Scalars<br/>_get_custom_scalars()"]
+            Videos["Render Frames<br/>_get_render_frame()"]
+        end
+        
+        subgraph "Output"
+            TBDir["tensorboard_dir/<br/>events.out.tfevents"]
+        end
+    end
+    
+    Session --> Writer
+    Scalars --> Writer
+    Videos --> Writer
+    Writer --> TBDir`}
+/>
+### 配置
+
+在 `DebugSessionConfig` 中指定 TensorBoard 目录：
+
+```python
+@dataclass
+class DebugSessionConfig:
+    n_episodes: int = 10
+    tensorboard_dir: str | None = None  # Auto-generated if None
+```
+
+### 查看日志
+
+```bash
+tensorboard --logdir=path/to/tensorboard_dir
+```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L28](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/debug/mw_debug_session.py#L28)
+
+---
+
+## 调试入口点注册
+
+调试入口点必须在 `BaseCustomizedEnv.get_entrypoints()` 返回的 `EntrypointBundle` 中注册：
+
+```python
+class MyCustomizedEnv(BaseCustomizedEnv):
+    @classmethod
+    def get_entrypoints(cls) -> EntrypointBundle:
+        from .entrypoint import (
+            TrainEntrypoint,
+            EvalEntrypoint,
+            RenderEntrypoint,
+            DebugEntrypoint,           # Handler-based
+            DebugSessionEntrypoint,    # Session-based
+        )
+        
+        return EntrypointBundle(
+            train=TrainEntrypoint,
+            eval=EvalEntrypoint,
+            render=RenderEntrypoint,
+            debug=DebugEntrypoint,
+            debug_session=DebugSessionEntrypoint,
+        )
+```
+
+[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/__init__.py#L36](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/__init__.py#L36) 演示了这种模式。
+
+### 调试入口点实现
+
+**基于处理器（调试模式）：**
+
+```python
+class DebugEntrypoint(BaseDebugEntrypoint):
+    def __init__(
+        self,
+        experiment: ExperimentConfig,
+        checkpoint: CheckpointConfig,
+        handler: BaseDebugHandler,
+    ) -> None:
+        # Apply environment-specific overrides
+        override_cfg = MyOverrideConfig()
+        override_cfg.configure()
+        
+        super().__init__(experiment, checkpoint, handler)
+```
+
+**基于会话（调试会话模式）：**
+
+```python
+class DebugSessionEntrypoint(BaseDebugSessionEntrypoint):
+    def __init__(
+        self,
+        experiment: ExperimentConfig,
+        checkpoint: CheckpointConfig,
+        debug_session_cfg: DebugSessionConfig,
+    ) -> None:
+        # Apply environment-specific overrides
+        override_cfg = MyOverrideConfig()
+        override_cfg.configure()
+        
+        super().__init__(experiment, checkpoint, debug_session_cfg)
+```
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/entrypoint.py#L83](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_slope_terrain/entrypoint.py#L83)
+
+---
+
+## 运行调试模式
+
+### 基于处理器的调试
+
+使用自定义处理器启动：
+
+```bash
+# In config.py
+from mmarl.framework.envs.multiwalker.mmarl.debug import MultiWalkerDebugHandler
+
+@hydra.main(...)
+def main(cfg: DictConfig) -> None:
+    handler = MultiWalkerDebugHandler()
+    MyCustomizedEnv.run(cfg, debug_handler=handler)
+
+# Command line
+uv run -m my_config mode=debug checkpoint.path=/path/to/checkpoint
+```
+
+### 基于会话的调试
+
+在配置中配置会话：
+
+```python
+@dataclass
+class MyRunConfig(HydraRunConfig):
+    mode: RunMode = RunMode.DEBUG_SESSION
+    debug_session: DebugSessionConfig = field(
+        default_factory=lambda: DebugSessionConfig(
+            n_episodes=10,
+            tensorboard_dir="./debug_logs"
+        )
+    )
+```
+
+启动：
+
+```bash
+uv run -m my_config mode=debug_session \
+    checkpoint.path=/path/to/checkpoint \
+    debug_session.n_episodes=20
+```
+
+### 模式选择逻辑
+
+[/packages/MMARL/mmarl/framework/core/customized_env.py#L238](/packages/MMARL/mmarl/framework/core/customized_env.py#L238) 实现了模式选择：
+
+<Mermaid
+  chart={`graph TD
+    CheckMode{"mode?"}
+    
+    CheckMode -->|"debug"| ValidateHandler{"handler<br/>provided?"}
+    CheckMode -->|"debug_session"| ValidateConfig{"debug_session<br/>config?"}
+    
+    ValidateHandler -->|"No"| ErrorHandler["ValueError:<br/>debug_handler required"]
+    ValidateHandler -->|"Yes"| CheckDebugEP{"debug entrypoint<br/>registered?"}
+    
+    ValidateConfig -->|"No"| ErrorConfig["ValueError:<br/>debug_session config required"]
+    ValidateConfig -->|"Yes"| CheckSessionEP{"debug_session entrypoint<br/>registered?"}
+    
+    CheckDebugEP -->|"No"| ErrorDebugEP["ValueError:<br/>Register DebugEntrypoint"]
+    CheckDebugEP -->|"Yes"| CreateDebug["Create DebugEntrypoint<br/>(experiment, checkpoint, handler)"]
+    
+    CheckSessionEP -->|"No"| ErrorSessionEP["ValueError:<br/>Register DebugSessionEntrypoint"]
+    CheckSessionEP -->|"Yes"| CreateSession["Create DebugSessionEntrypoint<br/>(experiment, checkpoint, session_cfg)"]
+    
+    CreateDebug --> Run["entrypoint.run()"]
+    CreateSession --> Run`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/customized_env.py#L238](/packages/MMARL/mmarl/framework/core/customized_env.py#L238)
+
+---
+
+## 总结
+
+调试系统提供了两种互补的调试方法：
+
+| 模式 | 使用场景 | 接口 | 输出 |
+|------|----------|-----------|--------|
+| **调试（处理器）** | 交互式调试，自定义逻辑 | 实现 `BaseDebugHandler` | 自定义日志/行为 |
+| **调试会话** | 自动化调试，指标收集 | 扩展 `BaseDebugSession` | TensorBoard 日志 + 视频 |
+
+两种模式都与入口点系统无缝集成，支持 Checkpoint 加载，并且可以通过自定义处理器/会话实现来访问特定于环境的状态。
+
+---

@@ -1,0 +1,710 @@
+---
+title: "SUMO 交通环境"
+description: "SUMO 交通环境"
+---
+
+# SUMO 交通环境
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面的上下文：
+
+- [.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md](/.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py)
+
+</details>
+
+
+
+## 目的与范围
+
+本页面记录了 SUMO 信号灯控制环境，该环境使用 SUMO（Simulation of Urban MObility）交通仿真器来创建多智能体强化学习任务。该环境对城市道路网络中的交通信号灯控制进行建模，其中多个智能体协同以最小化交通拥堵。
+
+本页面涵盖基础 SUMO 环境接口、配置系统、指标收集，以及包括瞬态检测和课程学习在内的专用变体。有关更广泛的环境框架与 hook 系统的信息，请参见 [Environment 接口 System](#2.5) 和 [Enhanced Environment System](#2.6)。有关瞬态检测理论与相位自适应奖励的详细信息，请参见 [瞬态 Detection Framework](#8)。
+
+**来源：** 高层架构图（图 1、图 3）
+
+---
+
+## 环境概览
+
+SUMO 环境将交通信号控制实现为一个多智能体协同问题。每个智能体控制道路网络中某个路口的一个交通信号灯，接收有关交通状况的观测，并输出用于设置信号相位的动作。
+
+### 关键特性
+
+| 方面 | 描述 |
+|--------|-------------|
+| **模拟器** | SUMO（Simulation of Urban MObility） |
+| **任务** | 交通信号控制以最小化拥堵 |
+| **默认路网** | 4×4 网格（16 个路口/智能体） |
+| **观测类型** | 交通状态（排队长度、等待时间、相位信息） |
+| **动作类型** | 离散（选择信号相位） |
+| **回合长度** | 通过 `num_seconds` 可配置（默认：3000s / 50 分钟） |
+| **时间粒度** | 通过 `delta_time` 可配置（默认：5s，课程：30s） |
+
+### SUMO 集成架构
+
+<Mermaid
+  chart={`graph TB
+    subgraph "MMARL Framework Layer"
+        SumoEnvInterface["SumoEnvInterface<br/>(EnhancedMMARLEnv wrapper)"]
+        SumoEnvConfig["SumoEnvConfig<br/>(Configuration dataclass)"]
+        InterfaceFactory["BaseInterfaceFactory<br/>(_create_env_instance)"]
+    end
+    
+    subgraph "SUMO-RL Library Layer"
+        SumoEnvPZ["sumo_rl.SumoEnvironmentPZ<br/>(PettingZoo parallel wrapper)"]
+        SumoEnv["sumo_rl.SumoEnvironment<br/>(Core simulator wrapper)"]
+        TrafficSignal["sumo_rl.TrafficSignal<br/>(Per-agent controller)"]
+    end
+    
+    subgraph "SUMO Simulator Layer"
+        TraCI["traci<br/>(Traffic Control Interface)"]
+        SumoProcess["SUMO Process<br/>(sumo or sumo-gui)"]
+        NetFile["Network File<br/>(grid4x4.net.xml)"]
+        RouteFile["Route File<br/>(grid4x4_1.rou.xml)"]
+    end
+    
+    InterfaceFactory -->|"make_train_env"| SumoEnvInterface
+    SumoEnvConfig -->|"to_harl_env_args"| InterfaceFactory
+    SumoEnvInterface -->|"wraps"| SumoEnvPZ
+    SumoEnvPZ -->|"creates"| SumoEnv
+    SumoEnv -->|"manages"| TrafficSignal
+    TrafficSignal -->|"commands"| TraCI
+    TraCI -->|"controls"| SumoProcess
+    SumoProcess -->|"loads"| NetFile
+    SumoProcess -->|"loads"| RouteFile
+    
+    style SumoEnvInterface fill:#f9f9f9
+    style SumoEnvConfig fill:#f9f9f9
+    style SumoEnvPZ fill:#e8e8e8
+    style TraCI fill:#d0d0d0`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L1](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L1)
+- 高层架构图（图 1）
+
+---
+
+## 基础环境配置
+
+基础 SUMO 环境通过 `SumoEnvConfig` 进行配置，它继承自 `BaseEnvConfig`，并包含初始化 SUMO 仿真所需的全部参数。
+
+### SumoEnvConfig 类结构
+
+<Mermaid
+  chart={`graph TD
+    BaseEnvConfig["BaseEnvConfig<br/>(Abstract base)"]
+    SumoEnvConfig["SumoEnvConfig<br/>(SUMO configuration)"]
+    SumoTransientEnvConfig["SumoTransientEnvConfig<br/>(+ transient framework)"]
+    SumoCurriculumEnvConfig["SumoCurriculumEnvConfig<br/>(+ curriculum learning)"]
+    SumoCurriculumEvalEnvConfig["SumoCurriculumEvalEnvConfig<br/>(+ eval grid playbook)"]
+    
+    BaseEnvConfig -->|"inherits"| SumoEnvConfig
+    SumoEnvConfig -->|"inherits"| SumoTransientEnvConfig
+    SumoTransientEnvConfig -->|"inherits"| SumoCurriculumEnvConfig
+    SumoCurriculumEnvConfig -->|"inherits"| SumoCurriculumEvalEnvConfig
+    
+    SumoEnvConfig -->|"contains"| NetFile["net_file: str"]
+    SumoEnvConfig -->|"contains"| RouteFile["route_file: str"]
+    SumoEnvConfig -->|"contains"| RewardFn["reward_fn: str"]
+    SumoEnvConfig -->|"contains"| DeltaTime["delta_time: int"]
+    
+    SumoTransientEnvConfig -->|"adds"| TransientDetector["transient_detector_config"]
+    SumoTransientEnvConfig -->|"adds"| TransientReward["transient_reward_config"]
+    
+    SumoCurriculumEnvConfig -->|"adds"| PlaybookSpecs["playbook_specs: list"]`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L22](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L22)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L104](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L104)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L108](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L108)
+
+### 核心配置参数
+
+下表列出了 `SumoEnvConfig` 中最重要的配置参数：
+
+| 参数 | 类型 | 默认值 | 描述 |
+|-----------|------|---------|-------------|
+| `net_file` | str | `"packages/SUMO/sumo_rl/nets/RESCO/grid4x4/grid4x4.net.xml"` | SUMO 路网定义文件（道路拓扑） |
+| `route_file` | str | `"packages/SUMO/sumo_rl/nets/RESCO/grid4x4/grid4x4_1.rou.xml"` | SUMO 路线文件（车辆需求模式） |
+| `reward_fn` | str | `"diff-waiting-time"` | 奖励函数标识符 |
+| `delta_time` | int | `5` | 仿真时间步（秒） |
+| `num_seconds` | int | `3000` | 回合时长（秒）（50 分钟） |
+| `max_cycles` | int | `(num_seconds // delta_time) - 1` | 回合步数（计算得到） |
+| `yellow_time` | int | `2` | 黄灯相位时长（秒） |
+| `min_green` | int | `5` | 最小绿灯相位时长（秒） |
+| `max_green` | int | `50` | 最大绿灯相位时长（秒） |
+| `use_gui` | bool | `False` | 启用 SUMO 图形界面 |
+| `observation_class` | Any | `"DefaultObservationFunction"` | 观测函数类 |
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L36](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L36)
+
+### 配置转换流水线
+
+配置在到达 SUMO 模拟器之前会经过多次转换：
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Config as SumoEnvConfig
+    participant Convert as to_harl_env_args
+    participant Factory as BaseInterfaceFactory
+    participant Interface as SumoEnvInterface
+    participant SumoRL as sumo_rl.SumoEnvironmentPZ
+    
+    Config->>Convert: Called during experiment setup
+    Convert->>Convert: Exclude MMARL-specific fields<br/>(metric_cfgs, playbook_specs)
+    Convert->>Convert: Convert virtual_display to tuple
+    Convert-->>Factory: Return env_args dict
+    
+    Factory->>Factory: Extract _mmarl_env_cfg
+    Factory->>Factory: Extract _mmarl_playbook_specs
+    Factory->>Factory: Extract _mmarl_metric_cfgs
+    Factory->>Interface: __init__(env_args, playbooks, metrics)
+    
+    Interface->>SumoRL: Initialize with env_args
+    SumoRL-->>Interface: Environment ready`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L86](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L86)
+
+### 初始化后处理
+
+`SumoEnvConfig.__post_init__` 方法会计算派生字段：
+
+```python
+def __post_init__(self):
+    """
+    Calculate max_cycles based on num_seconds and delta_time:
+    max_cycles = (num_seconds // delta_time) - 1
+    """
+    self.max_cycles = (self.num_seconds // self.delta_time) - 1
+```
+
+对于课程学习变体，`__post_init__` 还会设置默认剧本和指标。
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L76](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L76)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L148](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L148)
+
+---
+
+## 观测空间与动作
+
+### 观测空间
+
+每个智能体的默认观测包括：
+
+| 组件 | 描述 | 来源 |
+|-----------|-------------|--------|
+| **车道排队** | 每条入口车道上的排队车辆数量 | SUMO TraCI |
+| **车道密度** | 每条车道的占用率 | SUMO TraCI |
+| **车道等待时间** | 每条车道的累计等待时间 | SUMO TraCI |
+| **当前相位** | 活动信号相位的 one-hot 编码 | 交通信号控制器 |
+| **距上次切换的时间** | 自上次相位切换以来的步数 | 交通信号控制器 |
+
+观测类可通过 `SumoEnvConfig` 中的 `observation_class` 参数进行自定义。
+
+### 扩展观测（瞬态变体）
+
+当瞬态变体中的 `extended_obs_enabled=True` 时，会追加额外字段：| 组件 | 描述 | 维度 |
+|-----------|-------------|-----------|
+| **平均等待时间** | 系统范围内的平均等待时间 | 1 |
+| **等待时间导数** | 等待时间的变化率 | 1 |
+| **相位标签** | 当前瞬态相位（0=稳态，1=瞬态，2=崩溃） | 1 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L132](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L132)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L146](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L146)
+
+### 动作空间
+
+每个智能体选择一个离散动作来表示一个信号相位。可用相位的数量取决于路口配置（通常每个路口 4-8 个相位）。
+
+**动作语义：**
+- 每个动作索引对应一个预定义的信号相位配置
+- 相位指定哪些车道为绿/黄/红信号
+- 转换遵守最小绿灯时间与黄灯时间约束
+
+---
+
+## 奖励函数
+
+SUMO 支持通过 `reward_fn` 参数指定多个奖励函数：
+
+| 奖励函数 | 描述 | 公式 |
+|-----------------|-------------|---------|
+| `"diff-waiting-time"` | 等待时间变化的负值 | `-(wt_t - wt_{t-1})` |
+| `"waiting-time"` | 等待时间的负值 | `-wt_t` |
+| `"queue"` | 排队长度的负值 | `-queue_t` |
+| `"pressure"` | 路口两侧的压力差 | `pressure_in - pressure_out` |
+
+### 压力奖励（课程变体）
+
+课程学习变体使用 `reward_fn="pressure"` 作为基础奖励，用于衡量交通不平衡：
+
+```
+pressure = Σ(incoming_lane_density) - Σ(outgoing_lane_density)
+```
+
+最小化压力可以促进路口的交通流量平衡。
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L52](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L52)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L129](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L129)
+
+---
+
+## 指标系统
+
+SUMO 环境使用四个主要指标来评估交通控制性能。所有指标都继承自 `SumoBaseMetric` 并注册在 `METRIC_REGISTRY` 中。
+
+### 指标注册
+
+<Mermaid
+  chart={`graph LR
+    Registry["METRIC_REGISTRY<br/>(Global dict)"]
+    
+    WaitingTime["WaitingTimeMetric<br/>impl_id: sumo.waiting_time"]
+    QueueLength["QueueLengthMetric<br/>impl_id: sumo.queue_length"]
+    AvgSpeed["AverageSpeedMetric<br/>impl_id: sumo.average_speed"]
+    SystemTotal["SystemTotalWaitingTimeMetric<br/>impl_id: sumo.system_total_waiting_time"]
+    
+    Registry -->|"registers"| WaitingTime
+    Registry -->|"registers"| QueueLength
+    Registry -->|"registers"| AvgSpeed
+    Registry -->|"registers"| SystemTotal`}
+/>
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py#L17](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py#L17)
+
+### 默认指标规范
+
+`SumoEnvConfig.get_default_metric_specs()` 方法返回标准指标配置：
+
+```python
+[
+    MetricSpec(
+        name="waiting_time",
+        impl_id="sumo.waiting_time",
+        params=WaitingTimeParams(),
+    ),
+    MetricSpec(
+        name="queue_length",
+        impl_id="sumo.queue_length",
+        params=QueueLengthParams(),
+    ),
+    MetricSpec(
+        name="average_speed",
+        impl_id="sumo.average_speed",
+        params=AverageSpeedParams(),
+    ),
+    MetricSpec(
+        name="system_total_waiting_time",
+        impl_id="sumo.system_total_waiting_time",
+        params=SystemTotalWaitingTimeParams(),
+    ),
+]
+```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L124](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L124)
+
+### 系统总等待时间指标
+
+该指标展示了典型的指标实现模式：
+
+<Mermaid
+  chart={`graph TB
+    Metric["SystemTotalWaitingTimeMetric"]
+    BaseMetric["SumoBaseMetric<br/>(Environment-specific base)"]
+    CoreBase["BaseMetric<br/>(Framework base)"]
+    
+    Metric -->|"inherits"| BaseMetric
+    BaseMetric -->|"inherits"| CoreBase
+    
+    Metric -->|"implements"| AfterStep["after_step(transition)<br/>Extract from info"]
+    CoreBase -->|"provides"| Compute["compute_statistics()<br/>Calculate stats"]
+    CoreBase -->|"provides"| OnEpisodeEnd["on_episode_end()<br/>Finalize episode"]`}
+/>
+该指标从 SUMO 提供的 `info` 字典中提取数据：
+
+```python
+def after_step(self, transition: SumoStepTransition) -> float | None:
+    """Extract system total waiting time from info"""
+    if not transition.infos:
+        return None
+    
+    # System-level info is identical across all agents
+    info = transition.infos[0]
+    system_total_waiting_time = info.get("system_total_waiting_time")
+    
+    if system_total_waiting_time is None:
+        return None
+    
+    return float(system_total_waiting_time)
+```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py#L27](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py#L27)
+
+### 统计配置
+
+`SystemTotalWaitingTimeMetric` 的默认统计配置用于计算频率分布：
+
+```python
+StatisticsConfig(
+    choices=["cnt", "avg", "sum", "max", "min", "freq_larger_than"],
+    freq_larger_than_args={"start_at": 0, "end_at": 10000, "step": 500},
+)
+```
+
+这会为 0 到 10,000 秒范围内、以 500 秒为增量的总等待时间值生成频率分桶。
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py#L50](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py#L50)
+
+---
+
+## 瞬态检测框架
+
+SUMO 的瞬态变体（`SumoTransientEnvConfig`、`SumoCurriculumEnvConfig`）集成了瞬态检测框架，用于识别并响应交通拥堵模式。有关详细理论，请参阅 [瞬态检测框架](#8)。
+
+### SUMO 特定的瞬态检测
+
+瞬态检测器使用滑动窗口分析等待时间动态：
+
+<Mermaid
+  chart={`graph LR
+    WaitingTime["Waiting Time<br/>History Buffer<br/>(window_size=10)"]
+    Derivatives["Compute Derivatives<br/>velocity, acceleration"]
+    PhaseDetection["Phase Classification<br/>steady/transient/collapse"]
+    
+    WaitingTime -->|"analyze"| Derivatives
+    Derivatives -->|"threshold"| PhaseDetection
+    
+    PhaseDetection -->|"steady"| SteadyPhase["delta < 5.0 s/step"]
+    PhaseDetection -->|"transient"| TransientPhase["5.0 <= delta < 30.0"]
+    PhaseDetection -->|"collapse"| CollapsePhase["delta >= 30.0 s/step"]`}
+/>
+### 瞬态检测器配置
+
+SUMO 特定检测器参数定义在 `get_sumo_detector_config()` 中：
+
+| 参数 | 值 | 描述 |
+|-----------|-------|-------------|
+| `window_size` | 10 | 历史窗口（30 秒时间步下为 5 分钟） |
+| `delta_steady` | 5.0 s/step | 稳态的等待时间变化阈值 |
+| `delta_collapse` | 30.0 s/step | 崩溃的等待时间变化阈值 |
+| `jerk_threshold` | 2.0 s/step² | 加速度变化阈值 |
+| `safe_range` | (0.0, 300.0) s | 安全等待时间边界 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L57](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L57)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L53](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L53)
+
+### 相位自适应奖励塑形
+
+当 `transient_reward_enabled=True` 时，环境会应用与相位相关的奖励塑形：
+
+**奖励配置：**
+
+| 参数 | 值 | 用途 |
+|-----------|-------|---------|
+| `steady_velocity_weight` | 0.4 | 在稳态下惩罚等待时间变化 |
+| `steady_variance_weight` | 0.4 | 在稳态下惩罚等待时间方差 |
+| `transient_trend_weight` | 0.6 | 在瞬态期间奖励下降趋势 |
+| `collapse_penalty` | -100.0 | 对崩溃状态施加较大惩罚 |
+| `velocity_scale` | 10.0 s/step | 速度分量的归一化 |
+| `variance_scale` | 100.0 s² | 方差分量的归一化 |
+| `trend_scale` | 10.0 s²/step | 趋势分量的归一化 |
+| `global_scale` | 0.5 | 总体缩放因子 |
+
+**奖励组合：**
+```
+total_reward = base_pressure_reward + global_scale × shaped_reward
+```
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L77](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L77)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L73](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L73)
+
+### 瞬态配置注入
+
+瞬态框架配置通过 `to_harl_env_args()` 注入：
+
+```python
+def to_harl_env_args(self) -> dict[str, Any]:
+    env_args = super().to_harl_env_args()
+    
+    env_args["_mmarl_transient"] = {
+        "detector_config": self.transient_detector_config,
+        "reward_config": self.transient_reward_config,
+        "reward_enabled": self.transient_reward_enabled,
+        "extended_obs_enabled": self.extended_obs_enabled,
+    }
+    
+    return env_args
+```
+
+特殊的 `_mmarl_transient` 键由被覆写的 `SumoEnvInterface` 读取，以配置瞬态检测。
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L239](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L239)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L186](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L186)
+
+---
+
+## 课程学习策略`SumoCurriculumEnvConfig` 实现了一种分阶段学习方法，在训练过程中逐步引入交通扰动。
+
+### 课程阶段（200 万步）
+
+该课程在 `SumoCurriculumEnvConfig.__post_init__()` 中通过一个 `CurriculumPlaybook` 定义：
+
+<Mermaid
+  chart={`gantt
+    title SUMO Curriculum Learning Stages (2M Steps)
+    dateFormat X
+    axisFormat %s
+    
+    section Stage 1
+    No Disturbance (Steady State): 0, 600000
+    
+    section Stage 2
+    Small Surge (20-40 vehicles): 600000, 950000
+    
+    section Stage 3
+    Large Surge (60-100 vehicles): 950000, 1300000
+    
+    section Stage 4
+    LaneClose A0B0_1: 1300000, 1475000
+    
+    section Stage 5
+    LaneClose A1B1_1: 1475000, 1650000
+    
+    section Stage 6
+    LaneClose A2B2_1: 1650000, 1825000
+    
+    section Stage 7
+    LaneClose A3B3_1: 1825000, 2000000`}
+/>
+### 阶段配置
+
+每个阶段使用 `SumoStageParams` 定义：
+
+```python
+SumoStageParams(
+    start_step=600_000,
+    end_step=950_000,
+    event_type=SumoEventType.TRAFFIC_SURGE,
+    trigger_prob=0.004,  # ~1-2 triggers per 1000 steps
+    surge_num_vehicles_min=20,
+    surge_num_vehicles_max=40,
+)
+```
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L172](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L172)
+
+### 交通扰动类型
+
+该课程使用两种类型的扰动：
+
+#### 1. 交通激增事件
+
+在随机位置向网络中注入额外车辆：
+
+| 参数 | 阶段 2（小） | 阶段 3（大） |
+|-----------|----------------|----------------|
+| `surge_num_vehicles_min` | 20 | 60 |
+| `surge_num_vehicles_max` | 40 | 100 |
+| `trigger_prob` | 0.004 | 0.004 |
+
+#### 2. 封闭车道事件
+
+临时关闭特定车道，迫使交通改道：
+
+| 阶段 | 车道 ID | 步数 |
+|-------|---------|-------|
+| 4 | `A0B0_1` | 130 万 - 147.5 万 |
+| 5 | `A1B1_1` | 147.5 万 - 165 万 |
+| 6 | `A2B2_1` | 165 万 - 182.5 万 |
+| 7 | `A3B3_1` | 182.5 万 - 200 万 |
+
+### 扰动控制参数
+
+两种扰动类型都使用通用控制参数：
+
+| 参数 | 值 | 描述 |
+|-----------|-------|-------------|
+| `min_trigger_step` | 30 | 在 episode 中触发扰动的最早步数 |
+| `disturbance_duration` | 60 | 持续步数（在 30s 时间步下为 30 分钟） |
+| `trigger_prob` | 0.004 | 每步触发概率（约每 1000 步 1-2 次） |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L229](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L229)
+
+---
+
+## 评估网格系统
+
+为进行系统化评估，SUMO 课程环境使用基于网格的剧本，在单次评估运行中测试多个扰动场景下的性能。
+
+### 网格剧本结构
+
+<Mermaid
+  chart={`graph TB
+    GridPlaybook["SumoGridPlaybook<br/>(impl_id: custom.sumo.grid)"]
+    
+    SurgeParams["Surge Parameters<br/>num_surge_groups=5<br/>surge_min=20, surge_max=100"]
+    LaneParams["Lane Parameters<br/>lane_ids=[A0B0_1, A1B1_1, A2B2_1, A3B3_1]"]
+    WindowParams["Disturbance Windows<br/>[(200-700), (1200-1700)]"]
+    
+    GridPlaybook -->|"configures"| SurgeParams
+    GridPlaybook -->|"configures"| LaneParams
+    GridPlaybook -->|"configures"| WindowParams
+    
+    SurgeParams -->|"generates"| SurgeRanks["5 Surge Ranks<br/>(20, 40, 60, 80, 100 vehicles)"]
+    LaneParams -->|"generates"| LaneRanks["4 LaneClose Ranks<br/>(one per lane)"]
+    
+    SurgeRanks -->|"assigned to"| EvalEnvs["Evaluation Environments<br/>(9 parallel threads)"]
+    LaneRanks -->|"assigned to"| EvalEnvs`}
+/>
+### 网格参数扫描
+
+评估网格在 `SumoCurriculumEvalEnvConfig.__post_init__()` 中定义：
+
+```python
+PlaybookSpec(
+    name="sumo_grid",
+    impl_id="custom.sumo.grid",
+    params=SumoGridParams(
+        num_surge_groups=5,
+        surge_min=20,  # Covers training Stage 2 small surge
+        surge_max=100,  # Covers training Stage 3 large surge
+        lane_ids=["A0B0_1", "A1B1_1", "A2B2_1", "A3B3_1"],  # Training Stages 4-7
+        windows=[
+            DisturbanceWindow(trigger_step=200, restore_step=700),
+            DisturbanceWindow(trigger_step=1200, restore_step=1700),
+        ],
+    ),
+)
+```
+
+这会生成 **9 种参数组合**（5 个激增等级 + 4 个封闭车道）：
+
+| Rank | 类型 | 配置 |
+|------|------|---------------|
+| 0 | 激增 | 20 辆车 |
+| 1 | 激增 | 40 辆车 |
+| 2 | 激增 | 60 辆车 |
+| 3 | 激增 | 80 辆车 |
+| 4 | 激增 | 100 辆车 |
+| 5 | 封闭车道 | A0B0_1 |
+| 6 | 封闭车道 | A1B1_1 |
+| 7 | 封闭车道 | A2B2_1 |
+| 8 | 封闭车道 | A3B3_1 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L331](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L331)
+- [/.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md#L15](/.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md#L15)
+
+### 双窗口扰动
+
+每个评估 episode 在两个时间窗口内施加扰动，以测试恢复行为：
+
+| 窗口 | 触发步 | 恢复步 | 持续时间 | 目的 |
+|--------|--------------|--------------|----------|---------|
+| 1 | 200 | 700 | 500 步（4.2 小时） | 测试初始响应 |
+| 2 | 1200 | 1700 | 500 步（4.2 小时） | 测试持续性能 |
+
+在 `max_cycles=2000`（1000 分钟 / 16.7 小时）下，扰动前、扰动之间以及扰动后都有足够时间来测量稳态性能。
+
+### 按 Rank 分组的指标
+
+评估环境配置了分组指标，用于为每个扰动类别分别计算统计值：
+
+```python
+rank_groups = [
+    RankGroup(name="small", ranks=[0, 1]),      # Small surges (20-40 vehicles)
+    RankGroup(name="large", ranks=[2, 3, 4]),   # Large surges (60-100 vehicles)
+    RankGroup(name="outage", ranks=[5, 6, 7, 8]),  # Lane closures
+]
+
+grouped_params = RankGroupedMetricParams(
+    groups=rank_groups,
+    include_overall=True,  # Also compute overall statistics
+)
+```
+
+每个指标（等待时间、队列长度、平均速度、系统总等待时间）都使用 `grouped_params` 进行配置，从而支持跨扰动类别的性能分析。
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L286](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L286)
+
+---
+
+## 配置示例
+
+以下示例展示了如何为训练配置 SUMO 课程环境：
+
+```python
+@dataclass
+class SumoCurriculumConfig(HydraRunConfig):
+    """SUMO Curriculum configuration"""
+    
+    _train_algo_cfg_cls: ClassVar = SumoCurriculumTrainAlgoConfig
+    _eval_algo_cfg_cls: ClassVar = SumoCurriculumEvalAlgoConfig
+    _env_id: ClassVar = EnvId.SUMO
+    _algo_id: ClassVar = AlgoId.MAPPO
+    
+    env_cfg: SumoCurriculumEnvConfig = field(
+        default_factory=SumoCurriculumEnvConfig
+    )
+    eval_env_cfg: SumoCurriculumEvalEnvConfig = field(
+        default_factory=SumoCurriculumEvalEnvConfig
+    )
+    train_algo_cfg: SumoCurriculumTrainAlgoConfig = field(
+        default_factory=SumoCurriculumTrainAlgoConfig
+    )
+    eval_algo_cfg: SumoCurriculumEvalAlgoConfig = field(
+        default_factory=SumoCurriculumEvalAlgoConfig
+    )
+```
+
+### 关键配置决策
+
+| 决策 | 训练配置 | 评估配置 |
+|----------|----------------|-------------------|
+| **时间粒度** | `delta_time=30`（30s 步） | `delta_time=30`（30s 步） |
+| **Episode 长度** | `num_seconds=3000`（约 50 分钟） | `num_seconds=60030`（约 1000 分钟） |
+| **奖励函数** | `reward_fn="pressure"` | `reward_fn="pressure"` |
+| **剧本** | 课程阶段 | 网格参数扫描 |
+| **指标** | 默认（未分组） | 按 Rank 分组 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L420](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L420)
+
+---
+
+## 汇总表：SUMO 变体
+
+| 变体 | 配置 类 | 关键特性 | 使用场景 |
+|---------|--------------|--------------|----------|
+| **Base SUMO** | `SumoEnvConfig` | 基础 SUMO 集成，可配置奖励函数 | 标准交通控制 |
+| **SUMO 瞬态** | `SumoTransientEnvConfig` | + 瞬态检测、相位自适应奖励、扩展观测 | 瞬态处理研究 |
+| **SUMO 课程** | `SumoCurriculumEnvConfig` | + 分阶段训练（激增 → 封闭车道）、7 阶段课程 | 渐进式难度训练 |
+| **SUMO 课程评估** | `SumoCurriculumEvalEnvConfig` | + 网格评估剧本、双窗口扰动、按 Rank 分组的指标 | 系统化评估 |
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L22](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py#L22)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L104](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py#L104)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L108](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py#L108)
+
+---

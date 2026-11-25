@@ -1,0 +1,18 @@
+[project]
+name = "common-logger"
+version = "2.0.0"
+description = "Common Logger - 一行代码即可使用的统一日志模块"
+requires-python = ">=3.8"
+dependencies = [
+    "rich>=13.0.0", # Rich 用于彩色日志输出
+]
+
+[dependency-groups]
+dev = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["common_logger"]

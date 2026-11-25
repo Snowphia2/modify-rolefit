@@ -1,0 +1,352 @@
+[
+  {
+    "url": "https://untools.co/about/",
+    "relative_path": "pages/about/index.md",
+    "title_en": "About Untools",
+    "title_zh": "About Untools",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:49:54.062620+00:00",
+    "link_count": 5
+  },
+  {
+    "url": "https://untools.co/abstraction-laddering/",
+    "relative_path": "pages/abstraction-laddering/index.md",
+    "title_en": "Abstraction laddering",
+    "title_zh": "Abstraction laddering",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:50:11.146640+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/balancing-feedback-loop/",
+    "relative_path": "pages/balancing-feedback-loop/index.md",
+    "title_en": "Balancing feedback loop",
+    "title_zh": "Balancing feedback loop",
+    "category_en": "SYSTEMS THINKING",
+    "category_zh": "系统思维",
+    "crawled_at_utc": "2026-02-09T04:50:25.067051+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/communication/",
+    "relative_path": "pages/communication/index.md",
+    "title_en": "Tools for better thinking",
+    "title_zh": "Tools for better thinking",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:50:26.173794+00:00",
+    "link_count": 11
+  },
+  {
+    "url": "https://untools.co/concept-map/",
+    "relative_path": "pages/concept-map/index.md",
+    "title_en": "Concept map",
+    "title_zh": "Concept map",
+    "category_en": "SYSTEMS THINKING",
+    "category_zh": "系统思维",
+    "crawled_at_utc": "2026-02-09T04:50:54.139017+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/confidence-determines-speed-vs-quality/",
+    "relative_path": "pages/confidence-determines-speed-vs-quality/index.md",
+    "title_en": "Confidence determines speed vs. quality",
+    "title_zh": "Confidence determines speed vs. quality",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:51:05.321358+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/conflict-resolution-diagram/",
+    "relative_path": "pages/conflict-resolution-diagram/index.md",
+    "title_en": "Conflict Resolution Diagram",
+    "title_zh": "Conflict Resolution Diagram",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:51:24.917942+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/connection-circles/",
+    "relative_path": "pages/connection-circles/index.md",
+    "title_en": "Connection circles",
+    "title_zh": "Connection circles",
+    "category_en": "SYSTEMS THINKING",
+    "category_zh": "系统思维",
+    "crawled_at_utc": "2026-02-09T04:51:40.322526+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/cookies/",
+    "relative_path": "pages/cookies/index.md",
+    "title_en": "Cookie Policy for Untools",
+    "title_zh": "Cookie Policy for Untools",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:51:59.888997+00:00",
+    "link_count": 5
+  },
+  {
+    "url": "https://untools.co/cynefin-framework/",
+    "relative_path": "pages/cynefin-framework/index.md",
+    "title_en": "Cynefin framework",
+    "title_zh": "Cynefin framework",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:52:22.836706+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/decision-making/",
+    "relative_path": "pages/decision-making/index.md",
+    "title_en": "Tools for better thinking",
+    "title_zh": "Tools for better thinking",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:52:23.949101+00:00",
+    "link_count": 19
+  },
+  {
+    "url": "https://untools.co/decision-matrix/",
+    "relative_path": "pages/decision-matrix/index.md",
+    "title_en": "Decision matrix",
+    "title_zh": "Decision matrix",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:52:46.066364+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/eisenhower-matrix/",
+    "relative_path": "pages/eisenhower-matrix/index.md",
+    "title_en": "Eisenhower Matrix",
+    "title_zh": "Eisenhower Matrix",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:53:08.206703+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/first-principles/",
+    "relative_path": "pages/first-principles/index.md",
+    "title_en": "First principles",
+    "title_zh": "First principles",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:53:26.086019+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/hard-choice-model/",
+    "relative_path": "pages/hard-choice-model/index.md",
+    "title_en": "Hard choice model",
+    "title_zh": "Hard choice model",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:53:51.504885+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/iceberg-model/",
+    "relative_path": "pages/iceberg-model/index.md",
+    "title_en": "Iceberg Model",
+    "title_zh": "Iceberg Model",
+    "category_en": "SYSTEMS THINKING",
+    "category_zh": "系统思维",
+    "crawled_at_utc": "2026-02-09T04:54:17.856012+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/impact-effort-matrix/",
+    "relative_path": "pages/impact-effort-matrix/index.md",
+    "title_en": "Impact-Effort Matrix",
+    "title_zh": "Impact-Effort Matrix",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:54:32.402428+00:00",
+    "link_count": 7
+  },
+  {
+    "url": "https://untools.co/",
+    "relative_path": "pages/index.md",
+    "title_en": "Tools for better thinking",
+    "title_zh": "Tools for better thinking",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:49:46.188800+00:00",
+    "link_count": 34
+  },
+  {
+    "url": "https://untools.co/inversion/",
+    "relative_path": "pages/inversion/index.md",
+    "title_en": "Inversion",
+    "title_zh": "Inversion",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:54:46.163623+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/ishikawa-diagram/",
+    "relative_path": "pages/ishikawa-diagram/index.md",
+    "title_en": "Ishikawa Diagram",
+    "title_zh": "Ishikawa Diagram",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:55:12.472912+00:00",
+    "link_count": 9
+  },
+  {
+    "url": "https://untools.co/issue-trees/",
+    "relative_path": "pages/issue-trees/index.md",
+    "title_en": "Issue trees",
+    "title_zh": "Issue trees",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:55:36.228753+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/ladder-of-inference/",
+    "relative_path": "pages/ladder-of-inference/index.md",
+    "title_en": "Ladder of inference",
+    "title_zh": "Ladder of inference",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:56:05.924108+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/minto-pyramid/",
+    "relative_path": "pages/minto-pyramid/index.md",
+    "title_en": "Minto Pyramid",
+    "title_zh": "Minto Pyramid",
+    "category_en": "COMMUNICATION",
+    "category_zh": "沟通表达",
+    "crawled_at_utc": "2026-02-09T04:56:22.151876+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/ooda-loop/",
+    "relative_path": "pages/ooda-loop/index.md",
+    "title_en": "OODA loop",
+    "title_zh": "OODA loop",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:56:42.593270+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/privacy-policy/",
+    "relative_path": "pages/privacy-policy/index.md",
+    "title_en": "Privacy Policy for Untools",
+    "title_zh": "Privacy Policy for Untools",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:57:22.542566+00:00",
+    "link_count": 5
+  },
+  {
+    "url": "https://untools.co/problem-solving/",
+    "relative_path": "pages/problem-solving/index.md",
+    "title_en": "Tools for better thinking",
+    "title_zh": "Tools for better thinking",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:57:23.653183+00:00",
+    "link_count": 17
+  },
+  {
+    "url": "https://untools.co/productive-thinking-model/",
+    "relative_path": "pages/productive-thinking-model/index.md",
+    "title_en": "Productive Thinking Model",
+    "title_zh": "Productive Thinking Model",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T04:58:21.030913+00:00",
+    "link_count": 10
+  },
+  {
+    "url": "https://untools.co/reinforcing-feedback-loop/",
+    "relative_path": "pages/reinforcing-feedback-loop/index.md",
+    "title_en": "Reinforcing feedback loop",
+    "title_zh": "Reinforcing feedback loop",
+    "category_en": "SYSTEMS THINKING",
+    "category_zh": "系统思维",
+    "crawled_at_utc": "2026-02-09T04:58:30.550121+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/second-order-thinking/",
+    "relative_path": "pages/second-order-thinking/index.md",
+    "title_en": "Second-order thinking",
+    "title_zh": "Second-order thinking",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:58:48.461238+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/situation-behavior-impact/",
+    "relative_path": "pages/situation-behavior-impact/index.md",
+    "title_en": "Situation-Behavior-Impact",
+    "title_zh": "Situation-Behavior-Impact",
+    "category_en": "COMMUNICATION",
+    "category_zh": "沟通表达",
+    "crawled_at_utc": "2026-02-09T04:59:11.447430+00:00",
+    "link_count": 8
+  },
+  {
+    "url": "https://untools.co/six-thinking-hats/",
+    "relative_path": "pages/six-thinking-hats/index.md",
+    "title_en": "Six Thinking Hats",
+    "title_zh": "Six Thinking Hats",
+    "category_en": "DECISION MAKING",
+    "category_zh": "决策制定",
+    "crawled_at_utc": "2026-02-09T04:59:32.714705+00:00",
+    "link_count": 11
+  },
+  {
+    "url": "https://untools.co/systems-thinking/",
+    "relative_path": "pages/systems-thinking/index.md",
+    "title_en": "Tools for better thinking",
+    "title_zh": "Tools for better thinking",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T04:59:33.824638+00:00",
+    "link_count": 14
+  },
+  {
+    "url": "https://untools.co/templates/",
+    "relative_path": "pages/templates/index.md",
+    "title_en": "Learn to apply the right thinking tools",
+    "title_zh": "Learn to apply the right thinking tools",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T05:00:15.794045+00:00",
+    "link_count": 5
+  },
+  {
+    "url": "https://untools.co/thinking-tools-guide/",
+    "relative_path": "pages/thinking-tools-guide/index.md",
+    "title_en": "How to choose the right thinking tool",
+    "title_zh": "How to choose the right thinking tool",
+    "category_en": "",
+    "category_zh": "",
+    "crawled_at_utc": "2026-02-09T05:00:53.870687+00:00",
+    "link_count": 20
+  },
+  {
+    "url": "https://untools.co/zwicky-box/",
+    "relative_path": "pages/zwicky-box/index.md",
+    "title_en": "Zwicky box",
+    "title_zh": "Zwicky box",
+    "category_en": "PROBLEM SOLVING",
+    "category_zh": "问题解决",
+    "crawled_at_utc": "2026-02-09T05:01:25.217454+00:00",
+    "link_count": 8
+  }
+]

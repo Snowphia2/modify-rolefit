@@ -1,0 +1,144 @@
+{
+    "algo_args":	{
+        "algo":	{
+            "action_aggregation":	"prod",
+            "actor_num_mini_batch":	2,
+            "clip_param":	0.2,
+            "critic_epoch":	5,
+            "critic_num_mini_batch":	1,
+            "entropy_coef":	0.01,
+            "fixed_order":	true,
+            "gae_lambda":	0.95,
+            "gamma":	0.99,
+            "huber_delta":	10.0,
+            "max_grad_norm":	10.0,
+            "ppo_epoch":	5,
+            "share_param":	true,
+            "use_clipped_value_loss":	true,
+            "use_gae":	true,
+            "use_huber_loss":	true,
+            "use_max_grad_norm":	true,
+            "use_policy_active_masks":	true,
+            "value_loss_coef":	1.0
+        },
+        "algo_id":	"mappo",
+        "device":	{
+            "cuda":	false,
+            "cuda_deterministic":	false,
+            "torch_threads":	4
+        },
+        "eval":	{
+            "eval_episodes":	20,
+            "n_eval_rollout_threads":	10,
+            "use_eval":	true
+        },
+        "logger":	{
+            "experiment_dir":	"/root/proj/2512-mmarl/sources/new_arch/results",
+            "job_type":	"train",
+            "log_dir":	"./results",
+            "run_group":	"260119/0636/29-547-sumo"
+        },
+        "model":	{
+            "activation_func":	"relu",
+            "critic_lr":	0.0005,
+            "data_chunk_length":	10,
+            "gain":	0.01,
+            "hidden_sizes":	[
+                128,
+                128
+            ],
+            "initialization_method":	"orthogonal_",
+            "lr":	0.001,
+            "opti_eps":	1e-05,
+            "recurrent_n":	1,
+            "std_x_coef":	1.0,
+            "std_y_coef":	0.5,
+            "use_feature_normalization":	true,
+            "use_naive_recurrent_policy":	false,
+            "use_recurrent_policy":	false,
+            "weight_decay":	0.0
+        },
+        "render":	{
+            "n_render_threads":	16,
+            "render_episodes":	14,
+            "render_mode":	"rgb_array",
+            "use_render":	false
+        },
+        "seed":	{
+            "seed":	1,
+            "seed_specify":	true
+        },
+        "train":	{
+            "episode_length":	99,
+            "eval_interval":	10,
+            "log_interval":	5,
+            "model_dir":	null,
+            "n_rollout_threads":	20,
+            "num_env_steps":	2000000,
+            "use_linear_lr_decay":	false,
+            "use_proper_time_limits":	true,
+            "use_valuenorm":	true
+        }
+    },
+    "env_args":	{
+        "_mmarl_summary_specs":	[],
+        "_mmarl_transient":	{
+            "detector_config":	{
+                "delta_collapse":	30.0,
+                "delta_steady":	5.0,
+                "jerk_threshold":	2.0,
+                "safe_range":	[
+                    0.0,
+                    300.0
+                ],
+                "window_size":	10
+            },
+            "extended_obs_enabled":	false,
+            "reward_config":	{
+                "collapse_penalty":	-100.0,
+                "global_scale":	0.5,
+                "steady_variance_weight":	0.4,
+                "steady_velocity_weight":	0.4,
+                "transient_trend_weight":	0.6,
+                "trend_scale":	10.0,
+                "variance_scale":	100.0,
+                "velocity_scale":	10.0
+            },
+            "reward_enabled":	false
+        },
+        "add_per_agent_info":	true,
+        "add_system_info":	true,
+        "additional_sumo_cmd":	null,
+        "begin_time":	0,
+        "delta_time":	30,
+        "enforce_max_green":	false,
+        "fixed_ts":	false,
+        "max_depart_delay":	-1,
+        "max_green":	50,
+        "min_green":	5,
+        "net_file":	"packages/SUMO/sumo_rl/nets/2x2grid/2x2.net.xml",
+        "num_seconds":	3000,
+        "observation_class":	"DefaultObservationFunction",
+        "out_csv_name":	null,
+        "render_mode":	null,
+        "reward_fn":	"pressure",
+        "reward_weights":	null,
+        "route_file":	"packages/SUMO/sumo_rl/nets/2x2grid/2x2.rou.xml",
+        "single_agent":	false,
+        "sumo_seed":	"random",
+        "sumo_warnings":	false,
+        "time_to_teleport":	-1,
+        "use_gui":	false,
+        "virtual_display":	[
+            3200,
+            1800
+        ],
+        "waiting_time_memory":	1000,
+        "yellow_time":	2
+    },
+    "main_args":	{
+        "algo":	"mappo",
+        "env":	"sumo",
+        "exp_name":	"train"
+    }
+}

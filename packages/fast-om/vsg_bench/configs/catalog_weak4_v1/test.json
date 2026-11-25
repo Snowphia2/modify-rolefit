@@ -1,0 +1,559 @@
+{
+  "suite_id": "weak4_v1_test",
+  "split": "test",
+  "scenarios": [
+    {
+      "scenario_id": "weak4_test_00",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "load2",
+          "kind": "load_z",
+          "target": 2,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_01",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "load3",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 7.5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_02",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "load2",
+          "kind": "load_z",
+          "target": 2,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 10,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_03",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "load3",
+          "kind": "load_z",
+          "target": 3,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": -5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_04",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "power2",
+          "kind": "source_power",
+          "target": 2,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": -5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_05",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "power3",
+          "kind": "source_power",
+          "target": 3,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_06",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "trip1",
+          "kind": "source_trip",
+          "target": 1,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_07",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "trip3",
+          "kind": "source_trip",
+          "target": 3,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_08",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "line",
+          "kind": "line_trip",
+          "target": 1,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": 0.0,
+          "unit": "branch_index",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_09",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "line",
+          "kind": "line_trip",
+          "target": 1,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "branch_index",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_10",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "fault2",
+          "kind": "three_phase_ground_fault",
+          "target": 2,
+          "on_s": 2,
+          "off_s": 2.075,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 2.5e-05,
+      "initialization": "scr1.5_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "weak4_test_11",
+      "map_id": "WEAKGRID-Y4",
+      "events": [
+        {
+          "event_id": "fault3",
+          "kind": "three_phase_ground_fault",
+          "target": 3,
+          "on_s": 2,
+          "off_s": 2.075,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        },
+        {
+          "event_id": "load2",
+          "kind": "load_z",
+          "target": 2,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": 5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 2.5e-05,
+      "initialization": "scr10_xr10",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "declared_star_not_paper_exact_network",
+        "SCR_grid_only_without_other_VSG_contributions",
+        "constant_Z_initial_voltage_calibration",
+        "fixed_frequency_external_grid_no_SG",
+        "native_suite_qualification_pending"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

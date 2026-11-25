@@ -1,0 +1,197 @@
+{
+  "map_manifest": {
+    "map_id": "GRID33-K2",
+    "fidelity": "paper_adapted_ideal_voltage_source_no_SOC_or_current_limit",
+    "buses": 33,
+    "branches": 37,
+    "initially_closed_branches": 32,
+    "source_buses": [
+      1,
+      18,
+      33
+    ],
+    "added_tie": null,
+    "control_buses": [
+      18,
+      33
+    ],
+    "external_buses": [
+      1
+    ],
+    "agents": 2,
+    "source_monitors": 3,
+    "electrical_coordinates": 315,
+    "operating_point": {
+      "base_mva": 10.0,
+      "residual_pu": 7.696308867988222e-13,
+      "minimum_voltage_pu": 0.9785948946020703,
+      "maximum_voltage_pu": 1.0,
+      "total_generation_mw": 3.787157084029248,
+      "scope": "balanced_PQ_PV_unconstrained_no_thermal_Q_limit_or_dynamic_feasibility_claim"
+    },
+    "case": {
+      "name": "case33bw",
+      "base_mva": 10.0,
+      "buses": 33,
+      "source_generators": 3,
+      "source_branches": 37,
+      "closed_source_branches": 32,
+      "load_mw": 3.7150000000000003,
+      "load_mvar": 2.3,
+      "conversions": [
+        "demand_kW_kVAr_to_MW_MVAr",
+        "branch_ohm_to_pu_on_case_voltage_and_MVA"
+      ],
+      "source_sha256": "b40831eeb444669ae876e2996f0dda9f05cd83e81b314b8dfca51e4890cca95d",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case33bw.m",
+      "source_commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
+      "scope": "power_flow_data_not_a_dynamic_VSG_map"
+    },
+    "pset_mw": [
+      1.7871570840290474,
+      1.0000000000000941,
+      1.0000000000001068
+    ],
+    "source_capacity_mva": [
+      null,
+      10.0,
+      10.0
+    ],
+    "source_roles": [
+      "fixed_frequency_Thevenin_grid",
+      "ideal_VSG",
+      "ideal_VSG"
+    ],
+    "voltage_base_v": 12660.0,
+    "network_base_va": 10000000.0,
+    "controller_base_w": 1000000000.0,
+    "baseline_M": [
+      0.0001061032953945969,
+      0.0001061032953945969,
+      0.0001061032953945969
+    ],
+    "baseline_D": [
+      0.0005305164769729845,
+      0.0005305164769729845,
+      0.0005305164769729845
+    ],
+    "controller_unit_mapping": {
+      "rated_va": 10000000.0,
+      "reference_hz": 60.0,
+      "controller_power_w": 1000000000.0,
+      "equation": "M*d_deltaOmega_dt=deltaP/controller_power_w-D*deltaOmega",
+      "m_from_h": "2*H*rated_va/(omega0*controller_power_w)",
+      "d_from_droop": "rated_va/(droop_fraction*omega0*controller_power_w)",
+      "scope": "D_is_total_linear_frequency_feedback_droop_equivalent_not_separately_identified_physical_damping"
+    },
+    "external_parameter_slots_unused_in_fixed_clock_equation": true,
+    "source_emf_magnitude_pu": [
+      1.0041640019176197,
+      0.9998319358708765,
+      1.0018022588324913
+    ],
+    "source_emf_phase_rad": [
+      0.004079399444576442,
+      0.05921451330680157,
+      0.0218651039325341
+    ],
+    "initial_bus_voltage_magnitude_pu": [
+      1.0,
+      0.9984678412281341,
+      0.9920488653906927,
+      0.9902403409329757,
+      0.9887471568742235,
+      0.984329187854084,
+      0.9817194412196667,
+      0.9813711251182279,
+      0.9813084222727962,
+      0.9817840851648266,
+      0.9821525304284684,
+      0.9829859583093032,
+      0.9855700536917283,
+      0.9863194649458963,
+      0.9883175450135936,
+      0.9913228967704518,
+      0.9963498978045358,
+      1.0,
+      0.9979402432182031,
+      0.9943678438198558,
+      0.9936643638769453,
+      0.9930278716666643,
+      0.9884968416180072,
+      0.9818884871006542,
+      0.9785948946020703,
+      0.9842734334746792,
+      0.984326678414465,
+      0.9845845406620931,
+      0.9851879710225605,
+      0.9862472196910681,
+      0.9929288475650829,
+      0.9956905015213726,
+      1.0
+    ],
+    "initial_bus_voltage_phase_rad": [
+      0.0,
+      0.00046570681153556984,
+      0.003021056959071952,
+      0.004997181311351416,
+      0.007015831979009442,
+      0.011204229357428416,
+      0.01156279402047522,
+      0.014167186737643488,
+      0.01848910248505835,
+      0.02300059943270774,
+      0.023674344175186098,
+      0.02491929607010234,
+      0.031925108712747376,
+      0.035635846724763,
+      0.0388158123663938,
+      0.04242743417853085,
+      0.05294693470861866,
+      0.05685578494855764,
+      0.0002772220875240907,
+      -0.0008884010635554368,
+      -0.001225280257514075,
+      -0.0015793813175764436,
+      0.0024905543968428874,
+      0.0009705720958419333,
+      0.0002221378230871963,
+      0.011542132249218065,
+      0.012025326087105841,
+      0.014346340519298952,
+      0.01626393298860159,
+      0.017146932313532842,
+      0.017436278916380745,
+      0.01793285128145194,
+      0.019563188601954072
+    ],
+    "inertia_H_s": 2.0,
+    "droop_fraction": 0.05,
+    "reference_hz": 60.0,
+    "source_series_r_ohm": 0.01,
+    "source_series_l_h": 0.001,
+    "open_contact_r_ohm": 1000000.0,
+    "emt_steady_residual_pu": 5.976746918765817e-07,
+    "assumptions": [
+      "added_VSG_dispatch_1MW_each_voltage_setpoint_1pu",
+      "balanced_PV_power_flow_then_constant_Z_demands",
+      "independent_grounded_phase_extension_Z0_equals_Z1_is_an_assumption",
+      "5_original_open_ties_represented_by_finite_1Mohm_contacts",
+      "external_grid_frequency_is_fixed_not_a_third_RL_agent"
+    ]
+  },
+  "task": "synchronize",
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "status": "configuration_only_requires_per_case_native_gate_and_task_feasibility",
+  "minimum_observation_after_last_command_s": 30.0,
+  "exclusions": [
+    "single_phase_fault_pending_zero_sequence_qualification",
+    "communication",
+    "charging_station"
+  ],
+  "feasibility": "rated_frequency_success_is_not_guaranteed_by_synchronization_success"
+}

@@ -1,0 +1,324 @@
+{
+  "map": {
+    "map_id": "GRID9-G4_PREPARATION",
+    "initialization": "declared_limits_prepared",
+    "initial_limit_changes": {
+      "voltage_setpoints": [],
+      "reactive_PV_to_PQ": []
+    },
+    "declared_initial_limit_audit": {
+      "declared_limits_passed": true,
+      "violations": [],
+      "generators": [
+        {
+          "generator_index": 0,
+          "bus": 1,
+          "p_mw": 31.874603559068472,
+          "q_mvar": 25.934144551517136,
+          "p_min_mw": 10.0,
+          "p_max_mw": 250.0,
+          "q_min_mvar": -300.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 1,
+          "bus": 2,
+          "p_mw": 162.99999999993366,
+          "q_mvar": 6.678323304482858,
+          "p_min_mw": 10.0,
+          "p_max_mw": 300.0,
+          "q_min_mvar": -300.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 2,
+          "bus": 3,
+          "p_mw": 84.99999999964068,
+          "q_mvar": -10.920256588645158,
+          "p_min_mw": 10.0,
+          "p_max_mw": 270.0,
+          "q_min_mvar": -300.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 3,
+          "bus": 4,
+          "p_mw": 9.999999999993788,
+          "q_mvar": 2.7008917942917576,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        },
+        {
+          "generator_index": 4,
+          "bus": 5,
+          "p_mw": 10.000000000150493,
+          "q_mvar": -1.4690540774258274,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        },
+        {
+          "generator_index": 5,
+          "bus": 7,
+          "p_mw": 10.00000000016395,
+          "q_mvar": -1.5624496047936063,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        },
+        {
+          "generator_index": 6,
+          "bus": 9,
+          "p_mw": 9.999999999937614,
+          "q_mvar": -0.35123716664994475,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        }
+      ],
+      "branches": [
+        {
+          "branch": 1,
+          "from_bus": 1,
+          "to_bus": 4,
+          "from_mva": 41.092215876815,
+          "to_mva": 40.53069046411438,
+          "from_mw": 31.874603559068472,
+          "to_mw": -31.874603559068476,
+          "rate_a_mva": 250.0
+        },
+        {
+          "branch": 2,
+          "from_bus": 4,
+          "to_bus": 5,
+          "from_mva": 16.55924027147851,
+          "to_mva": 25.302375414015064,
+          "from_mw": 16.201141791139914,
+          "to_mw": -16.136476884364292,
+          "rate_a_mva": 250.0
+        },
+        {
+          "branch": 3,
+          "from_bus": 5,
+          "to_bus": 6,
+          "from_mva": 64.97745237261599,
+          "to_mva": 68.02945570529793,
+          "from_mw": -63.8635231154852,
+          "to_mw": 65.43011274106476,
+          "rate_a_mva": 150.0
+        },
+        {
+          "branch": 4,
+          "from_bus": 3,
+          "to_bus": 6,
+          "from_mva": 85.69861144674844,
+          "to_mva": 86.31627069359632,
+          "from_mw": 84.99999999964068,
+          "to_mw": -84.99999999964068,
+          "rate_a_mva": 300.0
+        },
+        {
+          "branch": 5,
+          "from_bus": 6,
+          "to_bus": 7,
+          "from_mva": 19.899853583455904,
+          "to_mva": 31.678585292857836,
+          "from_mw": 19.569887258577488,
+          "to_mw": -19.50284709531019,
+          "rate_a_mva": 150.0
+        },
+        {
+          "branch": 6,
+          "from_bus": 7,
+          "to_bus": 8,
+          "from_mva": 71.44498822164101,
+          "to_mva": 70.9091731156942,
+          "from_mw": -70.49715290452588,
+          "to_mw": 70.90774379907923,
+          "rate_a_mva": 250.0
+        },
+        {
+          "branch": 7,
+          "from_bus": 8,
+          "to_bus": 2,
+          "from_mva": 163.2568218610596,
+          "to_mva": 163.1367524567581,
+          "from_mw": -162.99999999993366,
+          "to_mw": 162.99999999993366,
+          "rate_a_mva": 250.0
+        },
+        {
+          "branch": 8,
+          "from_bus": 8,
+          "to_bus": 9,
+          "from_mva": 92.50261526624391,
+          "to_mva": 89.99911790046546,
+          "from_mw": 92.09225620078765,
+          "to_mw": -89.49628047024156,
+          "rate_a_mva": 250.0
+        },
+        {
+          "branch": 9,
+          "from_bus": 9,
+          "to_bus": 4,
+          "from_mva": 48.158417403800655,
+          "to_mva": 35.35725839602035,
+          "from_mw": -25.503719529820767,
+          "to_mw": 25.67346176792238,
+          "rate_a_mva": 250.0
+        }
+      ],
+      "branches_without_declared_rate_a": [],
+      "apparent_generator_ratings_verified": false,
+      "scope": "initial_balanced_P_Q_voltage_declared_branch_rate_a_audit_not_dynamic_or_device_capability_curve"
+    },
+    "buses": 9,
+    "branches": 9,
+    "monitored_sources": 7,
+    "sg_buses": [
+      1,
+      2,
+      3
+    ],
+    "vsg_buses": [
+      4,
+      5,
+      7,
+      9
+    ],
+    "agents": 4,
+    "electrical_coordinates": 84,
+    "electrical_residual_pu": 9.412607386844291e-12,
+    "operating_point": {
+      "base_mva": 100.0,
+      "residual_pu": 9.631467559277705e-12,
+      "minimum_voltage_pu": 0.9956308580484985,
+      "maximum_voltage_pu": 1.04,
+      "total_generation_mw": 319.8746035588887,
+      "scope": "balanced_PQ_PV_unconstrained_no_thermal_Q_limit_or_dynamic_feasibility_claim"
+    },
+    "case": {
+      "name": "case9",
+      "base_mva": 100.0,
+      "buses": 9,
+      "source_generators": 7,
+      "source_branches": 9,
+      "closed_source_branches": 9,
+      "load_mw": 315.0,
+      "load_mvar": 115.0,
+      "conversions": [],
+      "source_sha256": "ee50fc7bf9f6019c0f3a3bc94d20978cc667b08f695dc725d00dbd998b358623",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case9.m",
+      "source_commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
+      "scope": "power_flow_data_not_a_dynamic_VSG_map"
+    },
+    "sg_dynamics": {
+      "config": {
+        "rated_va": 500000000.0,
+        "inertia_h_s": 4.0,
+        "droop_fraction": 0.05,
+        "governor_tau_s": 0.4,
+        "damping_pu": 1.0,
+        "frequency_hz": 60.0,
+        "minimum_power_w": 0.0,
+        "maximum_power_w": 500000000.0
+      },
+      "role": "uncontrolled_synchronous_machine",
+      "fidelity": "classical_fixed_EMF_rotor_and_first_order_limited_governor",
+      "dynamic_states": [
+        "unwrapped_rotor_angle_rad",
+        "frequency_offset_rad_s",
+        "mechanical_power_w"
+      ],
+      "governor_frequency_feedback_w_per_rad_s": 26525823.848649222,
+      "damping_w_per_rad_s": 1326291.1924324613,
+      "control_mass_w_s_per_rad": 10610329.53945969,
+      "emf": "fixed_magnitude_network_interface_required",
+      "excitation": "not_modeled",
+      "PSS": "not_modeled",
+      "excludes": [
+        "flux_decay",
+        "turbine_multistage",
+        "current_limiting",
+        "mixed_network_already_qualified"
+      ]
+    },
+    "source_power_mw": [
+      31.874603559068472,
+      162.99999999993366,
+      84.99999999964069,
+      9.999999999993788,
+      10.000000000150493,
+      10.000000000163952,
+      9.999999999937614
+    ],
+    "vsg_initial_apparent_mva": [
+      10.358321122862929,
+      10.107330007742467,
+      10.121326433368242,
+      10.006166476028099
+    ],
+    "vsg_initial_capacity_gate_passed": true,
+    "sg_initial_apparent_mva": [
+      41.09221587681499,
+      163.1367524567581,
+      85.69861144674846
+    ],
+    "sg_physical_apparent_rating_verified": false,
+    "sg_controller_base_exceedance_slots": [],
+    "baseline_M": [
+      0.01061032953945969,
+      0.01061032953945969,
+      0.01061032953945969,
+      0.0005305164769729845,
+      0.0005305164769729845,
+      0.0005305164769729845,
+      0.0005305164769729845
+    ],
+    "baseline_D": [
+      0.0013262911924324613,
+      0.0013262911924324613,
+      0.0013262911924324613,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226
+    ],
+    "load_switching_excluded_zero_storage_zero_shunt_buses": [
+      1,
+      2,
+      3
+    ],
+    "voltage_reference_v": 22000.0,
+    "network_base_va": 100000000.0,
+    "status": "electrical_preparation_requires_separate_coupled_runtime_qualification",
+    "assumptions": [
+      "MATPOWER9_topology_with_3_original_SG_and_4_added_VSG_at4_5_7_9",
+      "VSG50MVA_10MW_H2s_R5percent_voltage_original_solved_bus_are_benchmark_assumptions",
+      "SG_controller_base500MVA_H4s_R5percent_tau0.4s_damping1pu_max500MW_are_benchmark_assumptions",
+      "SG_fixed_EMF_no_excitation_or_PSS",
+      "balanced_PV_PQ_point_declared_voltage_Q_limit_preparation_then_constant_Z",
+      "grounded_phase_extension_Z0_equals_Z1",
+      "22kV_per_unit_referred_voltage_not_original_grounding_reproduction",
+      "paper_storage_locations_and_ratings_not_reported_so_not_exact_reproduction"
+    ],
+    "exclusions": [
+      "coupled_dynamic_gate_passed",
+      "paper_device_parameter_reproduction",
+      "Q_thermal_limits_validated"
+    ]
+  },
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "horizon_s": 45,
+  "numerical_qualification": "pending_all_cases",
+  "effectiveness": "not_executed"
+}

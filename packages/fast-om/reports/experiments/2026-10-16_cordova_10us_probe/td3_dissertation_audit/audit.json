@@ -1,0 +1,21 @@
+{
+  "source": "https://scholarsmine.mst.edu/doctoral_dissertations/3352/",
+  "pdf_source": "https://scholarsmine.mst.edu/cgi/viewcontent.cgi?article=4357&context=doctoral_dissertations",
+  "agent_step_s": 0.005,
+  "agent_step_evidence": "printed p130 / PDF p144: start_time=0.5; stop_time=1; step_time=(stop_time-start_time)/100",
+  "powergui_screenshot_s": 2e-05,
+  "powergui_evidence": "printed p135 / PDF p149 Figure 2, label Discrete 2e-05 s; visual inspection of original embedded image",
+  "settling_formula_implied_sample_s": 1e-05,
+  "settling_formula_evidence": "printed p134 / PDF p148: settling_point=0.5+(passval*0.5)/50001; inference about sample interval, not solver configuration",
+  "version_discrepancies": [
+    "appendix episods=400 versus journal maximum 200 episodes",
+    "appendix Actor 128/128 versus journal parameter table 256/256",
+    "powergui screenshot 20us versus hard-coded settling-time index conversion suggesting about 10us measurement spacing"
+  ],
+  "standalone_code_repository": "not found in searches; no GitHub/GitLab URI links or embedded files in dissertation",
+  "reproducibility_limitations": [
+    "Simulink model supplied as screenshot; no .slx attached in repository landing page",
+    "ini_sim_DDPG and start_sim_DDPG definitions not included in Appendix A",
+    "exact integration solver and actual journal timing run configuration not established"
+  ]
+}

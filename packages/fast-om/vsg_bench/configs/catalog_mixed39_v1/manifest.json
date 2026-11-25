@@ -1,0 +1,833 @@
+{
+  "map": {
+    "map_id": "GRID39-K5_LIMITED_PREPARATION",
+    "initialization": "declared_limits_prepared",
+    "initial_limit_changes": {
+      "voltage_setpoints": [
+        {
+          "generator_index": 6,
+          "bus": 36,
+          "old_voltage_setpoint_pu": 1.0636,
+          "new_voltage_setpoint_pu": 1.06
+        }
+      ],
+      "reactive_PV_to_PQ": [
+        {
+          "generator_index": 7,
+          "bus": 37,
+          "unconstrained_q_mvar": -2.1290289446104,
+          "fixed_q_mvar": 0.0,
+          "rule": "violated_PV_to_PQ_no_release"
+        }
+      ]
+    },
+    "declared_initial_limit_audit": {
+      "declared_limits_passed": true,
+      "violations": [],
+      "generators": [
+        {
+          "generator_index": 0,
+          "bus": 30,
+          "p_mw": 250.00000000000009,
+          "q_mvar": 162.49786418752512,
+          "p_min_mw": 0.0,
+          "p_max_mw": 1040.0,
+          "q_min_mvar": 140.0,
+          "q_max_mvar": 400.0
+        },
+        {
+          "generator_index": 1,
+          "bus": 31,
+          "p_mw": 603.2742298432436,
+          "q_mvar": 206.62270335797737,
+          "p_min_mw": 0.0,
+          "p_max_mw": 646.0,
+          "q_min_mvar": -100.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 2,
+          "bus": 32,
+          "p_mw": 650.0000000000001,
+          "q_mvar": 205.88067507346457,
+          "p_min_mw": 0.0,
+          "p_max_mw": 725.0,
+          "q_min_mvar": 150.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 3,
+          "bus": 33,
+          "p_mw": 632.0,
+          "q_mvar": 108.66998017971552,
+          "p_min_mw": 0.0,
+          "p_max_mw": 652.0,
+          "q_min_mvar": 0.0,
+          "q_max_mvar": 250.0
+        },
+        {
+          "generator_index": 4,
+          "bus": 34,
+          "p_mw": 508.0,
+          "q_mvar": 166.8631555503372,
+          "p_min_mw": 0.0,
+          "p_max_mw": 508.0,
+          "q_min_mvar": 0.0,
+          "q_max_mvar": 167.0
+        },
+        {
+          "generator_index": 5,
+          "bus": 35,
+          "p_mw": 650.0,
+          "q_mvar": 214.28947762256774,
+          "p_min_mw": 0.0,
+          "p_max_mw": 687.0,
+          "q_min_mvar": -100.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 6,
+          "bus": 36,
+          "p_mw": 560.0,
+          "q_mvar": 90.71302857193797,
+          "p_min_mw": 0.0,
+          "p_max_mw": 580.0,
+          "q_min_mvar": 0.0,
+          "q_max_mvar": 240.0
+        },
+        {
+          "generator_index": 7,
+          "bus": 37,
+          "p_mw": 540.0,
+          "q_mvar": 1.6279031525096722e-12,
+          "p_min_mw": 0.0,
+          "p_max_mw": 564.0,
+          "q_min_mvar": 0.0,
+          "q_max_mvar": 250.0
+        },
+        {
+          "generator_index": 8,
+          "bus": 38,
+          "p_mw": 830.0000000000001,
+          "q_mvar": 21.7327289630893,
+          "p_min_mw": 0.0,
+          "p_max_mw": 865.0,
+          "q_min_mvar": -150.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 9,
+          "bus": 39,
+          "p_mw": 1000.0,
+          "q_mvar": 78.31417273838039,
+          "p_min_mw": 0.0,
+          "p_max_mw": 1100.0,
+          "q_min_mvar": -100.0,
+          "q_max_mvar": 300.0
+        },
+        {
+          "generator_index": 10,
+          "bus": 4,
+          "p_mw": 14.999999999999943,
+          "q_mvar": -5.8570440309209175,
+          "p_min_mw": 0.0,
+          "p_max_mw": 30.0,
+          "q_min_mvar": -30.0,
+          "q_max_mvar": 30.0
+        },
+        {
+          "generator_index": 11,
+          "bus": 12,
+          "p_mw": 14.999999999999805,
+          "q_mvar": -1.7116467737324825,
+          "p_min_mw": 0.0,
+          "p_max_mw": 30.0,
+          "q_min_mvar": -30.0,
+          "q_max_mvar": 30.0
+        },
+        {
+          "generator_index": 12,
+          "bus": 18,
+          "p_mw": 15.000000000000028,
+          "q_mvar": 0.4118884751455738,
+          "p_min_mw": 0.0,
+          "p_max_mw": 30.0,
+          "q_min_mvar": -30.0,
+          "q_max_mvar": 30.0
+        },
+        {
+          "generator_index": 13,
+          "bus": 21,
+          "p_mw": 15.000000000000512,
+          "q_mvar": 4.407610077852937,
+          "p_min_mw": 0.0,
+          "p_max_mw": 30.0,
+          "q_min_mvar": -30.0,
+          "q_max_mvar": 30.0
+        },
+        {
+          "generator_index": 14,
+          "bus": 26,
+          "p_mw": 15.000000000000156,
+          "q_mvar": -2.4484577110423693,
+          "p_min_mw": 0.0,
+          "p_max_mw": 30.0,
+          "q_min_mvar": -30.0,
+          "q_max_mvar": 30.0
+        }
+      ],
+      "branches": [
+        {
+          "branch": 1,
+          "from_bus": 1,
+          "to_bus": 2,
+          "from_mva": 185.16690566289174,
+          "to_mva": 183.61656353981274,
+          "from_mw": -180.93828714289808,
+          "to_mw": 181.99943386579764,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 2,
+          "from_bus": 1,
+          "to_bus": 39,
+          "from_mva": 83.47951846630355,
+          "to_mva": 111.07867152313811,
+          "from_mw": 83.33828714289807,
+          "to_mw": -83.26220980652485,
+          "rate_a_mva": 1000.0
+        },
+        {
+          "branch": 3,
+          "from_bus": 2,
+          "to_bus": 3,
+          "from_mva": 333.70355183410953,
+          "to_mva": 335.8227142634213,
+          "from_mw": 321.8409826121688,
+          "to_mw": -320.4919678641971,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 4,
+          "from_bus": 2,
+          "to_bus": 25,
+          "from_mva": 267.38757972673574,
+          "to_mva": 275.22422518788926,
+          "from_mw": -253.8404164779651,
+          "to_mw": 258.48400948536334,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 5,
+          "from_bus": 2,
+          "to_bus": 30,
+          "from_mva": 290.47235395142525,
+          "to_mva": 298.17034705937397,
+          "from_mw": -250.00000000000014,
+          "to_mw": 250.00000000000017,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 6,
+          "from_bus": 3,
+          "to_bus": 4,
+          "from_mva": 124.98035601426294,
+          "to_mva": 142.34272454854337,
+          "from_mw": 56.16838844927234,
+          "to_mw": -55.9433884492639,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 7,
+          "from_bus": 3,
+          "to_bus": 18,
+          "from_mva": 59.29025524127572,
+          "to_mva": 58.344364050334725,
+          "from_mw": -57.67642058507639,
+          "to_mw": 57.71092952069631,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 8,
+          "from_bus": 4,
+          "to_bus": 5,
+          "from_mva": 161.60442051606807,
+          "to_mva": 161.43083733778596,
+          "from_mw": -161.2224176062999,
+          "to_mw": 161.42866546789273,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 9,
+          "from_bus": 4,
+          "to_bus": 14,
+          "from_mva": 272.0773406396871,
+          "to_mva": 271.86958446912456,
+          "from_mw": -267.8341939444364,
+          "to_mw": 268.4162488474658,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 10,
+          "from_bus": 5,
+          "to_bus": 6,
+          "from_mva": 502.6779827675239,
+          "to_mva": 503.37752706295066,
+          "from_mw": -500.34840505466224,
+          "to_mw": 500.8468536276972,
+          "rate_a_mva": 1200.0
+        },
+        {
+          "branch": 11,
+          "from_bus": 5,
+          "to_bus": 8,
+          "from_mva": 342.2323233072108,
+          "to_mva": 341.5654358774622,
+          "from_mw": 338.91973958677204,
+          "to_mw": -337.98877856149943,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 12,
+          "from_bus": 6,
+          "to_bus": 7,
+          "from_mva": 454.2163677643558,
+          "to_mva": 451.7430636315059,
+          "from_mw": 446.7737944328936,
+          "to_mw": -445.55161015429496,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 13,
+          "from_bus": 6,
+          "to_bus": 11,
+          "from_mva": 355.02368700149276,
+          "to_mva": 355.53660218639476,
+          "from_mw": -353.54641821734896,
+          "to_mw": 354.41062911782893,
+          "rate_a_mva": 480.0
+        },
+        {
+          "branch": 14,
+          "from_bus": 6,
+          "to_bus": 31,
+          "from_mva": 602.4230516908134,
+          "to_mva": 627.4849506051187,
+          "from_mw": -594.0742298432436,
+          "to_mw": 594.0742298432435,
+          "rate_a_mva": 1800.0
+        },
+        {
+          "branch": 15,
+          "from_bus": 7,
+          "to_bus": 8,
+          "from_mva": 211.9630131535674,
+          "to_mva": 211.60504329341566,
+          "from_mw": 211.75161015429512,
+          "to_mw": -211.5717475146378,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 16,
+          "from_bus": 8,
+          "to_bus": 9,
+          "from_mva": 133.91987375540583,
+          "to_mva": 100.2078626319538,
+          "from_mw": 27.56052607613695,
+          "to_mw": -27.253067792754916,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 17,
+          "from_bus": 9,
+          "to_bus": 39,
+          "from_mva": 36.33954293293089,
+          "to_mva": 100.3278158024328,
+          "from_mw": 20.753067792754994,
+          "to_mw": -20.73779019347512,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 18,
+          "from_bus": 10,
+          "to_bus": 11,
+          "from_mva": 356.3747562475416,
+          "to_mva": 356.3388453669899,
+          "from_mw": 349.401429596201,
+          "to_mw": -348.9091969524735,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 19,
+          "from_bus": 10,
+          "to_bus": 13,
+          "from_mva": 303.21149630182254,
+          "to_mva": 303.36697989994735,
+          "from_mw": 300.59857040379825,
+          "to_mw": -300.24255152829335,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 20,
+          "from_bus": 10,
+          "to_bus": 32,
+          "from_mva": 659.2210735417427,
+          "to_mva": 681.8261159333116,
+          "from_mw": -650.0000000000002,
+          "to_mw": 650.0000000000001,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 21,
+          "from_bus": 12,
+          "to_bus": 11,
+          "from_mva": 43.62832565217587,
+          "to_mva": 44.454474454949086,
+          "from_mw": 5.53220343364886,
+          "to_mw": -5.50143216535504,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 22,
+          "from_bus": 12,
+          "to_bus": 13,
+          "from_mva": 46.44496130666195,
+          "to_mva": 47.392196061389605,
+          "from_mw": 0.937796566350902,
+          "to_mw": -0.9029238710353126,
+          "rate_a_mva": 500.0
+        },
+        {
+          "branch": 23,
+          "from_bus": 13,
+          "to_bus": 14,
+          "from_mva": 301.1714614934981,
+          "to_mva": 300.39255710088764,
+          "from_mw": 301.14547539932954,
+          "to_mw": -300.3532239599624,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 24,
+          "from_bus": 14,
+          "to_bus": 15,
+          "from_mva": 49.894380957992546,
+          "to_mva": 31.92739456312043,
+          "from_mw": 31.936975112496103,
+          "to_mw": -31.91233318841936,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 25,
+          "from_bus": 15,
+          "to_bus": 16,
+          "from_mva": 326.65657679348953,
+          "to_mva": 323.56294048248856,
+          "from_mw": -288.087666811581,
+          "to_mw": 288.99484874257024,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 26,
+          "from_bus": 16,
+          "to_bus": 17,
+          "from_mva": 224.72055762714953,
+          "to_mva": 222.65959020210184,
+          "from_mw": 220.49971588397966,
+          "to_mw": -220.1717732422086,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 27,
+          "from_bus": 16,
+          "to_bus": 19,
+          "from_mva": 454.59973799064136,
+          "to_mva": 458.2268906644546,
+          "from_mw": -451.2959238734042,
+          "to_mw": 454.37576044064565,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 28,
+          "from_bus": 16,
+          "to_bus": 21,
+          "from_mva": 342.40860158637406,
+          "to_mva": 344.026780768937,
+          "from_mw": -342.1003780942308,
+          "to_mw": 342.9847856040851,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 29,
+          "from_bus": 16,
+          "to_bus": 24,
+          "from_mva": 104.51478963164863,
+          "to_mva": 98.51110417721675,
+          "from_mw": -45.0982626589128,
+          "to_mw": 45.12712381696187,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 30,
+          "from_bus": 17,
+          "to_bus": 18,
+          "from_mva": 201.22893879453454,
+          "to_mva": 201.8080033701818,
+          "from_mw": 200.9772148168838,
+          "to_mw": -200.71092952069625,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 31,
+          "from_bus": 17,
+          "to_bus": 27,
+          "from_mva": 47.321359400465035,
+          "to_mva": 21.141937752681258,
+          "from_mw": 19.194558425323663,
+          "to_mw": -19.181827749890456,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 32,
+          "from_bus": 19,
+          "to_bus": 20,
+          "from_mva": 174.97872079455425,
+          "to_mva": 175.04348566225366,
+          "from_mw": 174.7294191080738,
+          "to_mw": -174.51101495478156,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 33,
+          "from_bus": 19,
+          "to_bus": 33,
+          "from_mva": 631.0847627372408,
+          "to_mva": 641.2746405341941,
+          "from_mw": -629.1051795487193,
+          "to_mw": 632.0000000000001,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 34,
+          "from_bus": 20,
+          "to_bus": 34,
+          "from_mva": 518.7722717763131,
+          "to_mva": 534.7030135320127,
+          "from_mw": -505.48898504521816,
+          "to_mw": 507.99999999999983,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 35,
+          "from_bus": 21,
+          "to_bus": 22,
+          "from_mva": 607.7946096884446,
+          "to_mva": 613.6694476899737,
+          "from_mw": -601.9847856040849,
+          "to_mw": 604.7421493832807,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 36,
+          "from_bus": 22,
+          "to_bus": 23,
+          "from_mva": 66.82786573270555,
+          "to_mva": 82.42902622454199,
+          "from_mw": 45.257850616719594,
+          "to_mw": -45.22752004642519,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 37,
+          "from_bus": 22,
+          "to_bus": 35,
+          "from_mva": 667.870523296774,
+          "to_mva": 684.4121420750461,
+          "from_mw": -650.0000000000001,
+          "to_mw": 650.0,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 38,
+          "from_bus": 23,
+          "to_bus": 24,
+          "from_mva": 356.3070422116485,
+          "to_mva": 353.75746319714443,
+          "from_mw": 356.29538737664626,
+          "to_mw": -353.72712381696346,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 39,
+          "from_bus": 23,
+          "to_bus": 36,
+          "from_mva": 558.7146236936582,
+          "to_mva": 567.2996153292308,
+          "from_mw": -558.5678673302212,
+          "to_mw": 560.0,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 40,
+          "from_bus": 25,
+          "to_bus": 26,
+          "from_mva": 58.294033371270345,
+          "to_mva": 69.52898730756428,
+          "from_mw": 55.8611539225878,
+          "to_mw": -55.767089828788066,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 41,
+          "from_bus": 25,
+          "to_bus": 37,
+          "from_mva": 542.1345340776478,
+          "to_mva": 540.0,
+          "from_mw": -538.3451634079524,
+          "to_mw": 540.0,
+          "rate_a_mva": 900.0
+        },
+        {
+          "branch": 42,
+          "from_bus": 26,
+          "to_bus": 27,
+          "from_mva": 271.49245145053084,
+          "to_mva": 275.08270223988416,
+          "from_mw": 262.77471782144085,
+          "to_mw": -261.8181722501093,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 43,
+          "from_bus": 26,
+          "to_bus": 28,
+          "from_mva": 142.40754035643485,
+          "to_mva": 152.41005936217962,
+          "from_mw": -140.81924622378975,
+          "to_mw": 141.60770476805914,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 44,
+          "from_bus": 26,
+          "to_bus": 29,
+          "from_mva": 191.8193242071842,
+          "to_mva": 203.71280192765326,
+          "from_mw": -190.1883817688632,
+          "to_mw": 192.10220507912598,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 45,
+          "from_bus": 28,
+          "to_bus": 29,
+          "from_mva": 348.79516557849155,
+          "to_mva": 351.38400086882115,
+          "from_mw": -347.60770476805897,
+          "to_mw": 349.1638889554406,
+          "rate_a_mva": 600.0
+        },
+        {
+          "branch": 46,
+          "from_bus": 29,
+          "to_bus": 38,
+          "from_mva": 828.6686718575733,
+          "to_mva": 830.2844762538822,
+          "from_mw": -824.7660940345668,
+          "to_mw": 830.0000000000002,
+          "rate_a_mva": 1200.0
+        }
+      ],
+      "branches_without_declared_rate_a": [],
+      "apparent_generator_ratings_verified": false,
+      "scope": "initial_balanced_P_Q_voltage_declared_branch_rate_a_audit_not_dynamic_or_device_capability_curve"
+    },
+    "buses": 39,
+    "branches": 46,
+    "monitored_sources": 15,
+    "sg_buses": [
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "vsg_buses": [
+      4,
+      12,
+      18,
+      21,
+      26
+    ],
+    "agents": 5,
+    "electrical_coordinates": 357,
+    "electrical_residual_pu": 1.191892802022563e-13,
+    "operating_point": {
+      "base_mva": 100.0,
+      "residual_pu": 1.1204907906710969e-13,
+      "minimum_voltage_pu": 0.982,
+      "maximum_voltage_pu": 1.06,
+      "total_generation_mw": 6298.274229843244,
+      "scope": "balanced_PQ_PV_unconstrained_no_thermal_Q_limit_or_dynamic_feasibility_claim"
+    },
+    "case": {
+      "name": "case39",
+      "base_mva": 100.0,
+      "buses": 39,
+      "source_generators": 15,
+      "source_branches": 46,
+      "closed_source_branches": 46,
+      "load_mw": 6254.23,
+      "load_mvar": 1387.1,
+      "conversions": [],
+      "source_sha256": "440833f998d1d8768c620477dacb6afd4e03f25f394bb0d200524513ad3fdc3c",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case39.m",
+      "source_commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
+      "scope": "power_flow_data_not_a_dynamic_VSG_map"
+    },
+    "sg_dynamics": {
+      "config": {
+        "rated_va": 1000000000.0,
+        "inertia_h_s": 4.0,
+        "droop_fraction": 0.05,
+        "governor_tau_s": 0.4,
+        "damping_pu": 1.0,
+        "frequency_hz": 60.0,
+        "minimum_power_w": 0.0,
+        "maximum_power_w": 1500000000.0
+      },
+      "role": "uncontrolled_synchronous_machine",
+      "fidelity": "classical_fixed_EMF_rotor_and_first_order_limited_governor",
+      "dynamic_states": [
+        "unwrapped_rotor_angle_rad",
+        "frequency_offset_rad_s",
+        "mechanical_power_w"
+      ],
+      "governor_frequency_feedback_w_per_rad_s": 53051647.697298445,
+      "damping_w_per_rad_s": 2652582.3848649226,
+      "control_mass_w_s_per_rad": 21220659.07891938,
+      "emf": "fixed_magnitude_network_interface_required",
+      "excitation": "not_modeled",
+      "PSS": "not_modeled",
+      "excludes": [
+        "flux_decay",
+        "turbine_multistage",
+        "current_limiting",
+        "mixed_network_already_qualified"
+      ]
+    },
+    "source_power_mw": [
+      250.00000000000009,
+      603.2742298432436,
+      650.0000000000001,
+      632.0,
+      508.0,
+      650.0,
+      560.0,
+      540.0,
+      830.0000000000001,
+      1000.0,
+      14.999999999999945,
+      14.999999999999805,
+      15.00000000000003,
+      15.000000000000512,
+      15.000000000000158
+    ],
+    "vsg_initial_apparent_mva": [
+      16.102948946703666,
+      15.097341973937764,
+      15.005654004939561,
+      15.634162164900497,
+      15.198517860724694
+    ],
+    "vsg_initial_capacity_gate_passed": true,
+    "sg_initial_apparent_mva": [
+      298.1703470593738,
+      637.6776128545814,
+      681.8261159333115,
+      641.274640534194,
+      534.703013532013,
+      684.412142075046,
+      567.2996153292308,
+      540.0,
+      830.284476253882,
+      1003.0618673101358
+    ],
+    "sg_physical_apparent_rating_verified": false,
+    "sg_controller_base_exceedance_slots": [
+      9
+    ],
+    "baseline_M": [
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.02122065907891938,
+      0.0003183098861837907,
+      0.0003183098861837907,
+      0.0003183098861837907,
+      0.0003183098861837907,
+      0.0003183098861837907
+    ],
+    "baseline_D": [
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0015915494309189536,
+      0.0015915494309189536,
+      0.0015915494309189536,
+      0.0015915494309189536,
+      0.0015915494309189536
+    ],
+    "voltage_reference_v": 22000.0,
+    "network_base_va": 100000000.0,
+    "status": "electrical_preparation_requires_separate_coupled_runtime_qualification",
+    "assumptions": [
+      "MATPOWER39_topology_not_original_SLX_map",
+      "added_5_VSGs_30MVA_15MW_each_voltage_setpoint_original_solved_bus_voltage",
+      "SG_rated1000MVA_H4s_R5percent_tau0.4s_damping1pu_are_benchmark_assumptions",
+      "SG_fixed_EMF_no_excitation_or_PSS",
+      "balanced_operating_point_constant_Z_demands_Z0_equals_Z1",
+      "22kV_per_unit_referred_voltage_not_original_transformer_grounding_reproduction"
+    ],
+    "exclusions": [
+      "coupled_dynamic_gate_passed",
+      "paper_device_parameter_reproduction",
+      "Q_thermal_limits_validated"
+    ]
+  },
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "horizon_s": 45,
+  "minimum_post_last_command_s": 37,
+  "numerical_qualification": "pending_all_cases",
+  "learning_effectiveness": "not_executed",
+  "case_classes": [
+    "constant_Z_steps_pulses",
+    "SG_VSG_power_commands",
+    "permanent_SG_VSG_retirement",
+    "finite_resistance_line_open_and_restore",
+    "three_phase_ground_fault",
+    "combined_load_and_fault"
+  ]
+}

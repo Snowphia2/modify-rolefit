@@ -1,0 +1,6 @@
+{
+  "mineru_precision": "HTTP 401 authentication failed; no extraction result",
+  "fallback": "PyMuPDF page-marked embedded text; formulas checked from rendered PDF pages",
+  "file_count": 6,
+  "page_count": 42
+}

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "browser": "Chromium / Chrome via Playwright CLI",
+  "viewport_widths": [
+    1440,
+    768,
+    390
+  ],
+  "checks": {
+    "five_metric_switches": true,
+    "five_event_groups": true,
+    "twelve_scenarios": true,
+    "four_architecture_tabs": true,
+    "tab_keyboard_navigation": true,
+    "speed_8_50_toggle": true,
+    "time_calculator_1000_2000s": true,
+    "focus_outline": true,
+    "hover_visible": true,
+    "details_toggle": true,
+    "reduced_motion": true,
+    "no_document_horizontal_overflow": true,
+    "four_source_links_http_200": true,
+    "single_file_page": true,
+    "javascript_page_errors": false
+  },
+  "limits": [
+    "No new physical simulation or training was run",
+    "No statistical significance inferred",
+    "PDF print layout and non-Chromium browser engines not tested"
+  ],
+  "ui_polish_status": "Approve: no blocking issue found in inspected states",
+  "expanded_description": {
+    "passed": true,
+    "overview_added_table_rows": 53,
+    "document_table_rows": 76,
+    "document_chapters": 9,
+    "event_types": 9,
+    "actual_test_scenarios": 12,
+    "signal_record_categories": 7,
+    "metric_definition_rows": 25,
+    "viewport_widths": [
+      1440,
+      768,
+      390
+    ],
+    "single_file_rebuilt": true,
+    "interactive_filter_chart_regression": true
+  }
+}

@@ -1,0 +1,650 @@
+---
+title: "阶段自适应奖励"
+description: "阶段自适应奖励"
+---
+
+# 阶段自适应奖励
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面上下文：
+
+- [.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md](/.ai/260116/0116-1443-sumo-curriculum-eval-playbook.md)
+- [packages/HARL/harl/envs/pettingzoo_mw/walker/multiwalker/multiwalker.py](/packages/HARL/harl/envs/pettingzoo_mw/walker/multiwalker/multiwalker.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/config.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/__init__.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/system_total_waiting_time_metric.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/sumo_transient/exp_config.py)
+
+</details>
+
+
+
+本页面记录了阶段自适应奖励塑形系统，该系统会基于系统阶段分类动态调整奖励权重。关于驱动该系统的阶段检测机制信息，请参见[瞬态检测框架](#8.1)。关于使用这些奖励的完整环境实现，请参见[瞬态环境实现](#8.3)。
+
+## 目的与范围
+
+阶段自适应奖励系统解决了动态系统强化学习中的一个根本冲突：传统的静态奖励会惩罚状态偏差，从而抑制快速瞬态恢复所需的激进控制动作。该系统通过以下方式解决问题：
+
+1. 针对稳态（强调平滑性）与瞬态阶段（强调恢复趋势）计算不同的奖励信号
+2. 基于系统当前阶段动态调整奖励权重
+3. 在各阶段保持统一的奖励语义以避免不连续
+
+该系统专门为 `multiwalker_transient_reward` 环境实现，并扩展了 [8.1](#8.1) 中记录的基线瞬态检测能力。
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L1](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L1)
+
+## 概念架构
+
+### 奖励组合策略
+
+阶段自适应奖励系统用统一的三指标框架替换了传统的基于角度的惩罚，并根据系统阶段自适应调整权重：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Input Signals"
+        PHASE["system_phase_code<br/>(0=steady, 1=transient, 2=collapse)"]
+        ANGLE["angle_history<br/>(window of angles)"]
+        VEL["velocity_history<br/>(window of velocities)"]
+    end
+    
+    subgraph "Metric Computation"
+        M1["Metric 1:<br/>mean_velocity_abs<br/>(lower is better)"]
+        M2["Metric 2:<br/>angle_variance<br/>(lower is better)"]
+        M3["Metric 3:<br/>trend_penalty<br/>(only penalize divergence)"]
+        
+        ANGLE --> M2
+        VEL --> M1
+        VEL --> M3
+    end
+    
+    subgraph "Phase-Adaptive Weighting"
+        W_STEADY["Steady Weights<br/>(0.4, 0.4, 0.2)"]
+        W_TRANS["Transient Weights<br/>(0.2, 0.2, 0.6)"]
+        SELECTOR["Weight Selector"]
+        
+        PHASE --> SELECTOR
+        W_STEADY --> SELECTOR
+        W_TRANS --> SELECTOR
+    end
+    
+    subgraph "Reward Computation"
+        COMBINE["Weighted Sum:<br/>-(w_v*M1 + w_var*M2 + w_trend*M3)"]
+        SCALE["Apply Normalization<br/>& Global Scale"]
+        REWARD["Final Phase Reward"]
+        
+        M1 --> COMBINE
+        M2 --> COMBINE
+        M3 --> COMBINE
+        SELECTOR --> COMBINE
+        COMBINE --> SCALE
+        SCALE --> REWARD
+    end
+    
+    COLLAPSE["Collapse Phase:<br/>Return fixed penalty"]
+    PHASE -.->|phase==2| COLLAPSE
+    COLLAPSE -.-> REWARD`}
+/>
+**权重策略：**
+- **稳态阶段（0.4, 0.4, 0.2）**：优先平滑性——对速度与方差进行重惩罚，对发散趋势进行轻惩罚
+- **瞬态阶段（0.2, 0.2, 0.6）**：优先恢复——降低速度/方差惩罚以容忍激进控制，对发散趋势进行重惩罚
+- **崩溃阶段**：返回固定的大惩罚，绕过指标计算
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L32](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L32)
+
+### 与环境的集成
+
+<Mermaid
+  chart={`graph TB
+    subgraph "TransientMultiWalkerEnv"
+        PARENT["Base Environment<br/>(transient detection)"]
+        PHASE_VAR["system_phase_code<br/>(updated by Metric)"]
+        HIST["angle_history<br/>velocity_history"]
+    end
+    
+    subgraph "MultiWalkerEnv_TransientReward"
+        OVERRIDE["scroll_subroutine()<br/>(overridden)"]
+        SHAPER["PhaseAdaptiveRewardShaper"]
+        
+        PARENT --> OVERRIDE
+        PHASE_VAR --> OVERRIDE
+        HIST --> OVERRIDE
+        SHAPER --> OVERRIDE
+    end
+    
+    subgraph "Reward Calculation Flow"
+        BASE_R["Base Rewards:<br/>walker_shaping + forward"]
+        PHASE_R["phase_reward = shaper.compute()"]
+        TOTAL["rewards += phase_reward"]
+        
+        OVERRIDE --> BASE_R
+        OVERRIDE --> PHASE_R
+        BASE_R --> TOTAL
+        PHASE_R --> TOTAL
+    end
+    
+    OBS["Observations"]
+    DONE["Terminations"]
+    OVERRIDE --> OBS
+    OVERRIDE --> DONE
+    TOTAL --> OBS
+    TOTAL --> DONE`}
+/>
+`MultiWalkerEnv_TransientReward` 类继承自 `TransientMultiWalkerEnv` 并覆写 `scroll_subroutine()` 方法以：
+
+1. 保留原始 walker shaping 奖励（`-5.0 * abs(walker_obs[0])`）
+2. 保留前进进度奖励（`forward_reward * 130 * package.position.x / SCALE`）
+3. 从 `multiwalker_custom` 中**移除**基于角度的惩罚
+4. 通过 `PhaseAdaptiveRewardShaper` **添加**阶段自适应奖励
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L32](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L32)
+
+## 核心组件
+
+### PhaseAdaptiveRewardShaper 类
+
+`PhaseAdaptiveRewardShaper` 类实现了奖励计算逻辑：
+
+**类定义：**
+```
+packages/MMARL_custom/.../multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py
+
+class PhaseAdaptiveRewardShaper:
+    def __init__(self, config: PhaseAdaptiveRewardConfig | None = None)
+    def compute(self, phase: int, angle_history: list[float], velocity_history: list[float]) -> float
+```
+
+**关键方法：**
+
+| 方法 | 目的 | 返回 |
+|--------|---------|---------|
+| `__init__()` | 使用配置初始化（若为 None 则使用默认值） | - |
+| `compute()` | 基于当前阶段与历史计算阶段自适应奖励 | `float` 奖励值 |
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L13](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L13)
+
+### PhaseAdaptiveRewardConfig Dataclass
+
+`PhaseAdaptiveRewardConfig` dataclass 定义了所有可配置参数：
+
+**配置结构：**
+
+| 参数类别 | 字段 | 默认值 | 目的 |
+|-------------------|--------|----------------|---------|
+| **稳态阶段权重** | `steady_velocity_weight`<br/>`steady_variance_weight` | `0.5`<br/>`0.3` | 在稳态下惩罚速度与方差 |
+| **瞬态阶段权重** | `transient_trend_weight` | `0.5` | 在瞬态状态下强调恢复趋势 |
+| **崩溃惩罚** | `collapse_penalty` | `-50.0` | 崩溃阶段的固定大惩罚 |
+| **归一化尺度** | `velocity_scale`<br/>`variance_scale`<br/>`trend_scale` | `2.0`<br/>`0.1`<br/>`1.0` | 将物理量映射到奖励范围 |
+| **全局缩放** | `global_scale` | `1.0` | 整体奖励幅度控制 |
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py#L10](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py#L10)
+
+## 奖励计算算法### 三指标框架
+
+`compute()` 方法使用三个统一的指标来计算奖励：
+
+<Mermaid
+  chart={`graph TB
+    INPUT["Input:<br/>phase, angle_history, velocity_history"]
+    
+    subgraph "Boundary Checks"
+        CHECK1["len(angle_history) >= 2?"]
+        CHECK2["len(velocity_history) >= 2?"]
+        RETURN0["Return 0.0"]
+        
+        INPUT --> CHECK1
+        INPUT --> CHECK2
+        CHECK1 -.->|No| RETURN0
+        CHECK2 -.->|No| RETURN0
+    end
+    
+    subgraph "Phase Dispatch"
+        COLLAPSE_CHECK["phase == 2?"]
+        COLLAPSE_R["Return collapse_penalty * global_scale"]
+        
+        CHECK1 -->|Yes| COLLAPSE_CHECK
+        CHECK2 -->|Yes| COLLAPSE_CHECK
+        COLLAPSE_CHECK -.->|Yes| COLLAPSE_R
+    end
+    
+    subgraph "Metric Computation"
+        M1_CALC["M1 = |mean(velocities)|<br/>(velocity magnitude)"]
+        M2_CALC["M2 = var(angles)<br/>(angle variance)"]
+        M3_CALC["M3 = mean(vel[1:] * accel)<br/>if >= 3 samples<br/>max(M3, 0)<br/>(only penalize divergence)"]
+        
+        COLLAPSE_CHECK -->|No| M1_CALC
+        COLLAPSE_CHECK -->|No| M2_CALC
+        COLLAPSE_CHECK -->|No| M3_CALC
+    end
+    
+    subgraph "Weight Selection"
+        PHASE_SEL["phase == 0?<br/>(steady vs transient)"]
+        W_S["w_v=0.4, w_var=0.4, w_trend=0.2"]
+        W_T["w_v=0.2, w_var=0.2, w_trend=0.6"]
+        
+        M1_CALC --> PHASE_SEL
+        M2_CALC --> PHASE_SEL
+        M3_CALC --> PHASE_SEL
+        
+        PHASE_SEL -->|steady| W_S
+        PHASE_SEL -->|transient| W_T
+    end
+    
+    subgraph "Final Calculation"
+        FORMULA["reward = -(<br/>  w_v * M1 / velocity_scale<br/>  + w_var * M2 / variance_scale<br/>  + w_trend * M3 / trend_scale<br/>)"]
+        GLOBAL["reward *= global_scale"]
+        FINAL["Return reward"]
+        
+        W_S --> FORMULA
+        W_T --> FORMULA
+        FORMULA --> GLOBAL
+        GLOBAL --> FINAL
+    end`}
+/>
+**关键设计决策：**
+
+1. **统一的指标空间**：三个指标（速度、方差、趋势）在两个阶段都会计算，但权重不同
+2. **仅对趋势的发散进行惩罚**：`max(trend, 0.0)` 确保只惩罚正值（发散）；负值（恢复）贡献为零惩罚
+3. **无不连续性**：在阶段切换时，只改变权重，不改变指标定义
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L31](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L31)
+
+### 指标定义
+
+**指标 1：平均速度绝对值**
+```python
+# Penalizes large average angular velocity
+mean_velocity_abs = np.abs(np.mean(velocities))
+# Normalized by velocity_scale (default 2.0 rad/s)
+```
+
+**指标 2：角度方差**
+```python
+# Penalizes oscillations in angle
+angle_variance = np.var(angles)
+# Normalized by variance_scale (default 0.1 rad²)
+```
+
+**指标 3：趋势惩罚（发散检测）**
+```python
+# Compute acceleration from velocity differences
+accelerations = np.diff(velocities)  # shape: (N-1,)
+velocities_aligned = velocities[1:]   # shape: (N-1,)
+
+# Dot product: positive when velocity and acceleration have same sign (diverging)
+#              negative when opposite signs (converging)
+trend = np.mean(velocities_aligned * accelerations)
+
+# Only penalize divergence, ignore convergence
+trend_penalty = max(trend, 0.0)
+# Normalized by trend_scale (default 1.0)
+```
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L63](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L63)
+
+## 环境集成
+
+### MultiWalkerEnv_TransientReward 实现
+
+`MultiWalkerEnv_TransientReward` 类在 `TransientMultiWalkerEnv` 的基础上扩展了阶段自适应奖励：
+
+**类层级：**
+```
+MultiWalkerEnv_base (multiwalker_custom.py)
+    ↓
+TransientMultiWalkerEnv (mw_transient_env.py)
+    - Adds: angle_history, velocity_history, system_phase_code
+    - Provides: Transient detection, extended observations
+    ↓
+MultiWalkerEnv_TransientReward (mw_transient_reward_env.py)
+    - Overrides: scroll_subroutine()
+    - Adds: PhaseAdaptiveRewardShaper
+    - Removes: Angle-based penalties from multiwalker_custom
+```
+
+**初始化过程：**
+
+<Mermaid
+  chart={`graph TB
+    INIT["__init__(*args, **kwargs)"]
+    
+    EXTRACT["Extract reward_config<br/>from kwargs"]
+    PARENT["super().__init__(*args, **kwargs)<br/>(initializes TransientMultiWalkerEnv)"]
+    
+    CONFIG_CHECK{"reward_config<br/>type?"}
+    DEFAULT["Create default<br/>PhaseAdaptiveRewardConfig()"]
+    FROM_DICT["Create from dict:<br/>PhaseAdaptiveRewardConfig(**dict)"]
+    USE_GIVEN["Use provided<br/>PhaseAdaptiveRewardConfig"]
+    
+    CREATE_SHAPER["self.reward_shaper =<br/>PhaseAdaptiveRewardShaper(config)"]
+    
+    INIT --> EXTRACT
+    EXTRACT --> PARENT
+    PARENT --> CONFIG_CHECK
+    
+    CONFIG_CHECK -->|None| DEFAULT
+    CONFIG_CHECK -->|dict| FROM_DICT
+    CONFIG_CHECK -->|PhaseAdaptiveRewardConfig| USE_GIVEN
+    
+    DEFAULT --> CREATE_SHAPER
+    FROM_DICT --> CREATE_SHAPER
+    USE_GIVEN --> CREATE_SHAPER`}
+/>
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L43](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L43)
+
+### scroll_subroutine 覆写
+
+`scroll_subroutine()` 方法被完全覆写以集成阶段自适应奖励：
+
+**执行流程：**
+
+<Mermaid
+  chart={`graph TB
+    START["scroll_subroutine()"]
+    
+    subgraph "Part 1: Angular Dynamics"
+        ANGULAR["Read package.angularVelocity<br/>Compute acceleration via differencing<br/>Update angle_history, velocity_history"]
+    end
+    
+    subgraph "Part 2: Walker Observations & Shaping"
+        WALKER["For each walker:<br/>- Get walker observation<br/>- Get neighbor observations<br/>- Compute walker shaping:<br/>  reward = -5.0 * abs(walker_obs[0])"]
+    end
+    
+    subgraph "Part 3: Forward Progress Reward"
+        FORWARD["package_shaping = forward_reward * 130 * package.x / SCALE<br/>rewards += package_shaping - prev_package_shaping"]
+    end
+    
+    subgraph "Part 4: Phase-Adaptive Reward (NEW)"
+        PHASE["phase_reward = reward_shaper.compute(<br/>  self.system_phase_code,<br/>  self.angle_history,<br/>  self.velocity_history<br/>)"]
+        ADD["rewards += phase_reward"]
+    end
+    
+    subgraph "Part 5: Viewport & Termination"
+        VIEWPORT["Update scroll position"]
+        TERM["Check termination conditions<br/>(falls, package out of bounds)"]
+    end
+    
+    RETURN["return rewards, done, obs"]
+    
+    START --> ANGULAR
+    ANGULAR --> WALKER
+    WALKER --> FORWARD
+    FORWARD --> PHASE
+    PHASE --> ADD
+    ADD --> VIEWPORT
+    VIEWPORT --> TERM
+    TERM --> RETURN`}
+/>
+**与父类实现的关键差异：**
+
+| 方面 | TransientMultiWalkerEnv（父类） | MultiWalkerEnv_TransientReward（子类） |
+|--------|----------------------------------|----------------------------------------|
+| Walker Shaping | `✓` 保留 | `✓` 保留 |
+| Forward Reward | `✓` 保留 | `✓` 保留 |
+| Angle Penalties | `✓` 包含（来自 multiwalker_custom） | `✗` 移除 |
+| 阶段自适应奖励 | `✗` 不存在 | `✓` 通过 reward_shaper 添加 |
+| Angular Dynamics | `✓` 计算 | `✓` 保留 |
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L69](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L69)
+
+## 配置系统
+
+### 配置传播路径
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Hydra Configuration Layer"
+        YAML["exp_config.py:<br/>TransientRewardRunConfig"]
+        ENV_CFG["TransientRewardEnvConfig"]
+        
+        YAML --> ENV_CFG
+    end
+    
+    subgraph "Configuration Fields"
+        R_STEADY_V["reward_steady_velocity_weight: 0.5"]
+        R_STEADY_VAR["reward_steady_variance_weight: 0.3"]
+        R_TRANS["reward_transient_trend_weight: 0.5"]
+        R_COLLAPSE["reward_collapse_penalty: -50.0"]
+        R_SCALES["reward_velocity_scale: 2.0<br/>reward_variance_scale: 0.1<br/>reward_trend_scale: 1.0"]
+        R_GLOBAL["reward_global_scale: 1.0"]
+        
+        ENV_CFG --> R_STEADY_V
+        ENV_CFG --> R_STEADY_VAR
+        ENV_CFG --> R_TRANS
+        ENV_CFG --> R_COLLAPSE
+        ENV_CFG --> R_SCALES
+        ENV_CFG --> R_GLOBAL
+    end
+    
+    subgraph "Conversion to HARL Format"
+        TO_HARL["to_harl_env_args()"]
+        CUSTOM["env_args['custom']['reward_config'] = {<br/>  'steady_velocity_weight': ...,<br/>  'steady_variance_weight': ...,<br/>  ...<br/>}"]
+        
+        R_STEADY_V --> TO_HARL
+        R_STEADY_VAR --> TO_HARL
+        R_TRANS --> TO_HARL
+        R_COLLAPSE --> TO_HARL
+        R_SCALES --> TO_HARL
+        R_GLOBAL --> TO_HARL
+        
+        TO_HARL --> CUSTOM
+    end
+    
+    subgraph "Environment Instantiation"
+        FACTORY["EnvInterface Factory"]
+        ENV_INIT["MultiWalkerEnv_TransientReward<br/>__init__(**kwargs)"]
+        EXTRACT["Extract kwargs['reward_config']"]
+        CREATE["PhaseAdaptiveRewardConfig(**reward_config)"]
+        SHAPER["PhaseAdaptiveRewardShaper(config)"]
+        
+        CUSTOM --> FACTORY
+        FACTORY --> ENV_INIT
+        ENV_INIT --> EXTRACT
+        EXTRACT --> CREATE
+        CREATE --> SHAPER
+    end`}
+/>
+**来源：** 
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L88](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L88)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L155](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L155)
+
+### 默认配置值
+
+**环境配置默认值：**
+
+```python
+# Steady State Weights (emphasize smoothness)
+reward_steady_velocity_weight: 0.5   # Weight for mean velocity penalty
+reward_steady_variance_weight: 0.3   # Weight for angle variance penalty
+
+# Transient State Weights (emphasize recovery)
+reward_transient_trend_weight: 0.5   # Weight for divergence trend penalty
+
+# Collapse State
+reward_collapse_penalty: -50.0       # Fixed penalty for collapse phase
+
+# Normalization Scales (map physical units to reward ranges)
+reward_velocity_scale: 2.0           # rad/s normalization factor
+reward_variance_scale: 0.1           # rad² normalization factor  
+reward_trend_scale: 1.0              # dimensionless trend normalization
+
+# Global Control
+reward_global_scale: 1.0             # Overall reward magnitude multiplier
+```
+
+这些值在 `TransientRewardEnvConfig` 中暴露，并且可以通过 Hydra CLI 进行覆写：
+
+```bash
+uv run -m mmarl_custom.customized_envs.multiwalker_transient_reward.exp_config \
+    mode=TRAIN \
+    env_cfg.reward_steady_velocity_weight=0.6 \
+    env_cfg.reward_transient_trend_weight=0.7
+```
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L88](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L88)
+
+## 参数调优指南
+
+### 权重分配依据
+
+默认权重分配基于以下原则设计：
+
+**稳态阶段权重：速度/方差/趋势 = (0.4, 0.4, 0.2)**
+
+- **较高的速度/方差权重**：强调平滑性与稳定性
+- **较低的趋势权重**：稳态下发散趋势较少；重点放在保持低振荡
+- **速度与方差的平衡**：两者对平滑运行同等重要
+
+**瞬态阶段权重：速度/方差/趋势 = (0.2, 0.2, 0.6)**
+
+- **较低的速度/方差权重**：容忍短期振荡以允许更激进的恢复
+- **较高的趋势权重**：恢复过程中优先防止发散
+- **趋势占主导**：主要目标是收敛回稳态，而不是最小化当前偏差
+
+**注意：** `compute()` 中实际使用的权重为 `(w_v, w_var, w_trend)`，其中：
+- 稳态：`w_v=0.4, w_var=0.4, w_trend=0.2`
+- 瞬态：`w_v=0.2, w_var=0.2, w_trend=0.6`
+
+这与配置字段名（`steady_velocity_weight` 等）略有不同；后者是单独参数而非最终权重元组。
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L85](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L85)
+
+### 归一化尺度选择
+
+归一化尺度将物理量映射到可比较的奖励范围：
+
+**velocity_scale（默认：2.0 rad/s）**
+- MultiWalker 中的典型角速度在瞬态期间范围为 0 到 ±2π rad/s
+- 2.0 的尺度将中等速度（~1 rad/s）映射为单位惩罚
+- 如果环境表现出更快的动态，请向上调整
+
+**variance_scale（默认：0.1 rad²）**
+- 稳态下典型角度方差为 0.01-0.05 rad²
+- 0.1 的尺度将稳态方差映射为中等惩罚（0.1-0.5）
+- 若需更严厉地惩罚振荡，请向下调整
+
+**trend_scale（默认：1.0）**
+- 趋势指标是无量纲的（速度 × 加速度取平均）
+- 典型值在瞬态恢复期间范围为 -0.5 到 +0.5
+- 1.0 的尺度提供直接映射
+
+**global_scale（默认：1.0）**
+- 控制相对于基础奖励（walker shaping + forward）的整体量级
+- 增大可使阶段自适应奖励更具影响力
+- 如果它们主导训练，则减小
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py#L43](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/config.py#L43)
+
+## 使用示例
+
+### 创建自定义奖励配置
+
+```python
+from mmarl_custom.customized_envs.multiwalker_transient_reward.overrides.reward import (
+    PhaseAdaptiveRewardConfig,
+    PhaseAdaptiveRewardShaper
+)
+
+# Create custom configuration
+reward_config = PhaseAdaptiveRewardConfig(
+    steady_velocity_weight=0.6,      # More emphasis on velocity smoothness
+    steady_variance_weight=0.2,      # Less emphasis on variance
+    transient_trend_weight=0.8,      # Even more emphasis on recovery trends
+    collapse_penalty=-100.0,         # Larger collapse penalty
+    velocity_scale=1.5,              # Adjust for faster dynamics
+    global_scale=0.5                 # Reduce overall influence
+)
+
+# Initialize shaper
+shaper = PhaseAdaptiveRewardShaper(reward_config)
+
+# Compute reward (typically called within environment)
+phase_reward = shaper.compute(
+    phase=1,  # Transient phase
+    angle_history=[0.1, 0.15, 0.18, 0.19, 0.20],
+    velocity_history=[0.5, 0.3, 0.2, 0.1, 0.05]
+)
+```
+
+**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L23](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/reward/phase_adaptive_reward.py#L23)
+
+### 在训练配置中集成
+
+奖励参数通常通过 Hydra 在 `exp_config.py` 中进行配置：
+
+```python
+@dataclass
+class TransientRewardEnvConfig(TransientEnvConfig):
+    # Reward parameters (default values shown)
+    reward_steady_velocity_weight: float = 0.5
+    reward_steady_variance_weight: float = 0.3
+    reward_transient_trend_weight: float = 0.5
+    reward_collapse_penalty: float = -50.0
+    reward_velocity_scale: float = 2.0
+    reward_variance_scale: float = 0.1
+    reward_trend_scale: float = 1.0
+    reward_global_scale: float = 1.0
+    
+    def to_harl_env_args(self) -> dict[str, Any]:
+        env_args = super().to_harl_env_args()
+        # Pack reward config for environment instantiation
+        env_args["custom"]["reward_config"] = {
+            "steady_velocity_weight": self.reward_steady_velocity_weight,
+            # ... other parameters
+        }
+        return env_args
+```**来源：** [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L56](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/exp_config.py#L56)
+
+## 与瞬态检测的关系
+
+阶段自适应奖励系统关键依赖于瞬态检测框架对阶段的准确分类：
+
+**依赖流：**
+
+<Mermaid
+  chart={`graph LR
+    subgraph "Transient Detection (8.1)"
+        DETECTOR["TransientDetector"]
+        METRIC["TransientPhaseMetric"]
+        PHASE_CODE["system_phase_code<br/>(0/1/2)"]
+        
+        DETECTOR --> METRIC
+        METRIC --> PHASE_CODE
+    end
+    
+    subgraph "Phase-Adaptive Rewards (8.2)"
+        SHAPER["PhaseAdaptiveRewardShaper"]
+        COMPUTE["compute(phase, ...)"]
+        
+        PHASE_CODE --> COMPUTE
+        SHAPER --> COMPUTE
+    end
+    
+    subgraph "Environment"
+        ENV["MultiWalkerEnv_TransientReward"]
+        SCROLL["scroll_subroutine()"]
+        
+        COMPUTE --> SCROLL
+        ENV --> SCROLL
+    end`}
+/>
+**关键交互：**
+
+1. `TransientPhaseMetric`（在 [8.1](#8.1) 中记录）基于导数分析更新 `system_phase_code`
+2. `scroll_subroutine()` 读取 `system_phase_code` 并将其传递给 `reward_shaper.compute()`
+3. 奖励整形器选择合适的权重并返回阶段自适应奖励
+4. 如果阶段检测不准确，奖励自适应将不理想
+
+**来源：** 
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L164](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_reward/overrides/mw_transient_reward_env.py#L164)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/metrics.py](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/metrics.py)
+
+---

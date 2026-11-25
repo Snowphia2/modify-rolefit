@@ -1,0 +1,75 @@
+# ════════════════════════════════════════════════════════════════════════════
+# Wandb Sweep 配置
+#
+# 超参数搜索配置：使用贝叶斯优化搜索最优超参数组合
+#
+# 参数空间（72 种组合）：
+#   - train_algo_cfg.model.lr: [0.0001, 0.001]            (2)
+#   - train_algo_cfg.algo.ppo_epoch: [5, 10, 15]          (3)
+#   - train_algo_cfg.algo.actor_num_mini_batch: [1, 2, 4] (3)
+#   - train_algo_cfg.algo.gamma: [0.99, 0.999]            (2)
+#   - env_cfg.terrain_roughness: [1.0, 2.0, 3.0]          (3)
+#
+# 运行命令：
+#   uv run -m sources.new_arch.runs.260104.multiwalker_transient_reward.config \
+#       mode=sweep sweep.n_agents=8
+# ════════════════════════════════════════════════════════════════════════════
+
+program: sources.new_arch.runs.260104.multiwalker_transient_reward.config
+method: bayes
+project: mmarl-transient-reward
+name: transient_reward_sweep_260104
+
+# ════════════════════════════════════════════════════════════════════════════
+# 优化目标：最大化评估平均回合奖励
+# ════════════════════════════════════════════════════════════════════════════
+metric:
+  goal: maximize
+  name: eval_average_episode_rewards.max
+
+# ════════════════════════════════════════════════════════════════════════════
+# 超参数空间
+# ════════════════════════════════════════════════════════════════════════════
+parameters:
+  # ─────────────────────────────────────────────────────────────────────────
+  # 算法超参数
+  # ─────────────────────────────────────────────────────────────────────────
+
+  # 学习率
+  train_algo_cfg.model.lr:
+    values: [0.0001, 0.001]
+
+  # PPO epoch 数
+  train_algo_cfg.algo.ppo_epoch:
+    values: [5]
+
+  # Actor mini batch 数
+  train_algo_cfg.algo.actor_num_mini_batch:
+    values: [1, 2, 4]
+
+  # 折扣因子
+  train_algo_cfg.algo.gamma:
+    values: [0.99, 0.999]
+
+  # ─────────────────────────────────────────────────────────────────────────
+  # 环境超参数
+  # ─────────────────────────────────────────────────────────────────────────
+
+  # 地形起伏倍数（新增）
+  # 1.0 = 原始起伏，2.0 = 2倍起伏，3.0 = 3倍起伏
+  env_cfg.terrain_roughness:
+    values: [1.0, 2.0, 3.0]
+
+# ════════════════════════════════════════════════════════════════════════════
+# 执行命令
+# 使用 uv run 执行，mode=TRAIN 进行训练
+# ════════════════════════════════════════════════════════════════════════════
+command:
+  - ${env}
+  - uv
+  - run
+  - python
+  - -m
+  - ${program}
+  - mode=TRAIN
+  - ${args_no_hyphens}

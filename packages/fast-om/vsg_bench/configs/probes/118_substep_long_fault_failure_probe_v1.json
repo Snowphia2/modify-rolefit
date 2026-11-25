@@ -1,0 +1,39 @@
+{
+  "scenario_id": "118_substep_long_fault_failure_probe",
+  "map_id": "GRID118-A54",
+  "events": [
+    {
+      "event_id": "fault",
+      "kind": "three_phase_ground_fault",
+      "target": 69,
+      "on_s": 0.1,
+      "off_s": 6.1,
+      "amplitude": 0.0,
+      "unit": "MW",
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01,
+      "open_resistance_ohm": 1000000.0
+    }
+  ],
+  "task": {
+    "mode": "survival",
+    "end_s": 6.2,
+    "confirmation_s": 0.1,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0,
+    "safety_frequency_error_hz": null,
+    "safety_current_rms_a": null,
+    "safety_min_voltage_v": null,
+    "allow_fault_low_voltage": true
+  },
+  "decision_s": 0.01,
+  "integration_s": 0.0001,
+  "initialization": "map_default",
+  "provenance": "long_fault_failure_capture_probe_not_formal_frontier",
+  "assumptions": [],
+  "schema_version": 1
+}

@@ -1,0 +1,741 @@
+
+--- PAGE 1 ---
+Reinforcement Learning-based Parameter Tuning for 
+Virtual Synchronous Machine on Grid Transient 
+Stability Enhancement 
+Zhao Liu 
+Department of Electrical and Computer Engineering  
+State University of New York at Binghamton 
+Binghamton, NY, U.S.A. 
+zliu86@binghamton.edu 
+Ziang Zhang 
+Department of Electrical and Computer Engineering 
+State University of New York at Binghamton 
+Binghamton, NY, U.S.A. 
+ziang.zhang@binghamton.edu
+Abstract— A grid-forming inverter can provide a more flexible 
+controller design framework compared with a synchronous 
+generator. The virtual inertia of a grid-forming inverter can affect 
+the dynamic response of the inverter and the grid under faults. In 
+this study, the transient stability of a four-generator system has 
+been evaluated under different virtual inertia tuning methods. The 
+performance of a one-time tuning method and a real-time tuning 
+method has been compared based on the improvement of the 
+system critical clearing time. The real-time tuning method is 
+obtained by reinforcement learning algorithm with off-line 
+training. 
+Keywords—grid-forming 
+inverter, 
+transient 
+stability, 
+reinforcement learning, virtual synchronous generator, synthetic 
+inertia. 
+I. INTRODUCTION 
+With synchronous generators gradually being phased out 
+over time the penetration of inverter-interfaced energy resources 
+will increase. The power system will operate in a “hybrid 
+model” with a mix of synchronous generators and inverters for 
+a long time. The dynamic behavior of inverters is heavily 
+dependent on the inverter controller design and parameter 
+settings. Recent development on grid-forming inverters enable 
+more control capabilities. The inertia of a synchronous generator 
+has a direct impact on the transient stability of the power grid. 
+Software algorithms could be used to tune the virtual inertia of 
+a grid-forming inverter to enhance the transient stability of the 
+grid. However, whether a specific virtual inertia setting can 
+improve the stability of the grid has to be studied with the 
+detailed grid model and fault conditions.  
+From the power system community’s perspective, the 
+transient stability of a 100% synchronous generator grid has 
+been dominated by the nonlinear dynamics of generators [1], [2]. 
+Significant efforts have been made to analyze the transient 
+stability of power systems under different fault conditions [3]–
+[5]. In the power electronics community, advanced inverter 
+controls that can mimic synchronous generator behavior [6] or 
+provide unique oscillator behaviors [7]–[9] have been tested 
+with networks comprised entirely of inverters. However, due to 
+the fundamental difference of synchronous generators and 
+power electronic devices, quantifying the transient stability of 
+such a system is more challenging than a traditional stability 
+study for power systems or for power electronics converters[10]. 
+A better understanding of the interaction between new grid-
+forming inverters  and synchronous generators can provide 
+substantial support to the planning, operation, and protection of 
+future power systems. In this study, we investigated the 
+performance of two sets of virtual inertia tuning methods on the 
+transient stability of a detailed grid model with one grid-forming 
+inverter and three synchronous machines. 
+The selection of the optimal inverter parameter is a 
+challenging problem. Not only because the large parameter 
+space, but many fault conditions also has to be considered. 
+Heuristic rule-based algorithms have been proposed [11]–[13]. 
+However, the design process of the lookup table fully relies on 
+the engineering intuition for a known grid configuration. A more 
+general method that can be modified to fit different grid 
+configurations could reduce some design effort. 
+Reinforcement learning has been used for parameter tuning 
+and real-time control problems [14], [15]. Recent development 
+shows the capability of using RL-based algorithms on transient 
+stability enhancement [16], [17] and large-scale real-time 
+decision-making problems in other fields [18], [19]. Among 
+existing reinforcement learning methods, Q-learning is 
+relatively straight forward to design and implement in real-time 
+control systems. A lookup table can be generated through a trial 
+and error training process. Different virtual inertia values can be 
+used as discrete control actions.  
+In this paper, we use the virtual synchronous machine [20] 
+as an example to evaluate two virtual inertia tuning algorithms. 
+One uses a one-time tuning (open-loop) method, which tune the 
+inertia of the system during steady state operations to prevent 
+instability. The other is a real-time tuning (closed-loop) method, 
+which can be viewed as an emergency control approach. The 
+real-time tuning method is trained by Q-learning. To include the 
+real-world system constraints, we limited the virtual inertia 
+tuning by 0.1 seconds per action.  
+We use the detailed time-domain simulation and two 
+additional metrics to evaluate the performance of different 
+control methods. The first metric is the system critical clearing 
+time before and after the parameter tuning. The second metric  
+tests how many previously unstable fault conditions become 
+stable after the parameter tuning. All grid faults are generated by 
+the Power System Toolbox [21]. We found that while the one-
+time tuning method could improve the system stability only 
+under certain conditions, but it could also make the critical 
+clearing time shorter in some other cases. However, the real-
+time tuning could always improve the stability of the system 
+978-1-7281-5414-5/20/$31.00 ©2020 IEEE
+4069
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+under both metrics. Interestingly enough, the control methods 
+trained by reinforcement learning algorithm based on a 
+particular type of fault (for example, three-phase fault) can 
+improve the trainset stability of the system under other types of 
+faults.  
+The rest of the paper is organized as follows: Section II 
+introduces the power system model, the fault models, and the 
+inverter model. The problem formulation and the training 
+process of the reinforcement learning algorithm are presented in 
+Section III. Simulation results are discussed in Section IV. 
+Finally, Section V concludes the results. 
+II. SYSTEM MODELS 
+A. Power Model with Generator Subtransient Model 
+A two-area four-machine system [1] is used as the test 
+system in this study. As Figure 1 shows, Generators 1 and 2 and 
+Generators 3 and 4 are within Areas 1 and 2, respectively. The 
+two areas are connected by dual tie lines from Bus 3 to Bus 13. 
+Generator 1 (G1) is used as the slack bus in power flow 
+calculations and the reference bus in dynamic simulations. By 
+default, the real power reference of the four generators is set to 
+7 per unit and the loads on bus 4 and bus 14 are both set to 14 
+per unit. The Kron-reduced model is used to represent the 
+impedance of the transmission lines and the internal impedance 
+of the generators. Due to the losses in power flow, the power 
+generation of G1 is slightly higher than 7 per unit. 
+The accuracy of the generator model is crucial for transient 
+stability study. We used a sixth-order generator subtransient 
+model, a second-order excitation system, and a third-order PSS 
+to model the synchronous generators [2]. Because we are not 
+tuning any generator parameters in this study, we refer the 
+interested readers to detailed equations and parameters in [3]. 
+B. Synchronverter Model 
+We use the synchronverter with bounded frequency and 
+voltage controller [20] for our study. The bounded controller on 
+the frequency loop is defined as: 
+𝜔̇ = −𝑘(
+(𝜔−𝜔𝑛)2
+𝛥𝜔𝑚𝑎𝑥
+2
++ 𝜔𝑞
+2 −1) (𝜔−𝜔𝑛) 
++𝜔𝑞
+2 (1
+𝐽(𝑇𝑚−𝑇𝑒) −𝐷𝑝
+𝐽(𝜔−𝜔𝑛)),               (1) 
+𝜔̇𝑞= −𝑘(
+(𝜔−𝜔𝑛)2
+𝛥𝜔𝑚𝑎𝑥
+2
++ 𝜔𝑞
+2 −1) 𝜔𝑞 
+−𝜔𝑞(𝜔−𝜔𝑛)
+𝛥𝜔𝑚𝑎𝑥
+2
+(1
+𝐽(𝑇𝑚−𝑇𝑒) −𝐷𝑝
+𝐽(𝜔−𝜔𝑛)),       (2) 
+where 𝜔 is the frequency of the synchronverter, 𝜔𝑛 is the rated 
+frequency, and 𝛥𝜔𝑚𝑎𝑥 is the absolute maximum deviation 
+allowed, which is set to 0.05 p.u. in this study. 𝜔𝑞 is a controller 
+state. 𝑘 is a controller constant. 𝐷𝑝 is frequency droop 
+coefficient. 𝑇𝑚 and 𝑇𝑒 are the mechanical and the electrical 
+torques of the synchronverter. 𝐽 and 𝐷𝑝 are two positive 
+constants, where the virtual inertia 𝐽= 𝐷𝑝𝜏𝑓 and 𝜏𝑓 is the 
+frequency time constant. Obviously, there are several control 
+parameters that can be tweaked. However,  we focus on tuning 
+the virtual inertia 𝐽 to make the study manageable. 
+C. Power System Fault Models 
+Three-phase faults at different transmission line segments 
+have been considered for training. During a three-phase fault, 
+the admittance of the faulty line has been set to zero (infinity 
+impedance). To test the performance of control, different fault 
+clearing time (a.k.a., the fault-on period) has been considered 
+during the performance validation. Five types of faults, namely 
+the three-phase fault, the line to ground fault, the line-to-line to 
+ground fault, the line-to-line fault,  and the loss of line fault have 
+been used during the clearing rate testing in Section IV.C. 
+III. REINFORCEMENT LEARNING PROBLEM FORMULATION  
+The control objective is to minimize the difference between 
+the synchronverter frequency 𝜔 and the nominal system 
+frequency 𝜔𝑛 after power system faults subject to the physical 
+constraints of the system. Figure 2 is the block diagram of the 
+reinforcement learning model. The gray block represents the 
+training process. We consider the training is complete after the 
+reward reaches a threshold value. Then the agent could operate 
+based only on the observed state without the gray box.  
+Using the Q-learning language to formulate the problem, 
+define 
+ 
+Environment is the grid simulation model that includes 
+generator, synchronverter, and faults.  
+ 
+Agent is the parameter-tuning controller. It interacts 
+with the environment in a closed loop closed-loop. 
+ 
+Observation (𝑆𝑡) is a subset of the environment states 
+that is available to the agent. We assume the control 
+agent can observe only local synchronverter frequency 
+deviation |𝜔𝑡−𝜔𝑛| and the angular acceleration 𝑑𝜔/
+𝑑𝑡 in our study. In Q-learning, the observation states 
+need to be discretized. Therefore, we slice both 
+observation states into 5 discrete states with 4 
+ 
+Figure 2.   Block diagram of the reinforcement learning training.  
+ 
+Figure 1.   Single line diagram of the two-area four-machine system.  
+4070
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+boundaries. For 𝜔−𝜔0, the boundaries are [-0.005, -
+0.001, 0.001, 0.005]. For 𝑑𝜔/𝑑𝑡, the boundaries are [-
+0.1, -0.05, 0.05, 0.1]. 
+ 
+Action (𝐴𝑡) is the control taken by the agent. For the Q-
+learning algorithm, the actions set is discrete. In this 
+study, the control action is to change the value of the 
+virtual inertia 𝐽 of the synchronverter.  
+ 
+Reward (𝑅𝑡) is described in equation (5). It is the 
+feedback that tells the Q-learning algorithm how well 
+the agent is doing at time 𝑡 by taking action 𝐴𝑡. The goal 
+of the Q-learning algorithm is to maximize the 
+cumulated reward. 
+ 
+Policy (𝜋(𝑆)) is a mapping table from observation 
+states to actions. It can guide the agent’s actions to tune 
+the virtual inertia based on the observations from the 
+environment. The optimal policy maximizes the returns 
+of the action-value functions in terms of different 
+actions for each observation state.   
+ Additional information that includes the action-value 
+function 𝑄(𝑆, 𝐴) is not included in Figure 2, which is a 
+prediction of the total expected future rewards.  It evaluates the 
+goodness of action for a specific observation state with the 
+considerations of future rewards through the current observation 
+state. The collection of all of the action-observation state duals 
+is known as the Q-table. The Q-learning algorithm iteratively 
+updates the Q-table through the training process. The training 
+process is consisted of running a total number of 𝑁 time-domain 
+simulations with a predefined set of system conditions and fault 
+scenarios. Each run of the time-domain simulation is called a 
+training episode. In each episode, the parameter tuning agent 
+interacts with the environment in discrete steps at time 𝑡=
+(𝑡1, 𝑡2, 𝑡3, … , 𝑡𝑚, … , 𝑇). 𝑇 is the total simulation time of one 
+episode. The interaction time interval is a constant 𝜏= 𝑡𝑚−
+𝑡𝑚−1, 1 < 𝑚≤𝑇/𝜏. The value of 𝜏 represents the combined 
+delay in the controller and the communication.   
+The Q-table can be initialized with all zeros. And the 
+updating rule of the action-value functions are defined as 
+𝑄𝑛+1(𝑆𝑡, 𝐴𝑡) = (1 −𝛼)𝑄𝑛(𝑆𝑡, 𝐴𝑡) + 𝛼Δ𝑄,
+(3) 
+where 𝑄𝑛 represents the Q-table at 𝑛th training episode, 
+𝑄𝑛(𝑆𝑡, 𝐴𝑡) is the scaler value in the Q-table with observation 
+state 𝑆𝑡 and action 𝐴𝑡. The 𝛼 is the learning rate, which is a 
+design parameter and has been set to 0.1 in our study. The Δ𝑄 is 
+calculated based on the reward of the current time step 𝑡 and the 
+expected maximum future rewards, 
+Δ𝑄= 𝑅𝑡+ 𝛾max
+𝐴′ 𝑄(𝑆𝑡+1, 𝐴′) ,
+(4) 
+where 𝐴′ future successor action, 𝛾 is the discount factor for 
+future rewards, which has been set to 0.8. 𝑅𝑡 is the reward 
+function value, the reward function is defined as 
+𝑅𝑡= −|𝜔𝑡−𝜔𝑛| + 𝑃𝑐,𝑡+ 𝑃𝑒,𝑡,
+(5) 
+where the first term is a penalty component based on the 
+frequency deviation of the synchronverter, 𝑃𝑎 is a penalty on 
+each control action, 𝑃𝑒 is a penalty based on our engineering 
+knowledge to speed up the training.  
+ 
+The design of the reward function is the most challenging 
+part of a reinforcement learning algorithm development process. 
+The reward function in equation (5) outperformed several other 
+reward functions we designed in terms of convergence speed 
+and robustness. Each of the penalty terms has a particular 
+functionality.  
+The first term of the reward function reflects the objective of 
+minimizing 
+the 
+absolute 
+frequency 
+deviation 
+of 
+the 
+synchronverter during and after a fault.  
+The second term 𝑃𝑐,𝑡 represents control action cost at time 𝑡. 
+It can minimize unnecessary control actions and prevent 
+overreactions of small disturbance or when the system is already 
+close to stable. A small penalty has been assigned for each action 
+(tuning the inertia value).  
+𝑃𝑐,𝑡= { −2,
+𝑖𝑓 𝐴𝑡≠1,
+0,            𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒. 
+(6) 
+ 
+The third penalty term 𝑃𝑒,𝑡 is added to prevent the agent from 
+exploring actions contradictory to existing engineering 
+knowledge. We noticed adding this term can speed up the 
+training process. In this study, we followed the heuristic 
+knowledge described in [11], which assigns large inertia when 
+the system frequency is accelerating and assigns small inertia 
+when the system frequency is decelerating. 
+𝑃𝑒,𝑡=
+{  
+  −10, 𝑖𝑓 𝜔𝑡−𝜔𝑛> 0.001  𝜔̇𝑡> 0.05  𝐴𝑡< 1,
+−10, 𝑖𝑓 𝜔𝑡−𝜔𝑛> 0.001  𝜔̇𝑡< 0.05  𝐴𝑡> 1,
+−10, 𝑖𝑓 𝜔𝑡−𝜔𝑛< 0.001  𝜔̇𝑡> 0.05  𝐴𝑡> 1,
+−10, 𝑖𝑓 𝜔𝑡−𝜔𝑛< 0.001  𝜔̇𝑡< 0.05  𝐴𝑡< 1,
+0,                                   𝑜𝑡ℎ𝑒𝑟𝑤𝑖𝑠𝑒.
+(7) 
+The current setting discourages actions that are contradictory to 
+the abovementioned rules by a −10 penalty. Note that equation 
+(7) discourages only certain behaviors of the agent. The agent is 
+still free to explore when to take a parameter tuning action and 
+how long that parameter should last. Adding engineering 
+knowledge could speed up the training process in this study, but 
+it could also limit the exploration behavior of the agent in 
+ 
+Figure 3. (a) An unstable frequency response (rotor speeds) of 
+four generation units after a fault, where 𝜔3 is the virtual rotor 
+speed from the synchronverter. (b) A stable frequency response 
+of the same system under a different fault. 
+4071
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+general. Therefore, the design of the engineering penalty has to 
+consider the goal of the original application.  
+IV. EXPERIMENTAL RESULTS 
+After the training, we tested the control policies on a set of 
+fault conditions. New faults are generated by varying the fault 
+duration by a normal distribution with 12 cycles (one cycle is 
+1/60 seconds) as the mean value and 6 cycles as the standard 
+derivation. 
+The time-series plots of an unstable case and a stable case 
+are shown in Figure 3. A three-phase fault is applied to the test 
+system, the frequency responses are presented, which include 
+the angular speeds of generators 𝜔1, 𝜔2 and 𝜔4 as well as the 
+virtual angular speed of the synchronverter 𝜔3 . The base 
+frequency is 60Hz. Note that Figure 3 (a) and (b) are intended to 
+show the differences between an unstable and a stable case. The 
+generators in two areas decouple after the fault in the unstable 
+case. In Figure 3 (b), the stable case, angular speed of generators 
+and the synchronverter converged back to the nominal value. 
+A. Results from the one-time tuning method 
+To understand the impact of tuning virtual inertia of a 
+synchronverter to the power system transient dynamics, we 
+started with the one-time tuning method. Figure 4 (a) is the 
+original system response after a three-phase fault at line 13-101 
+with a fault-on duration of 0.3 seconds. When the inertia 𝐽0 =
+4.0528, this is an unstable case because the relative rotor angles 
+of generator 3 and 4 have increased to a value even beyond 2𝜋. 
+Figure 4 (b) is the system response with a new inertia three times 
+larger 3𝐽0 = 12.1584 . In this case, the one-time tuning 
+successfully stabilized the system. To understand the transient 
+stability impact of different 𝐽 values under this particular fault, 
+Figure 4 (c) is the critical clearing time of the system with 
+different coefficients multiplied with 𝐽0. Critical clearing time is 
+the maximum fault-on time a system can withstand. Therefore, 
+a longer critical clearing time indicates the system is “stronger” 
+under a particular fault.  
+ The limitation of this approach is that a particular 𝐽 value 
+may improve the system performance for a particular fault but 
+not for other faults. Figure 5 is the response of the same system 
+used in Figure 4 but at a different location (line 3-101). We can 
+observe the system is unstable. And the stability is worse than 
+the original response under this fault condition.  
+B. Results from the real-time tuning method 
+To overcome the limitation of the one-time tuning method, 
+the real-time parameter tuning method was trained by a 
+reinforcement 
+learning 
+algorithm. 
+Using 
+the 
+problem 
+formulation discussed in Section III, we obtained a Q-table after 
+5,000 episodes of training. As Table I shows, the optimal Policy 
+ 
+Figure 4 (a) and (b) show system responses with 𝐽 equal to x and 
+y. (c) 𝐽 values vs. the critical clearing times of the system. 
+ 
+Figure 5. Applying the “optimal” 𝐽 value obtained from one fault 
+to a different fault. 
+Table I Policy (𝜋(𝑆)) 
+              dω/dt 
+  𝜔𝑡−𝜔𝑛 
+ 
+(-∞,-0.1) 
+ 
+[-0.1,-0.05) 
+ 
+[-0.05, 0.05] 
+ 
+(0.05, 0.1] 
+ 
+(0.1, +∞) 
+(−∞, −0.005) 
+(3/2) J 
+3 J 
+(1/3) J 
+(1/3) J 
+(1/3) J 
+[−0.005, −0.001) 
+3 J 
+(3/2) J 
+J 
+(1/3) J 
+(2/3) J 
+[−0.001,0.001] 
+3 J 
+(3/2) J 
+J 
+3 J 
+3 J 
+(0.001,0.005] 
+(1/3) J 
+(1/3) J 
+J 
+3 J 
+3 J 
+(0.005,+∞) 
+(1/3) J 
+(1/3) J 
+(2/3) J 
+3 J 
+(3/2) J 
+ 
+Figure 6. The cumulative reward by episodes. 
+4072
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+𝜋(𝑆) obtained based on the Q-table.  The action set is chosen to 
+be [1/3, 2/3, 1, 3/2, 3]× 𝐽. The training progress is shown in 
+Figure 6, where the cumulative reward of each episode 
+continues to improve and be saturated around 2,000 episodes.  
+To test the performance of this parameter tuning policy, we 
+applied the same fault used in Figure 5. Figure 7 is the frequency 
+response and the corresponding control actions. To consider the 
+communication and hardware constraints, we limited the 
+parameter tuning action to 0.1 seconds per action. The control 
+policy is able to stabilize the system by switching between 
+several virtual inertia values. Figure 8 shows another example 
+of the tuning agent actions during a three-phase fault on line 13-
+101 in details. There is a zoom-in picture of the frequncies and 
+actions from 1s to 2s which shows how the agent taking 
+advantages of different magenitude of inertia actions in terms of 
+the observation states 𝜔𝑡−𝜔𝑛 and 𝑑𝜔/𝑑𝑡. 
+To test the performance of the policy under different fault 
+locations, we computed the critical clearing time of the system 
+with the two control methods discussed above. Table II has the 
+critical clearing times of a one-time tuning policy and a real-time 
+policy under different fault locations. Longer critical clearing 
+time indicates the system is “stronger” with the current control 
+methods. We also acquired the original system critical clearing 
+time as references. We found the one-time tuning method can 
+extend the critical clearing time in some cases, but also make the 
+time shorter in other cases. On the other hand, the real-time 
+tuning method can extend the critical clearing time in almost all 
+cases compared with the no parameter tuning scenario. We also 
+observed several cases that have no improvement after adding 
+the tuning algorithm, which is due to the physical limitations of 
+our small test system.  
+C. The clearing rate under different types of fault 
+Checking whether a system is stable under a particular fault 
+is not sufficient to provide a generalized conclusion of the 
+transient stability of the system. To further validate the 
+performance of the real-time tuning algorithm, we tested our 
+parameter tuning policies against a pool of faults with two 
+randomized factors. First, we randomized the fault-on period 
+using a normal distribution with a mean equal to 0.2 seconds and 
+a standard deviation equal to 0.1 seconds. Second, we tested our 
+parameter tuning policies against a pool of five types of faults.  
+ 
+Figure 7. (a) shows the relative angles and frequencies of four 
+generators with the real-time tuning algorithm, (b) shows two 
+observation states and the control action 𝐽. 
+ 
+ 
+Figure 8. (a) and (b) show the performance of real-time tuning and 
+control actions with zoom in plots. 
+Table II Critical Clearing Time with Different Fault Locations 
+Fault location 
+Critical clearing time (Seconds) 
+Near 
+bus 
+Far 
+bus 
+No tuning 
+One-time 
+tuning 
+Real-time 
+tuning 
+3 
+4 
+0 
+0 
+0 
+4 
+3 
+0 
+0 
+0 
+3 
+101 
+0.76 
+0.48 
+0.81 
+101 
+3 
+0.72 
+>1 
+0.79 
+13 
+101 
+0.22 
+0.37 
+0.36 
+101 
+13 
+0.70 
+>1 
+0.78 
+13 
+14 
+0 
+0 
+0 
+14 
+13 
+0 
+0 
+0 
+4073
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+Table III has the results shown in percentage value. For 
+example, the original system is stable around 40% to 50% of 
+cases of different faults, and we evaluate how many more cases 
+will become stable after a parameter tuning policy has been 
+applied to the synchronverter. We observed that even the real-
+time tuning policy is only trained under the three-phase faults 
+with different fault-on time, it is able to handle other types of 
+faults. There are improvements under 4 out of 5 types of faults. 
+Even through one-time tuning method can produce close results 
+to the real-time tuning method, the average settling time of the 
+stable cases of the one-time tuning method (4.49s) is much 
+larger than the real-time tuning method (2.13s). 
+V. CONCLUSION 
+In 
+conclusion, 
+we 
+have 
+demonstrated 
+that 
+using 
+reinforcement learning algorithms to tune the virtual inertia of 
+the synchronverter could provide a reasonable improvement in 
+the transient stability of the four-machine model under different 
+fault conditions. Two metrics have been used for performance 
+validation, which include the critical clearing time of the system 
+and the percentage of how many post-fault cases can be 
+stabilized after applying the proposed control. We found tuning 
+the virtual inertia once might not be able to accommodate 
+different fault conditions, but the real-time parameter tuning 
+method could improve the system performance in most cases. 
+Q-learning has been used as an example to demonstrate how to 
+develop the value function and how to add engineering 
+knowledge to guide the training process. This study is performed 
+on a synchronverter, but a similar parameter tuning method 
+could be applied to other types of grid-forming inverters in 
+principle.  
+We understand that current results are limited by the 
+relatively small test system. A similar test on a larger system is 
+under development. There are several control parameters that 
+can be tuned in addition to the virtual inertia. We have found 
+that directly tuning the virtual mechanical torque of the 
+synchronverter can achieve similar results. Although we have 
+limited the controller by 0.1 seconds per action, the physical 
+limitation of the hardware should be further investigated. For 
+example, how the power rating of the synchronverter and the 
+energy rating of the DC source affect the selection of virtual 
+inertia has to be taken into consideration.  
+References 
+[1] 
+P. Kundur, “Power System Stability And Control.” McGraw-hill, 
+New York, 1994. 
+[2] 
+H.-D. Chiang and J. S. Thorp, “The closest unstable equilibrium point 
+method for power system dynamic security assessment,” IEEE Trans. 
+Circuits Syst., vol. 36, no. 9, pp. 1187–1200, 1989. 
+[3] 
+K. J. Timko, A. Bose, and P. M. Anderson, “Monte Carlo Simulation 
+of Power System Stability,” IEEE Trans. Power Appar. Syst., vol. 
+PAS-102, no. 10, pp. 3453–3459, 1983. 
+[4] 
+P. N. Papadopoulos and J. V. Milanovic, “Probabilistic Framework 
+for Transient Stability Assessment of Power Systems with High 
+Penetration of Renewable Generation,” IEEE Trans. Power Syst., 
+vol. 32, no. 4, pp. 3078–3088, 2017. 
+[5] 
+Z. Liu, X. He, Z. Ding, and Z. Zhang, “A Basin Stability - Based 
+Metric for Ranking the Transient Stability of Generators,” IEEE 
+Trans. Ind. Informatics, 2018. 
+[6] 
+Q. C. Zhong and G. Weiss, “Synchronverters: Inverters that mimic 
+synchronous generators,” IEEE Trans. Ind. Electron., vol. 58, no. 4, 
+pp. 1259–1267, 2011. 
+[7] 
+F. Dörfler and F. Bullo, “Synchronization and Transient Stability in 
+Power 
+Networks 
+and 
+Nonuniform 
+Kuramoto 
+Oscillators,” 
+http://dx.doi.org/10.1137/110851584, 2012. 
+[8] 
+B. B. Johnson, S. V. Dhople, A. O. Hamadeh, and P. T. Krein, 
+“Synchronization of parallel single-phase inverters with virtual 
+oscillator control,” IEEE Trans. Power Electron., vol. 29, no. 11, pp. 
+6124–6138, 2014. 
+[9] 
+M. Sinha, F. Dorfler, B. B. Johnson, and S. V. Dhople, “Uncovering 
+droop control laws embedded within the nonlinear dynamics of van 
+der Pol oscillators,” IEEE Trans. Control Netw. Syst., vol. PP, no. 99, 
+2015. 
+[10] 
+H. N. Villegas Pico and B. B. Johnson, “Transient Stability 
+Assessment of Multi-Machine Multi-Converter Power Systems,” 
+IEEE Trans. Power Syst., vol. 8950, no. c, pp. 1–1, 2019. 
+[11] 
+J. Alipoor, Y. Miura, and T. Ise, “Power system stabilization using 
+virtual synchronous generator with alternating moment of inertia,” 
+IEEE J. Emerg. Sel. Top. Power Electron., vol. 3, no. 2, pp. 451–458, 
+2015. 
+[12] 
+D. Li, Q. Zhu, S. Lin, and X. Y. Bian, “A Self-Adaptive Inertia and 
+Damping Combination Control of VSG to Support Frequency 
+Stability,” IEEE Trans. Energy Convers., vol. 32, no. 1, pp. 397–398, 
+2017. 
+[13] 
+M. A. Torres L., L. A. C. Lopes, L. A. Moran T., and J. R. Espinoza 
+C., “Self-Tuning Virtual Synchronous Machine : A Control Strategy 
+for Energy Storage Systems to Support Dynamic Frequency 
+Control,” IEEE Trans. Energy Convers., vol. 29, no. 4, pp. 833–840, 
+2014. 
+[14] 
+T. P. Imthias Ahamed, P. S. Nagendra Rao, and P. S. Sastry, “A 
+reinforcement learning approach to automatic generation control,” 
+Electr. Power Syst. Res., vol. 63, no. 1, pp. 9–26, 2002. 
+[15] 
+D. Ernst, M. Glavic, F. Capitanescu, and L. Wehenkel, 
+“Reinforcement Learning Versus Model Predictive Control: A 
+Comparison on a Power System Problem,” IEEE Trans. Syst. MAN, 
+Cybern. B Cybern., vol. 39, no. 2, pp. 517–529, 2009. 
+[16] 
+Q. Huang, R. Huang, W. Hao, J. Tan, R. Fan, and Z. Huang, 
+“Adaptive Power System Emergency Control using Deep 
+Reinforcement Learning,” IEEE Trans. Smart Grid, vol. 3053, no. c, 
+pp. 1–1, 2019. 
+[17] 
+D. Ernst, M. Glavic, and L. Wehenkel, “Power Systems Stability 
+Control: Reinforcement Learning Framework,” IEEE Trans. Power 
+Syst., vol. 19, no. 1, pp. 427–435, 2004. 
+[18] 
+D. Silver et al., “Mastering the game of Go without human 
+knowledge,” Nat. Publ. Gr., vol. 550, no. 7676, pp. 354–359, 2017. 
+[19] 
+O. Vinyals et al., “Grandmaster level in StarCraft II using multi-agent 
+reinforcement learning,” Nature, vol. 575, no. 7782, pp. 350–354, 
+2019. 
+[20] 
+Q. C. Zhong, G. C. Konstantopoulos, B. Ren, and M. Krstic, 
+“Improved synchronverters with bounded frequency and voltage for 
+smart grid integration,” IEEE Trans. Smart Grid, vol. 9, no. 2, pp. 
+786–796, 2018. 
+[21] 
+J. H. Chow and K. W. Cheung, “A toolbox for power system 
+dynamics and control engineering education and research,” IEEE 
+Trans. Power Syst., vol. 7, no. 4, pp. 1559–1564, 1992. 
+Table III The Clearing Rate with Different Types of Faults 
+ 
+Fault type 
+Three-
+phase 
+Line to 
+ground 
+Line to 
+line to 
+ground 
+Line to 
+line 
+Loss of 
+line 
+No tuning 
+44.73% 
+42.08% 
+43.85% 
+45.15% 
+50.00% 
+One-time 
+tuning 
+49.12% 
+49.53% 
+49.38% 
+49.36% 
+50.00% 
+Real-time 
+tuning 
+49.74% 
+49.14% 
+49.9% 
+49.24% 
+50.00% 
+4074
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 7 ---
+ 
+4075
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:36 UTC from IEEE Xplore.  Restrictions apply. 

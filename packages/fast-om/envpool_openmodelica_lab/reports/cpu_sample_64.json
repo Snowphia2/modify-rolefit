@@ -1,0 +1,388 @@
+[
+  {
+    "pid": 2045911,
+    "process_cpu_cores": 61.6481923027305,
+    "host_busy_fraction": 0.5767300998960359,
+    "host_busy_logical_cpus": 64.59377118835602,
+    "thread_count": 65,
+    "active_threads": 64,
+    "main_thread_cpu": 0.009976242787075087,
+    "states": {
+      "S": 2,
+      "R": 63
+    },
+    "wait_channels": {
+      "futex_wait_queue": 2,
+      "0": 62,
+      "dequeue_task": 1
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2153354,
+        "cpu_cores": 0.972683671739821,
+        "state": "R",
+        "wchan": "0",
+        "processor": 69
+      },
+      {
+        "tid": 2153360,
+        "cpu_cores": 0.972683671739821,
+        "state": "R",
+        "wchan": "0",
+        "processor": 75
+      },
+      {
+        "tid": 2153307,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 105
+      },
+      {
+        "tid": 2153314,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 98
+      },
+      {
+        "tid": 2153327,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 85
+      },
+      {
+        "tid": 2153335,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 109
+      },
+      {
+        "tid": 2153337,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 55
+      },
+      {
+        "tid": 2153338,
+        "cpu_cores": 0.9676955503462834,
+        "state": "R",
+        "wchan": "0",
+        "processor": 3
+      }
+    ],
+    "benchmark_latest": "{\"task\": \"VSG39Fault-v0\", \"phase\": \"steady\", \"threads_per_process\": 64, \"throughput_median\": 7562.391249361094, \"batch_latency_p95_ms\": 305.4075073450804}"
+  },
+  {
+    "pid": 2045911,
+    "process_cpu_cores": 62.37795230756829,
+    "host_busy_fraction": 0.585309766435206,
+    "host_busy_logical_cpus": 65.55469384074308,
+    "thread_count": 65,
+    "active_threads": 64,
+    "main_thread_cpu": 0.0,
+    "states": {
+      "S": 3,
+      "R": 62
+    },
+    "wait_channels": {
+      "futex_wait_queue": 1,
+      "0": 64
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2153318,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 38
+      },
+      {
+        "tid": 2153320,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 108
+      },
+      {
+        "tid": 2153336,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 49
+      },
+      {
+        "tid": 2153340,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 84
+      },
+      {
+        "tid": 2153356,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 80
+      },
+      {
+        "tid": 2153359,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 74
+      },
+      {
+        "tid": 2153360,
+        "cpu_cores": 0.9804098136740828,
+        "state": "R",
+        "wchan": "0",
+        "processor": 19
+      },
+      {
+        "tid": 2153299,
+        "cpu_cores": 0.9754331141122854,
+        "state": "R",
+        "wchan": "0",
+        "processor": 32
+      }
+    ],
+    "benchmark_latest": "{\"task\": \"VSG39Fault-v0\", \"phase\": \"steady\", \"threads_per_process\": 64, \"throughput_median\": 7562.391249361094, \"batch_latency_p95_ms\": 305.4075073450804}"
+  },
+  {
+    "pid": 2045911,
+    "process_cpu_cores": 61.789445381008136,
+    "host_busy_fraction": 0.5812339447473973,
+    "host_busy_logical_cpus": 65.09820181170849,
+    "thread_count": 65,
+    "active_threads": 64,
+    "main_thread_cpu": 0.0,
+    "states": {
+      "S": 2,
+      "R": 63
+    },
+    "wait_channels": {
+      "futex_wait_queue": 1,
+      "0": 64
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2153326,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 85
+      },
+      {
+        "tid": 2153332,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 37
+      },
+      {
+        "tid": 2153337,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 55
+      },
+      {
+        "tid": 2153346,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 96
+      },
+      {
+        "tid": 2153353,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 67
+      },
+      {
+        "tid": 2153362,
+        "cpu_cores": 0.9753347261558826,
+        "state": "R",
+        "wchan": "0",
+        "processor": 77
+      },
+      {
+        "tid": 2153303,
+        "cpu_cores": 0.9703585285734546,
+        "state": "R",
+        "wchan": "0",
+        "processor": 93
+      },
+      {
+        "tid": 2153310,
+        "cpu_cores": 0.9703585285734546,
+        "state": "R",
+        "wchan": "0",
+        "processor": 0
+      }
+    ],
+    "benchmark_latest": "{\"task\": \"VSG39Fault-v0\", \"phase\": \"steady\", \"threads_per_process\": 64, \"throughput_median\": 7562.391249361094, \"batch_latency_p95_ms\": 305.4075073450804}"
+  },
+  {
+    "pid": 2045911,
+    "process_cpu_cores": 61.33137691539251,
+    "host_busy_fraction": 0.5747354199504616,
+    "host_busy_logical_cpus": 64.3703670344517,
+    "thread_count": 65,
+    "active_threads": 64,
+    "main_thread_cpu": 0.004974158711710666,
+    "states": {
+      "S": 2,
+      "R": 63
+    },
+    "wait_channels": {
+      "futex_wait_queue": 2,
+      "0": 63
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2153317,
+        "cpu_cores": 0.9699609487835799,
+        "state": "R",
+        "wchan": "0",
+        "processor": 54
+      },
+      {
+        "tid": 2153355,
+        "cpu_cores": 0.9699609487835799,
+        "state": "R",
+        "wchan": "0",
+        "processor": 67
+      },
+      {
+        "tid": 2153363,
+        "cpu_cores": 0.9699609487835799,
+        "state": "R",
+        "wchan": "0",
+        "processor": 24
+      },
+      {
+        "tid": 2153299,
+        "cpu_cores": 0.9649867900718692,
+        "state": "R",
+        "wchan": "0",
+        "processor": 3
+      },
+      {
+        "tid": 2153301,
+        "cpu_cores": 0.9649867900718692,
+        "state": "R",
+        "wchan": "0",
+        "processor": 18
+      },
+      {
+        "tid": 2153306,
+        "cpu_cores": 0.9649867900718692,
+        "state": "R",
+        "wchan": "0",
+        "processor": 111
+      },
+      {
+        "tid": 2153311,
+        "cpu_cores": 0.9649867900718692,
+        "state": "R",
+        "wchan": "0",
+        "processor": 34
+      },
+      {
+        "tid": 2153314,
+        "cpu_cores": 0.9649867900718692,
+        "state": "R",
+        "wchan": "0",
+        "processor": 65
+      }
+    ],
+    "benchmark_latest": "{\"task\": \"VSG39Fault-v0\", \"phase\": \"steady\", \"threads_per_process\": 64, \"throughput_median\": 7562.391249361094, \"batch_latency_p95_ms\": 305.4075073450804}"
+  },
+  {
+    "pid": 2045911,
+    "process_cpu_cores": 61.74492929942974,
+    "host_busy_fraction": 0.589964772829916,
+    "host_busy_logical_cpus": 66.0760545569506,
+    "thread_count": 65,
+    "active_threads": 64,
+    "main_thread_cpu": 0.004985058073585479,
+    "states": {
+      "S": 1,
+      "R": 64
+    },
+    "wait_channels": {
+      "futex_wait_queue": 3,
+      "0": 62
+    },
+    "cgroup_throttled_seconds": 0.0,
+    "hottest_threads": [
+      {
+        "tid": 2153327,
+        "cpu_cores": 0.9720863243491684,
+        "state": "R",
+        "wchan": "0",
+        "processor": 86
+      },
+      {
+        "tid": 2153359,
+        "cpu_cores": 0.9720863243491684,
+        "state": "R",
+        "wchan": "0",
+        "processor": 81
+      },
+      {
+        "tid": 2153299,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "0",
+        "processor": 58
+      },
+      {
+        "tid": 2153301,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "0",
+        "processor": 60
+      },
+      {
+        "tid": 2153302,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "0",
+        "processor": 69
+      },
+      {
+        "tid": 2153307,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "0",
+        "processor": 105
+      },
+      {
+        "tid": 2153308,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "futex_wait_queue",
+        "processor": 35
+      },
+      {
+        "tid": 2153309,
+        "cpu_cores": 0.9671012662755829,
+        "state": "R",
+        "wchan": "0",
+        "processor": 109
+      }
+    ],
+    "benchmark_latest": "{\"task\": \"VSG39Fault-v0\", \"phase\": \"steady\", \"threads_per_process\": 64, \"throughput_median\": 7562.391249361094, \"batch_latency_p95_ms\": 305.4075073450804}"
+  }
+]

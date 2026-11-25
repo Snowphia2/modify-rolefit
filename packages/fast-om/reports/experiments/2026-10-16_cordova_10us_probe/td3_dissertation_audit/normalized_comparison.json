@@ -1,0 +1,23 @@
+{
+  "target_physical_s": 1000,
+  "target_electrical_step_s": 1e-05,
+  "internal_steps": 100000000,
+  "assumptions": [
+    "99% of paper end-to-end duration attributed to simulation",
+    "TD3 4-to-8-core linear throughput scaling is assumed",
+    "TD3 20us-to-10us wall time doubles, assumed linear step-count scaling",
+    "TD3 200 episodes and 1 physical second total per episode assumed including warm-up; dissertation timing settings not independently confirmed for journal timing run",
+    "Alternative TD3 denominator counting only 0.5s controlled window per episode doubles normalized time"
+  ],
+  "NAPS_coder_wall_s": 35996.4,
+  "TD3_total_episode_wall_s": 44550.0,
+  "TD3_control_window_only_wall_s": 89100.0,
+  "EnvPool_8_wall_s": [
+    859.914836,
+    872.985786
+  ],
+  "EnvPool_50_wall_s": [
+    1442.813432,
+    1449.019886
+  ]
+}

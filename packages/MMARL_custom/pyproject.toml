@@ -1,0 +1,17 @@
+
+[project]
+name = "mmarl_custom"
+version = "1.0.0"
+description = "mmarl_custom"
+requires-python = ">=3.8"
+dependencies = []
+
+[dependency-groups]
+dev = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mmarl_custom"]

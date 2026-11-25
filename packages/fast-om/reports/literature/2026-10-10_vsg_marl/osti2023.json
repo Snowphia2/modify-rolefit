@@ -1,0 +1,43 @@
+[
+  {
+    "language": "English",
+    "entry_date": "2024-04-04T22:05:04Z",
+    "relation": "2023 IEEE Power & Energy Society (PES) General Meeting (GM), Orlando, FL.",
+    "report_number": "None",
+    "identifier": "EE0009341",
+    "country_publication": "United States",
+    "doi": "10.1109/PESGM52003.2023.10253193",
+    "description": "This paper presents an optimal preventive control (OPC) method to improve the power system transient stability via tuning the transient parameter of virtual synchronous generators. The novelty of this work is that we formulate the preventive control as an optimization problem so that inverter parameters can be adjusted at the pre-contingency stage. A reinforcement learning (RL)-driven method is proposed to solve the OPC problem with the fault energy-based reward function. An ANDES-based RL environment is also developed. Versatile functions included in the proposed environment have been presented in this paper. The proposed OPC formulation, the RL-driven method, and the fault energy-based reward function are verified on several standard test systems.",
+    "title": "Transient Stability Preventive Control via Tuning the Parameters of Virtual Synchronous Generators",
+    "contract_number": "EE0009341; ",
+    "publication_date": "2023-07-20T00:00:00Z",
+    "osti_id": "1971355",
+    "product_type": "Conference",
+    "authors": [
+      "Huang, Xiaoge [Binghamton Univ., NY (United States); Binghamton University]",
+      "Gwak, Joon-Young [Binghamton Univ., NY (United States)]",
+      "Yu, Lei [Binghamton Univ., NY (United States)]",
+      "Zhang, Ziang [Binghamton Univ., NY (United States)]",
+      "Cui, Hantao [Oklahoma State Univ., Stillwater, OK (United States)]"
+    ],
+    "subjects": [
+      "14 SOLAR ENERGY",
+      "Inverter-based resources, virtual synchronous generators, preventive control, reinforcement learning"
+    ],
+    "format": "1",
+    "doe_contract_number": "EE0009341; ",
+    "sponsor_orgs": [
+      "USDOE Office of Energy Efficiency and Renewable Energy (EERE), Renewable Power Office. Solar Energy Technologies Office"
+    ],
+    "research_orgs": [
+      "Binghamton University"
+    ],
+    "conference_info": "2023 IEEE Power & Energy Society (PES) General Meeting (GM), Orlando, FL.",
+    "links": [
+      {
+        "rel": "citation",
+        "href": "https://www.osti.gov/biblio/1971355"
+      }
+    ]
+  }
+]

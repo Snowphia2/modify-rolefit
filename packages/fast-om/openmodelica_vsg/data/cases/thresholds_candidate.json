@@ -1,0 +1,9 @@
+{
+  "status": "candidate_not_frozen",
+  "scope": "First load-step comparison, subject to MATLAB trajectory precision check",
+  "frequency_max_abs_hz": 0.02,
+  "relative_angle_max_abs_deg": 0.5,
+  "voltage_rms_max_abs_per_nominal": 0.01,
+  "power_cycle_mean_rmse_per_fixed_base": 0.01,
+  "instantaneous_current_and_fault_peak": "pending step-size study"
+}

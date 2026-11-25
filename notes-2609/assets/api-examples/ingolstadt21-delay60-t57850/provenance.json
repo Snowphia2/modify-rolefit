@@ -1,0 +1,48 @@
+{
+  "fim-ode": {
+    "source_log": "outputs-2609/261030/ingolstadt21_api_compensation_delay60_seed9001/fim-ode_seed9001/compensation_decisions.jsonl",
+    "source_line": 26,
+    "source_sha256": "9c392073c520d12643f4bbab9bf90c2911f8b17e6da7526ed51d9a9dbac122d2",
+    "time_s": 57850.0,
+    "physical_time_origin_s": 57600.0,
+    "time_unit": "minutes",
+    "context_latest_time_s": 57790.0,
+    "target_times_s": [
+      57850.0,
+      57880.0,
+      57910.0
+    ],
+    "truth_for_evaluation_only": {
+      "time_s": "57850.0",
+      "true_backlog": "13.0",
+      "logical_halting": "6",
+      "source_pending": "7"
+    },
+    "base_action": 0,
+    "selected_action": 2,
+    "api_seconds": 0.18285277485847473
+  },
+  "odeformer": {
+    "source_log": "outputs-2609/261030/ingolstadt21_api_compensation_delay60_seed9001/odeformer_seed9001/compensation_decisions.jsonl",
+    "source_line": 26,
+    "source_sha256": "8cace7ea03b0003cd9c5dec237ca2c38656a4c59548fc22dfbcfccbbe9be0eac",
+    "time_s": 57850.0,
+    "physical_time_origin_s": 57600.0,
+    "time_unit": "minutes",
+    "context_latest_time_s": 57790.0,
+    "target_times_s": [
+      57850.0,
+      57880.0,
+      57910.0
+    ],
+    "truth_for_evaluation_only": {
+      "time_s": "57850.0",
+      "true_backlog": "13.0",
+      "logical_halting": "6",
+      "source_pending": "7"
+    },
+    "base_action": 0,
+    "selected_action": 0,
+    "api_seconds": 2.1641157418489456
+  }
+}

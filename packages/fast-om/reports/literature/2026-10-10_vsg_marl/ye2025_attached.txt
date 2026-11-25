@@ -1,0 +1,795 @@
+
+--- PAGE 1 ---
+XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE 
+Power System Transient Stability Control with Grid-
+Connected Virtual Synchronous Machines: A Deep 
+Reinforcement Learning Approach 
+ 
+Huili Ye 
+Key Laboratory of Control of 
+Power Transmission and 
+Conversion, Ministry of 
+Education 
+Shanghai Jiao Tong University 
+Shanghai, China 
+ye_huili@sjtu.edu.cn  
+Shuli Wen 
+Key Laboratory of Control of 
+Power Transmission and 
+Conversion, Ministry of 
+Education 
+Shanghai Jiao Tong University 
+Shanghai, China 
+wenshuli@sjtu.edu.cn 
+Rui Zhang 
+School of Electrical Engineering 
+and Telecommunications 
+The University of New South 
+Wales 
+Sydney, Australia 
+rachel.zhang1@unsw.edu.au 
+ 
+Yuchen Zhang 
+School of Electrical Engineering 
+and Robotics 
+Queensland University of 
+Technology 
+Brisbane, Australia 
+y472.zhang@qut.edu.au 
+ 
+Maio Zhu 
+Key Laboratory of Control of 
+Power Transmission and 
+Conversion, Ministry of 
+Education 
+Shanghai Jiao Tong University 
+Shanghai, China 
+maiozhu@sjtu.edu.cn 
+Pengfeng Lin 
+Key Laboratory of Control of 
+Power Transmission and 
+Conversion, Ministry of 
+Education 
+Shanghai Jiao Tong University 
+Shanghai, China 
+pengfeng_lin@sjtu.edu.cn 
+Sheng Jiang 
+Key Laboratory of Control of 
+Power Transmission and 
+Conversion, Ministry of 
+Education 
+Shanghai Jiao Tong University 
+Shanghai, China 
+s-jiang@sjtu.edu.cn 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Abstract—The integration of virtual synchronous machine 
+(VSM) constitutes both a promising approach and a new challenge 
+for maintaining power system stability, especially given the 
+increasing penetration of renewable energy. This study addresses 
+the transient stability control issues concerning the coordination 
+of synchronous generators and VSMs with a novel control scheme 
+driven by deep reinforcement learning (DRL). Initially, the system 
+model involving SGs and VSMs are developed, highlighting the 
+divergent control strategies and objectives of the grid-following 
+and grid-forming VSMs. Afterwards, a Partially Observable 
+Markov Decision Process (POMDP) is constructed to model the 
+transient stability control problem into a reinforcement learning 
+framework. The hierarchical attention long short-term memory 
+(HALSTM) network in combination with the soft actor critic 
+(SAC) algorithm is utilized to capture the time-series feature and 
+enhance the robust exploration. Subsequently, comprehensive 
+experiments have demonstrated the effectiveness of the HALSTM-
+SAC framework through comparisons with the droop control, 
+indicating evident improvements in transient stability with the 
+DRL framework. 
+Keywords—Virtual synchronous machine, transient stability 
+control, reinforcement learning, SAC-LSTM, POMDP 
+I. INTRODUCTION 
+In recent years, with the increasing penetration of renewable 
+energy sources and the growing flexibility of power demand, 
+power system stability has become a critical concern. In 
+renewable energy integrated systems, traditional grid-following 
+inverters lack inherent inertia and damping, leading to a 
+significant reduction in overall system stability. The integration 
+of virtual synchronous machine (VSM) technology offers a 
+promising solution by enabling renewable energy sources to 
+provide virtual inertia support, thereby enhancing grid resilience 
+and improving transient performance.  
+The majority of existing studies on transient stability control 
+optimization has primarily focused on microgrid or weak power 
+systems, where VSMs play a dominant role in frequency and 
+voltage regulation. For instance, [1] analyzed the transient 
+stability of parallel grid-tied grid-forming inverters with the 
+path-independent Lyapunov function considering reactive 
+power control. [2] considered the transient control of multi 
+virtual synchronous generators system (MVS) connected with 
+weak power grid, and applied the resistive superconducting fault 
+current limiters (R-SFCLs) for enhancing the transient 
+performance. Moreover, for stability control of DC microgrid, 
+[3] proposed to regulate DC solid state transformer with deep 
+reinforcement learning method.  
+However, research on VSM operating in grid-connected 
+scenarios remains limited, particularly regarding its interaction 
+with synchronous generators (SG). In practical power system, 
+VSM control is inherently influenced by the synchronous speed 
+of SGs, which constrains the flexibility of VSMs in responding 
+to disturbances. The inertial support capability of VSMs is 
+challenged by stringent adaptability requirements under diverse 
+grid disturbances, as the virtual inertia must coordinate with the 
+mechanical inertia to avoid adverse interactions such as low-
+frequency oscillations. Therefore, this study seeks to achieve the 
+coordinated regulation of diverse VSMs and SGs while ensuring 
+transient stability. 
+Among existing practices, rule-based heuristic methods have 
+been widely employed to realize transient stability control. One 
+Page 1 of 6
+2025-IASAM25-0209
+2025 IEEE Industry Applications Society Annual Meeting (IAS) | 978-1-6654-5776-7/25/$31.00 ©2025 IEEE | DOI: 10.1109/IAS62731.2025.11061389
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+major category of these methods falls into Lyapunov-based 
+methods, which determine the system convergence by 
+developing 
+a 
+suitable 
+Lyapunov 
+function[4]. 
+Other 
+mathematical methods involve threshold-triggered time-domain 
+simulation, and the physically motivated extended equal-area 
+criterion (EEAC), etc. For example, [5] proposed a Koopman 
+operator and reduced-order model to estimate the transient 
+stability regions of large-scale power systems. [6] analyzed the 
+critical clearing time for droop-controlled grid-forming inverters 
+concerning circular current and virtual impedance current 
+limitation.  
+Despite the detailed theoretical model provided, the rule-
+based methods rely heavily on accurate knowledge of the system, 
+hence susceptible to environmental complexity. Although the 
+rule-based approach ensures straightforward implementation, 
+certain fixed parameters are often empirically tuned, leading to 
+suboptimal performance under varying conditions. Emerging 
+optimization-based methods, such as quadratic programming, 
+aim to minimize frequency deviations, device stress, and control 
+losses in real time, but face significant calculation challenges. 
+The millisecond-scale response requirements of VSMs exceed 
+the solving speed of mathematical solvers. Consequently, while 
+optimization methods offer theoretical advantages, their 
+practical implementation in fast-timescale control remains 
+constrained, highlighting the need for data-driven methods to 
+bridge this gap. 
+In recent year, reinforcement learning (RL) based methods 
+have gained increasing application for transient stability control, 
+which adapts well to the uncertainties and complicated operation 
+restrictions. For transient voltage stability, [7] adopted Deep 
+Deterministic Policy Gradient (DDPG) methods to achieve SVC 
+Tuning and reactive power optimization. [8] proposed a physics-
+informed deep Q network (DQN) for transient voltage control. 
+[9] adopted a stability-constrained RL method for decentralized 
+real-time voltage control. For transient frequency stability, [10] 
+achieved reinforcement learning for distributed transient 
+frequency control with stability and safety guarantees. 
+Lyapunov 
+regularization 
+method 
+was 
+integrated 
+into 
+reinforcement learning for optimal frequency control[11].For 
+transient rotor angle stability, [12] considered the EEAC in deep 
+reinforcement learning to conduct emergency load shedding for 
+transient stability. Furthermore, given the limited observability 
+in practical power system, the RL agents are supposed to infer 
+the underlying system state from limited and noisy observations. 
+Critical techniques like recurrent neural network (RNN), long 
+short-term memory (LSTM), and attention mechanisms have 
+been gradually adopted to capture temporal dependencies and 
+improve performance under uncertainty. 
+This study strives to implement deep reinforcement learning 
+for transient stability control of SGs and VSMs, addressing the 
+challenges posed by VSM integration while ensuring system 
+stability. The remaining sections are organized as follows. 
+Section II focuses on the modeling of the transient stability 
+control environment integrated with SGs and VSMs. Section III 
+demonstrates the proposed DRL scheme for transient stability 
+control. Section Ⅳ addresses the case studies to validate the 
+proposed method. 
+II. VSM-INTEGRATED TRANSIENT STABILITY CONTROL 
+ENVIRONMENT MODELING 
+A. Control of SGs and VSMs 
+For synchronous generator regulation, the hierarchical 
+control structure with primary frequency control (local governor 
+response) and secondary Automatic Generation Control (AGC) 
+prioritizes rapid frequency deviation mitigation. The Area 
+Control Error (ACE) is distributed proportionally among units 
+using predetermined participation factors 
+, typically based on 
+capacity or regulation rates. The typical proportional allocation 
+rule of AGC can be expressed as: 
+
+
+
+where 
+ represents frequency deviation, 
+ is the tie-line 
+power flow deviation, 
+ is frequency bias factor, and 
+ is the 
+predefined rule parameter. 
+For VSMs regulation, this study jointly considers two types 
+of grid-connected VSMs, i.e., grid following VSMs and grid-
+forming VSMs. The former, typically serving as an interface for 
+renewable energy integration, is required to align its virtual 
+speed with the system synchronous speed to ensure stable 
+operation. Meanwhile, the grid-forming VSMs can actively 
+regulate power and voltage at the remote end of the grid.  
+In grid-forming VSMs (GFM-VSMs), the reference 
+generation for active power combines scheduled setpoints with 
+virtual inertia 
+ and damping 
+ terms to emulate 
+synchronous machine dynamics, while reactive power follows 
+voltage droop characteristics, as shown below. 
+
+
+
+In contrast, the grid-following VSMs (GFL-VSMs) do not 
+have direct control over system frequency, and the active power 
+reference is generated by tracking frequency deviations from the 
+grid with virtual inertia coefficient 
+and virtual damping 
+coefficient 
+. The reactive power can be regulated through 
+droop characteristics, or adopt the constant reactive power 
+control based on upper-level dispatch commands, as illustrated 
+below. 
+
+
+
+B. Multi-machine system analysis 
+The multi-machine power system under consideration 
+includes diverse synchronous generators with AGC for 
+frequency response and VSMs with inertia provision and 
+voltage regulation capabilities. As evident, maintaining relative 
+rotational angle and speed stability of numerous SGs and VSMs 
+is highly complicated, as it involves nonlinear dynamic 
+interactions, varying inertia distributions, and complex 
+observation space. 
+Page 2 of 6
+2025-IASAM25-0209
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+Therefore, the Center of Inertia (COI) is introduced to 
+aggregate the inertia of both conventional synchronous 
+machines and virtual synchronous machines, enabling the 
+calculation of relative power angles and speeds. The proposed 
+scheme transforms the multi-machine system relative to the COI 
+reference frame, encourages coordinated angle dynamics and 
+prevents excessive separation between machines, as follows. 
+
+
+
+As depicted in Fig.1, the IEEE 14-bus power system is 
+modified to include four SGs and two VSMs for demonstration. 
+With its multi-machine meshed topology, the system is highly 
+susceptible to the imbalance in inertia distribution and the 
+complexity of synchronization control. To investigate inertia 
+coordination mechanisms, both GFM-VSM and GFL-VSM are 
+integrated into the system, enabling the analysis of dynamic 
+interactions between virtual inertia and mechanical inertia under 
+various disturbances. 
+ 
+Fig. 1. Multi-machine system integrated with SGs and VSMs. 
+III. PROPOSED DRL SCHEME FOR TRANSIENT STABILITY 
+CONTROL 
+A. Transient Stability Control POMDP Formulation 
+Due to the physical constraints of measurement devices, 
+communication delays, and model uncertainties, not all system 
+states can be directly observed. This results in a partially 
+observable Markov decision process (POMDP) formulation 
+when applying reinforcement learning to transient stability 
+control.  
+1) State Space 
+: Based on the transient stability analysis, 
+the physical or virtual rotor speed and rotor angle of each SGs 
+and VSMs , together with the power angle of COI are selected 
+as the state space variables to capture the dynamic features of 
+the power system, which is deduced as: 
+
+{
+, 
+, 
+, 
+, 
+} 
+SG
+SG
+VSM
+VSM
+COI
+t
+t
+t
+t
+t
+S
+
+
+
+
+
+
+
+
+2) Action Space A : The set of actions the agent can take at 
+each state includes AGC signals for synchronous governor, 
+reference power for VSM, and possible load shedding under 
+extreme conditions. 
+
+_
+{
+,
+,
+} 
+SG
+AGC
+VSMref
+Load
+t
+t
+t
+A
+P
+P
+P
+
+
+
+
+
+3) Reward Function 
+( , )
+R s a : The agent’s goal is typically 
+to maximize the cumulative rewards during the whole transient 
+simulation process. To ensure the fast recovery of system 
+frequency after a disturbance, a rotor speed and roter angle 
+deviation penalty term is included in the reward function. By 
+jointly optimizing rotor angle stability and frequency regulation, 
+the RL agent learns to enhance the system’s transient stability. 
+To prevent excessively large action magnitudes, an action 
+penalty term is also added to the reward function. Besides, a 
+penalty term 
+ is introduced in the reward function in order 
+to motivate the agents to avoid selecting actions that lead to 
+violations. 
+
+B. HALSTM-SAC Scheme 
+Compared to existing deep reinforcement learning 
+algorithms such as DDPG and PPO, which are hindered by 
+complex approximations or low sample utilization, the Soft 
+Actor-Critic (SAC) algorithm offers significant advantages for 
+power system transient operation control by combining high 
+sample efficiency with enhanced stability. SAC employs both 
+an actor-critic structure and entropy maximization, allowing the 
+agent to explore diverse control strategies while ensuring 
+stability through optimality in exploration. This is particularly 
+advantageous in the transient process of power systems, where 
+the control actions, such as adjusting AGC auxiliary power and 
+VSM reference power, are continuous and need to adapt 
+dynamically to system disturbances. By maximizing entropy, 
+SAC encourages exploration while preventing overfitting to 
+suboptimal policies, which is essential when the system is 
+subject to uncertain and highly dynamic conditions. SAC 
+leverages a maximum entropy framework, which maximizes 
+both expected reward and entropy, enabling effective 
+exploration and robust performance in continuous action spaces. 
+The entropy-augmented rewards of standard SAC can be 
+illustrated as: 
+
+
+
+
+
+
+
+*
+arg max
+,
+|
+t
+t
+t
+t
+r s a
+s
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Given the complex dynamics of transient stability control, 
+the long short-term memory network (LSTM) is integrated into 
+the SAC policy network to capture the time dependencies. 
+Page 3 of 6
+2025-IASAM25-0209
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+Considering the vast number of interacting variables across 
+multiple time scales within milliseconds to seconds, the 
+Hierarchical Attention LSTM (HALSTM) is proposed to 
+effectively capturing multi-scale temporal dependencies. 
+Traditional 
+LSTM 
+models 
+struggle 
+with 
+single-scale 
+dependencies, whereas HALSTM leverages time-step attention 
+to identify critical events (e.g., fault onset, post-disturbance 
+stabilization) and hierarchical attention to distinguish between 
+short-term (milliseconds to seconds) and long-term (seconds to 
+minutes) dynamics. Structurally, HALSTM consists of a lower-
+layer LSTM for short-term dependencies and a higher-layer 
+LSTM for long-term dependencies, each with a time-step 
+attention mechanism to highlight key moments and a sequence-
+step attention mechanism to prioritize important time windows. 
+When integrated with SAC, HALSTM refines policy learning 
+by focusing on crucial transient states, improving training 
+stability, filtering irrelevant information, and enhancing 
+generalization across different operation conditions. The 
+schematic diagram of the HALSTM-SAC method is 
+demonstrated in Fig. 2. 
+ 
+Fig. 2. Schematic Diagram of the HALSTM-SAC method. 
+IV. CASE STUDY 
+A. Pre-Training and Convergence Analysis 
+1) Parameter Setting: The power system model is 
+developed using ANDES, a Python-based dynamic simulation 
+platform functionally equivalent to PSS/E. The reinforcement 
+learning agent is implemented in Python 3.7 using the PyTorch 
+framework for deep learning and the OpenAI Gym interface for 
+custom environment integration. All training and simulation 
+experiments 
+were 
+conducted 
+on 
+a 
+high-performance 
+workstation equipped with an Intel Core i9-12900K CPU (3.2 
+GHz, 16 cores), 64 GB DDR5 RAM. The main 
+hyperparameters of the HALSTM-SAC algorithm are detailed 
+in TABLE Ⅰ. 
+The effectiveness of the HALSTM-SAC strategy is 
+validated in the modified IEEE 14-bus system, as is depicted in 
+Fig. 2. The power system in concern has a rated capacity of 100 
+MVA and a rated frequency of 60 Hz. And eight out of eleven 
+PQ load buses are selected for training, while the remaining 
+untrained buses are used for validation. Each episode of the 
+transient simulation lasts for 20s, with transient simulation step 
+size of 1/30 s. The DRL agent executes 20 actions in response 
+to observations at equal time intervals between 2 s and 20 s. 
+TABLE I  HYPERPARAMETERS OF THE HALSTM-SAC ALGORITHM 
+Hyperparameter 
+Value 
+Policy network 
+2 layers, 256 units per layer 
+Learning rate = 
+4
+1 10
+
+ 
+Q-function network 
+2 layers, 256 units per layer 
+Learning rate = 
+3
+1 10
+
+ 
+Value function network 
+2 layers, 256 units per layer 
+Learning rate = 
+3
+1 10
+
+ 
+Soft update parameter () 
+0.005 
+Entropy coefficient ( ) 
+0.5 
+Discount factor ( ) 
+0.99 
+Replay buffer size 
+6
+10 
+Batch size 
+16 
+Training episodes 
+200 
+Maximum steps each episode 
+20 
+ 
+2) Convergence Analysis: During the training stage, load 
+surge randomly happens to one of the eight selected buses, with 
+the magnitude uniformly distributed between 0.2 and 0.5 p.u. A 
+total of 200 random disturbance scenarios are generated for 
+training. The convergence results of the HALSTM-SAC 
+method are illustrated in Fig. 2. To ensure statistical reliability, 
+the convergence curves are obtained by averaging the results 
+over six independent training rounds. The shaded area 
+corresponds to the standard deviation.  
+It can be observed that the reward exhibits notable 
+fluctuations in the first 50 episodes due to random exploration  
+of the training process. The reward steadily rises with the 
+number of training episodes and converges after 200 episodes, 
+which means that the DRL agent has learned the correct actions 
+for the disturbance scenarios. 
+ 
+ 
+Fig. 3. Pre-training reward convergence. 
+Page 4 of 6
+2025-IASAM25-0209
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+B. Validation 
+To evaluate the adaptability and frequency stability control 
+performance of the HALSTM-SAC methods, the trained DRL 
+model is validated with different fault occurrence time, fault 
+types, and fault severity. Details of disturbance settings and 
+comparative experimental results are illustrated in TABLE Ⅱ. 
+The proposed DRL-based controller is compared against 
+conventional droop control, where no additional AGC signal or 
+VSG reference adjustments are applied. 
+The experiment results demonstrate that the proposed DRL-
+based approach is capable of maintaining transient stability 
+across various fault scenarios. Specifically, there is a noticeable 
+frequency deviation during transient events in most droop 
+control-based cases due to limited frequency regulation 
+resources utilized, whereas the proposed DRL controller steers 
+the system back to nominal frequency setpoint, demonstrating 
+the robustness and effectiveness of the DRL method in 
+maintaining transient stability. 
+The adaptability of the proposed method is evaluated 
+through comparative experiments across diverse scenarios. 
+From the comparison between Case 1 and Case 2, it can be 
+observed that the system retains a certain level of resilience to 
+minor load surges (Fig. 4 & Fig. 5). However, the DRL-based 
+controller exhibits signs of overaction under such mild 
+disturbances in contrast to droop control. 
+ 
+Furthermore, by analyzing Cases 2, 3, and 4, it is evident that 
+the DRL method can adapt to variations in fault occurrence time 
+and duration, indicating temporal robustness (Fig. 5, Fig. 6 & 
+Fig. 7). The DRL agent adapts its strategy to fault timing 
+variations, leading to distinct transient frequency responses. 
+In Case 5, which involves composite faults, the DRL agent 
+requires a comparatively longer recovery time to return to the 
+nominal operating setpoint (Fig. 8), suggesting increased control 
+difficulty in more complex scenarios. 
+ 
+ 
+  
+Fig. 4. Multi-machine rotating speed response under Case 1: Load 
+increased by 0.2 p.u. at t=2s with 0.2s ramp time, with DRL 
+Controller (Solid line) vs. No Action (Dashed line). 
+ 
+Fig. 5. Multi-machine rotating speed response under Case 2: Load 
+increased by 0.4 p.u. at t=2s with 0.2s ramp time, with DRL 
+Controller (Solid line) vs. No Action (Dashed line). 
+ 
+Fig. 6. Multi-machine rotating speed response under Case 3: Load 
+increased by 0.4 p.u. at t=1s permanently, with DRL Controller 
+(Solid line) vs. No Action (Dashed line). 
+TABLE Ⅱ  DISTURBANCE SETTINGS AND COMPARATIVE EXPERIMENTAL RESULTS 
+Case 
+Disturbance Setting 
+Regulation Methods 
+Fault Time 
+Fault Type 
+Location 
+Value 
+Droop Control 
+Proposed DRL Control 
+Training 
+3s-20s 
+Load surge 
+Selected 8 
+buses 
+[0.2, 0.5] p.u. 
+— 
+— 
+Case 1 
+2-2.2s 
+Load surge 
+Bus9 
+0.1 p.u. 
+Transient stable, recovering 
+to 
+ within 2s 
+Transient stable, recovering 
+to 
+ within 8s 
+Case 2 
+2-2.2s 
+Load surge 
+Bus9 
+0.4 p.u. 
+Transient unstable, with 
+ 
+Transient stable, recovering 
+to 
+ within 10s 
+Case 3 
+1-20s 
+Load surge 
+Bus9 
+0.4 p.u. 
+Transient unstable, with 
+ 
+Transient stable, recovering 
+to 
+ within 10s 
+Case 4 
+5-20s 
+Load surge 
+Bus9 
+0.4 p.u. 
+Transient unstable, with 
+ 
+Transient stable, recovering 
+to 
+ within 10s 
+Case 5 
+2-2.5s / 
+3-3.2s 
+Load surge + 
+Line Trip 
+Bus9 / Line13 
+0.2 p.u./— 
+Transient unstable, with 
+ 
+Transient stable, recovering 
+to 
+ within 11s 
+Page 5 of 6
+2025-IASAM25-0209
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+ 
+ 
+V. CONCLUSION 
+In this work, the DRL-based scheme is proposed for 
+transient stability control of power system with SGs and VSMs 
+integration. The SAC algorithm is implemented as the 
+benchmark framework due to its robust performance and 
+efficient exploration capability. By incorporating LSTM with 
+hierarchical 
+attention 
+mechanisms, 
+the 
+HALSTM-SAC 
+approach 
+evidently 
+enhances 
+the 
+observation 
+and 
+comprehension of the POMDP environment. Through 
+comparison with the droop control, the proposed DRL scheme 
+exhibits improved effectiveness and adaptability in maintaining 
+system stability in various disturbance scenarios. In summary, 
+this approach provides a robust and comprehensive solution for 
+complex transient control and synchronization problems in 
+power systems with VSM integration. 
+ACKNOWLEDGMENT 
+This work is supported by Joint Fund of the National Natural 
+Science Foundation of China (U2166216) and also supported by 
+Australian Research Council Australian Discovery Early Career 
+Award (DE220101277, DE220100044). 
+REFERENCES 
+[1] C. Luo, S. Liao, Y. Chen and M. Huang, “Quantitative transient stability 
+analysis for parallel grid-tied grid-forming inverters considering reactive 
+power control,” IEEE Trans. Power Electron. vol. 40, no. 4, pp. 4780-
+4786, Apr. 2025, doi: 10.1109/TPEL.2024.3525046 
+[2] 
+L. Chen, J. Tang, X. Qiao, H. Chen, J. Zhu, Y. Jiang, Z. Zhao R. Hu and 
+X. Deng, “Investigation on transient stability enhancement of Multi-VSG 
+system incorporating resistive SFCLs based on deep reinforcement 
+learning," IEEE Trans. Ind. Appl., vol. 60, no. 1, pp. 1780-1793, Jan.-Feb. 
+2024, doi: 10.1109/TIA.2023.3321264. 
+[3] 
+Y. Zeng, J. Pou, C. Sun, X. Li, G. Liang, Y. Xia, S. Mukherjee and A. K. 
+Gupta, “Deep reinforcement learning-enabled distributed uniform control 
+for a DC solid state transformer in DC microgrid,” IEEE Trans. Ind. 
+Electron., vol. 71, no. 6, pp. 5818-5829, Jun. 2024, doi: 
+10.1109/TIE.2023.3294584. 
+[4] 
+Q. H. Wu, Y. Lin, C. Hong, Y. Su, T. Wen and Y. Liu, “Transient Stability 
+Analysis of Large-scale Power Systems: A Survey,” CSEE J. Power 
+Energy Syst., vol. 9, no. 4, pp. 1284-1300, Jul. 2023, doi: 
+10.17775/CSEEJPES.2022.07110. 
+[5] 
+Y. Lin, T. Wen, L. Chen, Q. H. Wu and Y. Liu, “Estimating transient 
+stability regions of large-scale power systems part I: Koopman operator 
+and reduced-order model,” CSEE J. Power Energy Syst., vol. 11, no. 1, 
+pp. 24-37, Jan. 2025, doi: 10.17775/CSEEJPES.2024.01170. 
+[6] 
+X. Lyu, W. Du, S. M. Mohiuddin and Y. Cheng, “Critical clearing time 
+for droop-controlled grid-forming inverters with circular current limiting 
+and virtual impedance current limiting,” IEEE Trans. Power Syst., vol. 40, 
+no. 2, pp. 1997-2000, Mar. 2025, doi: 10.1109/TPWRS.2025.3527816.  
+[7] 
+X. Zhang, Y. Liu, J. Duan, G. Qiu, T. Liu and J. Liu, “DDPG-based multi-
+agent framework for SVC tuning in urban power grid with renewable 
+energy resources,” IEEE Trans. Power Syst., vol. 36, no. 6, pp. 5465-5475, 
+Nov. 2021, doi: 10.1109/TPWRS.2021.3081159. 
+[8] 
+J. Gao, S. Chen, X. Li and J. Zhang, “Transient voltage control based on 
+physics-informed reinforcement learning,” IEEE J. Radio Freq. Identif., 
+vol. 6, pp. 905-910, Oct. 2022, doi: 10.1109/JRFID.2022.3213895. 
+[9] 
+J. Feng, Y. Shi, G. Qu, S. H. Low, A. Anandkumar and A. Wierman, 
+“Stability constrained reinforcement learning for decentralized real-time 
+voltage control,” IEEE Trans. Control Netw. Syst., vol. 11, no. 3, pp. 
+1370-1381, Sept. 2024, doi: 10.1109/TCNS.2023.3338240. 
+[10] Z. Yuan, C. Zhao, J. Cortés, “Reinforcement learning for distributed 
+transient frequency control with stability and safety guarantees,” Syst. 
+Control 
+Lett., 
+vol. 
+185, 
+p. 
+105753, 
+Mar. 
+2024, 
+doi: 
+10.1016/j.sysconle.2024.105753. 
+[11] W. Cui and B. Zhang, “Lyapunov-regularized reinforcement learning for 
+power system transient stability,” IEEE Control Syst. Lett., vol. 6, pp. 
+974-979, Jun. 2022, doi: 10.1109/LCSYS.2021.3088068 
+[12] J. Liu, Y. Zhang, K. Meng, Z. Y. Dong, Y. Xu, S. Han, “Real-time 
+emergency load shedding for power system transient stability control: A 
+risk-averse deep learning method,” Appl. Energy, vol. 307, p. 118221, 
+Feb. 2022, doi: 10.1016/j.apenergy.2021.118221. 
+ 
+ 
+Fig. 7. Multi-machine rotating speed response under Case 4: Load 
+increased by 0.4 p.u. at t=5s permanently, with DRL Controller 
+(Solid line) vs. No Action (Dashed line). 
+ 
+Fig. 8. Multi-machine rotating speed response under Case 5: Load 
+increased by 0.2 p.u. at t=2s with 0.5s ramp time + line 13 tripped 
+during 3s to 3.2s, with DRL Controller (Solid line) vs. No Action 
+(Dashed line). 
+Page 6 of 6
+2025-IASAM25-0209
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:28:31 UTC from IEEE Xplore.  Restrictions apply. 

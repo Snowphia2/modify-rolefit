@@ -1,0 +1,968 @@
+---
+title: "事件和剧本"
+description: "事件和剧本"
+---
+
+# 事件和剧本
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面上下文：
+
+- [.cursor/plans/dataclass-kwargs-c430929f.plan.md](/.cursor/plans/dataclass-kwargs-c430929f.plan.md)
+- [packages/MMARL/mmarl/framework/core/__init__.py](/packages/MMARL/mmarl/framework/core/__init__.py)
+- [packages/MMARL/mmarl/framework/core/configs.py](/packages/MMARL/mmarl/framework/core/configs.py)
+- [packages/MMARL/mmarl/framework/core/env/__init__.py](/packages/MMARL/mmarl/framework/core/env/__init__.py)
+- [packages/MMARL/mmarl/framework/core/env/base_mmarl_env_interface.py](/packages/MMARL/mmarl/framework/core/env/base_mmarl_env_interface.py)
+- [packages/MMARL/mmarl/framework/core/env/env_id.py](/packages/MMARL/mmarl/framework/core/env/env_id.py)
+- [packages/MMARL/mmarl/framework/core/env/events/__init__.py](/packages/MMARL/mmarl/framework/core/env/events/__init__.py)
+- [packages/MMARL/mmarl/framework/core/env/events/base_event.py](/packages/MMARL/mmarl/framework/core/env/events/base_event.py)
+- [packages/MMARL/mmarl/framework/core/env/playbooks/__init__.py](/packages/MMARL/mmarl/framework/core/env/playbooks/__init__.py)
+- [packages/MMARL/mmarl/framework/core/env/playbooks/base_playbook.py](/packages/MMARL/mmarl/framework/core/env/playbooks/base_playbook.py)
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/multiwalker/harl/multiwalker_interface.py](/packages/MMARL/mmarl/framework/envs/multiwalker/harl/multiwalker_interface.py)
+- [packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/mmarl_multiwalker_env.py](/packages/MMARL/mmarl/framework/envs/multiwalker/mmarl/mmarl_multiwalker_env.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+## 目的与范围
+
+**事件和剧本**系统为 MMARL 框架中的动态环境修改与场景编排提供声明式机制。事件在特定生命周期点注入行为（`on_reset`、`before_step`、`after_step`），而剧本协调多个事件以实现复杂场景，例如带分阶段扰动的课程学习。
+
+**关键能力：**
+- **零侵入式扩展**：通过 `EnhancedMMARLEnv` 多重继承在不修改环境代码的情况下添加行为
+- **课程学习**：基于全局步数计数，通过分阶段事件触发逐步提升难度
+- **扰动注入**：以概率或确定性方式进行环境修改（权重变化、智能体掉线、地形改变）
+- **评估网格**：使用基于 rank 的剧本分配，在参数组合上进行系统测试
+
+**相关页面：**
+- 指标系统 (5.1)：实验期间的数据收集
+- 课程学习 (5.3)：分阶段训练的实现细节
+- 评估网格 (5.4)：基于网格的评估策略
+
+该系统通过带类型的配置数据类实现可组合的场景定义，将场景逻辑与环境实现分离。
+
+---
+
+## 架构概览
+
+**三层架构：**
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Configuration Layer"
+        EnvConfig["BaseEnvConfig<br/>playbook_specs: list[PlaybookSpec]<br/>eval_playbook_specs: list[PlaybookSpec]<br/>metric_cfgs: list[MetricSpec]"]
+        PlaybookSpec["PlaybookSpec<br/>name: str<br/>impl_id: str<br/>params: dataclass"]
+        
+        EnvConfig -->|"contains"| PlaybookSpec
+    end
+    
+    subgraph "Initialization Layer"
+        EnhancedInit["EnhancedMMARLEnv.__init__()<br/>playbook_specs, metric_cfgs"]
+        BuildPlaybook["playbook = playbook_spec.build()"]
+        ExtractEvents["event_specs = playbook.get_events()"]
+        BuildEvent["event = event_spec.build()"]
+        
+        PlaybookSpec --> EnhancedInit
+        EnhancedInit --> BuildPlaybook
+        BuildPlaybook --> ExtractEvents
+        ExtractEvents --> BuildEvent
+    end
+    
+    subgraph "Runtime Storage"
+        PlaybooksList["self._playbooks: list[BasePlaybook]"]
+        EventsList["self._events: list[BaseEvent]"]
+        MetricsList["self._metrics: list[BaseMetric]"]
+        
+        BuildPlaybook --> PlaybooksList
+        BuildEvent --> EventsList
+    end
+    
+    subgraph "Execution Layer"
+        Reset["reset() hook injection"]
+        Step["step() hook injection"]
+        
+        PlaybooksList --> Reset
+        EventsList --> Reset
+        PlaybooksList --> Step
+        EventsList --> Step
+    end`}
+/>
+**通过多重继承进行 Hook 注入：**
+
+`EnhancedMMARLEnv` 类通过多重继承插入到 MRO（方法解析顺序）中：
+
+<Mermaid
+  chart={`graph LR
+    CustomEnv["MMARLMultiWalkerEnv<br/>(custom environment)"]
+    Enhanced["EnhancedMMARLEnv<br/>(hook injection)"]
+    Interface["MultiWalkerEnvInterface<br/>(MMARL API)"]
+    Base["MMARLEnv<br/>(base protocol)"]
+    
+    CustomEnv -->|"inherits"| Enhanced
+    CustomEnv -->|"inherits"| Interface
+    Enhanced -->|"inherits"| Base
+    Interface -->|"inherits"| Base`}
+/>
+**MRO 确保首先调用 `EnhancedMMARLEnv` 方法：**
+- `MMARLMultiWalkerEnv.reset()` → `EnhancedMMARLEnv.reset()`（注入 hooks）→ `MultiWalkerEnvInterface.reset()`（核心逻辑）
+- `MMARLMultiWalkerEnv.step()` → `EnhancedMMARLEnv.step()`（注入 hooks）→ `MultiWalkerEnvInterface.step()`（核心逻辑）
+
+**关键实现细节：**
+
+| 方面 | 实现 |
+|--------|----------------|
+| **Hook 存储** | `_events: list[BaseEvent]`、`_playbooks: list[BasePlaybook]`、`_metrics: list[BaseMetric]`（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L71](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L71)） |
+| **初始化** | `EnhancedMMARLEnv.__init__()` 构建剧本并提取事件（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L45](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L45)） |
+| **事件提取** | `playbook.get_events()` 返回 `list[EventSpec]`（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L93](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L93)） |
+| **Hook 执行** | 循环遍历 `_events` 和 `_playbooks` 列表（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135)） |
+| **上下文传递** | `ctx` dict 包含 `step`、`env_rank`、`estimated_global_step`、`episode_count`（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L126](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L126)） |
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L31](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L31)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L151](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L151)
+
+---
+
+## 事件系统
+
+### BaseEvent 协议
+
+事件在特定生命周期点实现动态环境修改。该协议定义了三个由 `EnhancedMMARLEnv` 调用的 hook 方法。
+
+**Hook 方法接口：**
+
+<Mermaid
+  chart={`graph TB
+    BaseEvent["BaseEvent Protocol"]
+    
+    subgraph "Hook Methods"
+        OnReset["on_reset(env, ctx)<br/>Modify environment state<br/>before reset"]
+        BeforeStep["before_step(env, actions, ctx)<br/>Intercept/modify actions<br/>before step"]
+        AfterStep["after_step(env, transition_dict, ctx)<br/>Modify transition data<br/>after step"]
+    end
+    
+    BaseEvent --> OnReset
+    BaseEvent --> BeforeStep
+    BaseEvent --> AfterStep
+    
+    subgraph "Context Dictionary"
+        ResetCtx["on_reset ctx:<br/>step=0<br/>env_rank<br/>episode_count"]
+        StepCtx["step ctx:<br/>step<br/>env_rank<br/>estimated_global_step"]
+    end
+    
+    OnReset --> ResetCtx
+    BeforeStep --> StepCtx
+    AfterStep --> StepCtx`}
+/>
+**Hook 签名与参数：**
+
+| 方法 | 参数 | 目的 | 调用时机 |
+|--------|------------|---------|-------------|
+| `on_reset(env, ctx)` | `env`: `EnhancedMMARLEnv` 实例<br/>`ctx`: `{"step": 0, "env_rank": int, "episode_count": int}` | 在 reset 之前修改环境属性（例如：地形配置、初始状态） | 在 `EnhancedMMARLEnv.reset()` 中 `super().reset()` **之前** |
+| `before_step(env, actions, ctx)` | `env`: `EnhancedMMARLEnv` 实例<br/>`actions`: `list[GeneralActionType]`<br/>`ctx`: `{"step": int, "env_rank": int, "estimated_global_step": int}` | 在动作被应用之前拦截或修改动作 | 在 `EnhancedMMARLEnv.step()` 中 `super().step(actions)` **之前** |
+| `after_step(env, transition_dict, ctx)` | `env`: `EnhancedMMARLEnv` 实例<br/>`transition_dict`: `{"observations": ..., "rewards": ..., "dones": ..., "infos": ..., ...}`<br/>`ctx`: 与 `before_step` 相同 | 在 step 执行后修改转移数据（reward、observation、info） | 在 `EnhancedMMARLEnv.step()` 中 `super().step(actions)` **之后** |
+
+**上下文字典构建：**
+
+`ctx` dict 在 `EnhancedMMARLEnv` 的不同生命周期阶段构建：
+
+- **在 reset 时**（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L259](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L259)）：
+  ```python
+  ctx = {
+      "step": 0,
+      "env_rank": self.env_rank,
+      "episode_count": self._episode_count,  # 1-indexed
+  }
+  ```
+
+- **在 step 时**（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L122](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L122)）：
+  ```python
+  estimated_global_step = (
+      self._episode_count * self.max_cycles * self._n_rollout_threads
+  )
+  ctx = {
+      "step": self.cur_step,
+      "env_rank": self.env_rank,
+      "estimated_global_step": estimated_global_step,
+  }
+  ```
+
+**Estimated Global Step 计算：**
+
+用于课程学习，根据总训练进度触发事件：
+- `episode_count`：在 `reset()` 中递增，从 1 开始
+- `max_cycles`：episode 长度（例如 1000 steps）
+- `n_rollout_threads`：并行环境数量（通过 `set_n_rollout_threads()` 设置）
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L107](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L107)
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L240](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L240)
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L298](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L298)
+
+### 事件配置与实例化
+
+事件是从剧本中提取的，而不是直接配置。典型流程是：
+
+1. **剧本通过带类型的 dataclass 定义事件参数**
+2. **剧本通过 `get_events()` 方法返回 `EventSpec` 列表**
+3. **EnhancedMMARLEnv 在初始化期间构建事件**
+
+**EventSpec 结构**（根据用法推断）：
+
+```python
+@dataclass
+class EventSpec:
+    impl_id: str           # Implementation identifier
+    params: Any            # Event-specific parameters (typed dataclass)
+    
+    def build(self) -> BaseEvent:
+        # Resolve impl_id to event class and instantiate
+        ...
+```
+
+**具体示例：MultiWalker 课程事件**
+
+`CurriculumPlaybook` 管理权重变化与 outage 事件：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Configuration"
+        CurriculumParams["CurriculumPlaybookParams<br/>stages: list[CurriculumStageParams]"]
+        Stage1["Stage 1:<br/>start_step=20M<br/>end_step=30M<br/>event_type=WEIGHT_CHANGE<br/>trigger_prob=0.05"]
+        Stage2["Stage 2:<br/>start_step=30M<br/>end_step=40M<br/>event_type=OUTAGE<br/>trigger_prob=0.05"]
+        
+        CurriculumParams --> Stage1
+        CurriculumParams --> Stage2
+    end
+    
+    subgraph "Runtime"
+        Playbook["CurriculumPlaybook instance"]
+        CheckStep["Check estimated_global_step<br/>against stage ranges"]
+        TriggerProb["Random() < trigger_prob?"]
+        ApplyEvent["Apply event:<br/>WEIGHT_CHANGE → modify env.package_weight<br/>OUTAGE → set env.outage_status[i]=True"]
+        
+        Playbook --> CheckStep
+        CheckStep --> TriggerProb
+        TriggerProb -->|"Yes"| ApplyEvent
+    end`}
+/>
+**事件类型枚举：**
+
+```python
+class EventType(str, Enum):
+    WEIGHT_CHANGE = "weight_change"
+    OUTAGE = "outage"
+```
+
+**阶段配置**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L92](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L92)）：
+
+```python
+CurriculumStageParams(
+    start_step=20_000_000,   # 20M global steps
+    end_step=30_000_000,      # 30M global steps
+    event_type=EventType.WEIGHT_CHANGE,
+    trigger_prob=0.05,        # 5% probability per episode reset
+)
+```
+
+**事件构建过程**（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86)）：
+
+```python
+# In EnhancedMMARLEnv.__init__()
+for playbook_spec in playbook_specs:
+    playbook = playbook_spec.build()
+    self._playbooks.append(playbook)
+    
+    # Extract events from playbook
+    event_specs = playbook.get_events()
+    for event_spec in event_specs:
+        event = event_spec.build()  # Resolve impl_id and instantiate
+        self._events.append(event)
+```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/curriculum_playbook.py#L1](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/curriculum_playbook.py#L1)（推断）
+
+---
+
+## 剧本系统
+
+### BasePlaybook Protocol
+
+剧本通过实现 hook 方法并管理事件来编排场景。与事件不同，剧本还可以在实例化之前覆写环境配置。
+
+**剧本接口：**
+
+<Mermaid
+  chart={`graph TB
+    BasePlaybook["BasePlaybook"]
+    
+    subgraph "Hook Methods"
+        OnReset["on_reset(env, ctx)"]
+        BeforeStep["before_step(env, actions, ctx)"]
+        AfterStep["after_step(env, transition_dict, ctx)"]
+    end
+    
+    subgraph "Event Management"
+        GetEvents["get_events() → list[EventSpec]<br/>Return events to be built"]
+    end
+    
+    BasePlaybook --> OnReset
+    BasePlaybook --> BeforeStep
+    BasePlaybook --> AfterStep
+    BasePlaybook --> GetEvents`}
+/>
+**对比：事件 vs 剧本**
+
+| 方面 | BaseEvent | BasePlaybook |
+|--------|-----------|--------------|
+| **目的** | 单一原子行为 | 场景编排 |
+| **Hook 实现** | 直接修改 | 通常委派给子事件或用于协调逻辑 |
+| **事件管理** | N/A | 通过 `get_events()` 返回 `list[EventSpec]` |
+| **状态管理** | 无状态或简单状态 | 复杂状态（例如：当前阶段索引、触发历史） |
+| **示例** | 权重变化、outage 注入 | 课程学习、评估网格分配 |
+
+**剧本职责：**
+
+1. **事件生成**：通过 `get_events()` 返回 `EventSpec` 列表
+2. **协调逻辑**：实现 hook 方法以编排事件行为
+3. **状态跟踪**：维护场景特定状态（例如：当前课程阶段）
+4. **上下文感知触发**：使用 `estimated_global_step` 来确定何时激活事件
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86)
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135)
+
+### PlaybookSpec 配置
+
+剧本通过环境配置中的 `PlaybookSpec` dataclass 进行配置：
+
+```python
+@dataclass
+class PlaybookSpec:
+    name: str                # Human-readable name
+    impl_id: str             # Implementation identifier (e.g., "custom.transient.curriculum")
+    params: dataclass        # Typed parameters (e.g., CurriculumPlaybookParams)
+    
+    def build(self) -> BasePlaybook:
+        # Resolve impl_id and instantiate with params
+        ...
+```
+
+**示例：MultiWalker 课程配置**
+
+`TransientEnvConfig` 中的配置（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86)）：
+
+```python
+self.playbook_specs = [
+    PlaybookSpec(
+        name="curriculum_learning",
+        impl_id="custom.transient.curriculum",
+        params=CurriculumPlaybookParams(
+            stages=[
+                # Stage 1: 0-20M steps, no disturbance (implicit)
+                
+                # Stage 2: 20M-30M steps, PackageWeightChange
+                CurriculumStageParams(
+                    start_step=20_000_000,
+                    end_step=30_000_000,
+                    event_type=EventType.WEIGHT_CHANGE,
+                    trigger_prob=0.05,  # 5% trigger probability
+                ),
+                
+                # Stage 3: 30M-40M steps, WalkerOutage
+                CurriculumStageParams(
+                    start_step=30_000_000,
+                    end_step=40_000_000,
+                    event_type=EventType.OUTAGE,
+                    trigger_prob=0.05,
+                ),
+            ],
+        ),
+    ),
+]
+```
+
+**参数 dataclass 结构：**
+
+<Mermaid
+  chart={`graph TB
+    PlaybookSpec["PlaybookSpec<br/>name='curriculum_learning'<br/>impl_id='custom.transient.curriculum'"]
+    Params["CurriculumPlaybookParams<br/>stages: list[CurriculumStageParams]"]
+    Stage1["CurriculumStageParams<br/>start_step=20_000_000<br/>end_step=30_000_000<br/>event_type=WEIGHT_CHANGE<br/>trigger_prob=0.05"]
+    Stage2["CurriculumStageParams<br/>start_step=30_000_000<br/>end_step=40_000_000<br/>event_type=OUTAGE<br/>trigger_prob=0.05"]
+    
+    PlaybookSpec -->|"params"| Params
+    Params -->|"stages[0]"| Stage1
+    Params -->|"stages[1]"| Stage2`}
+/>
+**训练 vs 评估剧本：**
+
+环境配置支持分别配置训练与评估剧本：
+
+| 字段 | 用法 | 示例 |
+|-------|-------|---------|
+| `playbook_specs` | 训练场景 | 带概率扰动的课程 |
+| `eval_playbook_specs` | 评估场景 | 具有确定性扰动的网格剧本 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L73](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L73)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194)
+
+### 具体剧本示例
+
+**1. CurriculumPlaybook（训练）**
+
+实现分阶段的课程学习，基于全局 step 计数以概率触发事件。**关键行为：**
+- **阶段选择**：基于 `estimated_global_step` 确定当前阶段
+- **概率触发**：在每次 `on_reset()` 时，以概率 `trigger_prob` 触发事件
+- **事件类型映射**：将 `EventType` 枚举映射到环境修改
+
+**伪代码逻辑：**
+
+```python
+def on_reset(self, env, ctx):
+    global_step = ctx["estimated_global_step"]
+    
+    # Find current stage
+    for stage in self.stages:
+        if stage.start_step <= global_step < stage.end_step:
+            # Probabilistic trigger
+            if random() < stage.trigger_prob:
+                if stage.event_type == EventType.WEIGHT_CHANGE:
+                    env.package_weight = random_weight()
+                elif stage.event_type == EventType.OUTAGE:
+                    env.outage_status[random_walker()] = True
+```
+
+**配置**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L88](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L88)）：
+- 阶段 1（0-20M）：无扰动
+- 阶段 2（20M-30M）：以 5% 概率进行权重变化
+- 阶段 3（30M-40M）：以 5% 概率发生断联
+
+**2. TransientGridPlaybook（评估）**
+
+实现确定性的扰动注入，用于在参数组合之间进行系统化评估。
+
+**关键行为：**
+- **基于 Rank 的分配**：每个环境 rank 测试一个特定的参数组合
+- **网格生成**：从权重缩放、walker 索引和断联缩放生成参数网格
+- **确定性触发**：事件在固定步触发（例如，第 500 步）
+
+**参数网格示例**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L196](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L196)）：
+
+```python
+TransientGridParams(
+    weight_scales=["L", "S", "NL", "NS"],        # 4 weight variants
+    outage_walker_indices=[0, 1, 2],             # 3 walkers
+    outage_scales=["L", "S"],                    # 2 outage scales
+    trigger_step=500,                             # Trigger at step 500
+)
+```
+
+**网格结构：**
+
+| Rank | 扰动类型 | 参数 |
+|------|------------------|-----------|
+| 0 | 权重变化 | Scale = L（Large） |
+| 1 | 权重变化 | Scale = S（Small） |
+| 2 | 权重变化 | Scale = NL（Negative Large） |
+| 3 | 权重变化 | Scale = NS（Negative Small） |
+| 4 | 断联 | Walker 0，Scale = L |
+| 5 | 断联 | Walker 0，Scale = S |
+| 6 | 断联 | Walker 1，Scale = L |
+| 7 | 断联 | Walker 1，Scale = S |
+| 8 | 断联 | Walker 2，Scale = L |
+| 9 | 断联 | Walker 2，Scale = S |
+
+**总计：10 种参数组合**（4 个权重 + 6 个断联），需要 10 个并行环境（`n_eval_rollout_threads=10`）。
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/transient_grid_playbook.py#L1](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/transient_grid_playbook.py#L1)（推断）
+
+---
+
+## Hook 执行流程
+
+### 完整生命周期 Hook 序列
+
+**`EnhancedMMARLEnv` 中的 Hook 执行顺序：**
+
+<Mermaid
+  chart={`sequenceDiagram
+    participant Runner as OnPolicyBaseRunner
+    participant VecEnv as ShareSubprocVecEnv
+    participant Enhanced as EnhancedMMARLEnv
+    participant Interface as MultiWalkerEnvInterface
+    
+    Note over Runner,Interface: ═══ Episode Start ═══
+    
+    Runner->>VecEnv: reset()
+    VecEnv->>Enhanced: reset()
+    
+    Note over Enhanced: Increment episode_count
+    Enhanced->>Enhanced: self._episode_count += 1
+    
+    Note over Enhanced: Build context dict
+    Enhanced->>Enhanced: ctx = {step: 0, env_rank, episode_count}
+    
+    Note over Enhanced: Execute reset hooks (BEFORE super().reset())
+    loop for event in self._events
+        Enhanced->>Enhanced: event.on_reset(self, ctx)
+    end
+    loop for playbook in self._playbooks
+        Enhanced->>Enhanced: playbook.on_reset(self, ctx)
+    end
+    
+    Note over Enhanced: Core reset
+    Enhanced->>Interface: super().reset()
+    Interface-->>Enhanced: observations, state, available_actions
+    
+    Note over Enhanced: Metric reset
+    loop for metric in self._metrics
+        Enhanced->>Enhanced: metric.reset()
+    end
+    
+    Enhanced-->>VecEnv: observations, state, available_actions
+    VecEnv-->>Runner: observations, state, available_actions
+    
+    Note over Runner,Interface: ═══ Episode Steps ═══
+    
+    loop Each step in episode
+        Runner->>VecEnv: step(actions)
+        VecEnv->>Enhanced: step(actions)
+        
+        Note over Enhanced: Build context dict
+        Enhanced->>Enhanced: estimated_global_step = episode_count × max_cycles × n_threads
+        Enhanced->>Enhanced: ctx = {step, env_rank, estimated_global_step}
+        
+        Note over Enhanced: Before step hooks
+        loop for event in self._events
+            Enhanced->>Enhanced: event.before_step(self, actions, ctx)
+        end
+        loop for playbook in self._playbooks
+            Enhanced->>Enhanced: playbook.before_step(self, actions, ctx)
+        end
+        
+        Note over Enhanced: Core step
+        Enhanced->>Interface: super().step(actions)
+        Interface-->>Enhanced: obs, share_obs, rewards, dones, infos, avail_actions
+        
+        Note over Enhanced: After step hooks
+        Enhanced->>Enhanced: Build transition_dict
+        loop for event in self._events
+            Enhanced->>Enhanced: event.after_step(self, transition_dict, ctx)
+        end
+        loop for playbook in self._playbooks
+            Enhanced->>Enhanced: playbook.after_step(self, transition_dict, ctx)
+        end
+        
+        Note over Enhanced: Metric collection
+        loop for metric in self._metrics
+            Enhanced->>Enhanced: metric.step(transition)
+        end
+        
+        alt Episode ends (any done is True)
+            Note over Enhanced: Episode end hooks
+            loop for metric in self._metrics
+                Enhanced->>Enhanced: metric.on_episode_end(episode_stats)
+            end
+        end
+        
+        Enhanced-->>VecEnv: obs, share_obs, rewards, dones, infos, avail_actions
+        VecEnv-->>Runner: obs, share_obs, rewards, dones, infos, avail_actions
+    end`}
+/>
+**Hook 执行时机：**
+
+| Hook 类型 | 执行点 | 文件引用 |
+|-----------|-----------------|----------------|
+| **on_reset** | 在 `super().reset()` 之前 | [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L269](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L269) |
+| **before_step** | 在 `super().step(actions)` 之前 | [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L135) |
+| **after_step** | 在 `super().step(actions)` 之后 | [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L174](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L174) |
+| **metric.step** | 在 after_step hooks 之后 | [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L182](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L182) |
+| **metric.on_episode_end** | 当任一 done 为 True 时 | [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L207](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L207) |
+
+**重要实现说明：**
+
+1. **episode 计数递增**发生在 `reset()` 的**开始**（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L253](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L253)），因此 `episode_count` 从 1 开始
+2. **估算的全局步数**计算使用当前 `episode_count`（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L122](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L122)）：
+   ```python
+   estimated_global_step = (
+       self._episode_count * self.max_cycles * self._n_rollout_threads
+   )
+   ```
+3. **Hooks 不能直接修改返回值**；它们修改环境状态，从而影响后续观测
+4. **Transition dict** 结构（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L165](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L165)）：
+   ```python
+   transition_dict = {
+       "observations": result[0],
+       "share_observations": result[1],
+       "rewards": result[2],
+       "dones": result[3],
+       "infos": result[4],
+       "action_available": result[5],
+       "env": self,
+   }
+   ```
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L107](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L107)
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L240](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L240)
+
+### 训练 vs 评估剧本
+
+环境配置支持针对训练与评估场景分别指定剧本。
+
+**剧本选择逻辑：**
+
+<Mermaid
+  chart={`graph TB
+    EnvConfig["BaseEnvConfig"]
+    TrainSpecs["playbook_specs<br/>(training playbooks)"]
+    EvalSpecs["eval_playbook_specs<br/>(evaluation playbooks)"]
+    
+    EnvConfig --> TrainSpecs
+    EnvConfig --> EvalSpecs
+    
+    subgraph "Mode-Dependent Injection"
+        ModeCheck{"Mode?"}
+        TrainEnvArgs["env_args['_mmarl_playbook_specs']<br/>= playbook_specs"]
+        EvalEnvArgs["env_args['_mmarl_playbook_specs']<br/>= eval_playbook_specs if set<br/>else playbook_specs"]
+        
+        ModeCheck -->|"TRAIN"| TrainEnvArgs
+        ModeCheck -->|"EVAL"| EvalEnvArgs
+    end
+    
+    TrainEnvArgs --> EnhancedEnv["EnhancedMMARLEnv<br/>receives selected playbooks"]
+    EvalEnvArgs --> EnhancedEnv`}
+/>
+**具体示例：MultiWalker 瞬态**
+
+**训练配置**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L86)）：
+```python
+# TransientEnvConfig (training)
+self.playbook_specs = [
+    PlaybookSpec(
+        name="curriculum_learning",
+        impl_id="custom.transient.curriculum",
+        params=CurriculumPlaybookParams(
+            stages=[
+                # Probabilistic weight changes at 20M-30M steps
+                CurriculumStageParams(
+                    start_step=20_000_000,
+                    end_step=30_000_000,
+                    event_type=EventType.WEIGHT_CHANGE,
+                    trigger_prob=0.05,
+                ),
+                # Probabilistic outages at 30M-40M steps
+                CurriculumStageParams(
+                    start_step=30_000_000,
+                    end_step=40_000_000,
+                    event_type=EventType.OUTAGE,
+                    trigger_prob=0.05,
+                ),
+            ],
+        ),
+    ),
+]
+```
+
+**评估配置**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L194)）：
+```python
+# TransientEvalEnvConfig (evaluation)
+self.eval_playbook_specs = [
+    PlaybookSpec(
+        name="transient_grid",
+        impl_id="custom.transient.grid",
+        params=TransientGridParams(
+            weight_scales=["L", "S", "NL", "NS"],
+            outage_walker_indices=[0, 1, 2],
+            outage_scales=["L", "S"],
+            trigger_step=500,  # Deterministic trigger
+        ),
+    ),
+]
+```
+
+**关键差异：**
+
+| 方面 | 训练剧本 | 评估剧本 |
+|--------|-------------------|---------------------|
+| **目的** | 课程学习 | 系统化测试 |
+| **触发** | 概率型（每次 reset 5%） | 确定性（在第 500 步） |
+| **阶段** | 基于全局步数范围 | 不适用（每个 rank 一个场景） |
+| **参数覆盖** | 阶段内随机 | 所有组合的网格 |
+| **并行环境** | 通常为 1（或少量） | 10（每个网格单元一个） |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L73](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L73)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L181](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/exp_config.py#L181)
+
+---
+
+## 配置与实例化流程
+
+**完整的 配置到运行时 流程：**
+
+<Mermaid
+  chart={`graph TB
+    subgraph "1. Configuration Definition"
+        EnvConfig["TransientEnvConfig<br/>playbook_specs = [PlaybookSpec(...)]<br/>metric_cfgs = [MetricSpec(...)]"]
+        PlaybookSpec["PlaybookSpec<br/>name='curriculum_learning'<br/>impl_id='custom.transient.curriculum'<br/>params=CurriculumPlaybookParams(...)"]
+        
+        EnvConfig --> PlaybookSpec
+    end
+    
+    subgraph "2. Hydra to Experiment Config"
+        HydraConfig["TransientEnvRunConfig<br/>(Hydra structured config)"]
+        ExperimentConfig["ExperimentConfig<br/>env_cfg: TransientEnvConfig<br/>algo_cfg: TransientTrainAlgoConfig"]
+        
+        HydraConfig -->|"to_experiment()"| ExperimentConfig
+    end
+    
+    subgraph "3. Entrypoint Processing"
+        Entrypoint["BaseTrainEntrypoint"]
+        ToHARL["_to_harl_config()"]
+        InjectEnvArgs["env_args dict with:<br/>_mmarl_env_cfg<br/>_mmarl_playbook_specs<br/>_mmarl_metric_cfgs"]
+        
+        ExperimentConfig --> Entrypoint
+        Entrypoint --> ToHARL
+        ToHARL --> InjectEnvArgs
+    end
+    
+    subgraph "4. Factory Extraction"
+        Factory["BaseInterfaceFactory"]
+        ExtractArgs["_extract_mmarl_args()"]
+        
+        InjectEnvArgs --> Factory
+        Factory --> ExtractArgs
+        ExtractArgs -->|"returns"| PlaybookSpecsList["playbook_specs: list[PlaybookSpec]"]
+    end
+    
+    subgraph "5. Environment Instantiation"
+        EnhancedInit["EnhancedMMARLEnv.__init__(<br/>  playbook_specs,<br/>  metric_cfgs<br/>)"]
+        BuildLoop["for spec in playbook_specs:<br/>  playbook = spec.build()<br/>  for event_spec in playbook.get_events():<br/>    event = event_spec.build()"]
+        StoreHooks["self._playbooks = [...]<br/>self._events = [...]<br/>self._metrics = [...]"]
+        
+        PlaybookSpecsList --> EnhancedInit
+        EnhancedInit --> BuildLoop
+        BuildLoop --> StoreHooks
+    end
+    
+    subgraph "6. Runtime Execution"
+        ResetHook["reset() calls<br/>event.on_reset(), playbook.on_reset()"]
+        StepHook["step() calls<br/>before_step(), after_step()"]
+        
+        StoreHooks --> ResetHook
+        StoreHooks --> StepHook
+    end`}
+/>
+**关键注入点：**
+
+**步骤 3：入口点**（[/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L156](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L156)）：
+```python
+def _to_harl_config(self, mode: str, exp_name: str) -> dict[str, Any]:
+    # ... build harl_cfg dict ...
+    
+    # Inject MMARL-specific args
+    harl_cfg["env_args"]["_mmarl_env_cfg"] = self.experiment.env_cfg
+    harl_cfg["env_args"]["_mmarl_playbook_specs"] = playbook_specs  # Mode-dependent
+    harl_cfg["env_args"]["_mmarl_metric_cfgs"] = metric_cfgs
+```
+
+**步骤 4：工厂**（根据使用情况推断）：
+```python
+def _extract_mmarl_args(self, env_args: dict) -> tuple:
+    env_cfg = env_args.get("_mmarl_env_cfg")
+    playbook_specs = env_args.get("_mmarl_playbook_specs", [])
+    metric_cfgs = env_args.get("_mmarl_metric_cfgs", [])
+    return (env_cfg, playbook_specs, metric_cfgs)
+```**步骤 5：EnhancedMMARLEnv**（[/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L86)）：
+```python
+def __init__(self, playbook_specs=None, metric_cfgs=None):
+    self._events = []
+    self._playbooks = []
+    self._metrics = []
+    
+    if playbook_specs:
+        for playbook_spec in playbook_specs:
+            playbook = playbook_spec.build()
+            self._playbooks.append(playbook)
+            
+            # Extract events from playbook
+            event_specs = playbook.get_events()
+            for event_spec in event_specs:
+                self._events.append(event_spec.build())
+```
+
+**多重继承顺序：**
+
+环境类必须按以下顺序继承，以确保正确的 MRO：
+
+```python
+class MMARLMultiWalkerEnv(MultiWalkerEnvInterface, EnhancedMMARLEnv):
+    def __init__(self, args, playbook_specs=None, metric_cfgs=None):
+        # Initialize EnhancedMMARLEnv first (hook infrastructure)
+        EnhancedMMARLEnv.__init__(self, playbook_specs, metric_cfgs)
+        # Then initialize interface (environment logic)
+        MultiWalkerEnvInterface.__init__(self, args)
+```
+
+**结果：** `MMARLMultiWalkerEnv.reset()` → `EnhancedMMARLEnv.reset()`（钩子）→ `MultiWalkerEnvInterface.reset()`（逻辑）
+
+**来源：**
+- [/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L156](/packages/MMARL/mmarl/framework/core/entrypoint_base.py#L156)
+- [/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L45](/packages/MMARL/mmarl/framework/core/env/enhanced_env.py#L45)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L151](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L151)
+
+---
+
+## 示例：MultiWalker 包权重事件
+
+**来自 MultiWalker 瞬态环境的具体实现：**
+
+### 事件触发逻辑
+
+权重变化事件由 `CurriculumPlaybook` 在阶段 2（全局步数 20M-30M）期间触发：
+
+**触发流程：**
+
+<Mermaid
+  chart={`graph TB
+    Reset["on_reset() called"]
+    CheckStep["Check estimated_global_step"]
+    InRange{"20M ≤ step < 30M?"}
+    RollProb["Generate random() value"]
+    CheckProb{"random() < 0.05?"}
+    TriggerEvent["Trigger WEIGHT_CHANGE event"]
+    ModifyEnv["Modify env.package_weight"]
+    NoAction["No event triggered"]
+    
+    Reset --> CheckStep
+    CheckStep --> InRange
+    InRange -->|"Yes"| RollProb
+    InRange -->|"No"| NoAction
+    RollProb --> CheckProb
+    CheckProb -->|"Yes"| TriggerEvent
+    CheckProb -->|"No"| NoAction
+    TriggerEvent --> ModifyEnv`}
+/>
+### 事件实现
+
+**权重缩放映射：**
+
+| 缩放代码 | 权重乘数 | 描述 |
+|------------|-------------------|-------------|
+| `"L"` | 1.5× | 大幅增加 |
+| `"S"` | 1.2× | 小幅增加 |
+| `"NL"` | 0.5× | 大幅减少（负大） |
+| `"NS"` | 0.8× | 小幅减少（负小） |
+
+**环境修改：**
+
+当被触发时，该事件会修改 `env.package_weight` 属性，从而影响后续观测：
+
+```python
+# In on_reset() hook (pseudocode)
+if should_trigger_weight_change():
+    scale = random.choice(["L", "S", "NL", "NS"])
+    env.package_weight = scale_to_multiplier(scale)
+```
+
+**观测扩展：**
+
+修改后的权重会在智能体观测中暴露（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L82](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L82)）：
+
+```python
+# In BipedalWalker.get_observation()
+weight_norm = self.env.package_weight / 2.0  # Normalize to [0, 1]
+new_obs = np.concatenate([
+    original_obs_array,
+    [weight_norm],          # Extended observation
+    outage_one_hot,
+    [vel_norm, acc_norm, phase],
+])
+```
+
+### 中断事件实现
+
+Walker 中断事件在阶段 3（全局步数 30M-40M）期间触发：
+
+**中断效果：**
+
+当被触发时，该事件会设置 `env.outage_status[walker_id] = True` 和 `env.outage_reduction[walker_id] = reduction_factor`。
+
+**动作缩放**（[/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L308](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L308)）：
+
+```python
+# In MultiWalkerEnv.step()
+if self.outage_status[agent_id]:
+    reduction = self.outage_reduction[agent_id]
+    action = action * (1 - reduction)  # Scale down action effectiveness
+```
+
+**中断缩放映射：**
+
+| 缩放代码 | 降低系数 | 剩余能力 |
+|------------|------------------|--------------------|
+| `"L"` | 0.8 | 20% 能力 |
+| `"S"` | 0.5 | 50% 能力 |
+
+**来源：**
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L164](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L164)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L297](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L297)
+- [/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L60](/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient/overrides/mw_transient_env.py#L60)
+
+---
+
+## 总结
+
+事件与剧本系统提供了一个强大、声明式的框架，用于动态环境修改：
+
+**事件：**
+- 实现 `before_step`、`after_step`、`on_reset` 钩子
+- 由 `impl_id` 注册到 `EVENT_REGISTRY` 中
+- 通过带类型参数的 `EventSpec` 进行配置
+- 在定义明确的生命周期点执行
+
+**剧本：**
+- 将多个事件编排为连贯的场景
+- 通过 `apply_config_override()` 覆写环境配置
+- 支持课程学习与分阶段训练
+- 由 `impl_id` 注册到 `PLAYBOOK_REGISTRY` 中
+
+**关键优势：**
+- **零侵入**：无需修改环境代码即可添加行为
+- **可组合性**：将事件组合成复杂剧本
+- **声明式**：通过 YAML 配置，而非代码
+- **可扩展性**：覆写系统允许自定义实现
+- **类型安全**：带类型的参数 dataclass 可在配置加载时捕获错误
+
+关于课程学习与扰动的具体实现，请参见 [课程学习](#5.3) 和 [扰动](#5.4)。
+
+---

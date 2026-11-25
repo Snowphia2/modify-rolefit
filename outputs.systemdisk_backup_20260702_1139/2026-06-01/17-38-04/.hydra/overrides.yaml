@@ -1,0 +1,7 @@
+- mode=TRAIN
+- train_algo_cfg.train.num_env_steps=50000
+- train_algo_cfg.train.n_rollout_threads=4
+- train_algo_cfg.train.episode_length=200
+- train_algo_cfg.train.eval_interval=5
+- train_algo_cfg.train.log_interval=2
+- wandb.enabled=false

@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+      "deepwiki": {
+        "url": "https://mcp.devin.ai/mcp",
+        "headers": {
+          "Authorization": "Bearer apk_user_Z2l0aHVifDEyNDU0NTUyNl9vcmdfenlGWG51c0tLZm1nS0pZYzo3MmE3ZTdjYjAxYzA0ZWYwOTJkOWFhZDA1MDJkYWZhMw=="
+        }
+      }
+    }
+  }

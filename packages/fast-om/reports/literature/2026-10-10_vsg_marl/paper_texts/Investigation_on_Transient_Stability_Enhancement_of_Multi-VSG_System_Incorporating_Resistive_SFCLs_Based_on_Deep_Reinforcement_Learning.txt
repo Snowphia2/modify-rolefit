@@ -1,0 +1,1509 @@
+
+--- PAGE 1 ---
+1780
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+Investigation on Transient Stability Enhancement of
+Multi-VSG System Incorporating Resistive SFCLs
+Based on Deep Reinforcement Learning
+Lei Chen
+, Senior Member, IEEE, Jingguang Tang
+, Xuefeng Qiao
+, Hongkun Chen
+, Jiahui Zhu
+,
+Yuqi Jiang
+, Zekai Zhao, Ruize Hu, and Xinyi Deng
+Abstract—Virtual synchronous generator (VSG) strategy is an
+effective means for renewable energy sources to be connected to
+power grids. Meanwhile, a greater focus should be on the multi-
+VSG system’s (MVS) transient stability issue. Regarding the MVS
+with resistive superconducting fault current limiters (R-SFCLs),
+this article proposes a control method based on deep reinforce-
+ment learning (DRL) agent for increasing the transient stability.
+Firstly, the theoretical model of the MVS incorporating R-SFCLs
+is established, and R-SFCLs are used to limit the fault current
+in VSGs and keep the fault ride-through (FRT) operation. Then,
+the working mechanism of the proposed method is elaborated, by
+designing the Markov decision process (MDP) model of transient
+control, and applying the improved softmax deep deterministic
+policy gradients (SD2) algorithm to train the DRL agent. The
+advanced time series feature extraction network (TSFEN) based
+on the convolutional neural network (CNN) and gate recurrent
+unit (GRU) is suggested to enhance the actor network and critic
+network of the SD2. A detailed simulation model is created using
+MATLAB, and a comparison with the traditional VSG control, only
+R-SFCL, deep deterministic policy gradients (DDPG) algorithm,
+and improved power loop scheme is conducted. From multiple
+cases, the proposed approach can satisfactorily boost the transient
+stabilityoftheMVS,andthegeneralizationabilityoftheDRLagent
+under different untrained scenarios is validated. The proposed
+method’s validity and suitability are well-conﬁrmed.
+Index Terms—Deep reinforcement learning, multi-vsg system,
+resistive superconducting fault current limiter, transient stability,
+virtual synchronous generator.
+Manuscript received 12 June 2023; revised 18 August 2023; accepted 25
+September 2023. Date of publication 2 October 2023; date of current version
+18 January 2024. Paper 2023-IACC-0603.R1, presented at the 2022 IEEE IAS
+Global Conference on Emerging Technologies, Arad, Romania, May 20–22, and
+approved for publication in the IEEE TRANSACTIONS ON INDUSTRY APPLICA-
+TIONS by the Industrial Automation and Control Committee of the IEEE Industry
+Applications Society [DOI: 10.1109/GlobConET53749.2022.9872452]. This
+work was supported by the National Natural Science Foundation of China under
+Grant 51877154. (Corresponding author: Lei Chen.)
+Lei Chen, Jingguang Tang, Xuefeng Qiao, Hongkun Chen, Yuqi Jiang, Zekai
+Zhao, Ruize Hu, and Xinyi Deng are with the Hubei Engineering and Tech-
+nology Research Center for AC/DC Intelligent Distribution Network, School
+of Electrical Engineering and Automation, Wuhan University, Wuhan 430072,
+China (e-mail: chen_lei@whu.edu.cn; emoctang@163.com; qiaoqwerty@
+126.com;
+chkinsz@163.com;
+yq_jiang_whu@163.com;
+zhaozekai@whu.
+edu.cn; 2315157365@qq.com; delphine_dxy@163.com).
+Jiahui Zhu is with China Electric Power Research Institute, Beijing 100192,
+China (e-mail: zhujiahui@epri.sgcc.com.cn).
+Color versions of one or more ﬁgures in this article are available at
+https://doi.org/10.1109/TIA.2023.3321264.
+Digital Object Identiﬁer 10.1109/TIA.2023.3321264
+I. INTRODUCTION
+C
+URRENTLY, renewable energy sources (RESs) are be-
+coming more essential in modern power systems, such as
+restructuring the energy mix, reducing CO2 emissions, and mit-
+igating environmental pollution [1], [2], [3]. Meanwhile, a huge
+number of RESs connected to the electrical grid through grid-
+following inverters may lead to inertia deﬁciency and damping
+reduction, negatively impacting the stable operation [4], [5]. The
+virtual synchronous generator (VSG) strategy is a grid-forming
+control to make a RES simulate the external characteristics of
+a synchronous generator (SG), so the RES may offer variable
+voltage and frequency assistance to the power system during
+unanticipated interruptions [6], [7].
+One of the critical problems of the multi-VSG system (MVS)
+is its susceptibility to transient instability when exposed to
+short-circuit faults. Meanwhile, the MVS’s transient stability
+will worsen further if coupled with a weak power grid [8], [9],
+[10]. In addition, due to the physical vulnerability of the power
+electronic components, a VSG cannot withstand excessive over-
+current [11], [12]. Therefore, the stability improvement of the
+MVS should simultaneously pay attention to the virtual rotor
+angle (VRA) stability and fault current limitation (FCL).
+Some beneﬁcial studies have deliberated on the transient
+stability improvement of the VSG and the MVS. The imple-
+mentation of the literature review is as follows.
+In [13], a virtual point of common coupling (PCC) is intro-
+duced for the VSG to improve the power control loop and boost
+the stability withstanding voltage sags. In [14], [15], frequency
+feedback is added to the power loop to lessen the VSG’s imbal-
+anced power during a malfunction, and the stability is boosted
+to a certain extent. In [16], the VSG’s power and frequency
+ﬂuctuations are constrained to facilitate the dynamic response
+by adaptively adjusting the virtual inertia as well as damping
+features. Nevertheless, the methods based on improving the
+power loop may be incompatible with the current limitation
+control [17], and the simultaneous realization of VRA and FCL
+is difﬁcult.
+In [18], VSGs’ parameters are optimized by particle swarm
+optimization in the MVS to promote the transient responses. In
+[19], an advanced damping controller augments the damping
+of the MVS and stabilizes the power oscillation under large
+disturbances. In [20], the authors propose to use the center of
+0093-9994 © 2023 IEEE. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1781
+inertia frequency to reduce oscillations for the stability increase
+of the MVS. In [21], resistive superconducting fault current
+limiters (R-SFCLs) are applied in the MVS to raise the fault
+ride-through (FRT) and transient stability performance. The
+above researches focus on enhancing the transient response of
+the MVS during fault feeding, but the coordination of VSGs in
+the MVS and the inrush current limitation in VSGs after fault
+clearance are not involved.
+It should be noted that, the MVS is a complex system with
+nonlinear dynamics, and the coordination of VSGs for transient
+stability enhancement can be regarded as a problem of dynamic
+and sequential decision-making under uncertainty. The conven-
+tional controls based on improving power loops or adaptive
+virtual inertia are limited by static parameter formulation and
+weak generalization ability. Introducing a high-performance
+intelligent control method for coordinating VSGs is suitable
+for addressing the transient stability issue of the MVS. Deep
+reinforcement learning (DRL) combines the advantages of deep
+learning and reinforcement learning, e.g., feature extraction
+and self-learning capabilities, making it appropriate for im-
+plementing optimum judgments in complicated contexts, for
+instance, emergency control and stability control of power sys-
+tems [22], [23]. In this regard, using DRL to control VSGs is
+expected to provide more beneﬁts for the transient stability of the
+MVS.
+In fact, DRL has seen remarkable growth in power system ap-
+plications during the past few years [24], [25], [26], [27]. In [28],
+a new derivative-free DRL algorithm is proposed to conduct
+the emergency voltage control of a traditional multi-machine
+power system. In [29], a DRL control framework is suggested
+for generator tripping control to boost the transient stability of
+a typical IEEE 39-node test system. In [30], the backstepping
+controller of the inverter is designed using deep deterministic
+policy gradients (DDPG), and the stability of a DC microgrid is
+raised. While the above work provides a theoretical reference,
+there has been little study on the transient stability regulation of
+the MVS dependent on DRL.
+This article proposes the transient stability control based on
+DRLfortheMVSincorporatingR-SFCLsconnectedtotheweak
+grid. In the proposed philosophy, R-SFCLs are aimed to fulﬁll
+the current limitation in the VSGs and keep the FRT operation of
+theMVS,asR-SFCLisafavorablecurrentlimitationdevicewith
+small size, low loss, self-triggering, and fast action [31], [32],
+[33]. Our team has already demonstrated the beneﬁts of R-SFCL
+in current limiting and stability lifting for the VSG-controlled
+microgrid and SG-VSG parallelled system [21], [34], [35]. After
+the fault clearance, the DRL agent regulates each VSG’s virtual
+inertiaandreferencepowertoachieveamoresigniﬁcantstability
+margin for the MVS. Hence, the MVS can satisfy the virtual
+rotor angle stability and fault current limitation in the whole
+fault event.
+Unlike the previous conference article [36] analyzes the tran-
+sient stability of multiple VSG-controlled microgrid clusters
+using the direct method, but does not consider a speciﬁc transient
+stability control based on artiﬁcial intelligence, this article is
+devoted to boosting the transient stability of the MVS by fully
+utilizing R-SFCLs and DRL agent, and the transient response
+Fig. 1.
+Multi-VSG system incorporating R-SFCLs. (a) Topology of the MVS,
+and (b) control scheme of the ith VSG.
+of each VSG can be lifted. This article’s main contributions and
+innovations are as follows.
+1) Design the transient stability control of the multi-VSG
+system incorporating R-SFCLs based on the DRL agent.
+The sequence of the transient stability control considering
+VRA and FCL is presented. Unlike the existing studies
+that only evaluate the effects of VSG control on stability
+[13], [14], [15], [16], this work depicts the P-δ curves of
+the MVS by considering the functions of R-SFCLs and
+the DRL agent for VSGs.
+2) Construct the Markov decision processes (MDP) model
+of the transient stability control. The state, action, and
+reward function are systematically deﬁned, and the SD2
+algorithm is suggested to build the agent. Compared with
+the existing work [18], [19], [20], [21], using the SD2
+algorithm can precisely tune the VSGs’ reference power
+and virtual inertia according to a series of operation states
+of the MVS for stability enhancement.
+3) Apply the advanced time series feature extraction net-
+work (TSFEN) to set up the actor and critic networks
+of the SD2. Unlike the existing studies [28], [29], [30],
+the advanced TSFEN achieves a satisﬁed combination
+of the convolutional neural network (CNN) and gate re-
+current unit (GRU), and it can offer a promising fea-
+ture extraction ability of time series data to the SD2
+algorithm.
+4) Verify the proposed approach’s efﬁcacy and applicability
+through the comparison with the traditional VSG control,
+only R-SFCL, DDPG algorithm, and improved power
+loop scheme. Various test scenarios are considered, and
+the generalization ability of the DRL agent to boost the
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+1782
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+transient stability of the MVS under different untrained
+scenarios is assessed.
+The remaining sections of the article are organized as follows.
+Section II focuses on the theoretical modeling of the MVS
+incorporating R-SFCLs, and the transient analysis is conducted.
+Section III describes the MDP model, the SD2 algorithm, and the
+advancedTSFENfor theproposedmethod. Section IVaddresses
+the case studies, performance comparison, and result discussion.
+The key conclusions as well as future work are delivered in
+Section V.
+II. THEORETICAL MODELING AND ANALYSIS
+Fig. 1 depicts the multi-VSG system incorporating R-SFCLs.
+According to the topology of the MVS in Fig. 1(a), the VSGs are
+integrated with the weak grid via the R-SFCLs and connection
+lines. Herein, the location of the R-SFCLs in the multi-VSG
+system is designed as the PCC near the output terminal of the
+VSGs, i.e., PCC1∼3 in Fig. 1(a), and the purpose is to directly
+suppress the fault currents contributed by the VSGs and assist the
+power electronic equipment against current inrush. Zf signiﬁes
+the ﬁlter impedance; Za-b denotes the line impedance, where a
+and b are the PCC numbers; Zg is the grid impedance with the
+expression of Zg = ωnLg.
+A. Modeling of the VSG and R-SFCL
+The control system of the ith VSG is depicted in Fig. 1(b).
+The ith VSG’s swing equation is [37]:
+Ji
+dωvsgi
+dt
+= Prefi −Pei
+ωn
++ Di (ωn −ωvsgi)
+(1)
+dδvsgi
+dt
+= ωvsgi −ωn
+(2)
+where Ji denotes the virtual inertia. ωvsgi denotes the ith VSG’s
+angular frequency. ωn signiﬁes the nominal angular frequency.
+Prefi is the ith VSG’s reference active power. Pei is the real
+active power. Di is the damping coefﬁcient. δvsgi shows the
+power angle. Commonly, a VSG has a quick dynamic, and the
+virtual inertia and reference power can be tuned ﬂexibly [38].
+The reactive power controller is expressed as:
+Ei = [KQi (Qn −Qei) + Vn −Vvsgi]
+
+KP + KI
+s
+
+(3)
+where Ei signiﬁes the reference voltage. KQi denotes the reactive
+power droop coefﬁcient. Qn, Qei are the ith VSG’s nominal and
+output reactive power, respectively. Vn is the nominal voltage.
+Vvsgi expresses the terminal voltage. KP is the proportional
+coefﬁcient. KI signiﬁes the integral coefﬁcient.
+The modeling of R-SFCL can refer to [34], and the expression
+of reﬂecting the resistance variation is:
+RSF CL =
+⎧
+⎨
+⎩
+SyEcrIny−1
+SF CL/Iny
+cr
+ts ≤t < td
+RSC
+td ≤t < te
+RSCe−(t−te)/τre
+te ≤t < tr
+(4)
+where Icr is the critical current. Sy denotes the length of the
+superconducting tapes for fabricating the R-SFCL. Ecr is the
+critical electrical ﬁeld. ISFCL signiﬁes the R-SFCL current. ny
+Fig. 2.
+Sequence of the proposed transient stability control.
+is the superconducting tape’s exponential quantity. RSC is the
+normal-state resistance. The time of resistance variations can be
+marked as ts, td, te, and tr, covering the superconducting quench
+and recovery. τ re represents the recovery time constant.
+OncethefaultcurrentintheR-SFCLsurpassesthecriticalcur-
+rent, the R-SFCL quenches, and loses its original zero-resistance
+status to show the current-limiting resistance. The role of the
+application of R-SFCL for transient stability enhancement is
+brieﬂy described below. On the one hand, the overcurrent in each
+VSG can be suppressed to a reasonable threshold by employing
+the R-SFCLs in the MVS. On the other hand, the active power of
+the VSGs can be appropriately dissipated by the current-limiting
+resistance of the R-SFCLs, and the power imbalance in the MVS
+will be decreased to lift the transient performance.
+B. Theoretical Description of the Transient Stability Control
+As displayed in Fig. 2, it indicates the proposed transient
+stability control sequence. Under normal conditions, the R-
+SFCLs are superconducting. Meanwhile, each VSG’s virtual
+inertia and reference power keep their rated levels. While a
+fault occurs, the R-SFCLs are automatically triggered to un-
+dertake the current limitation and stabilize the MVS in the
+FT1 process. After the fault is cleared, the R-SFCLs will be
+out of service, and the DRL agent will take up the task of
+stabilizing the MVS from the R-SFCLs. The main consideration
+for disabling the R-SFCLs after fault clearance is to reduce the
+current-limiting duration and AC losses of the R-SFCLs and
+save the cryogenic refrigeration cost. The virtual inertia and
+the reference power of the VSGs in the MVS will be regulated
+appropriately to increase the stability [39], [40], and the DRL
+agent can implement sufﬁciently adjustable stability control per-
+formance. Considering the decision-making control may need
+some time, the FT2 and FT3 processes are designed to differ-
+entiate the change of the VSGs’ virtual inertia and reference
+power.
+By referring to [36], the MVS’s rotor motion equation is:
+⎧
+⎨
+⎩
+Mi
+dωvsgi
+dt
+= Prefi −Pei −DωiΔωi
+Pei = E2
+i Gii + m
+j=1,j̸=i
+EiEj (Gij cos δij + Bij sin δij)
+(i = 1, 2 . . . , m)
+(5)
+where Mi = Jiωn, Dωi = Diωn, and Δωi = ωvsgi −ωn. Y
+denotes the line admittances. G and B express the real and
+imaginary parts. m signiﬁes the amount of the VSGs.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1783
+Additionally, the COI is deﬁned to create the MVS’s state
+equation, and the COI possesses the expression:
+δCOI =
+1
+MT
+m
+i=1 Miδvsgi
+ωCOI =
+1
+MT
+m
+i=1 Miωvsgi
+(6)
+where MT = m
+i=1 Mi and dδCOI
+dt
+= ωCOI. The deviations are:
+
+˜δi
+def
+= δvsgi −δCOI
+˜ωi
+def
+= ωvsgi −ωCOI
+(7)
+The state equation is determined by:
+⎧
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎩
+Mi
+d˜ωi
+dt = Prefi −Pei
+−Dωi˜ωi −DωiωCOI −Mi
+MT PCOI
+Pei = E2
+i Gii + m
+j=1,j̸=i
+
+Cij sin ˜δij + Dij cos ˜δij
+
+(i = 1, 2 . . . , m)
+(8)
+where Cij = EiEjBij and Dij = EiEjGij.
+Directing at (8), the MVS’s transient energy function can be
+written as:
+V =
+m
+
+i=1
+1
+2Mi˜ω2
+i +
+m
+
+i=1
+ ˜δ
+˜δs
+−
+
+Prefi −Pei −Dωi˜ωi
+−DωiωCOI −Mi
+MT
+PCOI
+
+d˜δi
+(9)
+Considering that m
+i=1
+ ˜δ
+˜δs
+Mi
+MT PCOIdδi ≡0, the transient
+energy at the fault clearance time is:
+Vc = Vk|c + Vp|c + Vd|c
+(10)
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Vk|c = m
+i=1
+1
+2Mi˜ω2
+ci
+Vp|c = m
+i=1 (E2
+i Gii −Prefi)(˜δci −˜δsi)
++ m−1
+i=1
+m
+j=i+1 Cij(cos ˜δs,ij −cos ˜δc,ij)
++ m−1
+i=1
+m
+j=i+1 Dij a
+b (sin ˜δc,ij −sin ˜δs,ij)
+Vd|c = m
+i=1
+ ˜δc
+˜δs Dωi(˜ωci + ωCOI)d˜δi
+= m
+i=1
+[Dωiλi(˜δci −˜δsi)(˜ωci −˜ωsi)
++ D2
+ωi
+2Mi λi(˜δci −˜δsi)
+2]+ m
+i=1
+ ˜δc
+˜δs DωiωCOId˜δi
+(11)
+where a/b = [(˜δci + ˜δcj) −(˜δsi + ˜δsj)]/(˜δc,ij + ˜δs,ij), and λi
+is a constant in (0, 1).
+Thereupon, (12) is constructed to determine the MVS’s criti-
+cal transient energy:
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+Prefi −Pei −Dωi(˜ωi + ωCOI)
+−Mi
+MT PCOI = 0
+PCOI = m
+i=1 (Prefi −Pei −DωiΔωi)
+m
+i=1 Mi˜δi = 0
+(i = 1, 2 . . . , m)
+(12)
+Fig. 3.
+P-δ curves of the MVS with the proposed transient stability control.
+Using the Newton-Raphson technique, the power balance
+problem in (12) may be resolved. The MVS’s unstable equi-
+librium point in the COI frame is sought out, and the transient
+stability can be analyzed quantitatively.
+Fig. 3 displays the P-δ curves of the MVS with the pro-
+posed transient stability control. After the fault, the P-δ curve
+changes from A to B, and the power angle of the MVS increases
+from the stable equilibrium point δs. In this regard, using the
+R-SFCLs can reduce the acceleration area to some extent, i.e.,
+from Sacc1 to Sacc2. Once the fault is removed, the P-δ curve
+of the MVS changes from B to C. The DRL agent is used
+to adjust the reference power and virtual inertia of the VSGs
+in the MVS, and the deceleration area can be increased from
+Sdec1 to Sdec2, achieving the goal of transient stability enhance-
+ment. Herein, the unstable equilibrium point with the proposed
+method will change to h′ from the original point h. Noting that,
+the DRL agent should precisely address the adjustment of the
+VSGs, which may receive different levels of disturbances by
+the fault in the MVS. The DRL agent needs to have excellent
+strategy-making ability to solve this complicated transient fault
+problem.
+III. THE PROPOSED APPROACH USING THE DRL AGENT
+A. MDP Formulation
+Establishing the Markov decision processes (MDP) model
+is the ﬁrst step for implementing the DRL agent in this study.
+The establishment of the MDP model can be expressed as
+[28]:
+M = (S, A, P, R)
+(13)
+where S and A denote the state and action space, respectively. P
+is the transition function, deﬁned as P: S × A →S, indicating the
+probability density of obtaining the next state st+1ࢠS based on
+the current state stࢠS and action atࢠA. In addition, R: S ×
+A × S →R represents the reward estimation.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+1784
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+The goal of the DRL agent is to maximize the sum of dis-
+counted rewards, whose expression is:
+Rt =
+TM
+
+k=0
+γkrt+k
+(14)
+where γࢠ[0, 1] is the discount factor. TM is the maximum train-
+ing period. By maximizing the long-term accumulated rewards,
+the DRL agent explores the optimal policy:
+π∗= arg maxπEπ
+ TM
+
+k=0
+γkrt+k|st ∈S
+
+(15)
+The detailed MDP formulation is as follows.
+1) State: In light of the transient stability analysis, we select
+each VSG’s active power Pe, out current I, angular frequency
+ωvsg, and power angle δvsg to form the state of the DRL agent.
+Meanwhile, to reﬂect the MVS’s dynamics, the state matrix in
+the observation time window [0, Tobs] is used to formulate the
+actual DRL input state, which is deduced as:
+Xt = [Xt
+1, · · · , Xt
+m] =
+⎡
+⎢⎣
+Xt
+1,0
+· · ·
+Xt
+m,0
+...
+...
+...
+Xt
+1,Tobs
+· · ·
+Xt
+m,Tobs
+⎤
+⎥⎦
+(16)
+where X denotes Pe, I, ωvsg or δvsg. m shows the amount of
+the VSGs. t indicates the interaction time of the DRL agent.
+Tobs is the time window size. Xt
+i,k is the ith VSG’s state at the
+sampling moment k of the interaction time t. All of the states
+will be standardized, and the expression is:
+st = (Pet, It, ωvsgt, δvsgt)
+(17)
+2) Action: The action of the transient stability control includes
+the regulated reference power ΔPref and regulated virtual inertia
+ΔJ, whose expression is:
+
+ΔPref(t) = [ΔPref1(t), ΔPref2(t), · · · , ΔPrefm(t)]
+ΔJ(t) = [ΔJ1(t), ΔJ2(t), · · · , ΔJm(t)]
+(18)
+where ΔPreﬁis designed as a continuous value limited in [−0.5,
+0.5],whichrepresentsthepercentageofthenominalpowerofthe
+ith VSG. The negative and positive signs denote the decrease and
+increase of the reference power, respectively. ΔJi is a continuous
+value in [−1, 1], representing the percentage of the virtual inertia
+of the ith VSG.
+3) Reward: The purpose of the reward is to direct the agent
+toward taking the proper activities to meet the transient stability
+of the MVS. A negative reward is delivered to the agent for
+penalizing if the MVS loses stability after performing the action.
+When the MVS remains stable with the action executing, the ac-
+tion will be further evaluated from three aspects, e.g., frequency
+deviation, power vacancy, and actual control action. Thus, the
+reward function is derived as:
+rt =
+⎧
+⎨
+⎩
+−Mp
+if |δi(t) ≥360◦| ∪|Ii(t)| > 2 p.u.
+−(c1
+m
+i=1 |Δωi(t)| + c2 |ΔPe(t)| + c3u(t) + c4us(t))
++ c5Fdone(t) otherwise
+(19)
+where Mp represents the punishment for instability. δi(t) shows
+the power angle of ith VSG. Ii(t) indicates the output current
+magnitude. Δωi(t) signiﬁes the angular frequency deviation.
+ΔPe(t) is the power vacancy. c1∼c4 are the penalization factors.
+c5 represents the reward factor given to the agent if the MVS
+returns to its normal operation. u(t) denotes the difference be-
+tween the actions at time t and t −1. us(t) and Fdone(t) express
+the number of actual control action and ﬂag of a successful
+episode, whose expressions are:
+u(t) =
+m
+
+i=1
+|aP i(t)| +
+m
+
+i=1
+|aJi(t)|
+(20)
+us(t) =
+us(t −1)
+∀aP i(t) = 0 ∩∀aJi(t) = 0
+us(t −1) + 1
+otherwise
+(21)
+Fdone(t) =
+⎧
+⎨
+⎩
+1
+∥δt −δt−1∥≤εL ∩∀Pei(t)
+= Prefni ∩∀ΔJi(t) = 0
+0
+otherwise
+(22)
+where aPi(t) = ΔPreﬁ(t) −ΔPreﬁ(t −1) and aJi(t) = ΔJi(t) −
+ΔJi(t −1). εL is the allowable limit of power angle ﬂuctuation.
+Prefni denotes the nominal reference power of the ith VSG.
+u(t) and us(t) are set to reduce the actual control actions in a
+regulation process. Hence, the agent can perform better with
+fewer actions, preventing the MVS from constant dynamics.
+Fdone means that a successful episode is considered when the
+MVS returns to the normal operation.
+The ending ﬂag of an episode can be expressed as:
+ek =
+
+1
+Fdone =1 ∪|δi(t)|≥360o ∪|Ii(t)| > 2 p.u. ∪t > Tsim
+0
+Fdone =0 ∩|δi(t)|<360o ∩|Ii(t)| ≤2 p.u. ∩t ≤Tsim
+(23)
+where Tsim is the maximum simulation time. The DRL agent
+completes the current episode and starts a new one when the
+agent regulates unsuccessfully, or the MVS is still unstable. The
+training process will be terminated once the maximum episode
+M is reached.
+B. SD2 Algorithm
+For the DRL agent, the regulation of the VSGs in the MVS
+depends on continuous actions. In this study, the softmax deep
+deterministic policy gradients (SD2) algorithm is applied in the
+DRL agent for solving the continuous action space issue, as
+shown in Fig. 4. The softmax operator is incorporated into the
+DDPG algorithm to reduce the overestimation bias and aid the
+agent in understanding better policies [41]. Like DDPG, the SD2
+includes four networks, e.g., the online actor and critic networks,
+as well as the target actor and critic networks.
+The online actor network provides the transient control action
+in light of the input state. The Q function, which evaluates the
+performance of the transient control, is approximated using the
+online critic network. In addition, the target actor and critic
+networks can be used to calculate the gradient of the online net-
+works, contributing to the algorithm’s stability and convergence.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1785
+Fig. 4.
+Schematic diagram of the SD2 for building the continuous action space.
+The soft update at regular intervals regenerates the parameters
+of the target networks.
+The value estimation of the online critic network is:
+yt = r(st, at) + γTSD2(st+1)
+= r(st, at) + γSoftmaxβ
+
+Q(st+1, at+1; θQ−)
+
+(24)
+where θQ−is the parameter of the target critic network. The
+softmax operator is inconvenient to use in continuous action
+spaces since it contains integral operations. In this regard, the
+importance sampling is used to state the Q function produced by
+the softmax operator in anticipation, and an unbiased estimation
+is obtained as:
+TSD2(st+1)
+≈
+Eat+1∼p
+
+exp[βQ(st+1,at+1;θQ−)]Q(st+1,at+1;θQ−)
+p(at+1)
+
+Eat+1∼p
+
+exp[βQ(st+1,at+1;θQ−)]
+p(at+1)
+
+(25)
+where p(at+1) denotes the probability density conforming to a
+Gaussian distribution. β represents the parameter of the softmax
+operator. at+1 in TSD2 is generated by the target actor network
+to guarantee a robust estimation of the softmax Q-Value. On this
+basis, the online critic network updates the network parameter
+through minimizing the loss function, and obtains the optimal
+Q function. The loss function as well as the parameter update
+function can be derived as:
+L
+
+θQ
+= 1
+N
+
+t
+
+Q
+
+st, at; θQ
+−yt
+2
+(26)
+θQ
+t+1 = θQ
+t + αQEst,at∼ρ
+
+yt −Q
+
+st, at; θQ
+t
+
+× ∇θQ
+t Q
+
+st, at; θQ
+t
+
+(27)
+where θQ is the parameter of the online critic network. N signiﬁes
+the mini-batch size of sampling from the experience buffer. αQ
+denotes the learning rate of the critic network.
+Fig. 5.
+Schematic diagram of the advanced TSFEN.
+The parameter of the online actor network is updated through
+a deterministic policy gradient࢟
+J, which is expressed as:
+J(μ(st; θμ)) = E
+ ∞
+
+t=0
+γtr(st, at) |s0, a0, μ(st; θμ)
+!
+(28)
+∇θμJ(μ(st; θμ))
+= 1
+N
+
+t
+
+∇aQ
+
+s, a; θQ ""s=st,a=μ(st) ·∇θμμ (s; θμ) |s=st
+
+(29)
+θμ
+t+1 = θμ
+t + αμ∇θμJ
+(30)
+where αμ indicates the actor network’s learning rate. According
+to the expressions, the preferable online actor parameter can be
+determined to maximize the long-term reward expectation.
+To improve the exploration ability of the DRL agent, Gaus-
+sian noise is added to the actions in the training process. The
+expression of the actions is deduced as:
+at = μ (st|θμ) ± η
+(31)
+where η is the exploration noise following a Gaussian distribu-
+tion. To robustly estimate the softmax Q-value, each sampled
+noise is clipped to [−ηc, ηc], and the actions are:
+Aη =
+
+−ηc + μ
+
+st; θμ−
+, ηc + μ
+
+st; θμ−
+(32)
+The detailed SD2-based transient stability algorithm is illus-
+trated in Algorithm 1.
+C. Advanced TSFEN
+In this study, the actor and critic networks adopt the advanced
+TSFEN to extract the time series features from the MVS. As de-
+picted in Fig. 5, the advanced TSFEN includes a CNN network,
+attentional GRU, and fully connected layers. Here, the CNN
+network is utilized to understand the local properties of the data.
+The attentional GRU realizes the temporal feature extraction to
+map the temporal dependency of the time series.
+1) CNN Network: The CNN network mainly comprises two
+convolutional layers (CONVs), i.e., a max-pooling layer and a
+dropout layer. The CONVs are the prime blocks with the effect
+of performing the convolution operation on the feature maps to
+extract key features. Considering the size of the states from the
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 7 ---
+1786
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+Algorithm 1: SD2 Algorithm for Transient Stability Con-
+trol.
+Input: (Pet, Imt, ωvsgt, δvsgt)
+Output: (ΔPref1, ΔPref2, …, ΔPrefm; ΔJ1, ΔJ2, …,
+ΔJm)
+1: Set maximum episode M, learning rate α, discount
+factor γ
+2: Initialize the critic network Q and the actor network μ
+with random parameters θQ, θμ
+3: Initialize the target critic network θQ−←θQ and target
+actor network θμ−←θμ
+4: Initialize the replay buffer Dexp
+5: for episode = 1 to episode = M do
+6: Initialize a random process for action exploration
+7: Initialize the MVS and start a simulation, then observe
+the initial state s1
+8: for step = 1 to Tsim, do
+9: Select action a with exploration noise
+10: Execute action a, observe reward r, new state s, and
+the sign of episode done ek
+11: Store transition tuple (st, at, rt, st+1) in Dexp
+12: Sample a mini-batch of N transitions {(si, ai, ri,
+si+1)} from Dexp
+13: Sample exploration noise η based on (31)
+14: a−
+i+1 ←μ(si+1; θμ−) + clip(η, η−c, ηc)
+15: softmaxβ(Q(si+1, ai+1; θμ−)) ←
+Ea′∼p
+
+exp[βQ(si+1,a−
+i+1;θQ−)]Q(si+1,a−
+i+1;θQ−)
+p(a−
+i+1)
+
+Ea′∼p
+
+exp[βQ(si+1,a−
+i+1;θQ−)]
+p(a−
+i+1)
+
+16: yi ←r + γ softmaxβ(Q(si+1, a−
+i+1; θμ−))
+17: Update the parameter θQ of the critic according to
+Bellman loss: 1
+N
+
+i [Q(si, ai; θQ) −yi]
+2
+18: Update the parameter θμ of the actor by policy
+gradient:
+1
+N
+
+i [∇aQ(s, a; θQ)|s=si,a=μ(si) · ∇θμμ(s; θμ)|s=si]
+19: Update target networks: θQ−←
+τθQ + (1 −τ)θQ−, θμ−←τθμ + (1 −τ)θμ−
+20: end for
+21: end for
+MVS, two CONVs are set in the CNN network to fulﬁll the
+feature learning and avoid model degradation.
+The ReLU function is used to make the CNN network have a
+nonlinear ﬁtting ability to cope with the transient process of the
+MVS. Concerning the transient stability control, the data inputs
+to the DRL agent are artiﬁcially selected, and there is no need
+for too many max-pooling layers to reduce the dimension of the
+data. Therefore, only one max-pooling layer is set to prevent
+the loss of crucial information and avoid over-ﬁtting the CNN
+network.
+2) Attentional GRU: In the advanced TSFEN, the GRU with
+attention mechanism is cascaded with the CNN network to learn
+the temporal dependency, and this way is aimed to make up
+for the deﬁciency that the CNN network cannot abstract the
+temporal dependency of time series data [42].
+Fig. 6.
+Schematic diagram of the attentional GRU. (a) GRU model architec-
+ture, and (b) attention mechanism.
+Fig. 6 shows the schematic diagram of the attentional GRU.
+The GRU model architecture is displayed in Fig. 6(a), which
+consists of a reset gate Rg and an update gate Zg. The reset gate
+is applied to ﬁlter the unimportant information in historical data,
+and the update gate controls the hidden layer output Ht regener-
+ation. The two gates work together to selectively memorize the
+input and learn the temporal features of the time series, which
+is deduced as:
+Zgt = sigmoid (WozOt + WhzHt−1 + bz)
+(33)
+Rgt = sigmoid (WorOt + WhrHt−1 + br)
+(34)
+where Zgt and Rgt represent the outputs of the update gate and
+reset gate. Woz, Whz, and bz are the weights of the update gate.
+Wor, Whr, and br signify the weights of the reset gate. Ot shows
+the input of GRU at t. Speciﬁcally, the GRU updates Ht based
+on the previous state Ht-1 as well as the current hidden state ˆHt:
+ˆHt = tanh (Woh · Ot + Whh (Rgt ⊗Ht−1) + bh)
+(35)
+Ht = Zgt ⊗ˆHt + (1 −Zgt) ⊗Ht−1
+(36)
+where ⊗represents Hadamard product. Woh, Whh, and bh denote
+the hidden layer’s weights.
+In the transient stability control, the states at the speciﬁc
+time of fault occurrence, fault clearance, and transient stability
+control implementation are of great signiﬁcance for the DRL
+agent. In this regard, the soft attention layer based on the weight
+distribution is cascaded with the GRU to distinguish the crucial
+data at critical moments [43]. The mechanism of soft attention
+is depicted in Fig. 6(b), whose input is the feature vector Hi (i
+= 1, 2, 3, …, T) generated by the GRU. The expressions are:
+˜H =
+T
+
+i=1
+αsiHi
+(37)
+αsi = softmax(sci) = exp(sci)/
+T
+
+j=1
+exp(scj)
+(38)
+where αsi denotes the weight of the feature vector. sci is the cor-
+relation coefﬁcient between Hi and ˜H, which can be calculated
+using the FNN, and the expression is:
+sci = Γ(Hi) = tanh (WΓiHi + bΓi)
+(39)
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 8 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1787
+TABLE I
+MAIN SYSTEM PARAMETERS
+TABLE II
+ANTICIPATED FAULT SETTINGS FOR THE MVS
+where WГi and bГi are the weights of the FNN. The tanh is
+applied as the activation function of the output layer since the
+actions are limited in [−1, 1].
+IV. CASE STUDIES AND RESULT DISCUSSION
+A. Parameter Setting and Convergence Analysis
+According to Fig. 1, the MVS incorporating R-SFCLs is
+modeled in MATLAB as the environment of the DRL agent,
+and the model includes three VSGs and R-SFCLs, eight PCCs,
+as well as eight connecting lines. The main system parameters
+are listed in Table I. Herein, the regulation limits for the virtual
+inertia of the ith VSG during the simulations are set as [0, 2Ji],
+meaning that the maximum allowable inertia of each VSG is
+twice the nominal inertia. This setting manner is mainly based on
+the transient stability control requirements for the VSGs while
+fully utilizing their adaptive abilities [16], [44].
+The maximum simulation time is 6 s, and the step size is 1 ×
+10−5 s. The anticipated three-phase fault scenarios are assessed
+in light of Table II. There are 384 fault scenarios, where 156
+scenarios make the MVS unstable. In particular, we select 80 of
+156 scenarios to train the DRL agent.
+The hyperparameters of the SD2 algorithm are in Table III.
+It should be noted that, the purpose of designing the episode’s
+maximum duration is to prompt the DRL agent to complete the
+transient stabilization control in a short period, and further the
+MVS can timely return to the normal operation state. By refer-
+ring to [39], the MVS’s transient process is closely determined
+by the parameters of the VSGs, and the episode’s maximum
+duration is set as 6 s to ﬁnd the action with better control effects.
+In addition, the objective of designing the step size of the agent
+is to specify the interaction interval between the DRL agent
+and the MVS. By referring to [45], [46], [47], the step size of
+the agent should be larger than the step size of the simulation
+model. Considering that the simulation model contains three
+TABLE III
+HYPERPARAMETER OF THE SD2 ALGORITHM
+Fig. 7.
+Average reward of the training process.
+VSGs, the step size of the agent is set as 0.01 s to meet the
+requirements for the simulation speed and the decision-making
+accuracy of the agent. Activating the hidden layer is conducted
+as ReLU, and Adam is employed as the optimizer for learning
+the hyperparameters. The hardware platform for the proposed
+transient stability control method is a workstation with Intel
+Xeon Gold 5218R 20 Core CPU @2.1 GHz, 128 GB RAM, and
+NVIDIA RTX 3090ti 24G GPU. The DRL agent is implemented
+using Pytorch, which interacts with Simulink by MATLAB
+Engine API for Python. The parameters in the reward are Mp =
+1500, c1 = 100, c2 = 10, c3 = 1, c4 = 2.2, and c5 = 120.
+Fig. 7 displays the average reward of the training process.
+The convergence curve is obtained by averaging the reward of
+ﬁve trial results. The shaded area corresponds to the standard
+deviation. It can be observed that the reward is small in the ﬁrst
+500 episodes of the training process as the DRL agent is learning.
+The reward steadily rises with the number of training episodes
+and converges at 110 after 2500 episodes, and this outcome
+means that the DRL agent understands the correct actions for
+the fault scenarios.
+B. Veriﬁcation of the Proposed Approach
+As the MVS’s transient stability may be strongly inﬂuenced
+by the fault duration, fault location, and operation point, these
+factors are considered to check the proposed method’s efﬁcacy.
+1) Untrained Fault Duration Scenarios: This section creates
+24 untrained fault duration scenarios following Table IV. After
+using the proposed control method, the MVS can keep its tran-
+sient stability well, and the frequency overrun time and power
+vacancy of the MVS are depicted in Fig. 8. The power vacancy
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 9 ---
+1788
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+TABLE IV
+SETTING OF UNTRAINED FAULT DURATION SCENARIOS
+Fig. 8.
+Frequency overrun time and maximum power vacancy of the MVS
+under the untrained fault duration scenarios with the proposed method.
+has a maximum of 7.9 kW, and the maximum frequency overrun
+time is 0.464 s. To further demonstrate the effect of the DRL
+agent, an untrained fault occurring at 20% of line 3–7 with
+a duration of 0.25 s is specially selected, and Fig. 9 displays
+the regulation curve of the MVS under this fault scenario. The
+DRL agent regulates the reference power and virtual inertia of
+the VSG1∼3 thrice and twice, respectively. For example, the
+VSG3’sreferencepowerisadjustedfrom70kWto36.6kW,then
+to 53.6 kW, and ﬁnally returns to 70 kW. The virtual inertia will
+be changed from 1.1 to 0.28, then restored to 1.1. The gradual
+adjustments for the three VSGs make the MVS keep the transient
+stability.
+Fig. 10 displays the power angle and frequency of the VSG3
+under an untrained fault duration scenario. In addition to the
+traditional VSG control, the DDPG algorithm in [29] and the
+improved power loop scheme in [39] are adopted to compare
+Fig. 9.
+Regulation curve of the MVS under an untrained fault duration sce-
+nario. (a) Reference power, and (b) virtual inertia.
+Fig. 10.
+Transient response of the VSG3 under an untrained fault duration
+scenario. (a) Power angle, and (b) frequency.
+with the proposed approach. Herein, “Tra-VSG” represents the
+VSG with the traditional control. “R-SFCL” denotes the VSG
+equipping R-SFCL. “Impro-P” shows the improved power loop
+scheme. “CL-DDPG” indicates the coordination of R-SFCL
+and DDPG agent, and “CL-SD2” signiﬁes the VSG with the
+proposed method. From Fig. 10, the VSG3 loses its rotor angle
+stability when using the traditional VSG control, the improved
+power loop scheme, and only R-SFCL.
+In comparison, the proposed method and the CL-DDPG stabi-
+lize the VSG3. The DRL agent can cooperate with the R-SFCLs
+to jointly stabilize the MVS in the whole fault event, where the
+R-SFCLs address the transients during the fault feeding, and the
+DRL agent handles the stability after the fault clearance. The
+suggested SD2 outperforms the DDPG in reducing the power
+angle deviation and frequency overrun time, with ratios of 34.9%
+and 11.8%, respectively.
+Fig. 11 depicts the fault current behaviors of the VSG3 under
+an untrained fault duration scenario. Using the traditional VSG
+control and the improved power loop scheme can not hold the
+fault current during the fault, and it will increase to ∼3.22 p.u.
+For only R-SFCL, CL-DDPG, and the proposed method, the cur-
+rent peak during the fault can be limited to ∼1.4 p.u. Regarding
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 10 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1789
+Fig. 11.
+Fault current behaviors of the VSG3 under an untrained fault duration
+scenario.(a)Tra-VSG,(b)R-SFCL,(c)Impro-P,(d)CL-DDPG,and(e)CL-SD2.
+the demonstrated ﬁve means in Fig. 11, the current peak after
+the fault clearance will be 2.74 p.u., 2.68 p.u., 2.67 p.u., 1.86
+p.u., and 1.61 p.u., respectively. The current-limiting ratio of the
+proposed method during the fault and after the fault clearance
+will be calculated as 56.52% and 41.24%. Although it has been
+proven that both the CL-DDPG and the proposed method enable
+the VSG3 to satisfy the current-limiting criterion in the whole
+fault event, the current-limiting effect of the proposed method
+is 28.41% higher than the CL-DDPG.
+Fig. 12 shows the power response of the MVS under an
+untrained fault duration scenario. In the proposed method, regu-
+lating the active power of the three VSGs after the fault clearance
+can be divided into two stages, i.e., stage 1 (1.26 s∼1.99 s)
+and stage 2 (1.99 s∼2.74 s). In stage 1, the active power of
+the VSG1∼3 will be controlled as 80.2 kW, 79.1 kW, and
+36.6 kW, and the power vacancy of the MVS is 4.1 kW. In
+stage 2, the DRL agent will further adjust the active power of
+the VSG1∼3 to 72.2 kW, 73.7 kW, and 53.6 kW, and the power
+vacancy of the MVS is shortened to 0.5 kW. By comparison,
+the CL-DDPG uses three stages to regulate the active power of
+the three VSGs, and the maximum power vacancy of the MVS
+reaches 7.4 kW. It means that the maximum power vacancy
+offered by the proposed approach is 44.59% lower than the
+CL-DDPG.TheSD2outperformstheDDPGinpowerregulation
+to stabilize the MVS after the fault clearance.
+Fig. 12.
+Power response of the MVS under an untrained fault duration sce-
+nario. (a) CL-DDPG, and (b) CL-SD2.
+TABLE V
+SETTING OF UNTRAINED FAULT LOCATION SCENARIOS
+2) Untrained Fault Location Scenarios: This section creates
+24 untrained fault location scenarios following Table V. Fig. 13
+shows the frequency overrun time and maximum power vacancy
+of the MVS under the untrained fault location scenarios with the
+proposed method. Herein, the maximum frequency overrun time
+is 0.492 s, and the maximum power vacancy is 6.59 kW, almost
+3.3% of the total nominal power of the MVS. The proposed
+approach performs well in the transient stability enhancement
+of the MVS.
+An untrained fault occurring at 10% of line 1–5 with a fault
+duration of 0.21 s is selected for speciﬁc demonstration. Fig. 14
+shows the regulation curve of the MVS, where the reference
+power and virtual inertia of the three VSGs are adjusted thrice
+and twice, respectively. For instance, the reference power of the
+VSG1 is ﬁrst regulated to 32.8 kW, then to 52.5 kW, and ﬁnally
+backtotheratedpowerreference.ThevirtualinertiaoftheVSG1
+varies from 1.2 to 0.3, then returns to 1.2.
+Figs. 15 and 16 display the power angle, frequency, and
+current responses of the VSG1 under an untrained fault location
+scenario. Here, the comparison of Tra-VSG, R-SFCL, and CL-
+SD2 is speciﬁcally done. For employing the traditional control
+policy and only R-SFCL, the VSG1 is transiently unstable. In
+contrast, the VSG1 can maintain its stable operation with the
+proposed approach. During the fault, the current peak of the
+VSG1 is 4.99 p.u., 1.89 p.u., and 1.89 p.u., corresponding to
+the traditional VSG control, only R-SFCL, and the proposed ap-
+proach, respectively. After the fault clearance, the current peak is
+changed to 2.60 p.u., 2.38 p.u., and 1.69 p.u., respectively. Thus,
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 11 ---
+1790
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+Fig. 13.
+Frequency overrun time and maximum power vacancy of the MVS
+under the untrained fault location scenarios with the proposed method.
+Fig. 14.
+Regulation curve of the MVS under an untrained fault location
+scenario. (a) Reference power, and (b) virtual inertia.
+the proposed method can always ensure the inrush current in the
+VSGsoftheMVSbelowthesafetylimit,andthecurrent-limiting
+ratio will be obtained as 62.12% and 35% during the fault and
+after the fault clearance.
+Fig. 17 depicts the power response of the MVS under an
+untrained fault location scenario. The DRL agent can regulate
+the three VSGs’ active power through two stages, i.e., stage 1
+Fig. 15.
+Transient response of the VSG1 under an untrained fault location
+scenario. (a) Power angle, and (b) frequency.
+Fig. 16.
+Fault current behaviors of the VSG1 under an untrained fault location
+scenario. (a) Tra-VSG, (b) R-SFCL, and (c) CL-SD2.
+Fig.17.
+PowerresponseoftheMVSunderanuntrainedfaultlocationscenario.
+(1.22 s∼1.85 s) and stage 2 (1.85 s∼2.63 s). The active power of
+the VSG1∼3 in stage 1 will be 32.8 kW, 78.7 kW, and 71.5 kW,
+respectively. The corresponding power vacancy of the MVS is
+2 kW. Concerning stage 2, the active power of the three VSGs
+will reach 52.5 kW, 67.1 kW, and 65.3 kW, respectively. Mean-
+while, the power vacancy of the MVS is considerably decreased
+to 0.1 kW. This outcome proves the powerful regulation ability
+of the DRL agent for the MVS.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 12 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1791
+TABLE VI
+SETTING OF UNTRAINED OPERATION POINT SCENARIOS
+Fig. 18.
+Frequency overrun time and maximum power vacancy of the MVS
+under the untrained operation point scenarios with the proposed method.
+3) Untrained
+Operation
+Point
+Scenarios: This
+section
+adopts 24 untrained operation point scenarios to assess the
+performance of the DRL agent, and the fault setting is indicated
+in Table VI. Fig. 18 displays the frequency overrun time and
+maximum power vacancy of the MVS under the untrained
+operationpointscenarioswiththeproposedmethod,inwhichthe
+maximum frequency overrun time is 0.447 s and the maximum
+power vacancy is 8.7 kW, which is within 4.14% of the total
+nominal power of the MVS.
+A fault scenario with the nominal reference power of [65 kW,
+75 kW, 55 kW] is selected especially, and the fault location
+is at 20% of line 2-6 with a duration of 0.2 s. Fig. 19 shows
+the regulation curve of the MVS under the selected operation
+point scenario. The proposed transient stability control method
+regulates the reference power four times and the virtual inertia
+twice to achieve the stabilization goal. For example, the power
+reference of the VSG2 is gradually changed from 75 kW to
+Fig. 19.
+Regulation curve of the MVS under an untrained operation point
+scenario. (a) Reference power, and (b) virtual inertia.
+Fig. 20.
+Transient response of the VSG2 under an untrained operation point
+scenario. (a) Power angle, and (b) frequency.
+34.6 kW, 48.4 kW, 61.9 kW, and back to 75 kW. Moreover, the
+virtual inertia of the VSG2 experiences the adjustment from 1.15
+to 0.25 and then back to 1.15.
+Figs. 20 and 21 show the power angle, frequency, and current
+responses of the VSG2 under an untrained operation point
+scenario. Here, the means of Tra-VSG, R-SFCL, and CL-SD2
+are speciﬁcally compared. Due to the transient performance
+increase from multi-aspects, it is concluded that the proposed
+method visibly boosts the MVS’s transient stability. When the
+DRL agent plays the role, the frequency deviation of the MVS
+is decreased within 0.5 Hz, and the frequency overrun time is
+only 0.32 s. Furthermore, the fault current peak is suppressed
+to 1.98 p.u. In comparison, the MVS with the traditional VSG
+control and only R-SFCL cannot maintain transient stability.
+Fig. 22 displays the power response of the MVS in an un-
+trained operation point scenario. With the power regulation of
+the proposed approach, the dynamics of the MVS include three
+stages, i.e., stage 1 (1.21 s∼1.83 s), stage 2 (1.83 s∼2.24 s),
+and stage 3 (2.24 s∼2.71 s). For stage 1, the active power of the
+VSG1∼3 can be managed to 76.3 kW, 34.6 kW, and 78.7 kW,
+and the power vacancy of the MVS is 5.4 kW. Regarding stage
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 13 ---
+1792
+IEEE TRANSACTIONS ON INDUSTRY APPLICATIONS, VOL. 60, NO. 1, JANUARY/FEBRUARY 2024
+Fig. 21.
+Fault current behaviors of the VSG2 under an untrained operation
+point scenario. (a) Tra-VSG, (b) R-SFCL, and (c) CL-SD2.
+Fig. 22.
+Power response of the MVS in an untrained operation point scenario.
+2, the VSGs’ active power will be controlled by diminishing the
+powervacancyto0.6kW.Concerningstage3,thepowervacancy
+of the MVS will be eliminated entirely. Consequently, the DRL
+agent’s generalization capability to increase the MVS’s transient
+stability under different untrained scenarios is validated.
+V. CONCLUSION
+Thisarticleproposesatransientstabilitycontrolmethodbased
+on the DRL agent for the multi-VSG system incorporating R-
+SFCLs. Related theory modeling and transient stability analysis
+are conducted, and a detailed presentation of the DRL agent for
+the MVS is done. Using MATLAB, the performance of the DRL
+agent to increase the MVS’s transient stability under different
+untrained scenarios is demonstrated. The major conclusions are
+summarized below.
+1) The DRL agent can cooperate with the R-SFCLs to jointly
+stabilize the MVS in the whole fault event, where the
+R-SFCLs address the transients during the fault feeding,
+and the DRL agent handles the stability after the fault
+clearance. Compared with the traditional VSG control,
+onlyusingR-SFCLsandtheimprovedpowerloopscheme,
+the proposed method guarantees the MVS’s transient sta-
+bility under different levels of faults, while the maximum
+power vacancy can be constrained to 3.3% of the total
+nominal power of the MVS, and the current-limiting ratio
+during the fault and after the fault clearance can reach
+62.12% and 41.24%.
+2) The MDP formulation of the proposed transient stability
+control can guide the DRL agent to effectively learn the
+policy and value function, and select optimal actions to
+face different untrained scenarios. The TSFEN network
+enables the DRL agent to extract the temporal features of
+time series from the MVS and improve the generalization
+ability.ComparedwiththeDDPGalgorithm,theimproved
+SD2 algorithm can reduce the power vacancy of the MVS
+by 44.59% and more suitably address the stability issue.
+The test ﬁndings attest to the excellence and efﬁcacy of
+the proposed method in achieving the MVS’s dual goals of
+enhancing transient stability and suppressing fault current. Next,
+our research group will investigate the various DRL agents’
+effects on the stability control of the multiple SG-VSG parallel
+system. Research ﬁndings and technical discussions are going
+to be provided in subsequent articles.
+REFERENCES
+[1] A. R. Paul, A. Bhattacharya, and K. Chatterjee, “A novel single phase
+grid connected transformer-less solar micro-inverter topology with power
+decoupling capability,” IEEE Trans. Ind. Appl., vol. 59, no. 1, pp. 949–958,
+Jan./Feb. 2023.
+[2] S. Singh et al., “Solar-PV inverter for the overall stability of power systems
+with intelligent MPPT control of DC-link capacitor voltage,” Protection
+Control Modern Power Syst., vol. 8, no. 1, pp. 245–264, Apr. 2023.
+[3] K. Anjaiah et al., “A new protection scheme for PV-wind based DC-ring
+microgrid by using modiﬁed multifractal detrended ﬂuctuation analy-
+sis,” Protection Control Modern Power Syst., vol. 7, no. 1, pp. 100–123,
+Mar. 2022.
+[4] Q. Hu et al., “Grid-forming inverter enabled virtual power plants with
+inertia support capability,” IEEE Trans. Smart Grid, vol. 13, no. 5,
+pp. 4134–4143, Sep. 2022.
+[5] L. Guo et al., “A weighted voltage model predictive control method for
+a virtual synchronous generator with enhanced parameter robustness,”
+Protection Control Modern Power Syst., vol. 6, no. 4, pp. 482–492,
+Dec. 2021.
+[6] J. Lei, X. Xiang, B. Liu, W. Li, and X. He, “Quantitative and intuitive VSG
+transient analysis with the concept of damping area approximation,” IEEE
+Trans. Smart Grid, vol. 14, no. 3, pp. 2477–2480, May 2023.
+[7] C. Arghir et al., “Grid-forming control for power converters based on
+matching of synchronous machines,” Automatica, vol. 95, pp. 273–282,
+Sep. 2018.
+[8] J. Fang, P. Lin, H. Li, Y. Yang, and Y. Tang, “An improved virtual
+inertia control for three-phase voltage source converters connected to a
+weak grid,” IEEE Trans. Power Electron., vol. 34, no. 9, pp. 8660–8670,
+Sep. 2019.
+[9] C. Li, Y. Yang, Y. Cao, L. Wang, and F. Blaabjerg, “Frequency and voltage
+stability analysis of grid-forming virtual synchronous generator attached
+to weak grid,” IEEE J. Emerg. Sel. Topics Power Electron., vol. 10, no. 3,
+pp. 2662–2671, Jun. 2022.
+[10] M. N. Ambia, K. Meng, W. Xiao, A. Al-Durra, and Z. Y. Dong, “Inter-
+active grid synchronization-based virtual synchronous generator control
+scheme on weak grid integration,” IEEE Trans. Smart Grid, vol. 13, no. 5,
+pp. 4057–4071, Sep. 2022.
+[11] Z. Shuai, W. Huang, C. Shen, J. Ge, and Z. J. Shen, “Characteristics and re-
+straining method of fast transient inrush fault currents in synchronverters,”
+IEEE Trans. Ind. Electron., vol. 64, no. 9, pp. 7487–7497, Sep. 2017.
+[12] J. Jongudomkarn, J. Liu, and T. Ise, “Virtual synchronous generator control
+with reliable fault ride-through ability: A solution based on ﬁnite-set model
+predictive control,” IEEE J. Emerg. Sel. Topics Power Electron., vol. 8,
+no. 4, pp. 3811–3824, Dec. 2020.
+[13] S. Chen, Y. Sun, H. Han, S. Fu, S. Luo, and G. Shi, “A modiﬁed VSG
+control scheme with virtual resistance to enhance both small-signal stabil-
+ity and transient synchronization stability,” IEEE Trans. Power Electron.,
+vol. 38, no. 5, pp. 6005–6014, May 2023.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 14 ---
+CHEN et al.: INVESTIGATION ON TRANSIENT STABILITY ENHANCEMENT OF MULTI-VSG SYSTEM INCORPORATING RESISTIVE SFCLS
+1793
+[14] X. Xiong, C. Wu, and F. Blaabjerg, “Effects of virtual resistance on
+transient stability of virtual synchronous generators under grid volt-
+age sag,” IEEE Trans. Ind. Electron., vol. 69, no. 5, pp. 4754–4764,
+May 2022.
+[15] P. Hu et al., “Transient stability improvement of grid-forming voltage
+source converters considering current limitation,” Sustain. Energy Technol.
+Assessments, vol. 54, Dec. 2022, Art. no. 102839.
+[16] P. Ge, C. Tu, F. Xiao, Q. Guo, and J. Gao, “Design-oriented analysis
+and transient stability enhancement control for a virtual synchronous
+generator,” IEEE Trans. Ind. Electron., vol. 70, no. 3, pp. 2675–2684,
+Mar. 2023.
+[17] K. G. Saffar, S. Driss, and F. B. Ajaei, “Impacts of current limiting on
+the transient stability of the virtual synchronous generator,” IEEE Trans.
+Power Electron., vol. 38, no. 2, pp. 1509–1521, Feb. 2023.
+[18] J. Alipoor, Y. Miura, and T. Ise, “Stability assessment and optimization
+methods for microgrid with multiple VSG units,” IEEE Trans. Smart Grid,
+vol. 9, no. 2, pp. 1462–1471, Mar. 2018.
+[19] P. Sun, J. Yao, Y. Zhao, X. Fang, and J. Cao, “Stability assessment
+and damping optimization control of multiple grid-connected virtual
+synchronous generators,” IEEE Trans. Energy Convers., vol. 36, no. 4,
+pp. 3555–3567, Dec. 2021.
+[20] M. Choopani, S. H. Hosseinian, and B. Vahidi, “New transient stability
+and LVRT improvement of multi-VSG grids using the frequency of the
+center of inertia,” IEEE Trans. Power Syst., vol. 35, no. 1, pp. 527–538,
+Jan. 2020.
+[21] L. Chen et al., “Study of resistive superconducting fault current lim-
+iters for stability improvement of VSG-controlled multiple microgrid
+clusters,” IEEE Trans. Appl. Supercond., vol. 32, no. 4, Jun. 2022,
+Art. no. 5600907.
+[22] Z. Hu et al., “Knowledge-enhanced deep reinforcement learning for in-
+telligent event-based load shedding,” Int. J. Electr. Power Energy Syst.,
+vol. 148, Jun. 2023, Art. no. 108978.
+[23] X. Yin et al., “Jointly improving energy efﬁciency and smoothing power
+oscillations of integrated offshore wind and photovoltaic power: A deep
+reinforcementlearningapproach,”ProtectionControlModernPowerSyst.,
+vol. 8, no. 2, pp. 420–430, May 2023.
+[24] D. Qiu et al., “Hierarchical multi-agent reinforcement learning for repair
+crews dispatch control towards multi-energy microgrid resilience,” Appl.
+Energy, vol. 336, Apr. 2023, Art. no. 120826.
+[25] C. Wu et al., “The application of machine learning based energy manage-
+ment strategy in multi-mode plug-in hybrid electric vehicle, part I: Twin
+Delayed Deep Deterministic Policy Gradient algorithm design for hybrid
+mode,” Energy, vol. 262, Jan. 2023, Art. no. 125084.
+[26] S. M. J. Jalali et al., “New hybrid deep neural architectural search-
+based ensemble reinforcement learning strategy for wind power
+forecasting,” IEEE Trans. Ind. Appl., vol. 58, no. 1, pp. 15–27,
+Jan./Feb. 2022.
+[27] C. Hu et al., “A soft actor-critic deep reinforcement learning method for
+multi-timescale coordinated operation of microgrids,” Protection Control
+Modern Power Syst., vol. 7, no. 3, pp. 423–432, Aug. 2022.
+[28] R. Huang et al., “Accelerated derivative-free deep reinforcement learning
+for large-scale grid emergency voltage control,” IEEE Trans. Power Syst.,
+vol. 37, no. 1, pp. 14–25, Jan. 2022.
+[29] B. Lin et al., “Real-time power system generator tripping control based on
+deep reinforcement learning,” Int. J. Electr. Power Energy Syst., vol. 141,
+Oct. 2022, Art. no. 108127.
+[30] X. Meng et al., “DDPG-based backstepping controller for DC Solid State
+transformer in DC microgrid with constant power loads,” IEEE Trans.
+Smart Grid, vol. 13, no. 6, pp. 4269–4283, Nov. 2022.
+[31] W. T. B. de Sousa, D. Kottonau, S. Karrari, J. Geisbüsch, and M. Noe,
+“Deployment of a resistive superconducting fault current limiter for im-
+provement of voltage quality and transient recovery voltage,” IEEE Trans.
+Appl. Supercond., vol. 31, no. 1, Jan. 2021, Art. no. 5600309.
+[32] H. Liang, Y. Chen, R. Duan, Y. Lu, and J. Sheng, “Numerical study on the
+on-grid performance of superconducting cable cooperated with R-SFCL,”
+IEEE Trans. Appl. Supercond., vol. 32, no. 4, Jun. 2022, Art. no. 4800405.
+[33] Q. Wang et al., “Current limiting simulation of magneto-biased supercon-
+ducting fault Current limiter (SFCL) applied in 66 kV/10 kV power sub-
+station in China,” IEEE Trans. Appl. Supercond., vol. 33, no. 5, Aug. 2023,
+Art. no. 5600405.
+[34] L. Chen, J. Tang, X. Qiao, H. Chen, and Z. Zhao, “Study of resistive SFCLs
+for transient stability enhancement of paralleled synchronous and virtual
+synchronous generators in weak grid,” IEEE Trans. Ind. Appl., vol. 59,
+no. 3, pp. 3044–3055, May 2023.
+[35] H. Xu et al., “Coordination of resistive SFCL and additional power
+controller for transient stability enhancement of virtual synchronous
+generator,” IEEE Trans. Appl. Supercond., vol. 31, no. 8, Nov. 2021,
+Art. no. 3800306.
+[36] L. Chen, Z. Zhao, R. Hu, J. Tang, X. Qiao, and X. Deng, “Inves-
+tigation on transient stability of multiple microgrid clusters based on
+virtual synchronous generator control strategy,” in Proc. IEEE IAS
+Glob. Conf. Emerg. Technol., 2022, pp. 51–57. doi: 10.1109/Glob-
+ConET53749.2022.9872452.
+[37] X. Xiong, C. Wu, P. Cheng, and F. Blaabjerg, “An optimal damping design
+of virtual synchronous generators for transient stability enhancement,”
+IEEE Trans. Power Electron., vol. 36, no. 10, pp. 11026–11030, Oct. 2021.
+[38] M. Chen, D. Zhou, and F. Blaabjerg, “Enhanced transient angle stability
+control of grid-forming converter based on virtual synchronous generator,”
+IEEE Trans. Ind. Electron., vol. 69, no. 9, pp. 9133–9144, Sep. 2022.
+[39] H. Cheng, Z. Shuai, C. Shen, X. Liu, Z. Li, and Z. J. Shen, “Transient angle
+stability of paralleled synchronous and virtual synchronous generators
+in islanded microgrids,” IEEE Trans. Power Electron., vol. 35, no. 8,
+pp. 8751–8765, Aug. 2020.
+[40] K. Sun, W. Yao, J. Wen, and L. Jiang, “A two-stage simultaneous con-
+trol scheme for the transient angle stability of VSG considering current
+limitation and voltage support,” IEEE Trans. Power Syst., vol. 37, no. 3,
+pp. 2137–2150, May 2022.
+[41] L. Pan et al., “Softmax deep double deterministic policy gradients,” in
+Proc. Adv. Neural Inf. Process Syst., 2020, pp. 11767–11777.
+[42] Z. Li et al., “A multi-stream feature fusion approach for trafﬁc prediction,”
+IEEE Trans. Intell. Transp. Syst., vol. 23, no. 2, pp. 1456–1466, Feb. 2022.
+[43] J. Chen, H. Xing, Z. Xiao, L. Xu, and T. Tao, “A DRL agent for jointly
+optimizing computation ofﬂoading and resource allocation in MEC,” IEEE
+Internet Things J., vol. 8, no. 24, pp. 17508–17524, Dec. 2021.
+[44] H. Xu et al., “An improved virtual inertia algorithm of virtual synchronous
+generator,”J.ModernPowerSyst.CleanEnergy,vol.8,no.2,pp. 377–386,
+Mar. 2020.
+[45] Q. Huang, R. Huang, W. Hao, J. Tan, R. Fan, and Z. Huang, “Adaptive
+power system Emergency control using deep reinforcement learning,”
+IEEE Trans. Smart Grid, vol. 11, no. 2, pp. 1171–1182, Mar. 2020.
+[46] D. Qiu, Y. Wang, J. Wang, N. Zhang, G. Strbac, and C. Kang, “Resilience-
+oriented coordination of networked microgrids: A Shapley Q-value learn-
+ing approach,” IEEE Trans. Power Syst., early access, May 16, 2023,
+doi: 10.1109/TPWRS.2023.3276827.
+[47] Y. Liu, J. Han, K. Xue, J. Li, Q. Sun, and J. Lu, “DECC: Achiev-
+ing low latency in data center networks with deep reinforcement learn-
+ing,” IEEE Trans. Netw. Service Manage., early access, Jun. 12, 2023,
+doi: 10.1109/TNSM.2023.3285110.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:39:23 UTC from IEEE Xplore.  Restrictions apply. 

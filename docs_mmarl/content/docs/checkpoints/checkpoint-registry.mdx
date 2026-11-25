@@ -1,0 +1,633 @@
+---
+title: "检查点注册表"
+description: "检查点注册表"
+---
+
+# Checkpoint Registry
+
+<details>
+<summary>相关源文件</summary>
+
+以下文件被用作生成此 wiki 页面时的上下文：
+
+- [packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py](/packages/MMARL/mmarl/framework/envs/mapdn/mmarl/metrics/early_stop_metric.py)
+- [packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py](/packages/MMARL/mmarl/framework/envs/sumo/mmarl/metrics/base_metric.py)
+- [packages/MMARL/mmarl/framework/tools/checkpoint_eval.py](/packages/MMARL/mmarl/framework/tools/checkpoint_eval.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/exp_config.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/__init__.py)
+- [packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py](/packages/MMARL_custom/mmarl_custom/customized_envs/mapdn_transient_curriculum/overrides/mapdn_grid_playbook.py)
+- [sources/new_arch/eval_runs/260108/terrain_comparison/eval.py](/sources/new_arch/eval_runs/260108/terrain_comparison/eval.py)
+- [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py)
+- [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py)
+- [sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py](/sources/new_arch/runs/260107/transient_continuous_phase2/eval_single_disturbance_config.py)
+- [sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh](/sources/new_arch/runs/260112/split_outage_curriculum/run_all.sh)
+- [sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py](/sources/new_arch/runs/260112/split_weight_curriculum/config_phase_reward.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py](/sources/new_arch/runs/260113/mapdn_transient_curriculum/config_phase.py)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml](/sources/new_arch/runs/260113/mapdn_transient_curriculum/phase_sweep.yaml)
+- [sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh](/sources/new_arch/runs/260113/mapdn_transient_curriculum/run_all.sh)
+- [sources/new_arch/runs/260116/variable_n_curriculum/run.sh](/sources/new_arch/runs/260116/variable_n_curriculum/run.sh)
+
+</details>
+
+
+
+Checkpoint Registry 是一个集中式目录系统，用于跨环境与算法管理已训练模型的 Checkpoint。它为每个 Checkpoint 提供结构化元数据，包括文件路径、算法标识符以及配置覆写，从而支持系统化的批量评估与跨算法对比。
+
+有关在评估任务中使用 Checkpoint 的信息，请参见 [Evaluation Tasks](#7.2)。有关批量评估执行系统的信息，请参见 [Batch Processing](#7.3)。
+
+---
+
+## 目的与范围
+
+Checkpoint Registry 充当代码库中所有已训练模型的单一事实来源。它解决了若干关键挑战：
+
+- **Checkpoint 发现**：提供所有可用 Checkpoint 的命名目录，并附带描述性标识符
+- **元数据管理**：将每个 Checkpoint 与算法类型、配置覆写以及自定义模块路径关联起来
+- **批量评估**：支持在参数网格上系统化地评估多个 Checkpoint
+- **跨算法对比**：按环境与算法组织 Checkpoint 以进行对比分析
+- **消融研究**：对相关 Checkpoint 分组，用于控制变量实验
+
+该注册表在 [sources/new_arch/eval_runs/checkpoints.py](/sources/new_arch/eval_runs/checkpoints.py:1-843)() 中定义，并被代码库中的评估任务模块广泛导入使用。
+
+---
+
+## TrainedCheckpointSpec 结构
+
+`TrainedCheckpointSpec` 数据类定义了每个 Checkpoint 的元数据模式：
+
+```python
+@dataclass
+class TrainedCheckpointSpec:
+    name: str                           # Human-readable identifier
+    path: str                           # Absolute path to models directory
+    module_path: str | None = None     # Python module for custom config
+    algo_id: AlgoId | None = None      # Algorithm identifier (e.g., AlgoId.HAPPO)
+    default_overrides: list[str] = field(default_factory=list)  # Hydra overrides
+```
+
+### Checkpoint 元数据字段
+
+| 字段 | 用途 | 示例 |
+|-------|---------|---------|
+| `name` | 用于选择 Checkpoint 的唯一标识符 | `"mapdn_curriculum_0115_stab"` |
+| `path` | PyTorch 模型文件的文件系统位置 | `"/root/proj/.../models"` |
+| `module_path` | 自定义实验配置模块（可选） | `"sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase"` |
+| `algo_id` | 非 MAPPO Checkpoint 的算法类型 | `AlgoId.HAPPO`, `AlgoId.HASAC` |
+| `default_overrides` | Hydra 配置覆写（例如：禁用特性） | `["eval_env_cfg.extended_obs_enabled=False"]` |
+
+### 配置覆写模式
+
+Checkpoint 使用 `default_overrides` 来指定评估时的配置调整：
+
+**基线兼容性**（禁用瞬态特性）：
+```python
+MAPDN_BASELINE_RAW = TrainedCheckpointSpec(
+    name="mapdn_baseline_raw",
+    path="/root/proj/.../models",
+    default_overrides=[
+        "eval_env_cfg.transient_reward_enabled=False",
+        "eval_env_cfg.extended_obs_enabled=False",
+    ],
+)
+```
+
+**算法特定参数**（非共享参数）：
+```python
+MW_ADV_MARL_BASELINE_0113 = TrainedCheckpointSpec(
+    name="mw_adv_marl_baseline_0113",
+    path="/root/proj/.../models",
+    default_overrides=[
+        "eval_env_cfg.baseline_compatible_obs=True",
+        "eval_algo_cfg.algo.share_param=False",
+    ],
+)
+```
+
+**自定义模块路径**（专门化配置）：
+```python
+MAPDN_TRANSIENT_1M_PHASE = TrainedCheckpointSpec(
+    name="mapdn_transient_1m_phase",
+    path="/root/proj/.../models",
+    module_path="sources.new_arch.runs.260113.mapdn_transient_1m.config_phase",
+    default_overrides=[],
+)
+```
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:24-56](/sources/new_arch/eval_runs/checkpoints.py:24-56)()
+
+---
+
+## ALL_CHECKPOINTS 注册表
+
+`ALL_CHECKPOINTS` 字典提供了一个扁平命名空间，将 Checkpoint 名称映射到其规范：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "ALL_CHECKPOINTS Dictionary"
+        DICT["ALL_CHECKPOINTS<br/>{str: TrainedCheckpointSpec}"]
+    end
+    
+    subgraph "Checkpoint Categories"
+        MW["MultiWalker Checkpoints<br/> 29 entries"]
+        MAPDN["MAPDN Checkpoints<br/> 33 entries"]
+        SUMO["SUMO Checkpoints<br/> 9 entries"]
+    end
+    
+    subgraph "Example Entries"
+        ENTRY1["'mapdn_curriculum_0115_stab'<br/>→ TrainedCheckpointSpec"]
+        ENTRY2["'mw_adv_marl_baseline_0113'<br/>→ TrainedCheckpointSpec"]
+        ENTRY3["'sumo_curriculum_0116_phase_reward'<br/>→ TrainedCheckpointSpec"]
+    end
+    
+    DICT --> MW
+    DICT --> MAPDN
+    DICT --> SUMO
+    
+    MW --> ENTRY2
+    MAPDN --> ENTRY1
+    SUMO --> ENTRY3`}
+/>
+**图示：ALL_CHECKPOINTS 扁平注册表结构**
+
+### 注册表组织方式
+
+该注册表由按环境与日期分组的 Checkpoint 定义填充。Checkpoint 命名遵循一种约定：
+
+```
+<environment>_<experiment_type>_<date>_<algorithm>
+```
+
+示例：
+- `mapdn_curriculum_0115_stab` - 01/15 的 MAPDN 课程实验，STAB 算法
+- `mw_variable_n_curriculum_0116_n5` - N=5 代理的 MultiWalker，课程，01/16
+- `sumo_curriculum_ablation_0116_wo_phase` - 01/16 的 SUMO 消融实验（不含 phase 特性）
+
+### Checkpoint 集合模式
+
+注册表定义遵循一种按时间顺序组织的模式，并带有锚点注释：
+
+```python
+# ANCHOR 0115
+# SUMO Curriculum 系列 (0115/2213)
+SUMO_CURRICULUM_0115_HASAC = TrainedCheckpointSpec(...)
+
+# ANCHOR 0116
+# MultiWalker Variable N Curriculum 系列 (0116/2322)
+MW_VARIABLE_N_CURRICULUM_0116_N2 = TrainedCheckpointSpec(...)
+MW_VARIABLE_N_CURRICULUM_0116_N5 = TrainedCheckpointSpec(...)
+# ... more entries
+
+ALL_CHECKPOINTS = {
+    "sumo_curriculum_0115_hasac": SUMO_CURRICULUM_0115_HASAC,
+    "mw_variable_n_curriculum_0116_n2": MW_VARIABLE_N_CURRICULUM_0116_N2,
+    # ... 71 total entries
+}
+```
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:758-843](/sources/new_arch/eval_runs/checkpoints.py:758-843)()
+
+---
+
+## 按环境组织的注册表
+
+除了扁平注册表之外，Checkpoint 还在 `ENV_CHECKPOINTS` 结构中按环境与算法进行分层组织：
+
+<Mermaid
+  chart={`graph TB
+    subgraph "ENV_CHECKPOINTS Structure"
+        ENV_REG["ENV_CHECKPOINTS<br/>{str: EnvCheckpoints}"]
+    end
+    
+    subgraph "MultiWalker Organization"
+        MW_STRUCT["MultiwalkerCheckpoints"]
+        MW_ALGOS["algos: EnvAlgoCheckpoints<br/>mappo/happo/hasac/adv_marl/stab"]
+        MW_ABLATIONS["ablations: AblationCheckpoints<br/>baseline_obs+baseline_reward<br/>ext_obs+baseline_reward<br/>baseline_obs+ext_reward"]
+    end
+    
+    subgraph "MAPDN Organization"
+        MAPDN_STRUCT["MapdnCheckpoints"]
+        MAPDN_ALGOS["algos: EnvAlgoCheckpoints<br/>mappo/happo/hasac/adv_marl/stab"]
+        MAPDN_ABLATIONS["ablations: AblationCheckpoints"]
+    end
+    
+    subgraph "SUMO Organization"
+        SUMO_STRUCT["SumoCheckpoints"]
+        SUMO_ALGOS["algos: EnvAlgoCheckpoints<br/>mappo/happo/hasac/adv_marl/stab"]
+        SUMO_ABLATIONS["ablations: AblationCheckpoints"]
+    end
+    
+    subgraph "EnvAlgoCheckpoints Fields"
+        ALGO_FIELDS["mappo: list[TrainedCheckpointSpec]<br/>happo: list[TrainedCheckpointSpec]<br/>hasac: list[TrainedCheckpointSpec]<br/>adv_marl: list[TrainedCheckpointSpec]<br/>stab: list[TrainedCheckpointSpec]"]
+    end
+    
+    ENV_REG --> MW_STRUCT
+    ENV_REG --> MAPDN_STRUCT
+    ENV_REG --> SUMO_STRUCT
+    
+    MW_STRUCT --> MW_ALGOS
+    MW_STRUCT --> MW_ABLATIONS
+    
+    MAPDN_STRUCT --> MAPDN_ALGOS
+    MAPDN_STRUCT --> MAPDN_ABLATIONS
+    
+    SUMO_STRUCT --> SUMO_ALGOS
+    SUMO_STRUCT --> SUMO_ABLATIONS
+    
+    MW_ALGOS -.->|structure| ALGO_FIELDS`}
+/>
+**图示：ENV_CHECKPOINTS 分层组织**
+
+### EnvAlgoCheckpoints 结构
+
+`EnvAlgoCheckpoints` 数据类按算法组织 Checkpoint：
+
+```python
+@dataclass(slots=True)
+class EnvAlgoCheckpoints:
+    """
+    One environment corresponds to a group of algorithm checkpoints.
+    
+    - Each field is a list: allows multiple checkpoints per algorithm for comparison
+    - Empty list indicates no checkpoints collected for that algorithm yet
+    """
+    mappo: list[TrainedCheckpointSpec]
+    happo: list[TrainedCheckpointSpec]
+    hasac: list[TrainedCheckpointSpec]
+    adv_marl: list[TrainedCheckpointSpec]
+    stab: list[TrainedCheckpointSpec]
+```
+
+每个字段都是一个 **列表**，而不是单个 Checkpoint，从而支持：
+- 每种算法的多次训练运行（例如：不同的超参数）
+- 跨 Checkpoint 版本的对比
+- 通过受控变化进行消融研究
+
+### AblationCheckpoints 结构
+
+`AblationCheckpoints` 数据类将相关实验分组，以进行受控对比：
+
+```python
+@dataclass(slots=True)
+class AblationCheckpoints:
+    """
+    Ablation checkpoints (for controlled variable comparison)
+    
+    - baseline_obs+baseline_reward
+    - ext_obs+baseline_reward
+    - baseline_obs+ext_reward
+    """
+    baseline_obs_baseline_reward: list[TrainedCheckpointSpec]
+    ext_obs_baseline_reward: list[TrainedCheckpointSpec]
+    baseline_obs_ext_reward: list[TrainedCheckpointSpec]
+```
+
+该结构通过按启用哪些特性来组织 Checkpoint，从而支持系统化的消融研究。### ENV_CHECKPOINTS 示例
+
+MultiWalker 的完整 `ENV_CHECKPOINTS` 结构：
+
+```python
+ENV_CHECKPOINTS = {
+    "multiwalker": MultiwalkerCheckpoints(
+        algos=EnvAlgoCheckpoints(
+            mappo=[MW_OLD_SWEEP_BEST],
+            happo=[MW_OLD_HAPPO_BEST],
+            hasac=[MW_OLD_HASAC_BEST],
+            adv_marl=[MW_ADV_MARL],
+            stab=[TRANSIENT_REWARD_BEST],
+        ),
+        ablations=AblationCheckpoints(
+            baseline_obs_baseline_reward=[FIXED_HYPER_NORMAL_OBS_NORMAL_REWARD],
+            ext_obs_baseline_reward=[FIXED_HYPER_EXT_OBS_NORMAL_REWARD],
+            baseline_obs_ext_reward=[],
+        ),
+    ),
+    "mapdn": MapdnCheckpoints(...),
+    "sumo": SumoCheckpoints(...),
+    "overcooked": OvercookedCheckpoints(...),
+}
+```
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:850-943](/sources/new_arch/eval_runs/checkpoints.py:850-943)()
+
+---
+
+## 在评估任务中的使用
+
+评估任务模块从注册表导入 Checkpoint 规范，以配置批量评估运行：
+
+<Mermaid
+  chart={`graph LR
+    subgraph "Checkpoint Registry"
+        REGISTRY["checkpoints.py<br/>ALL_CHECKPOINTS<br/>ENV_CHECKPOINTS"]
+    end
+    
+    subgraph "Evaluation Task Module"
+        EVAL_PY["eval.py"]
+        IMPORT["from checkpoints import<br/>MAPDN_CURR_PHASE_0118<br/>MAPDN_CURR_BASELINE_MAPPO_0118<br/>..."]
+        CONFIG["EvalTaskConfig<br/>checkpoints=[...]<br/>module_path=...<br/>extra_overrides=[...]"]
+        RUNNER["EvalRunner<br/>run(config)"]
+    end
+    
+    subgraph "Execution"
+        CMD_GEN["Generate uv run commands<br/>for each checkpoint"]
+        PARALLEL["Parallel subprocess<br/>execution"]
+    end
+    
+    REGISTRY --> IMPORT
+    IMPORT --> CONFIG
+    CONFIG --> RUNNER
+    RUNNER --> CMD_GEN
+    CMD_GEN --> PARALLEL`}
+/>
+**图：评估任务中的 Checkpoint 注册表使用流程**
+
+### 评估任务配置示例
+
+来自 MAPDN 基线评估任务的示例：
+
+```python
+from sources.new_arch.eval_runs.checkpoints import (
+    MAPDN_CURR_PHASE_0118,
+    MAPDN_CURR_BASELINE_MAPPO_0118,
+    MAPDN_CURR_BASELINE_HAPPO_0118,
+    MAPDN_CURR_BASELINE_HASAC_0118,
+    MAPDN_CURR_BASELINE_ADV_MARL_0118,
+)
+
+@dataclass
+class MapdnBaselineEvalConfig(EvalTaskConfig):
+    task_name: str = "mapdn_baseline_eval"
+    module_path: str = "sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase"
+    
+    checkpoints: list = field(
+        default_factory=lambda: [
+            MAPDN_CURR_PHASE_0118,
+            MAPDN_CURR_BASELINE_MAPPO_0118,
+            MAPDN_CURR_BASELINE_HAPPO_0118,
+            MAPDN_CURR_BASELINE_HASAC_0118,
+            MAPDN_CURR_BASELINE_ADV_MARL_0118,
+        ]
+    )
+    
+    extra_overrides: list[str] = field(
+        default_factory=lambda: [
+            "eval_algo_cfg.eval.eval_episodes=10",
+            "eval_algo_cfg.eval.n_eval_rollout_threads=16",
+        ]
+    )
+```
+
+### 覆写组合
+
+当评估任务执行时，配置覆写按以下顺序组合：
+
+1. **Checkpoint default_overrides**（来自 `TrainedCheckpointSpec.default_overrides`）
+2. **任务 extra_overrides**（来自 `EvalTaskConfig.extra_overrides`）
+3. **命令行覆写**（传递给 `uv run` 命令）
+
+这种组合允许：
+- Checkpoint 指定其所需的兼容性设置
+- 评估任务配置评估专用参数
+- 在执行时手动覆写任何设置
+
+### 生成的命令结构
+
+`EvalRunner` 使用 checkpoint 元数据生成命令：
+
+```bash
+uv run -m <module_path> \
+    mode=EVAL \
+    algo_id=<algo_id> \
+    checkpoint.path=<checkpoint_path> \
+    <default_override_1> \
+    <default_override_2> \
+    <extra_override_1> \
+    <extra_override_2>
+```
+
+示例生成命令：
+```bash
+uv run -m sources.new_arch.runs.260113.mapdn_transient_curriculum.config_phase \
+    mode=EVAL \
+    algo_id=HAPPO \
+    checkpoint.path=/root/proj/.../22-359-mapdn/train/result/models \
+    eval_env_cfg.extended_obs_enabled=False \
+    eval_algo_cfg.eval.eval_episodes=10 \
+    eval_algo_cfg.eval.n_eval_rollout_threads=16
+```
+
+来源：[sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py:1-99](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py:1-99)()
+
+---
+
+## Checkpoint 元数据模式
+
+### 算法标识
+
+当 Checkpoint 与默认值（MAPPO）不同时时，通过 `algo_id` 指定算法类型：
+
+| 算法 | AlgoId 值 | 使用模式 |
+|-----------|--------------|---------------|
+| MAPPO | None（默认） | 不需要 `algo_id` 字段 |
+| HAPPO | `AlgoId.HAPPO` | 必须指定以正确加载策略 |
+| HASAC | `AlgoId.HASAC` | Off-policy 算法，critic 结构不同 |
+| MADDPG | `AlgoId.MADDPG` | Off-policy，需要特定的回放缓冲区 |
+| ADV_MARL | 默认/None | 使用 MAPPO 并带有 `share_param=False` 覆写 |
+
+### 模块路径模式
+
+`module_path` 字段支持三种模式：
+
+**1. 无模块路径**（标准配置）：
+```python
+MAPDN_BASELINE_RAW = TrainedCheckpointSpec(
+    name="mapdn_baseline_raw",
+    path="/root/proj/.../models",
+    module_path=None,  # Uses default config
+)
+```
+
+**2. 自定义配置模块**（专门化设置）：
+```python
+MAPDN_TRANSIENT_1M_PHASE = TrainedCheckpointSpec(
+    name="mapdn_transient_1m_phase",
+    path="/root/proj/.../models",
+    module_path="sources.new_arch.runs.260113.mapdn_transient_1m.config_phase",
+)
+```
+
+**3. Ablation 配置模块**（特性移除）：
+```python
+SUMO_CURRICULUM_ABLATION_0116_WO_PHASE = TrainedCheckpointSpec(
+    name="sumo_curriculum_ablation_0116_wo_phase",
+    path="/root/proj/.../models",
+    module_path="sources.new_arch.runs.260114.sumo_curriculum_ablation.config_wo_phase",
+)
+```
+
+### Checkpoint 命名约定
+
+Checkpoint 名称编码关键元数据：
+
+```
+<env>_<experiment>_<date>_<variant>
+
+Examples:
+mapdn_curriculum_0115_stab          # MAPDN, curriculum, 01/15, STAB algorithm
+mw_variable_n_curriculum_0116_n5    # MultiWalker, variable N, 01/16, N=5
+sumo_curriculum_ablation_0116_wo_phase  # SUMO, ablation, 01/16, no phase
+```
+
+组件：
+- `<env>`：环境缩写（`mw`、`mapdn`、`sumo`）
+- `<experiment>`：实验类型（`curriculum`、`transient`、`baseline`、`ablation`）
+- `<date>`：训练日期（MMDD 格式）
+- `<variant>`：算法或配置变体
+
+### Checkpoint 路径结构
+
+Checkpoint 路径遵循一致的目录结构：
+
+```
+/root/proj/<project>/sources/new_arch/results/<date>/<time>/<id>-<name>/train/result/models
+                                                                              ↑
+                                                                    Contains: actor.pt
+                                                                             critic.pt
+                                                                             config.json
+```
+
+`models` 目录包含在评估期间由 HARL 后端加载的 PyTorch 模型 Checkpoint。
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:40-220](/sources/new_arch/eval_runs/checkpoints.py:40-220)()
+
+---
+
+## Checkpoint 注册表维护
+
+### 添加新的 Checkpoint
+
+要注册一个新的 Checkpoint：
+
+1. **定义 TrainedCheckpointSpec**：
+```python
+NEW_CHECKPOINT_0120 = TrainedCheckpointSpec(
+    name="descriptive_name_0120",
+    path="/absolute/path/to/models",
+    algo_id=AlgoId.HAPPO if non-MAPPO else None,
+    default_overrides=["setting1=value1", "setting2=value2"],
+)
+```
+
+2. **添加到 ALL_CHECKPOINTS**：
+```python
+ALL_CHECKPOINTS = {
+    # ... existing entries
+    "descriptive_name_0120": NEW_CHECKPOINT_0120,
+}
+```
+
+3. **更新 ENV_CHECKPOINTS**（如适用）：
+```python
+ENV_CHECKPOINTS = {
+    "environment_name": EnvironmentCheckpoints(
+        algos=EnvAlgoCheckpoints(
+            happo=[EXISTING_HAPPO, NEW_CHECKPOINT_0120],
+            # ... other algorithms
+        ),
+        # ... ablations
+    ),
+}
+```
+
+### Checkpoint 文档
+
+每个 Checkpoint 组应包含锚点注释，记录：
+- 训练日期和时间
+- 实验目的
+- 与基线相比的配置差异
+- 已知问题或限制
+
+示例文档模式：
+```python
+# ANCHOR 0120
+# ────────────────────────────────────────────────────────────────
+# MultiWalker No Outage Phase 系列 (0120)
+# ────────────────────────────────────────────────────────────────
+
+# MultiWalker No Outage Phase (0120)
+# 无 Outage 连续暂态环境，Phase Reward 训练
+MW_NO_OUTAGE_PHASE_0120 = TrainedCheckpointSpec(...)
+```
+
+### 注册表一致性
+
+注册表通过以下方式保持一致性：
+- **唯一名称**：`ALL_CHECKPOINTS` 中没有重复的 Checkpoint 名称
+- **有效路径**：所有 Checkpoint 路径必须存在并包含模型文件
+- **算法匹配**：`algo_id` 必须与实际用于训练的算法一致
+- **覆写有效性**：`default_overrides` 必须使用有效的 Hydra 配置路径
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:703-843](/sources/new_arch/eval_runs/checkpoints.py:703-843)()
+
+---
+
+## 注册表与评估系统的集成
+
+<Mermaid
+  chart={`graph TB
+    subgraph "Checkpoint Registry"
+        CHECKPOINTS_PY["checkpoints.py"]
+        ALL_CP["ALL_CHECKPOINTS<br/>dict[str, TrainedCheckpointSpec]"]
+        ENV_CP["ENV_CHECKPOINTS<br/>dict[str, EnvCheckpoints]"]
+    end
+    
+    subgraph "Evaluation Task Definition"
+        EVAL_PY["eval.py"]
+        TASK_CONFIG["EvalTaskConfig<br/>module_path<br/>checkpoints<br/>extra_overrides"]
+    end
+    
+    subgraph "Batch Execution"
+        EVAL_RUNNER["EvalRunner"]
+        CMD_BUILD["_build_commands()<br/>Compose overrides<br/>Generate uv run"]
+        SUBPROCESS["Parallel subprocess<br/>execution"]
+    end
+    
+    subgraph "Result Collection"
+        METRICS_DIR["Distributed results/<br/>directories"]
+        FIND_METRICS["_find_metrics_json()<br/>Pattern matching"]
+        PARSE["_parse_metrics()<br/>Extract statistics"]
+        AGGREGATE["CSV/Excel reports"]
+    end
+    
+    CHECKPOINTS_PY --> ALL_CP
+    CHECKPOINTS_PY --> ENV_CP
+    
+    ALL_CP --> EVAL_PY
+    ENV_CP --> EVAL_PY
+    
+    EVAL_PY --> TASK_CONFIG
+    TASK_CONFIG --> EVAL_RUNNER
+    
+    EVAL_RUNNER --> CMD_BUILD
+    CMD_BUILD --> SUBPROCESS
+    
+    SUBPROCESS --> METRICS_DIR
+    METRICS_DIR --> FIND_METRICS
+    FIND_METRICS --> PARSE
+    PARSE --> AGGREGATE`}
+/>
+**图：从完整的 Checkpoint 注册表到评估流水线**
+
+Checkpoint 注册表通过以下方式与更广泛的评估系统集成：
+
+1. **提供 Checkpoint 元数据**：向评估任务提供路径、覆写和算法标识符
+2. **启用命令生成**：元数据用于构建带有正确覆写的完整 `uv run` 命令
+3. **支持批量评估**：Checkpoints 列表支持跨多个已训练模型的并行评估
+4. **促进结果分析**：Checkpoint 名称会出现在结果目录和汇总报告中
+
+有关评估任务配置的详细信息，请参阅 [Evaluation Tasks](#7.2)。有关命令生成和并行执行的信息，请参阅 [Batch Processing](#7.3)。
+
+来源：[sources/new_arch/eval_runs/checkpoints.py:1-943](/sources/new_arch/eval_runs/checkpoints.py:1-943)(), [sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py:1-99](/sources/new_arch/eval_runs/260109/mapdn_baseline/eval.py:1-99)()
+
+---

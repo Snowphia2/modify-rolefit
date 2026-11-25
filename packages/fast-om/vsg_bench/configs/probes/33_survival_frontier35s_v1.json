@@ -1,0 +1,43 @@
+{
+  "scenario_id": "33_fault28_survival_frontier_v1",
+  "map_id": "GRID33-K2",
+  "events": [
+    {
+      "event_id": "fault",
+      "kind": "three_phase_ground_fault",
+      "target": 28,
+      "on_s": 2.0,
+      "off_s": 2.075,
+      "amplitude": 0.0,
+      "unit": "MW",
+      "clear_mode": "remove_fault_keep_lines",
+      "phase_resistance_ohm": 0.001,
+      "ground_resistance_ohm": 0.01,
+      "open_resistance_ohm": 1000000.0
+    }
+  ],
+  "task": {
+    "mode": "survival",
+    "end_s": 35.0,
+    "confirmation_s": 2.0,
+    "spread_hz": 0.01,
+    "oscillation_hz": 0.01,
+    "angle_change_deg": 0.5,
+    "rated_error_hz": 0.05,
+    "reference_hz": 60.0,
+    "safety_frequency_error_hz": null,
+    "safety_current_rms_a": null,
+    "safety_min_voltage_v": null,
+    "allow_fault_low_voltage": true
+  },
+  "decision_s": 0.01,
+  "integration_s": 2.5e-05,
+  "initialization": "map_default",
+  "provenance": "frontier_execution_and_physical_failure_baseline",
+  "assumptions": [
+    "full_state_ideal_voltage_source_adaptation",
+    "at_least_30s_after_each_tested_clear_command",
+    "25us_integration_100us_actual_contact_check"
+  ],
+  "schema_version": 1
+}

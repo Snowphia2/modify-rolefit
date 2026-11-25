@@ -1,0 +1,57 @@
+{
+  "experiment_id": "original39_sync_execution_probe_v1",
+  "purpose": "execution_probe",
+  "track": "METHOD",
+  "train_source": "../../../outputs/vsg_bench/original39_complete_numerical_qualification_v2/suite_0/qualified_suite.json",
+  "validation": "../../../outputs/vsg_bench/original39_complete_numerical_qualification_v2/suite_1/qualified_suite.json",
+  "test": "../../../outputs/vsg_bench/original39_complete_numerical_qualification_v2/suite_2/qualified_suite.json",
+  "seeds": [
+    1
+  ],
+  "candidate_joint_steps": [
+    4,
+    8
+  ],
+  "bootstrap_repeats": 2000,
+  "fixed_factors": [],
+  "methods": {
+    "kang_ppo_adapted": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden": [
+        256,
+        256,
+        256
+      ],
+      "electrical_backend": "envpool",
+      "envpool_threads": 2,
+      "num_envs": 2
+    },
+    "yang_sac_adapted": {
+      "batch": 128,
+      "hidden": [
+        128,
+        128,
+        128,
+        128
+      ],
+      "replay_capacity": 65536,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2,
+      "num_envs": 2
+    },
+    "mappo_stab": {
+      "rollout_steps": 16,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2,
+      "electrical_backend": "envpool",
+      "envpool_threads": 2,
+      "num_envs": 2
+    }
+  },
+  "numerical_qualifications": [
+    "../../../outputs/vsg_bench/original39_complete_numerical_qualification_v2"
+  ]
+}

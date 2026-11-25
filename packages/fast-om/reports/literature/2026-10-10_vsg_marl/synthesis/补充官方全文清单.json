@@ -1,0 +1,26 @@
+[
+  {
+    "id": "E14",
+    "pdf": "synthesis/non_rl_sources/E14.pdf",
+    "pages": 17,
+    "sha256": "ab1e671716f40e87908b777d9bef0659a5d81494e1e81a5cad2c6cb5cf2b286c"
+  },
+  {
+    "id": "E15",
+    "pdf": "synthesis/non_rl_sources/E15.pdf",
+    "pages": 17,
+    "sha256": "5c7080f58b5077c3d8a9e0aefd68f338d2e2b63ec3fd9541284f5db187cf6b13"
+  },
+  {
+    "id": "E06",
+    "pdf": "synthesis/rl_publisher_sources/E06.pdf",
+    "pages": 21,
+    "sha256": "3a9a3875c6ae6b0510efde3eb44d7c835eef56511f1c765b751821f419296037"
+  },
+  {
+    "id": "E10",
+    "pdf": "synthesis/rl_publisher_sources/E10.pdf",
+    "pages": 19,
+    "sha256": "3c6ff6eb615759d7961de955a7ac64c090710e1133071710cd70bc86ad45a823"
+  }
+]

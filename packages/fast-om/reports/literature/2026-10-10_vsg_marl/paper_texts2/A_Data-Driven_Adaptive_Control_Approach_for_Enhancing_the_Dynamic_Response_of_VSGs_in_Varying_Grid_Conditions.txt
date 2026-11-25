@@ -1,0 +1,1159 @@
+
+--- PAGE 1 ---
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+1421
+A Data-Driven Adaptive Control Approach for
+Enhancing the Dynamic Response of VSGs
+in Varying Grid Conditions
+Shah Fahad
+, Buxin She
+, Member, IEEE, Junjie Yin
+, Student Member, IEEE, Fangxing Li
+, Fellow, IEEE,
+Hantao Cui
+, Senior Member, IEEE, and Rui Bo
+, Senior Member, IEEE
+Abstract—Conventionally, a virtual synchronous generator
+(VSG) is designed for islanded mode (IM) operation to meet speciﬁc
+operational requirements such as the rate of change of frequency
+(RoCoF). However, the operation of VSG designed for IM may
+not meet the operational and control criteria in grid connected
+mode (GCM) when the grid conditions vary. In addition, conven-
+tional VSG control technology does not consider the inﬂuence of
+the presynchronization scheme when connected to a weak grid,
+which degrades the RoCoF in IM. To overcome the aforemen-
+tioned challenges, the proposed study presents a twin-delayed
+deep deterministic policy gradient (TD3) algorithm to improve
+the seamless transition performance of VSG from IM to GCM
+and vice versa. In the ﬁrst step, the VSG-based power system
+model is used as a foundation for problem formulation of the
+proposed TD3 algorithm. Secondly, a reward function is designed
+according to the performance requirements, i.e., frequency and
+RoCoF requirements, of the VSG in order to guide the training of
+the agent in varying load, power reference, and grid conditions.
+Finally, the superiority of the proposed algorithm over existing
+methods is validated in MATLAB/SIMULINK and RTDS based
+real-time simulation environment.
+Index
+Terms—Data-driven
+control,
+virtual
+synchronous
+generator (VSG), grid conditions, deep reinforcement learning,
+microgrid.
+I. INTRODUCTION
+D
+UE to concerns about depletion of fossil fuels and the
+environmental impact, the penetration levels of renewable
+Received 28 April 2024; revised 16 November 2024; accepted 9 March 2025.
+Date of publication 7 April 2025; date of current version 19 May 2025. This
+work was supported by US DOD ESTCP Program under Grant EW20-5331.
+Paper no. TPWRD-00731-2024. (Corresponding author: Rui Bo.)
+Shah Fahad was with the Department of Electrical and Computer Engineering,
+Missouri University of Science and Technology, Rolla, MO 65409 USA. He
+is now with Senior Power Systems Engineer, ETAP, Irvine, CA 92618 USA
+(e-mail: fahad072@gmail.com).
+Buxin She is with Optimization & Control Group, Parciﬁc Northwest National
+Laboratory, Richland 99354 USA (e-mail: buxin.she@pnnl.gov).
+Junjie Yin and Fangxing Li are with the Department of Electrical Engineering
+and Computer Science, University of Tennessee at Knoxville, Knoxville, TN
+37996 USA (e-mail: jyin10@vols.utk.edu; ﬂi6@utk.edu).
+Hantao Cui is with the Department of Electrical and Computer Engi-
+neering, North Carolina State University, Raleigh, NC 27606 USA (e-mail:
+hcui9@ncsu.edu).
+Rui Bo is with the Department of Electrical and Computer Engineering,
+Missouri University of Science and Technology, Rolla, MO 65409 USA (e-mail:
+rbo@mst.edu).
+Color versions of one or more ﬁgures in this article are available at
+https://doi.org/10.1109/TPWRD.2025.3557059.
+Digital Object Identiﬁer 10.1109/TPWRD.2025.3557059
+energy sources (RESs) in power systems have seen a progressive
+rise in the last decade. Contrary to the synchronous generators
+(SGs), the RESs rely on power electronics converters to interface
+with the grid. Although, these power electronics converters lack
+rotating mass of SGs which is the key inertia element in the
+power systems, they are highly controllable and efﬁcient in
+nature which makes them ﬂexible for different control appli-
+cations such as grid forming converters (GFM) control and grid
+following converters (GFL) control types [1].
+In the GFM control type, the virtual synchronous generator
+(VSG) control has gained much attention as they are able to
+mimic the behavior of SGs, thus empowering the distributed
+energy resources (DERs) with virtual inertia and damping abil-
+ities [2]. In grid connected mode (GCM), VSGs inject active
+and reactive power according to the reference values while the
+frequency and voltage are established by the grid [3]. In islanded
+mode (IM), the VSG control establishes its own voltage and
+frequency. Contrary to GFM control, GFL control lacks virtual
+inertia support feature and IM operation capability. Therefore,
+to enable the utility grid with stable operation during high
+penetration levels of RESs, and to ensure power supply to the
+load during loss of grid, GFM control especially the VSG control
+is a suitable option.
+One of the key challenges faced by VSGs is the distur-
+bance in its power angle, frequency ﬂuctuations, and output
+voltage/current oscillations during transition between GCM and
+IM [4]. Another challenge is that, the VSGs are designed for IM
+operation while considering speciﬁc design requirements such
+as the rate of change of frequency (RoCoF) and power-frequency
+(P −f) droop constant according to the ratings of the DERs.
+Operation of such a VSG design in GCM could degrade the
+stability and dynamic performance of power systems that have
+a low Xg/Rg ratio, which is the reason for signiﬁcant coupling
+between active and reactive power [5]. Moreover, with changing
+dynamics in power systems, the grid conditions, i.e., short circuit
+ratio (SCR), also varies. Synchronization of VSG to a strong grid
+may inﬂict severe disturbances, e.g., overshoot and oscillations.
+For these reasons, the design of VSGs for IM may not be feasible
+for GCM operation, especially in changing grid conditions.
+Therefore, an adaptive control technique is of prime importance
+in employing the VSG with acceptable performance during IM,
+GCM, and transition mode, especially under strong and weak
+grid conditions.
+0885-8977 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artiﬁcial intelligence and similar technologies.
+Personal use is permitted, but republication/redistribution requires IEEE permission. See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 2 ---
+1422
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+A. Literature Review
+Several attempts have been made to solve the aforementioned
+problems. For instance, the authors in [6] presented a strategy
+that estimates the grid angle to sense the phase difference
+between the point of common coupling (PCC) voltage and
+grid voltage. However, this strategy does not incorporate the
+droop characteristics which is pertinent for parallel operation
+of multiple DERs. In [7], the authors incorporated the droop
+characteristic in order to ensure seamless transition between
+GCM and IM, however, this strategy relies on communication
+links which could negatively impact the overall system perfor-
+mance due to possible loss of data packets. In [8], the authors
+proposed a seamless transition strategy without using communi-
+cation links, however, this method requires a dedicated DER as
+a dispatch unit to facilitate seamless transition which ultimately
+increases the overall cost of the project. Nevertheless, these
+strategies lack the virtual inertia element which is a crucial part
+for future power systems due to progressive replacement of SGs.
+Both VSGs [9] and synchronverters [10] can provide virtual
+inertia to overcome the declining inertia constant in power
+systems. However, the transition behavior of VSGs and syn-
+chronverters has been rarely discussed. For instance, the authors
+in [11] proposed a seamless transition strategy for synchron-
+verter without using any phase locked loop (PLL). However, this
+method experiences transient spikes during synchronization to
+grid. In [12], a presynchronization loop is added to VSG control
+to reduce the transients in frequency during grid connection. Al-
+though the proposed method in [12] managed to perform better
+compared to [11] and PLL based synchronization scheme [4]
+by reducing the transients during the transition to GCM, this
+method still experiences signiﬁcant frequency deviations. The
+authors in [13] and [14] proposed a modiﬁed presynchronization
+scheme based VSG control strategy and virtual torque and ﬂux
+linkage based strategy, respectively, to overcome the transients
+experienced by the inverter during transition mode. It is pertinent
+to mention that, the magnitude, frequency, and phase angle
+differences between the grid voltage and the DER output voltage
+are required to meet the performance criteria set by IEEE Std.
+1547-2018 [15].
+Nevertheless, the aforementioned studies did not consider
+the condition of the grid, i.e., high/low SCR and high/low
+Xg/Rg, which plays a vital role in determining the intensity
+of the transients during the transition mode. In [16], a method
+based on linearization and decoupling is proposed. However,
+this approach is only accurate for speciﬁed operating point.
+In [17], the authors proposed a generalized version of the VSG
+control by incorporating a lead-lag controller in the active power
+loop. Although the method in [17] achieves lower overshoots
+in both strong and weak grid conditions, this method assumes
+that the line impedance is inductive and known. Practically,
+the values of line impedance are difﬁcult to obtain, and, the
+low voltage microgrids have resistive dominant lines. A more
+promisingapproachis presentedin[18] whichensures minimum
+oscillations for VSGs in both strong and weak grid situation.
+Nevertheless, this approach relies on complex mathematical
+modelsandestimationoflineimpedanceinreal-timetocalculate
+parameters of VSG. Mathematical models are prone to inaccu-
+racies while the estimated line impedance could include noise
+and uncertainties in the sensed values which could degrade the
+performance of the VSG parameters to overcome the impact of
+disturbances.
+As discussed above, it is important to have the VSG with
+proper IM, GCM, and transition mode operation in varying
+grid conditions. As explained in [19], the grid impedance may
+vary over time depending upon the power injection at the PCC.
+Considering the impact of varying grid conditions, [16], [17]
+assumes the line impedance as known parameters which is
+an unrealistic assumption. Secondly, the studies in [4], [11],
+[12] are only applicable for transition to grid with known grid
+conditions and may not allow the VSG to operate with variable
+grid conditions. In addition, these techniques ignore the inﬂu-
+ence of presycnronization scheme during weak grid conditions
+which signiﬁcantly degrades the IM operation of VSG. Thirdly,
+estimating the grid impedance requires complex techniques such
+as extended Kalman ﬁlter [20] and event-based grid impedance
+estimation [18], and highly accurate sensors that have minimum
+noise and uncertainties in order to accurately estimate the grid
+impedance. The aforementioned reasons suggest that the lit-
+erature yet requires more research in order to equip the VSG
+with IM, GCM, and transition mode operation in variable grid
+conditions.
+To overcome the aforementioned challenges without relying
+on real-time sensing devices and omitting model inaccuracies,
+the proposed study ﬁrst presents a data-driven adaptive control
+technique based on deep reinforcement learning (DRL) method
+called twin delayed deep deterministic policy gradient (TD3).
+Different from the literature, the proposed TD3 agent is trained
+for worst-case scenarios including IM, GCM, transition mode
+under varying grid conditions, and the inﬂuence of presynchro-
+nization scheme under weak grid conditions. It is pertinent to
+mention here that, TD3 approach in [21], [22], [23] and DDPG
+approach in [24] is proposed to adaptively tune the virtual inertia
+and damping parameters of VSG. However, these studies lack
+consideration of dynamic behavior of VSG in the IM, during
+transition mode, grid conditions, and impact of presynchroniza-
+tion on IM operation of VSG. To ensure consideration of the
+aforementioned features, the proposed study presents a unique
+reward function that guides the training of the agent to learn the
+best performance parameters for both active power loop (APL)
+and reactive power loop (RPL). Finally, the superiority of the
+proposed study over ﬁxed-gain based study is shown through
+validation in MATLAB/SIMULINK environment and real-time
+digital simulator (RTDS). To conclude, the proposed approach
+has the following advantages over the existing methods:
+r Contrary to [18], the proposed approach only relies on data
+gathered during training. As a result, the need to implement
+real-time sensing devices to obtain information of the grid
+condition is omitted.
+r The proposed method is a model-free approach which
+avoids reliance on the mathematical models of the VSG
+system to adaptively tune the VSG parameters. It thus
+avoids the impact of inaccuracies associated with the math-
+ematical models.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 3 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1423
+Fig. 1.
+VSG control algorithm.
+r This method overcomes the inﬂuence of presynchroniza-
+tion scheme on the IM performance of VSG during syn-
+chronizaton with weak grids.
+The rest of this paper is organized in the following manner:
+Section II presents the preliminaries of the VSG control and the
+proposedmethodologyisexplainedinSectionIII.Thenumerical
+analysis and discussion is given in Section IV. Finally, the paper
+is concluded in Section V.
+II. PRELIMINARIES OF THE VSG
+A basic control structure of a VSG is given in Fig. 1. In
+this ﬁgure, the Zg represents the grid impedance while a static
+transfer switch (STS) is used to connect/disconnect the VSG
+from the grid at the PCC. The switching harmonics of the
+inverter output are ﬁltered through LC ﬁlter, i.e., resistance (Rf),
+inductance (Lf), and capacitance (Cf). The APL and RPL of a
+VSG is expressed by
+Jvsgωvsg
+dωvsg
+dt
+= Pref −Pvsg −Dvsg(ωvsg −ωn)
+−Kp(ωvsg −ωn −Δωsynch),
+(1)
+Here, the term Jvsg, Dvsg, ωvsg, and Pvsg represents the mo-
+ment of virtual inertia, virtual damping, angular frequency and
+active power output from VSG, respectively; Pref, ωn, Kp and
+Pss represents the active power reference, nominal angular fre-
+quency, governor control droop constant, and output of presyn-
+chronization scheme (synchronization signal), respectively.
+K
+dEd
+ref
+dt
+= (Qref + Qisl−ref −Qvsg) + Kq(|Vref| −Vmg),
+(2)
+here, K, dEd
+ref, Qref and |Vref| are the inertia constant, d-axis
+output voltage reference, reactive power reference, and voltage
+magnitude reference of the RPL of the VSG; Qisl−ref is the
+reactive power reference generated by IM control given in Fig. 1
+and is equal to Vdev ∗(Ki1/s + Kp1); Qisl−ref is only activated
+during the IM operation of the VSG.
+A. VSG Operation in IM
+The VSG in IM is expected to establish its own frequency and
+voltage thus forming its own grid. From the design perspective,
+the VSG in IM is expected to maintain the frequency and RoCoF
+requirements during the load variations. To analyze the change
+in angular frequency in response to the change in active power,
+the small-signal model of the VSG in IM can be expressed as
+JvsgsωvsgΔωvsg = −ΔPload −DvsgΔωvsg −KpΔω
+(3)
+The transfer function of the angular frequency with respect to
+active power can be derived from (3) as
+Δωvsg
+ΔPload
+= −
+1
+(Dvsg + Kp).
+1
+( Jvsgωvsg
+Dvsg+Kp s + 1)
+(4)
+here, the term Jvsgωvsg
+Dvsg+Kp represents the time constant (Tvsg) of
+the VSG which accounts for the desired RoCoF. For instance,
+according to the IEEE 1547 2018 document, the RoCoF require-
+ment for category I, II, and III DERs is 0.5 Hz/s, 2 Hz/s, and
+3 Hz/s, respectively [15].
+Conventionally,
+the
+term
+Dvsg
+is
+considered
+as
+in-
+verse of the droop constant, i.e., Dvsg = 1/Kp and Kp =
+ωvsgΔωvsg/ΔPvsg, where Kp is calculated such that the con-
+verter adjusts 100% change in active power (maximum converter
+rating) for a 0.5% change in angular frequency (ωvsg) [25]. In
+this manner, the time constant of the VSG in IM can be calcu-
+lated according to the design requirements. For instance, if the
+design requirement of RoCoF is 2.5 Hz/s, i.e., Tvsg = 2.5 Hz/s,
+then, the virtual inertia (Jvsg) can be considered equivalent to
+Tvsg ∗(Dvsg + Kp)/ωvsg [18].
+B. VSG Operation in GCM
+A VSG in GCM is expected to follow the active and reactive
+power references. The active and reactive power exchange be-
+tween two AC sources connected in a low voltage system can
+be given by
+P =
+3
+R2g + X2g
+.(RgE2 −REVg cos δ + XgEVg sin δ), (5a)
+Q =
+3
+R2g + X2g
+.(XgE2 −XgEVg cos δ −RgEVg sin δ),
+(5b)
+here, the terms Rg and Xg represents the grid resistance and
+reactance,respectively;andδ representsthedifferenceinvoltage
+angle E and Vg. As per the small-signal model extracted from
+(5a) and (5b) in [18], the active and reactive powers from VSG
+in GCM are signiﬁcantly inﬂuenced by the line impedance Rg
+and Xg. To mitigate the inﬂuence of the coupling effect, the
+following virtual impedance model can be used:
+Ed∗
+ref = Ed
+ref −Rvid + ωvsgLviq,
+(6)
+Eq∗
+ref = Eq
+ref −Rviq −ωvsgLvid,
+(7)
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 4 ---
+1424
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+Fig. 2.
+VSG under varying grid conditions: (a) Active Power Response in GCM; (b) Frequency deviation response in IM; (c) Angle deviation in IM.
+here, the terms Rv and Lv are the virtual resistance and virtual
+inductance; Ed∗
+ref and Eq∗
+ref are the adjusted dq-frame voltage
+references at the output of virtual impedance loop, respectively.
+C. Dynamics Associated With Transition Mode of VSG
+Transitioning the VSG from IM to GCM requires a presyn-
+chronization scheme to ensures near-zero difference between the
+output voltage angle of the VSG and the grid, i.e., power angle.
+This presynchronization scheme used in this study is expressed
+as [26]
+Δωsynch = (Vq−ref −Vq−mg)
+
+Kp1 + Ki1
+s
+
+,
+(8)
+here, Δωsynch is a part of governor control (Pgov); Vq−ref is the
+q-axis voltage and is equated to zero while Vq−mg is the q-axis
+voltage of the VSG measured using the angle of the grid voltage
+(θg). Once the VSG is connected to the grid, zero power angle
+difference would not allow power distribution to the grid from
+the VSG according to the active power reference. Therefore,
+the presynchronization scheme should be switched off once
+the VSG is connected to the grid. Obviously, during the grid
+connection, there are two expected disturbances, i.e., 1) closure
+of switch for grid connection; and 2) power distribution due to
+bypass (switch off relevant PI controller) of presynchronization
+scheme.
+The impact of VSG performance during grid connection can
+vary depending upon the grid conditions such as weak grid
+(SCR < 3), strong (SCR > 3), and low/high Xg/Rg ratio. To
+understand the impact of grid conditions on the transition mode,
+Fig.2illustratestheresponseofactivepowerFig.2(a),frequency
+Fig. 2(b) and voltage angle Fig. 2(c) of VSG during the transition
+between IM to GCM under different grid conditions. In these
+ﬁgures, the VSG transition from GCM to IM can be observed at
+t = 2s while the transition back to GCM is observed at t = 4 s.
+From Fig. 2(a) it can be observed that, the VSG in weak grid
+conditions, i.e., SCR = 3, and low impedance ratio X/R = 1
+value, experiences higher overshoot peaks and longer settling
+time in active power during connection to the grid. Obviously,
+the active power oscillations are translated into the frequency
+response as well. The same ﬁgure shows that the overshoot
+and settling time is improved after the X/R is increased to 3
+from 1. In addition, the strong grid situation shows that the VSG
+oscillations are signiﬁcantly reduced. However, the inﬂuence of
+strong grid conditions is observed in islanded mode operation
+Fig. 2(b), where the presynchronization scheme attempts to
+synchronize the VSG to the grid voltage angle. In this case, the
+strong grid conditions slightly elongates the settling time of the
+Frequency response. This analysis can be observed in Fig. 2(c)
+where the voltage angle in strong grid conditions (yellow and
+purple) takes more time to settle at zero reference. Moreover,
+the low SCR condition signiﬁcantly increases the frequency
+deviation during transition to IM.
+D. Conclusive Remarks
+From the above discussion the following key points can be
+observed for designing the model-free adaptive controller. In the
+IM, the VSG should be designed to fulﬁll the load power rating
+and thus RoCoF requirements to preserve a suitable frequency
+response. In GCM, the VSG response during the transition mode
+is signiﬁcantly inﬂuenced by the bypass of PI controller (if
+ΔPbypass = |Pload −Pref| is large) and the grid conditions.
+The active power oscillations due to low SCR ratio and X/R
+ratio translates into frequency oscillations and degrades the
+transient performance of the VSG. On the other hand, a high
+SCR negatively inﬂuences the settling time of IM operation es-
+pecially under the activation of the presynchronization scheme.
+Therefore, the design requirement for the model-free controller
+in GCM should be mainly focused on the frequency. During
+transitioning to GCM, voltage magnitude regulator signiﬁcantly
+minimizes the voltage spikes. However, the inertia constant of
+RPL can be tuned to further improve the response of VSG [27].
+The aforementioned conclusive remarks are pertinent towards
+structuring the DRL framework, i.e., choosing the states, actions
+and designing the reward function and its weightages.
+III. THE PROPOSED CONTROL ALGORITHM
+This section proposes the TD3 approach to enhance the per-
+formance of a conventional VSG controller in both weak and
+strong grid conditions.
+A. Introducing the TD3 Algorithm
+TD3 algorithm is a DRL technique that uses a deep deter-
+ministic policy gradient (DDPG) approach suitable for contin-
+uous control applications [28]. A TD3 training architecture is
+illustrated in Fig. 3. As shown in this ﬁgure, TD3 mainly uses
+six neural networks. These neural networks include: main critic
+network 1 and 2 (parameterized using θ1 and θ2, respectively);
+target critic network 1 and 2 (parameterized using θ′
+1 and θ′
+2,
+respectively); one main actor network and one target actor net-
+work (parameterized using φ and φ′, respectively). In addition,
+a replay buffer (which acts as memory of TD3 agent in this case)
+is used to store experiences collected through the interaction of
+the agent with the environment.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 5 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1425
+Fig. 3.
+TD3 Agent training framework.
+The actor networks provides actions (at) in a given state (st).
+Actually, the agent learns a policy (π(st|at)) through the actor
+which maps states to actions. The critic networks receives the
+action values from the actor network and states from the envi-
+ronment. With these actions and states, the critic networks ob-
+serve the action value function Qi(st, at, |θi). This action value
+function can lead to instability due to estimation in the bellman
+equation [29]. To overcome this instability, target networks are
+used which are copies of main networks. Using target networks
+signiﬁcantly enhances the stability of the training process.
+Complete training process of the TD3 agent is shown in Fig. 3.
+Here, training data is provided to the actor and critic networks by
+thereplaybuffer.Thenumberofepisodesthroughoutthetraining
+and the number of steps the agent takes per episode are initialized
+by the programmer. To encourage exploration, decaying noise
+variance is added to the actions of the actor network. During each
+episode, an action at time step t is acted upon the environment
+by the actor. As a consequence, the environment transitions to
+a new state deﬁned as st+1 and a reward rt is evaluated which
+is plotted graphically to better visualize the rising/falling nature
+of the reward function. These series of events are saved in the
+buffer memory as a tuple typically observed as (st, at, rt, st+1).
+Obviously, the actions taken in the beginning of the training
+might have lower reward and therefore buffer phases out the
+old experiences (considering a ﬁnite memory) and keeps record
+of experiences observed later. In this manner, the agent keeps
+training until convergence (maximum cumulative reward) in the
+rewardfunctionisachieved[30].Forfurtherdetailsregardingthe
+parameters updating process of the actor critic neural networks,
+the authors suggest reading [28].
+B. Choosing TD3 Over DDPG
+Technically, TD3 is an upgrade over DDPG approach. In
+DDPG,theimplementationofsinglecriticnetworkleadstoover-
+estimation of the Q-value. This drawback ultimately increases
+the variance in the target network. As discussed in [28], [29],
+over estimation of Q-value can lead to different value estimates
+using similar actions. This could adversely impact the learning
+of the DDPG agent. TD3 approach overcomes this drawback
+in DDPG approach by introducing a two critic networks (twin
+critic). In this case, both the twin critic networks estimate the
+Q-value however the target Q-value calculation uses minimum
+of the two Q-value estimates. In this manner, the overestimation
+problem is overcome and a more stable training can be achieved.
+Another drawback of DDPG approach is that it updates the
+actor and critic networks at every time step. Updating policy at
+every time step can lead to high invariance, ultimately leading
+to unstable training conditions. To overcome this drawback,
+the TD3 technique uses delayed policy update approach. TD3
+approach updates the policy network (actor) after a pre-speciﬁed
+(initialized by the programmer) updates of the critic updates.
+In this manner, the actor network update is delayed compared
+to the critic network updates thus allowing more time to the
+critic network to converge before the policy is updated. Clearly,
+the delay provided by the TD3 agent offers a more stable
+training options compared to the DDPG agent. Therefore, TD3
+technique is clearly a superior choice over DDPG approach for
+the implementation of VSG control [21], [28].
+C. Using TD3 for VSG Control.
+The main objective of the TD3 approach is to adaptively vary
+the parameters of VSG to improve its dynamic response. As
+discussed above, to train the DRL agent, three components are
+needed: 1) states; 2) actions; and 3) a reward function. The agent
+is trained for a number of episodes and during each episode the
+agent interacts with the environment by receiving information as
+states (inputs) and performing actions (output) from the search
+space. The agent measures the reward it receives from the reward
+function. The agent repeats this process to ﬁnd the actions that
+receives maximum cumulative reward. A general block diagram
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 6 ---
+1426
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+Fig. 4.
+Agent training framework in terms of proposed application.
+of the aforementioned training process is illustrated in Fig. 4.
+The function of the three components and their translation to
+the proposed application are given in the following subsections.
+D. Physical Afﬁliation of DRL Structure With VSG Control
+Each element of DRL framework in relation to the VSG
+control is given below. States: As mentioned, states are the
+observations of the agent from the environment in each episode.
+In the context of a VSG controller, the APL in GCM prioritizes
+to regulate the active power reference (Pref), while in IM, the
+VSG establishes its own frequency. However, the frequency is
+regulated at the nominal frequency reference using the presyn-
+chronization scheme. The RPL in GCM prioritizes regulation of
+Qref in GCM, while in IM, the VSG establishes its own voltage.
+From these physical expectations of the VSG, it can be observed
+that the frequency information of the APL of the VSG can be an
+effective way of informing the DRL agent about the dynamics of
+the VSG in both GCM and IM. While for the RPL, the reactive
+power in GCM provides necessary information for the agent to
+improve its RPL response. In RPL, the voltage in IM is regulated
+through secondary control technique, therefore, it is beyond the
+scope of the agent. From the above analysis, the overall states
+can be enlisted as:
+St = {fvsg, fref, df/dt, Qref, Qvsg}
+(9)
+Here, the terms fvsg and fref represents the frequency of the
+VSG and nominal frequency; df/dt is the RoCoF; Qref and Qvsg
+is the reactive power reference and output reactive power of VSG
+in GCM.
+Actions: To improve the transition mode performance of
+the conventional VSG control, the TD3 agent should learn a
+policy (π(s|a)) to select the best actions from the search space.
+The actions that generate maximum cumulative reward will be
+considered as the best actions. According to the APL and RPL,
+the following actions are deﬁned for the agent
+At = {Jvsg, Dvsg, K}
+(10)
+here, the terms Jvsg and Dvsg represents the virtual inertia and
+virtual damping parameters of the APL; and K represents the
+inertia constant of the RPL.
+Reward function: The purpose of the reward function is to
+guide the DRL agent towards achieving the best actions. For the
+TABLE I
+REWARD FUNCTION WEIGHTS
+proposed application, the reward function is designed according
+to the guidelines given in IEEE standard 1547 document [15].
+For instance, IEEE 1547 standard requirement for the frequency
+deviation limit is ± 0.1 Hz, beyond this limit the DER is expected
+to be isolated from the grid. The mathematical expression of the
+proposed reward function is deﬁned as
+r(f) = r(fdev) + r(df/dt) + r(Ts) + r(Qdev)
+(11)
+reward = −α(f −fref) −β(df/dt) −γ(ST) −ζ(Qdev)
+(12)
+Here, α is the weight used according to the deviation in fre-
+quency (fdev). If the fdev is less than ± 0.1 Hz, then a small
+weight is used. For a condition where fdev is greater than ±
+0.1 Hz, then a large weight is used for α . In this manner, the
+agent is penalized with worse reward if the frequency deviation
+is beyond the 0.11 Hz limit. On the other hand, if the frequency
+limit is not violated, then a smaller penalty is faced by the agent.
+In this manner, the agent will choose actions that increases
+the cumulative reward by keeping the frequency deviation
+minimum.
+Similarly, the term β is used to aggressively penalize the agent
+if the RoCoF is sensed to be beyond 2.51 Hz/s. Otherwise, β
+weight is small for RoCoF less than 2.51 Hz/s. The term γ is
+penalty weight for settling time of the frequency deviation. The
+settling time achieved by the model-based VSG control is used
+here. For instance, if the agent chooses actions that lead to an
+elongated settling time compared to the model-based VSG, then
+the agent receives a bad reward. Finally, ζ is the weight for the
+reactive power deviation (in GCM) of the reward function.
+E. Choosing Reward Function Weightages
+The conclusive remarks established in Section II-D can be
+used to guide the DRL agent according to the operation mode.
+The reward function should have an intense weightage criteria
+for RoCoF in IM while frequency should be the top priority
+during the GCM. For the proposed study, this approach is used
+in order to set the priorities of the DRL agent during training and
+all the weights of reward function are given in Table I. As shown
+in Table I, the weight constants βsmall and βlarge, which are
+the weight constants for the reward calculated from the RoCoF,
+are comparatively larger values for IM while smaller values for
+GCM. The DRL agent will receive a higher magnitude of reward
+for maintaining RoCoF in IM. In this manner, the agent is more
+sensitive towards the RoCoF in IM. Similarly, the agent receives
+higher reward by maintaining frequency deviation in GCM. Fur-
+thermore, the weightages for reactive power regulation in GCM
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 7 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1427
+Fig. 5.
+Overall structure of training and RTDS validation structure.
+TABLE II
+KEY SYSTEM PARAMETERS
+and settling time are used to allow lower priorities compared to
+RoCoF and frequency deviation.
+IV. NUMERICAL ANALYSIS AND DISCUSSION
+To demonstrate its performance, the proposed TD3 agent is
+trained using RL toolbox in MATLAB while the environment
+is based in SIMULINK. A 65 kVA rated VSG is used for
+which the detailed parameters are given in Table II. To further
+extend the practicality of the proposed method, real-time digital
+simulator (RTDS) hardware is used to conﬁrm the superiority of
+the proposed method over the conventional VSG control. The
+VSG control shown in Fig. 1 is modeled with the exact same
+power ratings and control parameters given in Table II. The DRL
+agent training in MATLAB and RTDS validation are shown in
+TABLE III
+TRAINING PARAMETERS
+Fig. 5. In addition, the detailed training parameters are given in
+Table III.
+The main objective of the proposed method is to improve the
+transition mode performance of the VSG control. For this pur-
+pose, several case studies are used to validate the superiority of
+the proposed model compared to the conventional model-based
+control method. This paper uses model-based approach reported
+in [31] which is further extended in [18] for VSG control. The
+reason to compare the proposed work with the model-based
+approach is to demonstrate that a model designed for a speciﬁc
+environment, i.e., single grid condition in this case, may not
+be feasible when the penetration levels of RESs rise. In all the
+simulation results, the VSG controlled inverter is transitioned to
+IM at t = 4 s, while GCM is activated at t = 8 s. In addition,
+the control models are tested for different grid conditions such
+as low/high X/R ratio and low/high SCR. The SCR is the
+short circuit capacity at the PCC to the rated capacity of the
+grid connected VSG, i.e. Sg/Srated [32]. The SCR is varied
+through increasing/decreasing the short circuit capacity at the
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 8 ---
+1428
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+Fig. 6.
+MATLAB RL Toolbox training of the Proposed DRL agent.
+Fig. 7.
+Frequency deviation of the VSG under weak grid scenario.
+PCC. Furthermore, the active and reactive power load during
+IM is 20 kW and 5 kVAR, respectively. The active and reactive
+power reference during GCM is 55 kW. The training of the
+proposed DRL agent is illustrated in Fig. 6. In this ﬁgure, the
+blue curve shows the actual reward of outcome of the DRL agent
+while the orange curve is the expected outcome. The DRL agent
+is trained for 2000 episodes and the agent reward converges
+after 1000 episodes. Further detailed discussion is given under
+the respective subheadings.
+A. VSG Performance Under Varying SCR and X/R = 1
+In this case study, a ﬁxed X/R ratio of 1 is considered while
+the SCR ratio is changed between 3 (weak grid condition) and 15
+(strong grid condition). The results are demonstrated in Figs. 7,
+8, 9, and 10. The frequency deviation and RoCoF in a weak grid
+situation can be observed in Figs. 7 and 8. In these ﬁgures, the
+VSG is disconnected from the grid at t = 4s and reconnected
+back to the grid at t = 8s. At t = 4s, the model-based controller
+experiences a signiﬁcant percentage overshoot (%OS) of 88.4%
+below −0.1 Hz whereas the proposed TD3 approach restricts
+the frequency peak within −0.1 Hz limit allowing 90.25%
+OS. Here, the %OS closer to the 100% is considered as an
+improvement. Moreover, after the ﬁrst peak, the model-based
+VSG experiences signiﬁcant oscillations which are suppressed
+Fig. 8.
+RoCoF of the VSG under weak grid scenario.
+Fig. 9.
+Frequency deviation of the VSG under Strong grid scenario.
+Fig. 10.
+RoCoF of the VSG under Strong grid scenario.
+by the proposed TD3 approach. In addition, the settling time
+of the TD3 approach and the conventional control method are
+almost similar. The same response can be observed in RoCoF
+(Fig. 8) as well where the proposed TD3 approach restricts the
+RoCoF within 2.5 Hz/s limit during transition to IM. Similarly,
+during the grid connection, the VSG experiences a high %OS
+amplitude of 83.14% beyond 0.1 Hz for frequency and breaches
+the 2.5 Hz/s limit for RoCoF, whereas the VSG, after using
+the proposed TD3 approach, restricts the frequency at 0.05 Hz
+(93.4.7%OS) and RoCoFwithin 1 Hz/s. It is pertinent to observe
+that, in both IM as well as GCM the settling time has not been
+compromised to overcome the overshoot behavior and remains
+the same for both methods.
+To demonstrate a strong grid condition, Figs. 9 and 10 illus-
+trates VSG control under SCR = 15 and X/R = 1. Here, in IM
+situation for conventional VSG control, the %OS for frequency
+deviation is 94.15% (within the 0.1 Hz limit) and RoCoF is
+within 2.5 Hz/s. In GCM, the conventional control allows %OS
+of 84.3% and RoCoF of 4 Hz/s which is beyond the allowable
+limit. Nevertheless, as observed in Figs. 9 and 10, the proposed
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 9 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1429
+Fig. 11.
+Virtual Inertia parameter variation under varying grid SCR and ﬁxed
+X/R=1.
+Fig. 12.
+Virtual damping parameter variation under varying grid SCR and
+ﬁxed X/R=1.
+Fig. 13.
+Reactive Power inertia parameter.
+TD3 algorithm signiﬁcantly reduces the %OS of frequency
+to 95.7% in IM and 94.15% in GCM. Similarly, the RoCoF
+deviations are 2.5 Hz/s for IM condition and 0.5 Hz/s for GCM
+condition. In addition, the settling time of the VSG in both IM
+and GCM is also not compromised to achieve lower overshoots.
+The above analysis conﬁrms the superiority of the proposed
+TD3 based VSG control algorithm over the model-based control
+method.
+The adaptive Jvsg, Dvsg, and K parameters are illustrated in
+Figs. 11, 12, and 13, respectively. In Figs. 11 and 12, SCR =
+3 and SCR = 15 illustrates weak and strong grid conditions,
+respectively. In Figs. 11 and 12 after t = 4 s, the proposed TD3
+agent increases the virtual inertia Jvsg and damping Dvsg for
+both strong and weak grid conditions to overcome the overshoot
+in RoCoF and frequency response, respectively, when the VSG
+transitions to IM condition. However, the response of Jvsg and
+Dvsg in weak grid scenario is more aggressive (magnitude peak
+Jvsg = 5.7, Dvsg = 152) compared to strong grid condition
+Fig. 14.
+Frequency deviation of the VSG under weak grid scenario.
+Fig. 15.
+RoCoF of the VSG under weak grid scenario.
+(magnitude peak Jvsg = 4.48, Dvsg = 136). After the RoCoF
+and frequency reaches a steady-state condition, the TD3 agent
+reduces the virtual inertia to a lower value. Similarly, at t = 8 s
+the TD3 agent increases the virtual inertia and virtual damping
+with a slightly smaller difference in peak for both strong and
+weak grid to overcome the overshoot due to transition to GCM.
+However, the virtual inertia and damping in weak grid takes
+more time to settle down at steady-state as compared to the
+strong grid condition. This situation is exactly reﬂected from
+the RoCoF and frequency response in Figs. 7 and 8 where it
+takes longer for the system to settle down during weak grid. It
+is important to highlight that, the term K is kept at maximum
+value in IM, while in GCM, the TD3 agent reduces the value of
+K to a smaller value. The analytical analysis shows that the VSG
+experiences oscillations if K is kept large during GCM while
+small in IM. In these ﬁgures it can be observed that, the DRL
+agent successfully vary the Jvsg, Dvsg, parameters in IM and
+GCM, and K in GCM, in order to achieve the best performance
+outcomes during transition mode.
+B. VSG Performance Under Varying SCR and X/R = 3
+In this case study, the varying SCR conditions are tested for
+the impedance ratio X/R = 3 . In Figs. 14 and 15, the frequency
+and RoCoF response is illustrated for a weak grid scenario. In
+IM, the proposed TD3 based VSG control performs slightly
+better than the model-based VSG control. However, at t=8s,
+the transition to GCM for the proposed TD3 approach allows
+95.47% %OS while the conventional VSG control experiences
+a %OS of 85.5%. Similarly, in Fig. 15, superior performance
+is observed for TD3 approach which successfully limits RoCoF
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 10 ---
+1430
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+Fig. 16.
+Frequency deviation of the VSG under strong grid scenario.
+Fig. 17.
+RoCoF of the VSG under strong grid scenario.
+Fig. 18.
+Virtual Inertia parameter variation under varying grid SCR and ﬁxed
+X/R=3.
+to less than 1 Hz/s compared to the conventional model-based
+VSG control.
+Furthermore, strong grid conditions are demonstrated in
+Figs. 16 and 17. In these ﬁgures, the VSG control signiﬁcantly
+outperforms the model-based VSG control in both IM as well as
+GCM. For instance, the TD3 approach allows %OS of 94.4% for
+IM while 95.45% for GCM. On the contrary, the model-based
+VSG control allows 93% %OS for IM while 86.5% %OS during
+transition to GCM. Finally, the Jvsg and Dvsg parameters for
+both model-based and the proposed TD3 based VSG control are
+illustrated in Figs. 18 and 19. In these ﬁgures, it can be observed
+that the TD3 agent successfully vary the VSG control parameters
+to achieve the best performance outcome deﬁned by the reward
+function.
+C. VSG Performance Validation in RTDS
+To further demonstrate the practicality of the proposed
+method, validation in RTDS is presented. For this purpose, the
+VSG model along with its presynchronization and secondary
+Fig. 19.
+Virtual damping parameter variation under varying grid SCR and
+ﬁxed X/R=3.
+control voltage regulation scheme is built in RSCAD software.
+The actions of the DRL agent are imported to the RSCAD
+software. Similar to previous case studies, IM transition and
+GCM transition performance of VSG is tested under differ-
+ent SCR and X/R ratios. Different than previous case studies,
+the RTDS validation of the proposed model is compared to
+a tuned (best performing Jvsg, Dvsg and K) VSG control
+model.
+Figs. 20 and 21 illustrate the frequency and RoCoF response
+comparison of VSG control under the proposed TD3 algorithm
+and tuned VSG control algorithm. Here, the VSG control at
+t = 2s demonstrates transition to IM condition while transition
+to GCM is simulated at t = 12s. In Fig. 20(a) (far left), the
+frequency deviation (in weak grid and low X/R ratio) using
+manually tuned VSG control experiences signiﬁcant peak over-
+shoot especially in IM (in green). The frequency performance
+using TD3 based VSG control (red) is signiﬁcantly improved
+during transition to IM. For GCM, the proposed TD3 approach
+offers an enhanced performance over the tuned VSG control
+method. Quantitatively, the TD3 approach allows %OS of 95%
+in IM and 96.53% in GCM. On the contrary, the model-based
+tuned VSG control offers 90% %OS in IM and 95.7% OS in
+GCM. For Fig. 20(b) and (c), the frequency deviation for the
+proposed approach offers slight improvement over the conven-
+tionally tuned VSG control. On the contrary, in Fig. 20(d), the
+conventional tuned control shows slightly better response in
+overshoot while transitioning to GCM however the settling time
+is compromised. In this case during GCM, the TD3 approach
+experiences 95.5% %OS while the conventionally tuned con-
+troller offers a slight improvement of 96.2% %OS . Similarly,
+in Fig. 21(a), (b) and (d), the RoCoF response under the tuned
+VSG control experiences 1.1 Hz/s peak while the peak event
+intensiﬁes to 2.1 Hz/s for Fig. 21(c). However, using the pro-
+posed TD3 approach, the RoCoF is reduced to 0.6 Hz/s (for
+SCR = 3 & X/R=1), and 1.1 Hz/s (for SCR = 3 & X/R = 3).
+For the RoCoF in Fig. 21(b) and (d), a slight improvement is
+observed for TD3 approach compared to the tuned VSG control
+method.
+To summarize, the tuned VSG control approach serves the
+purpose of VSG operation in IM while the tuning parameters
+may not satisfy a variety of grid conditions. On the contrary,
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 11 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1431
+Fig. 20.
+Frequency response under varying grid conditions in RTDS.
+Fig. 21.
+RoCoF response under varying grid conditions in RTDS.
+the proposed TD3 approach can gather experiences and en-
+able satisfactory operation of VSG in IM (under the inﬂu-
+ence of presynchronization scheme) as well as in varying grid
+conditions.
+V. CONCLUSION
+This study addressed the performance issues in conventional
+VSG control under IM and GCM transition considering the vari-
+ations in grid conditions and the inﬂuence of presynchronization
+schemes. To improve the performance of conventional VSG
+control under varying grid conditions and presynchronization
+scheme, this study proposes a data-driven adaptive control ap-
+proach,i.e.,TD3basedDRLmethod,toadaptivelyvarytheJvsg,
+Dvsg, and K parameters of the conventional VSG control. In
+order to obtain the best performing actions from the DRL agent,
+a unique reward function is designed by taking the physical
+characteristics of the VSG model into account. Furthermore,
+the proposed model and conventional VSG control model is
+tested and compared in MATLAB/SIMULINk environment and
+RTDS simulator. The demonstrated results conﬁrm that the pro-
+posed TD3 approach signiﬁcantly outperforms the conventional
+model-based VSG control as well as the tuned VSG control
+model. According to the RTDS validation results, the proposed
+model reduces the frequency deviation from 0.1 Hz (allowed by
+tuned VSG control in Fig. 20(a) to 0.05 Hz while the RoCoF
+is reduced to 0.6 Hz/s from 1.1 Hz (allowed by tuned VSG
+controlinFig.21(a)underweakgridconditionduringX/R = 1.
+Similarly, in strong grid condition, the proposed TD3 approach
+reduces the RoCoF to almost 1 Hz/s from 2.2 Hz/s (under tuned
+VSG control). The quantitative analysis, MATLAB/SIMULINK
+simulation, and RTDS real-time validation suggest that the pro-
+posed TD3 approach outperforms the conventional VSG control
+to overcome varying grid condition issues and the impact of
+presynchonization on the performance of VSG.
+In terms of future work, this study suggests investigating ap-
+plication of multi-agent DRL based control for VSG controlled
+inverters. UsingmultipleDRLagentsforIMandGCMoperation
+of VSG can further improve the policy.
+REFERENCES
+[1] Q.-C. Zhong, “Power-electronics-enabled autonomous power systems:
+Architecture and technical routes,” IEEE Trans. Ind. Electron., vol. 64,
+no. 7, pp. 5907–5918, Jul. 2017.
+[2] K. M. Cheema, “A comprehensive review of virtual synchronous genera-
+tor,” Int. J. Elect. Power Energy Syst., vol. 120, 2020, Art. no. 106006.
+[Online]. Available: https://www.sciencedirect.com/science/article/pii/
+S0142061519342723
+[3] X. Meng, J. Liu, and Z. Liu, “A generalized droop control for grid-
+supporting inverter based on comparison between traditional droop control
+and virtual synchronous generator control,” IEEE Trans. Power Electron.,
+vol. 34, no. 6, pp. 5416–5438, Jun. 2019.
+[4] T.-V. Tran, T.-W. Chun, H.-H. Lee, H.-G. Kim, and E.-C. Nho, “PLL-based
+seamless transfer control between grid-connected and islanding modes in
+grid-connected inverters,” IEEE Trans. Power Electron., vol. 29, no. 10,
+pp. 5218–5228, Oct. 2014.
+[5] M. Li et al., “Uniﬁed modeling and analysis of dynamic power coupling
+for grid-forming converters,” IEEE Trans. Power Electron., vol. 37, no. 2,
+pp. 2321–2337, Feb. 2022.
+[6] D. S. Ochs, B. Mirafzal, and P. Sotoodeh, “A method of seamless tran-
+sitions between grid-tied and stand-alone modes of operation for utility-
+interactive three-phase inverters,” IEEE Trans. Ind. Appl., vol. 50, no. 3,
+pp. 1934–1941, May/Jun. 2014.
+[7] M. A. Abusara, J. M. Guerrero, and S. M. Sharkh, “Line-interactive ups
+for microgrids,” IEEE Trans. Ind. Electron., vol. 61, no. 3, pp. 1292–1300,
+Mar. 2014.
+[8] M. N. Arafat, A. Elrayyah, and Y. Sozer, “An effective smooth tran-
+sition control strategy using droop-based synchronization for paral-
+lel inverters,” IEEE Trans. Ind. Appl., vol. 51, no. 3, pp. 2443–2454,
+May/Jun. 2015.
+[9] J. Driesen and K. Visscher, “Virtual synchronous generators,” in Proc.
+IEEE Power Energy Soc. Gen. Meeting - Convers. Del. Elect. Energy 21st
+Century, 2008, pp. 1–3.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 12 ---
+1432
+IEEE TRANSACTIONS ON POWER DELIVERY, VOL. 40, NO. 3, JUNE 2025
+[10] Q.-C. Zhong and G. Weiss, “Synchronverters: Inverters that mimic
+synchronous generators,” IEEE Trans. Ind. Electron., vol. 58, no. 4,
+pp. 1259–1267, Apr. 2011.
+[11] Q.-C. Zhong, P.-L. Nguyen, Z. Ma, and W. Sheng, “Self-synchronized
+synchronverters:
+Inverters
+without
+a
+dedicated
+synchronization
+unit,” IEEE Trans. Power Electron., vol. 29, no. 2, pp. 617–630,
+Feb. 2014.
+[12] V.L. Srinivas, B. Singh, and S. Mishra, “Seamless mode transition tech-
+nique for virtual synchronous generators and method thereof,” IEEE Trans.
+Ind. Informat., vol. 16, no. 8, pp. 5254–5266, Aug. 2020.
+[13] W. Tahir, M. Farhan, A. R. Bhatti, A. D. Butt, and G. Farid, “A modiﬁed
+control strategy for seamless switching of virtual synchronous generator-
+based inverter using frequency, phase, and voltage regulation,” Int. J. Elect.
+Power Energy Syst., vol. 157, 2024, Art. no. 109805. [Online]. Available:
+https://www.sciencedirect.com/science/article/pii/S0142061524000267
+[14] M. Ramezani, S. Li, F. Musavi, and S. Golestan, “Seamless transition of
+synchronousinvertersusingsynchronizingvirtualtorqueandﬂuxlinkage,”
+IEEE Trans. Ind. Electron., vol. 67, no. 1, pp. 319–328, Jan. 2020.
+[15] IEEE Standard for Interconnection and Interoperability of Distributed
+Energy Resources With Associated Electric Power Systems Inter-
+faces, IEEE Standard 1547-2018 (Revision IEEE Standard 1547-2003),
+2018.
+[16] H. Wu et al., “Small-signal modeling and parameters design for virtual
+synchronous generators,” IEEE Trans. Ind. Electron., vol. 63, no. 7,
+pp. 4292–4303, Jul. 2016.
+[17] D. B. Rathnayake, R. Razzaghi, and B. Bahrani, “Generalized virtual
+synchronous generator control design for renewable power systems,” IEEE
+Trans. Sustain. Energy, vol. 13, no. 2, pp. 1021–1036, Apr. 2022.
+[18] N. Mohammed, M. H. Ravanji, W. Zhou, and B. Bahrani, “Online grid
+impedance estimation-based adaptive control of virtual synchronous gen-
+erators considering strong and weak grid conditions,” IEEE Trans. Sustain.
+Energy, vol. 14, no. 1, pp. 673–687, Jan. 2023.
+[19] M.Céspedesand J.Sun,“Onlinegrid impedanceidentiﬁcation for adaptive
+control of grid-connected inverters,” in Proc. 2012 IEEE Energy Convers.
+Congr. Expo., 2012, pp. 914–921.
+[20] N. Hoffmann and F. W. Fuchs, “Minimal invasive equivalent grid
+impedance estimation in inductive–resistive power networks using ex-
+tended Kalman ﬁlter,” IEEE Trans. Power Electron., vol. 29, no. 2,
+pp. 631–641, Feb. 2014.
+[21] O. Oboreh-Snapps et al., “Virtual synchronous generator control using
+twin delayed deep deterministic policy gradient method,” IEEE Trans.
+Energy Convers., vol. 39, no. 1, pp. 214–228, Mar. 2024.
+[22] Z. Benhmidouch et al., “A novel reinforcement learning policy opti-
+mization based adaptive VSG control technique for improved frequency
+stabilization in AC microgrids,” Electric Power Syst. Res., vol. 230,
+2024, Art. no. 110269. [Online]. Available: https://www.sciencedirect.
+com/science/article/pii/S0378779624001573
+[23] M. Yang, X. Wu, and M. C. Loveth, “A deep reinforcement learning design
+for virtual synchronous generators accommodating modular multilevel
+converters,” Appl. Sci., vol. 13, no. 10, 2023, Art. no. 5879. [Online].
+Available: https://www.mdpi.com/2076-3417/13/10/5879
+[24] Y. Li et al., “Data-driven optimal control strategy for virtual synchronous
+generator via deep reinforcement learning approach,” J. Modern Power
+Syst. Clean Energy, vol. 9, no. 4, pp. 919–929, 2021.
+[25] S. Fahad, A. Goudarzi, and J. Xiang, “Demand management of active dis-
+tribution network using coordination of virtual synchronous generators,”
+IEEE Trans. Sustain. Energy, vol. 12, no. 1, pp. 250–261, Jan. 2021.
+[26] H. Li, K. Meng, Y. Peng, and X. Li, “Control strategy for seamless switch-
+ing of virtual synchronous generators based on secondary frequency and
+voltage regulation,” Alexandria Eng. J., vol. 61, no. 12, pp. 10477–10484,
+2022. [Online]. Available: https://www.sciencedirect.com/science/article/
+pii/S1110016822002320
+[27] Y. A.-R. I. Mohamed and E. F. El-Saadany, “Adaptive decentralized droop
+controller to preserve power sharing stability of paralleled inverters in
+distributed generation microgrids,” IEEE Trans. Power Electron., vol. 23,
+no. 6, pp. 2806–2816, Nov. 2008.
+[28] S. Fujimoto, H. van Hoof, and D. Meger, “Addressing function approx-
+imation error in actor-critic methods,” in Proc. Int. Conf. Mach. Learn.,
+2018, Art. no. 3544558. [Online]. Available: https://api.semanticscholar.
+org/CorpusID
+[29] B. She et al., “Inverter PQ control with trajectory tracking capability
+for microgrids based on physics-informed reinforcement learning,” IEEE
+Trans. Smart Grid, vol. 15, no. 1, pp. 99–112, Jan. 2024.
+[30] B. She, F. Li, H. Cui, J. Zhang, and R. Bo, “Fusion of microgrid control
+with model-free reinforcement learning: Review and vision,” IEEE Trans.
+Smart Grid, vol. 14, no. 4, pp. 3232–3245, Jul. 2023.
+[31] J. M. Guerrero, M. Chandorkar, T.-L. Lee, and P. C. Loh, “Advanced
+control architectures for intelligent microgrids—part I: Decentralized
+and hierarchical control,” IEEE Trans. Ind. Electron., vol. 60, no. 4,
+pp. 1254–1262, Apr. 2013.
+[32] W. Rui, S. Qiuye, M. Dazhong, and H. Xuguang, “Line impedance
+cooperative stability region identiﬁcation method for grid-tied inverters
+under weak grids,” IEEE Trans. Smart Grid, vol. 11, no. 4, pp. 2856–2866,
+Jul. 2020.
+Shah Fahad received the B.S. degree in electri-
+cal (power) engineering from COMSATS University,
+Abbottabad, Pakistan, in 2015, the M.S. degree in
+electrical power and control from CECOS University,
+Peshawar, Pakistan, in 2018, and the Ph.D. degree in
+electrical engineering with the College of Electrical
+Engineering, Zhejiang University, China, in 2022.
+He was a Postdoctoral Research Scholar with the
+Missouri University of Science & Technology, Rolla,
+MO, USA, till 2024. He is currently working as a
+Senior Systems Engineer, ETAP, CA, USA, where
+he is also Co-Leading multiple projects related to microgrid control. His re-
+search interests include coordination control of converter-interfaced distributed
+generators, hierarchical control of microgrids, and applications of artiﬁcial
+intelligence/machine learning aided control techniques in RESs based Power
+Systems. Dr. Fahad was the recipient of the fully-funded scholarship from the
+CSC in 2018 to support his Ph.D. studies.
+Buxin She (Member, IEEE) received the B.S.E.E
+and M.S.E.E degrees in electrical engineering from
+Tianjin University, Tianjin, China, in 2017 and 2019,
+respectively, and the Ph.D. degree in electrical engi-
+neering from the University of Tennessee, Knoxville,
+TN, USA, in 2023. He is currently a Research En-
+gineer with Paciﬁc Northwest National Laboratory
+(PNNL), where he also Leads two PNNL Labora-
+tory Directed Research and Development (LDRD)
+Projects and Co-Leads one project sponsored by the
+DOE Wind Energy Technologies Ofﬁce (WETO). His
+research interests include modeling, control, and stability analysis of IBRs,
+dynamics-informed power system planning and operation, and resilience anal-
+ysis of power systems. He is the Chair of the IEEE Task Force on Virtual Inertia
+Scheduling and Control for IBR-dominant Power Systems. He was a Student
+Guest Editor of IET-RPG. He was also an outstanding Reviewer of IEEE OPEN
+ACCESS JOURNAL OF POWER AND ENERGY in 2020 and JOURNAL OF MODERN
+POWER SYSTEMS AND CLEAN ENERGY in 2022 and 2023.
+Junjie Yin (Student Member, IEEE) received the
+B.S.E.E. degree from North China Electric Power
+University, Beijing, China, in 2020, and the M.S.E.E.
+degree from Southeast University, Nanjing, China,
+in 2023. He is currently working toward the Ph.D.
+degree in electrical engineering with the University
+of Tennessee, Knoxville, TN, USA. His research in-
+terests include power system dynamics, optimization,
+and scheduling.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+--- PAGE 13 ---
+FAHAD et al.: DATA-DRIVEN ADAPTIVE CONTROL APPROACH FOR ENHANCING THE DYNAMIC RESPONSE OF VSGs
+1433
+Fangxing Li (Fellow, IEEE) received the B.S.E.E.
+and M.S.E.E. degrees from Southeast University,
+Nanjing, China, in 1994 and 1997, respectively, and
+the Ph.D. degree from Virginia Tech, Blacksburg, VA,
+USA, in 2001. He is currently the John W. Fisher
+Professor in electrical engineering and the Direc-
+tor of CURENT with the University of Tennessee,
+Knoxville, TN, USA. His research interests include
+resilience, artiﬁcial intelligence in power, microgrid,
+and electricity markets. From 2020 to 2021, he was
+the Chair of IEEE PES Power System Operation,
+Planning and Economics (PSOPE) Committee. Since 2019, he has been the
+Chair of IEEE WG on Machine Learning for Power Systems and has been
+the Editor-In-Chief of IEEE OPEN ACCESS JOURNAL OF POWER AND ENERGY
+(OAJPE) since 2020. Prof. Li was the recipient the numerous awards and honors
+including a R&D 100 Award in 2020, IEEE PES Technical Committee Prize
+Paper Award twice in 2024 and 2019, six Best Paper awards at international
+journals, and seven Best Papers/Posters at international conferences.
+Hantao Cui (Senior Member, IEEE) received the
+B.S. and M.S. degrees in electrical engineering from
+Southeast University, Nanjing, China, in 2011 and
+2013, respectively, and the Ph.D. degree in electri-
+cal engineering from the University of Tennessee,
+Knoxville, TN, USA, in 2018. From 2021 to 2024, he
+was an Assistant Professor with Oklahoma State Uni-
+versity, Stillwater, OK, USA. He was also the Chief
+Technologist with CURENT Large-Scale Testbed
+(LTB). He is currently an Associate Professor of elec-
+trical and computer engineering with North Carolina
+State University, Raleigh, NC, USA. He is the author of ANDES for power
+systems modeling and analysis. He was the recipient of the NSF CAREER
+Award and 2020 R&D 100 Awards. He is the Chair of the IEEE PES Computer
+and Analytical Methods Subcommittee (CAMS) and has been an Associate
+Editor for the JOURNAL OF MODERN POWER SYSTEMS AND CLEAN ENERGY
+since 2019.
+Rui Bo (Senior Member, IEEE) received the B.S.E.E.
+and M.S.E.E. degrees in electric power engineering
+from Southeast University, Nanjing, China, in 2000
+and 2003, respectively, and the Ph.D. degree in elec-
+trical engineering from the University of Tennessee,
+Knoxville, TN, USA, in 2009. He is currently an As-
+sociate Professor with Electrical and Computer Engi-
+neering Department, Missouri University of Science
+andTechnology(formerlytheUniversityofMissouri-
+Rolla), Rolla, MO, USA. From 2009 to 2017, he
+was a Principal Engineer and Project Manager with
+Midcontinent Independent System Operator (MISO). His research interests
+include computation, optimization and economics in power system operation
+and planning, high performance computing, electricity market simulation, eval-
+uation, and design. He is an Associate Editor for IEEE TRANSACTIONS ON
+POWER SYSTEMS, and IEEE TRANSACTIONS ON ENERGY MARKETS, POLICY
+AND REGULATION. He is the Chair of IEEE Power and Energy Society (PES)
+Bulk Power System Planning Subcommittee, and the Vice-Chair of IEEE PES
+Power System Economics Subcommittee. He was the recipient of a number
+of awards and honors including 2024 National Science Foundation CAREER
+Award, 2020 University of Missouri System President’s Award for Career
+Excellence - Early Career, 2020 Missouri S&T Faculty Excellence Award,
+2018 DARPA Young Faculty Award, and 2015 MISO Outstanding Achievement
+Award.
+Authorized licensed use limited to: Institute of Software. Downloaded on October 10,2026 at 06:47:44 UTC from IEEE Xplore.  Restrictions apply. 

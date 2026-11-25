@@ -1,0 +1,207 @@
+{
+  "map_manifest": {
+    "map_id": "GRID33-K2-TIE",
+    "fidelity": "paper_adapted_ideal_voltage_source_no_SOC_or_current_limit",
+    "buses": 33,
+    "branches": 38,
+    "initially_closed_branches": 33,
+    "source_buses": [
+      1,
+      18,
+      33
+    ],
+    "added_tie": {
+      "buses": [
+        12,
+        31
+      ],
+      "r_ohm": 2.0,
+      "x_ohm": 2.0,
+      "line_l_h": 0.005305164769729845,
+      "initial_closed": true,
+      "provenance": "benchmark_assumption_paper_impedance_missing"
+    },
+    "control_buses": [
+      18,
+      33
+    ],
+    "external_buses": [
+      1
+    ],
+    "agents": 2,
+    "source_monitors": 3,
+    "electrical_coordinates": 318,
+    "operating_point": {
+      "base_mva": 10.0,
+      "residual_pu": 9.744913209708272e-13,
+      "minimum_voltage_pu": 0.9787948444638848,
+      "maximum_voltage_pu": 1.0,
+      "total_generation_mw": 3.7864896841747946,
+      "scope": "balanced_PQ_PV_unconstrained_no_thermal_Q_limit_or_dynamic_feasibility_claim"
+    },
+    "case": {
+      "name": "case33bw",
+      "base_mva": 10.0,
+      "buses": 33,
+      "source_generators": 3,
+      "source_branches": 38,
+      "closed_source_branches": 33,
+      "load_mw": 3.7150000000000003,
+      "load_mvar": 2.3,
+      "conversions": [
+        "demand_kW_kVAr_to_MW_MVAr",
+        "branch_ohm_to_pu_on_case_voltage_and_MVA"
+      ],
+      "source_sha256": "b40831eeb444669ae876e2996f0dda9f05cd83e81b314b8dfca51e4890cca95d",
+      "source_url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case33bw.m",
+      "source_commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
+      "scope": "power_flow_data_not_a_dynamic_VSG_map"
+    },
+    "pset_mw": [
+      1.78648968417491,
+      0.9999999999998904,
+      0.9999999999999942
+    ],
+    "source_capacity_mva": [
+      null,
+      10.0,
+      10.0
+    ],
+    "source_roles": [
+      "fixed_frequency_Thevenin_grid",
+      "ideal_VSG",
+      "ideal_VSG"
+    ],
+    "voltage_base_v": 12660.0,
+    "network_base_va": 10000000.0,
+    "controller_base_w": 1000000000.0,
+    "baseline_M": [
+      0.0001061032953945969,
+      0.0001061032953945969,
+      0.0001061032953945969
+    ],
+    "baseline_D": [
+      0.0005305164769729845,
+      0.0005305164769729845,
+      0.0005305164769729845
+    ],
+    "controller_unit_mapping": {
+      "rated_va": 10000000.0,
+      "reference_hz": 60.0,
+      "controller_power_w": 1000000000.0,
+      "equation": "M*d_deltaOmega_dt=deltaP/controller_power_w-D*deltaOmega",
+      "m_from_h": "2*H*rated_va/(omega0*controller_power_w)",
+      "d_from_droop": "rated_va/(droop_fraction*omega0*controller_power_w)",
+      "scope": "D_is_total_linear_frequency_feedback_droop_equivalent_not_separately_identified_physical_damping"
+    },
+    "external_parameter_slots_unused_in_fixed_clock_equation": true,
+    "source_emf_magnitude_pu": [
+      1.0039162263670178,
+      0.9995265589618442,
+      1.0023584506616856
+    ],
+    "source_emf_phase_rad": [
+      0.004085388933781468,
+      0.058743374005495314,
+      0.02025952684051508
+    ],
+    "initial_bus_voltage_magnitude_pu": [
+      1.0,
+      0.9984990869823251,
+      0.992246073772084,
+      0.9905591218380201,
+      0.9891914610163015,
+      0.9852313002387185,
+      0.9833286184393639,
+      0.9833949254701556,
+      0.9843509300388719,
+      0.9858393366253946,
+      0.986318001552503,
+      0.9873601835322224,
+      0.9889538863202041,
+      0.9891056834174391,
+      0.9906601062259105,
+      0.9932067543265233,
+      0.9968173793551472,
+      1.0,
+      0.997971505621158,
+      0.9943992191619674,
+      0.9936957614683357,
+      0.9930592893989001,
+      0.9886947724122888,
+      0.9820877640298518,
+      0.9787948444638848,
+      0.9850826752321583,
+      0.9850058904623316,
+      0.98461706384719,
+      0.9847335670513063,
+      0.9855618492153315,
+      0.9916113887438934,
+      0.9949075314783539,
+      1.0
+    ],
+    "initial_bus_voltage_phase_rad": [
+      0.0,
+      0.0004052038465013073,
+      0.0026340014885785023,
+      0.004365165960490921,
+      0.006127481043247625,
+      0.009757115345760412,
+      0.010058119580549972,
+      0.01193761410003854,
+      0.01529529175125558,
+      0.018819610942760828,
+      0.01929175262500224,
+      0.020153279492376577,
+      0.028326109191635487,
+      0.03246088492338491,
+      0.03611350784391598,
+      0.0403256094509817,
+      0.05187391840527348,
+      0.056375820239288776,
+      0.0002167309253957414,
+      -0.0009488189617589159,
+      -0.0012856768836169907,
+      -0.0016397555527696934,
+      0.0021037097717342837,
+      0.0005843401441623195,
+      -0.00016378940210258044,
+      0.010153502814273279,
+      0.01071870062356942,
+      0.01324743695301682,
+      0.015327027709053795,
+      0.016358582880046674,
+      0.016813800527439245,
+      0.01684768836069184,
+      0.01797360851243022
+    ],
+    "inertia_H_s": 2.0,
+    "droop_fraction": 0.05,
+    "reference_hz": 60.0,
+    "source_series_r_ohm": 0.01,
+    "source_series_l_h": 0.001,
+    "open_contact_r_ohm": 1000000.0,
+    "emt_steady_residual_pu": 6.15455934024051e-07,
+    "assumptions": [
+      "added_VSG_dispatch_1MW_each_voltage_setpoint_1pu",
+      "balanced_PV_power_flow_then_constant_Z_demands",
+      "independent_grounded_phase_extension_Z0_equals_Z1_is_an_assumption",
+      "5_original_open_ties_represented_by_finite_1Mohm_contacts",
+      "external_grid_frequency_is_fixed_not_a_third_RL_agent"
+    ]
+  },
+  "task": "synchronize",
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "status": "configuration_only_requires_per_case_native_gate_and_task_feasibility",
+  "minimum_observation_after_last_command_s": 30.0,
+  "exclusions": [
+    "single_phase_fault_pending_zero_sequence_qualification",
+    "communication",
+    "charging_station"
+  ],
+  "feasibility": "rated_frequency_success_is_not_guaranteed_by_synchronization_success"
+}

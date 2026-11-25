@@ -1,0 +1,322 @@
+mode: TRAIN
+algo_id: null
+multi_algo_eval: null
+log_level: INFO
+env_cfg:
+  metric_cfgs:
+  - name: package_angle
+    impl_id: multiwalker.package_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: delta_angle
+    impl_id: multiwalker.delta_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: delta_delta_angle
+    impl_id: multiwalker.delta_delta_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: package_x
+    impl_id: multiwalker.package_progress
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: episode_termination
+    impl_id: multiwalker.episode_termination
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: early_stop
+    impl_id: multiwalker.early_stop
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  playbook_specs:
+  - name: curriculum_learning
+    impl_id: custom.transient.curriculum
+    params:
+      stages:
+      - start_step: 20000000
+        end_step: 30000000
+        event_type: WEIGHT_CHANGE
+        trigger_prob: 0.05
+      - start_step: 30000000
+        end_step: 40000000
+        event_type: OUTAGE
+        trigger_prob: 0.05
+      weight_scales:
+      - LARGE
+      - SMALL
+      - NEGATIVE_LARGE
+      - NEGATIVE_SMALL
+      outage_scales:
+      - LARGE
+      - SMALL
+      - NEGATIVE_LARGE
+      - NEGATIVE_SMALL
+  eval_playbook_specs: null
+  summary_specs: []
+  env_id: PETTINGZOO_MW
+  n_walkers: 3
+  position_noise: 0.001
+  angle_noise: 0.001
+  forward_reward: 1.0
+  terminate_reward: -10.0
+  fall_reward: -10.0
+  shared_reward: true
+  terminate_on_fall: true
+  remove_on_fall: false
+  terrain_length: 600
+  max_cycles: 1000
+  scenario: raw
+  use_angle_reward: false
+  talk: false
+  is_eval: false
+  terrain_config: []
+  disturbs:
+    friction:
+      disturb_enabled: false
+      obs_enabled: false
+    motor:
+      disturb_enabled: false
+      obs_enabled: false
+    package_mass:
+      disturb_enabled: false
+      obs_enabled: false
+    skill_move_speed:
+      disturb_enabled: false
+      obs_enabled: false
+  reward_factor: null
+  eval_disturb: []
+  baseline_compatible_obs: true
+  terrain_roughness: 1.0
+eval_env_cfg:
+  metric_cfgs:
+  - name: package_angle
+    impl_id: multiwalker.package_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: delta_angle
+    impl_id: multiwalker.delta_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: delta_delta_angle
+    impl_id: multiwalker.delta_delta_angle
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: package_x
+    impl_id: multiwalker.package_progress
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: episode_termination
+    impl_id: multiwalker.episode_termination
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  - name: early_stop
+    impl_id: multiwalker.early_stop
+    params: {}
+    wandb_summary: null
+    grouped_params: null
+  playbook_specs: []
+  eval_playbook_specs: null
+  summary_specs: []
+  env_id: PETTINGZOO_MW
+  n_walkers: 3
+  position_noise: 0.001
+  angle_noise: 0.001
+  forward_reward: 1.0
+  terminate_reward: -10.0
+  fall_reward: -10.0
+  shared_reward: true
+  terminate_on_fall: true
+  remove_on_fall: false
+  terrain_length: 600
+  max_cycles: 1000
+  scenario: raw
+  use_angle_reward: false
+  talk: false
+  is_eval: false
+  terrain_config: []
+  disturbs:
+    friction:
+      disturb_enabled: false
+      obs_enabled: false
+    motor:
+      disturb_enabled: false
+      obs_enabled: false
+    package_mass:
+      disturb_enabled: false
+      obs_enabled: false
+    skill_move_speed:
+      disturb_enabled: false
+      obs_enabled: false
+  reward_factor: null
+  eval_disturb: []
+  baseline_compatible_obs: true
+  terrain_roughness: 1.0
+train_algo_cfg:
+  seed:
+    seed_specify: true
+    seed: 1
+  device:
+    cuda: false
+    cuda_deterministic: false
+    torch_threads: 4
+  train:
+    n_rollout_threads: 4
+    num_env_steps: 50000
+    episode_length: 200
+    log_interval: 2
+    eval_interval: 5
+    use_valuenorm: true
+    use_linear_lr_decay: false
+    use_proper_time_limits: true
+  eval:
+    use_eval: true
+    n_eval_rollout_threads: 10
+    eval_episodes: 20
+  render:
+    use_render: false
+    render_episodes: 14
+    render_mode: rgb_array
+    n_render_threads: 16
+  model:
+    hidden_sizes:
+    - 128
+    - 128
+    activation_func: relu
+    use_feature_normalization: true
+    initialization_method: orthogonal_
+    gain: 0.01
+    use_naive_recurrent_policy: false
+    use_recurrent_policy: false
+    recurrent_n: 1
+    data_chunk_length: 10
+    lr: 0.001
+    critic_lr: 0.0005
+    opti_eps: 1.0e-05
+    weight_decay: 0.0
+    std_x_coef: 1.0
+    std_y_coef: 0.5
+  algo:
+    ppo_epoch: 10
+    critic_epoch: 5
+    use_clipped_value_loss: true
+    clip_param: 0.2
+    actor_num_mini_batch: 1
+    critic_num_mini_batch: 1
+    entropy_coef: 0.01
+    value_loss_coef: 1.0
+    use_max_grad_norm: true
+    max_grad_norm: 10.0
+    use_gae: true
+    gamma: 0.99
+    gae_lambda: 0.95
+    use_huber_loss: true
+    use_policy_active_masks: true
+    huber_delta: 10.0
+    action_aggregation: prod
+    share_param: true
+    fixed_order: true
+  logger:
+    log_dir: ./results
+  algo_id: MAPPO
+eval_algo_cfg:
+  seed:
+    seed_specify: true
+    seed: 1
+  device:
+    cuda: false
+    cuda_deterministic: false
+    torch_threads: 4
+  train:
+    n_rollout_threads: 20
+    num_env_steps: 40000000
+    episode_length: 200
+    log_interval: 5
+    eval_interval: 10
+    use_valuenorm: true
+    use_linear_lr_decay: false
+    use_proper_time_limits: true
+  eval:
+    use_eval: true
+    n_eval_rollout_threads: 10
+    eval_episodes: 20
+  render:
+    use_render: false
+    render_episodes: 14
+    render_mode: rgb_array
+    n_render_threads: 16
+  model:
+    hidden_sizes:
+    - 128
+    - 128
+    activation_func: relu
+    use_feature_normalization: true
+    initialization_method: orthogonal_
+    gain: 0.01
+    use_naive_recurrent_policy: false
+    use_recurrent_policy: false
+    recurrent_n: 1
+    data_chunk_length: 10
+    lr: 0.001
+    critic_lr: 0.0005
+    opti_eps: 1.0e-05
+    weight_decay: 0.0
+    std_x_coef: 1.0
+    std_y_coef: 0.5
+  algo:
+    ppo_epoch: 10
+    critic_epoch: 5
+    use_clipped_value_loss: true
+    clip_param: 0.2
+    actor_num_mini_batch: 1
+    critic_num_mini_batch: 1
+    entropy_coef: 0.01
+    value_loss_coef: 1.0
+    use_max_grad_norm: true
+    max_grad_norm: 10.0
+    use_gae: true
+    gamma: 0.99
+    gae_lambda: 0.95
+    use_huber_loss: true
+    use_policy_active_masks: true
+    huber_delta: 10.0
+    action_aggregation: prod
+    share_param: true
+    fixed_order: true
+  logger:
+    log_dir: ./results
+  algo_id: MAPPO
+wandb:
+  enabled: false
+  project: mmarl-transient-baseline
+  group: multiwalker
+  name: ''
+  tags:
+  - transient-baseline
+  - curriculum
+  - 31dim-obs
+  sync_tensorboard: true
+  metric_definitions: []
+  metric_prefix: metric/
+checkpoint:
+  path: null
+  run: null
+  wandb_specific_project: null
+  from_experiment: null
+  seed: null
+  relative_path: null
+sweep:
+  yaml_path: sweep.yaml
+  n_agents: 4
+  agent_delay: 1
+  sweep_id: null

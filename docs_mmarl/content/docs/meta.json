@@ -1,0 +1,16 @@
+{
+  "title": "文档",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "overview",
+    "mmarl-core",
+    "harl",
+    "envs",
+    "extensions",
+    "experiments",
+    "checkpoints",
+    "transient",
+    "dev-env"
+  ]
+}

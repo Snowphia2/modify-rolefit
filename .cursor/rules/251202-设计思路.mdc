@@ -1,0 +1,1297 @@
+---
+alwaysApply: false
+---
+
+
+以下是mmarl的库概述。
+
+## 🎯 一、框架概述
+
+MMARL（Multi-Agent Reinforcement Learning）是一个为多智能体强化学习实验提供**脚本化场景能力**的框架。
+
+**核心能力**：
+
+- **Event 系统**：在环境运行过程中注入事件（如"第 N 步改变摩擦系数"）
+- **Playbook 系统**：组合多个事件，形成完整的测试场景
+- **Metric 系统**：自动收集和统计环境运行数据
+- **Override 机制**：允许实验目录覆盖框架默认实现
+
+**设计哲学**：
+
+- 消除特殊情况，让边界情况自然融入常规逻辑
+- 配置即代码，使用 dataclass 而非 dict
+- 类型安全，完整的类型注解和 IDE 支持
+- 解耦设计，Metric 直接从 root_env 获取数据，不依赖环境代码实现
+
+## 📁 二、目录结构
+
+```
+mmarl/
+├── framework/
+│   ├── core/                      # 核心抽象层
+│   │   ├── __init__.py            # 统一导出
+│   │   ├── algo_id.py             # 算法标识符枚举
+│   │   ├── configs.py             # 配置类抽象
+│   │   ├── entrypoint_base.py     # 入口点基类
+│   │   ├── override.py            # Override 机制
+│   │   └── env/                   # 环境相关抽象
+│   │       ├── base_mmarl_env_interface.py  # MMARLEnv 基类
+│   │       ├── enhanced_env.py     # EnhancedMMARLEnv（Hook 功能）
+│   │       ├── env_id.py          # 环境标识符枚举
+│   │       ├── env_wrapper.py     # 环境包装器
+│   │       ├── interface_factory.py  # 接口工厂基类
+│   │       ├── events/            # 事件系统
+│   │       ├── metrics/           # 指标系统
+│   │       └── playbooks/         # 剧本系统
+│   ├── envs/                      # 具体环境实现
+│   │   └── multiwalker/           # MultiWalker 环境
+│   │       ├── harl/              # 核心接口实现
+│   │       └── mmarl/             # MMARL 扩展
+│   │           ├── config.py      # 环境配置
+│   │           ├── mmarl_multiwalker_env.py  # MMARL 环境（带 Hook）
+│   │           ├── events/        # 事件实现
+│   │           │   └── base_event.py  # MultiWalker 专用基类
+│   │           ├── metrics/       # Metric 实现
+│   │           │   └── base_metric.py  # MultiWalker 专用基类
+│   │           └── playbooks/     # 剧本实现
+│   │               └── base_playbook.py  # MultiWalker 专用基类
+│   └── runner/                    # (预留) Runner 扩展
+└── execution/                     # (预留) 实验执行层
+    ├── config_template/
+    ├── entrypoint/
+    └── experiments/
+```
+
+## 🧩 三、核心架构
+
+### 3.1 整体结构图
+
+```
+mmarl/
+├── framework/
+│   ├── core/                      # 核心抽象层
+│   │   ├── __init__.py            # 统一导出
+│   │   ├── algo_id.py             # 算法标识符枚举
+│   │   ├── configs.py             # 配置类抽象
+│   │   ├── entrypoint_base.py     # 入口点基类
+│   │   ├── override.py            # Override 机制
+│   │   └── env/                   # 环境相关抽象
+│   │       ├── base_mmarl_env_interface.py  # MMARLEnv 基类
+│   │       ├── env_id.py          # 环境标识符枚举
+│   │       ├── env_wrapper.py     # 环境包装器
+│   │       ├── interface_factory.py  # 接口工厂基类
+│   │       ├── events/            # 事件系统
+│   │       ├── metrics/           # 指标系统
+│   │       └── playbooks/         # 剧本系统
+│   ├── envs/                      # 具体环境实现
+│   │   └── multiwalker/           # MultiWalker 环境
+│   │       ├── harl/              # 核心接口实现
+│   │       └── mmarl/             # MMARL 扩展
+│   │           ├── config.py      # 环境配置
+│   │           ├── events/        # 事件实现
+│   │           │   └── base_event.py  # MultiWalker 专用基类
+│   │           ├── metrics/       # Metric 实现
+│   │           │   └── base_metric.py  # MultiWalker 专用基类
+│   │           └── playbooks/     # 剧本实现
+│   │               └── base_playbook.py  # MultiWalker 专用基类
+│   └── runner/                    # (预留) Runner 扩展
+└── execution/                     # (预留) 实验执行层
+    ├── config_template/
+    ├── entrypoint/
+    └── experiments/
+```
+
+### 3.2 核心类关系图
+
+```
+                    ┌─────────────────────────────────────┐
+                    │         ExperimentConfig            │
+                    │  ┌──────────┐   ┌──────────────┐   │
+                    │  │  env_id  │   │   algo_id    │   │
+                    │  │  env_cfg │   │   algo_cfg   │   │
+                    │  └──────────┘   └──────────────┘   │
+                    └─────────────────────────────────────┘
+                                    │
+                                    ▼
+                    ┌─────────────────────────────────────┐
+                    │          BaseEntrypoint             │
+                    │  - _to_harl_config()               │
+                    │  - _build_runner()                 │
+                    │  - run(mode)                       │
+                    └─────────────────────────────────────┘
+                                    │
+                                    ▼
+                    ┌─────────────────────────────────────┐
+                    │      BaseInterfaceFactory           │
+                    │  - make_train_env()                │
+                    │  - make_eval_env()                 │
+                    │  - make_render_env()               │
+                    └─────────────────────────────────────┘
+                                    │
+                                    ▼
+┌───────────────────────────────────────────────────────────────────┐
+│                  MMARLMultiWalkerEnv                              │
+│  ┌──────────────────────┐  ┌──────────────────────────────┐    │
+│  │MultiWalkerEnvInterface│  │   EnhancedMMARLEnv           │    │
+│  │  - step()            │  │   - _events: list[Event]     │    │
+│  │  - reset()            │  │   - _playbooks: list[Playbook]│    │
+│  │  - library_env        │  │   - _metrics: list[Metric]  │    │
+│  │  - root_env           │  │   - step() [注入 hooks]     │    │
+│  └──────────────────────┘  │   - reset() [注入 hooks]    │    │
+│           │                └──────────────────────────────┘    │
+│           │                            │                        │
+│           └────────────┬───────────────┘                        │
+│                        ▼                                        │
+│                 ┌─────────────────┐                            │
+│                 │    MMARLEnv      │  ← 核心环境抽象            │
+│                 └─────────────────┘                            │
+└───────────────────────────────────────────────────────────────────┘
+```
+
+**MRO（方法解析顺序）**：
+
+```
+MMARLMultiWalkerEnv -> MultiWalkerEnvInterface -> EnhancedMMARLEnv -> MMARLEnv
+```
+
+### 3.3 Hook 执行流程
+
+**step() 执行顺序**：
+
+```
+1. Event.before_step      ← 所有事件的前置钩子
+2. Playbook.before_step   ← 所有剧本的前置钩子
+3. 核心 step（EnvInterface 实现）
+4. Event.after_step       ← 所有事件的后置钩子
+5. Playbook.after_step   ← 所有剧本的后置钩子
+6. Metric.step            ← 指标采集
+7. Episode 结束检测 → Metric.on_episode_end
+```
+
+**reset() 执行顺序**：
+
+```
+1. 核心 reset（EnvInterface 实现）
+2. Event.on_reset
+3. Playbook.on_reset
+4. Metric.reset
+```
+
+## 🔧 四、核心组件详解
+
+### 4.1 环境层 (`MMARLEnv`)
+
+**文件**: `framework/core/env/base_mmarl_env_interface.py`
+
+```python
+class MMARLEnv(ABC):
+    """
+    所有 MMARL 环境的基类
+    
+    必须赋值的变量：
+    - discrete: bool       # 是否离散动作空间
+    - max_cycles: int      # 最大周期数
+    - library_env: Any     # RL 库兼容层环境
+    - root_env: Any        # 底层模拟器环境
+    """
+    
+    # 必须实现的方法
+    def step(self, actions) -> StepReturnType: ...
+    def reset(self) -> ResetReturnType: ...
+    def close(self) -> None: ...
+    def render(self) -> np.ndarray | None: ...
+    def seed(self, seed: int) -> None: ...
+```
+
+**设计亮点**：
+
+- `library_env` 与 `root_env` 分离：上层是 PettingZoo/Gym 兼容层，下层是可直接操作的模拟器
+- `wrap/unwrap` 工具方法：在 `dict[agent_id, T]` 与 `list[T]` 之间无缝转换
+- `StepData` dataclass：提供命名访问的 step 返回值
+
+### 4.1.1 增强环境 (`EnhancedMMARLEnv`)
+
+**文件**: `framework/core/env/enhanced_env.py`
+
+```python
+class EnhancedMMARLEnv(MMARLEnv):
+    """
+    带 Hook 功能的 MMARLEnv 增强版
+    
+    提供 Event、Playbook、Metric 的组合式实现。
+    子类只需多继承此类和具体的 EnvInterface 即可获得 hook 功能。
+    
+    设计原则：
+    - 不使用 Mixin 模式，避免 **kwargs 传递参数的复杂性
+    - 统一管理所有 hook（events、playbooks、metrics）
+    - 在 step/reset 中自动注入 hook 调用
+    """
+    
+    def __init__(self, playbook_specs, metric_cfgs):
+        self._events: list[BaseEvent] = []
+        self._playbooks: list[BasePlaybook] = []
+        self._metrics: list[BaseMetric] = []
+        # 从 playbook_specs 提取 events
+        # 初始化 metrics
+```
+
+**设计亮点**：
+
+- **统一管理**：所有 hook（events、playbooks、metrics）集中在一个类中，避免 Mixin 的复杂性
+- **自动注入**：在 `step()` 和 `reset()` 中自动调用所有 hook，无需手动管理
+- **初始化顺序**：通过显式调用各基类的 `__init__()` 方法处理菱形继承问题
+
+**使用方式**：
+
+```python
+class MMARLMultiWalkerEnv(MultiWalkerEnvInterface, EnhancedMMARLEnv):
+    def __init__(self, args, playbook_specs=None, metric_cfgs=None):
+        # 1. 先初始化 EnhancedMMARLEnv（hook 功能）
+        EnhancedMMARLEnv.__init__(self, playbook_specs, metric_cfgs)
+        # 2. 再初始化 MultiWalkerEnvInterface（环境逻辑）
+        MultiWalkerEnvInterface.__init__(self, args)
+```
+
+### 4.1.2 接口工厂 (`BaseInterfaceFactory`)
+
+**文件**: `framework/core/env/interface_factory.py`
+
+```python
+class BaseInterfaceFactory(ABC):
+    """
+    MMARL 接口工厂基类 - 包含完整的 VecEnv 封装逻辑
+    
+    职责：
+    - 提供 make_train_env/make_eval_env/make_render_env 方法供 envs_tools.py 调用
+    - 处理 VecEnv 封装、seed 设置等公共逻辑
+    - **dict → Config 转换**：在 MMARL 边界处完成从 HARL dict 格式到强类型 Config 的转换
+    - 子类只需实现三个抽象方法即可
+    """
+    
+    @abstractmethod
+    def _get_base_interface_cls(self) -> Type: ...
+    
+    @abstractmethod
+    def _get_mmarl_env_cls(self) -> Type: ...
+    
+    @abstractmethod
+    def _get_env_config_cls(self) -> Type[BaseEnvConfig]:
+        """
+        返回环境配置类，用于从 dict 构造 Config 对象
+        
+        例如：MultiWalkerEnvConfig
+        """
+        ...
+    
+    def make_train_env(self, seed, n_threads, env_args) -> VecEnv: ...
+    def make_eval_env(self, seed, n_threads, env_args) -> VecEnv: ...
+    def make_render_env(self, seed, env_args) -> tuple: ...
+    
+    def _extract_mmarl_args(self, env_args: dict) -> tuple[BaseEnvConfig, ...]:
+        """
+        从 env_args 中提取 MMARL 配置
+        
+        支持三种情况：
+        1. _mmarl_env_cfg 存在且是 Config 对象 → 直接使用
+        2. _mmarl_env_cfg 存在但是 dict → 转换为 Config
+        3. _mmarl_env_cfg 不存在 → 从 env_args 的普通字段构造 Config
+        
+        这是 MMARL 内部 dict → Config 的转换点。
+        """
+        ...
+    
+    def _dict_to_config(self, env_dict: dict) -> BaseEnvConfig:
+        """
+        从 dict 构造 Config 对象
+        
+        处理 HARL 格式的 env_args（包含 custom 嵌套结构）转换为 MMARL 的扁平 Config。
+        子类可以覆写此方法以实现自定义的转换逻辑。
+        """
+        ...
+```
+
+**设计亮点**：
+
+- **统一封装**：所有 MMARL 环境的 VecEnv 封装逻辑都在这里
+- **自动处理**：自动处理 Override 解析、动态类创建、VecEnv 封装
+- **dict → Config 转换**：在 `interface_factory.py` 中完成从 HARL dict 格式到强类型 Config 的转换，确保 MMARL 内部全程使用强类型
+- **简化使用**：`envs_tools.py` 只需调用 `make_train_env()`，不涉及实现细节
+
+**子类实现示例**：
+
+```python
+class MultiWalkerInterfaceFactory(BaseInterfaceFactory):
+    def _get_base_interface_cls(self) -> Type:
+        return MultiWalkerEnvInterface
+    
+    def _get_mmarl_env_cls(self) -> Type:
+        return MMARLMultiWalkerEnv
+    
+    def _get_env_config_cls(self) -> Type[BaseEnvConfig]:
+        return MultiWalkerEnvConfig
+```
+
+**dict → Config 转换逻辑**：
+
+`_dict_to_config()` 方法处理 HARL 格式的 `env_args`（包含 `custom` 嵌套结构）转换为 MMARL 的扁平 Config：
+
+- **HARL 格式**：`env_args["custom"]["scenario"]`, `env_args["custom"]["disturbs"]["friction"]["disturb_enabled"]`
+- **MMARL Config 格式**：`MultiWalkerEnvConfig(scenario="move", friction_disturb_enabled=True)`
+
+转换逻辑：
+
+1. 提取普通字段（`n_walkers`, `max_cycles` 等）
+2. 展开 `custom` 嵌套结构到扁平字段
+3. 处理 `disturbs` 嵌套结构，展开为 `{disturb_type}_disturb_enabled` 和 `{disturb_type}_obs_enabled`
+4. 构造 Config 对象
+
+**注意**：正常流程中（通过 `BaseEntrypoint`），`_mmarl_env_cfg` 总是存在的 Config 对象，不会触发 `_dict_to_config()`。此方法主要用于兼容性场景（直接传入 HARL 格式的 `env_args`）。
+
+### 4.2 事件系统 (`Event`)
+
+**核心抽象**:
+
+```python
+class BaseEvent(ABC):
+    """事件基类：定义环境事件的协议"""
+    
+    def on_reset(self, env, ctx) -> None: ...      # reset 时调用
+    def before_step(self, env, actions, ctx) -> None: ...  # step 前调用
+    def after_step(self, env, transition, ctx) -> None: ...  # step 后调用
+
+@dataclass
+class EventSpec:
+    """事件配置规范"""
+    name: str                      # 事件名称
+    impl_cls: Type[BaseEvent]      # 实现类
+    params: BaseEventParams | None  # 构造参数
+```
+
+**设计哲学**：
+
+- 事件是「发生在某一步的副作用」
+- 通过 `EnhancedMMARLEnv` 注入到环境的 step/reset 周期中
+- 支持 Override 机制，可以替换默认实现
+
+**已实现的事件类型** (MultiWalker):
+
+- `FrictionChangeEvent`: 在指定步数改变地面摩擦系数
+- `SpeedChangeEvent`: 在指定步数改变目标速度
+- `PackageMassChangeEvent`: 在指定步数改变包裹质量
+- `WalkerParalyzeEvent`: 在指定步数瘫痪某个 walker
+
+### 4.3 剧本系统 (`Playbook`)
+
+**核心抽象**:
+
+```python
+@dataclass
+class PlaybookSpec:
+    """剧本配置规范（与 MetricSpec/EventSpec 对齐）"""
+    name: str                      # 逻辑名称
+    impl_cls: Type[BasePlaybook]   # 具体实现类
+    params: BasePlaybookParams | None  # 构造参数（dataclass 实例）
+
+class BasePlaybook(ABC):
+    """Playbook 基类"""
+    
+    @abstractmethod
+    def get_events(self) -> list[EventSpec]:
+        """子类实现：根据 params 返回 events 列表"""
+        pass
+    
+    def apply_config_override(self, env_cfg: BaseEnvConfig) -> BaseEnvConfig:
+        """子类可覆写：修改环境配置"""
+        return env_cfg
+```
+
+**设计哲学**：
+
+- **声明式配置**：PlaybookSpec = 类引用 + 参数 dataclass，与 MetricSpec/EventSpec 保持一致
+- **职责内聚**：Playbook 类通过 `get_events()` 方法负责定义自己的 events
+- **可序列化**：支持从配置文件（YAML/JSON）加载，实现真正的配置即代码
+- Playbook = Events + Config Override
+- 一个剧本就是「一个测试场景」的完整描述
+- 剧本可以覆写环境配置（如：上坡剧本修改地形参数）
+
+**已实现的剧本** (MultiWalker):
+
+- `FrictionTestPlaybook` + `FrictionTestParams`: 摩擦测试
+- `SpeedTestPlaybook` + `SpeedTestParams`: 速度测试
+- `PackageMassTestPlaybook` + `PackageMassTestParams`: 包裹质量测试
+- `WalkerParalyzePlaybook` + `WalkerParalyzePlaybookParams`: Walker 瘫痪测试
+- `CombinedStressTestPlaybook` + `CombinedStressTestParams`: 组合压力测试
+- `UphillPlaybook` + `UphillParams`: 上坡测试
+
+### 4.4 指标系统 (`Metric`)
+
+**核心抽象**:
+
+```python
+@dataclass
+class StepTransition:
+    """Step 转换数据结构：替代 dict[str, Any]，提供类型安全"""
+    observations: list[GeneralObsType]
+    share_observations: list[GeneralShareObservationType]
+    rewards: list[list[float]]
+    dones: list[bool]
+    infos: list[dict[str, Any]]
+    action_available: list[ActionAvailableType] | None
+    env: MMARLEnv  # 环境实例，用于直接访问 root_env
+
+class BaseMetric(ABC):
+    """指标基类"""
+    
+    def step(self, transition: StepTransition) -> None:
+        """公共接口，框架调用"""
+        value = self.after_step(transition)
+        if value is not None:
+            self._data.append(value)
+    
+    @abstractmethod
+    def after_step(self, transition: StepTransition) -> float | None:
+        """子类实现：从 transition 或 env.root_env 提取数据"""
+        pass
+    
+    def compute_statistics(self) -> dict[str, Any]:
+        """使用 statistics_dicts 计算统计"""
+        return statistics_dicts(self._data, self.name, ...)
+```
+
+**设计哲学**：
+
+- **类型安全的数据结构**：`StepTransition` dataclass 替代 `dict[str, Any]`，提供完整的类型注解和 IDE 支持
+- **直接访问 root_env**：Metric 直接从 `transition.env.root_env` 获取数据，不依赖 `infos`，实现与环境代码的解耦
+- **消除特殊情况**：`after_step` 返回 `None` 时自动跳过存储，无需额外判断
+- **数据驱动**：原始数据自动累积，统计计算统一接口
+
+**环境特定基类模式**（推荐，已实现）：
+
+对于需要访问特定环境属性的 Metric，应该创建环境特定的基类。MultiWalker 环境已实现此模式：
+
+**文件位置**: `framework/envs/multiwalker/mmarl/metrics/base_metric.py`
+
+```python
+# MultiWalker 专用基类
+@dataclass
+class MultiWalkerStepTransition(StepTransition):
+    """
+    MultiWalker 专用的 StepTransition
+    
+    继承 StepTransition，但将 env 字段类型特化为 MMARLMultiWalkerEnv，
+    提供更强的类型注解和 IDE 支持。
+    """
+    env: "MMARLMultiWalkerEnv"  # type: ignore[assignment]
+
+class MultiWalkerBaseMetric(BaseMetric):
+    """
+    MultiWalker 专用 Metric 基类
+    
+    所有需要访问 MultiWalker 环境特定属性的 Metric 都应继承此类。
+    提供正确的类型注解，避免在每个子类中重复定义。
+    """
+    
+    @abstractmethod
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:  # type: ignore[override]
+        """
+        每个 step 结束时调用，提取并返回一个数据值
+        
+        子类必须实现此方法以实现具体的统计逻辑。
+        此方法接收 MultiWalkerStepTransition，提供完整的类型支持。
+        """
+        pass
+
+# 使用示例
+class PackageAngleMetric(MultiWalkerBaseMetric):
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:
+        # transition.env 类型为 MMARLMultiWalkerEnv，无需空值检查
+        env = transition.env
+        root_env = env.root_env
+        package = root_env.package
+        angle_rad = float(package.angle)
+        return abs(angle_rad / 3.14 * 180)
+```
+
+**优势**：
+
+- ✅ **DRY 原则**：类型定义集中在一处，避免在每个 metric 中重复定义
+- ✅ **消除重复的空值检查**：`env` 和 `root_env` 由类型系统保证存在
+- ✅ **提供更强的类型注解和 IDE 自动补全**：完整的类型提示和代码补全
+- ✅ **简化 Metric 实现代码**：子类只需关注业务逻辑，无需类型转换
+- ✅ **明确表达 Metric 的环境依赖关系**：通过继承关系清晰表达依赖
+
+**实际应用**：
+
+所有 MultiWalker 的 Metric（`PackageAngleMetric`、`DeltaAngleMetric`、`PackageProgressMetric`）都已继承 `MultiWalkerBaseMetric`，获得统一的类型支持。
+
+**环境特定基类的完整体系**：
+
+MultiWalker 环境已实现完整的环境特定基类体系，与 `framework/core` 结构镜像对应：
+
+- **`MultiWalkerBaseEvent`** (`events/base_event.py`): Event 基类，提供 `MMARLMultiWalkerEnv` 类型注解，消除重复的空值检查
+- **`MultiWalkerBaseMetric`** (`metrics/base_metric.py`): Metric 基类，提供 `MultiWalkerStepTransition` 和 `MMARLMultiWalkerEnv` 类型注解
+- **`MultiWalkerBasePlaybook`** (`playbooks/base_playbook.py`): Playbook 基类，提供 `MMARLMultiWalkerEnv` 和 `MultiWalkerEnvConfig` 类型注解
+
+**设计原则**：
+
+- ✅ **统一命名**：所有环境特定基类文件都命名为 `base_*.py`，与 `framework/core` 保持一致
+- ✅ **集中管理**：所有环境特定基类都在各自子目录下，便于发现和理解
+- ✅ **类型安全**：通过类型特化消除重复的空值检查和类型转换
+- ✅ **易于扩展**：新增环境时，可以快速了解需要实现哪些框架级别的类
+
+**统计工具函数** (`statistics.py`):
+
+- `statistics_dicts()`: 统一统计接口（cnt, avg, sum, freq_distribute, freq_larger_than）
+- `frequency_distribution_dicts()`: 频率分布统计
+- `frequency_larger_than_dicts()`: 大于阈值频率统计
+
+**已实现的 Metric** (MultiWalker):
+
+- `PackageAngleMetric`: 统计包裹角度（从 `root_env.package.angle`）
+- `DeltaAngleMetric`: 统计角度变化量（相邻帧差值）
+- `PackageProgressMetric`: 统计包裹前进距离（从 `root_env.package.position.x`）
+- `EpisodeTerminationMetric`: 统计 Episode 终止步数
+
+### 4.5 Override 机制
+
+**核心组件**:
+
+```python
+# 1. 标记一个类为可覆写候选
+@override_candidate(OriginalClass)
+class MyCustomClass(BaseClass):
+    ...
+
+# 2. 在配置中显式启用覆写
+class MyOverrideConfig(OverrideConfig):
+    def configure(self) -> None:
+        self.register(OriginalClass, MyCustomClass)
+
+# 3. 使用时自动解析
+resolved_cls = resolve_class(OriginalClass)  # 返回 MyCustomClass 或 OriginalClass
+```
+
+**设计哲学**：
+
+- 双层验证：装饰器标记 + 配置显式启用
+- 未启用的候选会发出警告，防止遗忘
+- 解耦框架代码和实验定制代码
+
+### 4.6 配置层次
+
+```python
+@dataclass
+class BaseEnvConfig(ABC):
+    """环境配置基类"""
+    metric_cfgs: list[MetricSpec]         # 指标配置
+    playbook_specs: list[PlaybookSpec]    # 剧本配置（推荐使用）
+    
+    @abstractmethod
+    def to_harl_env_args(self) -> dict[str, Any]: ...
+
+@dataclass
+class ExperimentConfig:
+    """实验配置：组合环境和算法"""
+    env_id: EnvId
+    env_cfg: BaseEnvConfig
+    algo_id: AlgoId
+    algo_cfg: BaseAlgoConfig
+```
+
+**配置流转**：
+
+```
+ExperimentConfig (强类型 Config)
+    ↓
+BaseEntrypoint._to_harl_config()
+    ↓ (应用 playbook 的配置覆写)
+env_cfg = playbook.apply_config_override(env_cfg)  # 仍然是 Config
+    ↓
+env_args = env_cfg.to_harl_env_args()  # Config → dict (边界转换)
+    ↓ (添加 MMARL 相关信息)
+env_args["_use_mmarl_env"] = True
+env_args["_mmarl_env_cfg"] = env_cfg  # Config 对象放入 dict
+env_args["_mmarl_playbook_specs"] = env_cfg.playbook_specs
+env_args["_mmarl_metric_cfgs"] = env_cfg.metric_cfgs
+    ↓
+BaseInterfaceFactory.make_train_env(env_args: dict)  # 接收 dict (边界)
+    ↓ (提取 MMARL 配置，dict → Config 转换)
+env_cfg, playbook_specs, metric_cfgs = _extract_mmarl_args(env_args)
+    ├─ 如果 _mmarl_env_cfg 是 Config → 直接使用
+    ├─ 如果 _mmarl_env_cfg 是 dict → _dict_to_config() 转换
+    └─ 如果 _mmarl_env_cfg 不存在 → _dict_to_config(env_args) 从 HARL 格式构造
+    ↓ (之后全程强类型 Config)
+_create_train_instance(env_cfg: BaseEnvConfig)  # 强类型
+    ↓
+_create_env_instance(env_cfg: BaseEnvConfig)  # 强类型
+    ↓
+MultiWalkerEnvInterface.__init__(cfg: MultiWalkerEnvConfig)  # 强类型
+    ↓
+_create_environments(cfg: MultiWalkerEnvConfig)  # 强类型
+    ↓
+cfg.to_harl_env_args()  # Config → dict (边界转换，传递给 PettingZoo)
+    ↓
+env_with_raw(**args)  # 底层 PettingZoo 接收 dict
+```
+
+**关键设计原则**：
+
+- ✅ **MMARL 内部全程使用强类型 Config 对象**：从 `_extract_mmarl_args()` 之后，所有传递都是 `BaseEnvConfig` 或其子类
+- ✅ **边界转换点明确**：
+  - **上层边界**：`BaseEntrypoint._to_harl_config()` 中 `to_harl_env_args()` 转换为 dict
+  - **转换点**：`BaseInterfaceFactory._extract_mmarl_args()` 完成 dict → Config 转换
+  - **下层边界**：`MultiWalkerEnvInterface._create_environments()` 中 `to_harl_env_args()` 转换为 dict 传递给 PettingZoo
+- ✅ **类型安全**：所有关键方法都有完整的类型注解，IDE 支持完整
+- ✅ **兼容性**：支持从 HARL 格式的 `env_args` 直接构造 Config（通过 `_dict_to_config()`）
+
+---
+
+## 📖 五、使用方法
+
+### 5.1 添加新环境的标准流程
+
+```text
+# 1. 实现环境接口
+packages/MMARL/mmarl/framework/envs/some_env/harl/some_env_interface.py
+  └── 继承 MMARLEnv，实现 step/reset/render 等方法
+
+# 2. 实现环境配置
+packages/MMARL/mmarl/framework/envs/some_env/mmarl/config.py
+  └── 继承 BaseEnvConfig，实现 to_harl_env_args()
+
+# 3. 实现带 hook 的环境
+packages/MMARL/mmarl/framework/envs/some_env/mmarl/mmarl_some_env.py
+  └── 继承 SomeEnvInterface + EnhancedMMARLEnv
+  └── 在 __init__ 中先调用 EnhancedMMARLEnv.__init__()，再调用 SomeEnvInterface.__init__()
+
+# 4. （可选）创建环境特定的基类（推荐）
+packages/MMARL/mmarl/framework/envs/some_env/mmarl/events/base_event.py
+  └── 定义 SomeEnvBaseEvent（如果 Event 需要访问特定环境的属性）
+packages/MMARL/mmarl/framework/envs/some_env/mmarl/metrics/base_metric.py
+  └── 定义 SomeEnvStepTransition 和 SomeEnvBaseMetric
+  └── 如果 Metric 需要访问特定环境的属性，强烈推荐创建此基类
+packages/MMARL/mmarl/framework/envs/some_env/mmarl/playbooks/base_playbook.py
+  └── 定义 SomeEnvBasePlaybook（如果 Playbook 需要访问特定环境的属性）
+
+# 5. 实现接口工厂
+packages/MMARL/mmarl/framework/core/env/env_id.py
+  └── 创建 SomeEnvInterfaceFactory(BaseInterfaceFactory)
+      └── 实现三个抽象方法：
+          - _get_base_interface_cls() → SomeEnvInterface
+          - _get_mmarl_env_cls() → MMARLSomeEnv
+          - _get_env_config_cls() → SomeEnvEnvConfig
+
+# 6. 注册环境
+packages/MMARL/mmarl/framework/core/env/env_id.py
+  └── 在 EnvId 枚举中添加新条目 + interface_factory
+```
+
+**关于环境特定基类**：
+
+如果新环境的 Event、Metric 或 Playbook 需要访问特定环境的属性（如 MultiWalker 的 `root_env.package`），应该创建对应的环境特定基类：
+
+**Metric 基类**（如果 Metric 需要访问特定环境的属性）：
+
+```python
+# framework/envs/some_env/mmarl/metrics/base_metric.py
+from abc import abstractmethod
+from dataclasses import dataclass
+from typing import TYPE_CHECKING
+from mmarl.framework.core.env.metrics.base_metric import (
+    BaseMetric,
+    StepTransition,
+)
+
+if TYPE_CHECKING:
+    from mmarl.framework.envs.some_env.mmarl.mmarl_some_env import (
+        MMARLSomeEnv,
+    )
+
+@dataclass
+class SomeEnvStepTransition(StepTransition):
+    """SomeEnv 专用的 StepTransition"""
+    env: "MMARLSomeEnv"  # type: ignore[assignment]
+
+class SomeEnvBaseMetric(BaseMetric):
+    """SomeEnv 专用 Metric 基类"""
+    
+    @abstractmethod
+    def after_step(self, transition: SomeEnvStepTransition) -> float | None:  # type: ignore[override]
+        pass
+```
+
+这样所有该环境的 Metric 都可以继承 `SomeEnvBaseMetric`，获得统一的类型支持。
+
+**Event 基类**（如果 Event 需要访问特定环境的属性）：
+
+```python
+# framework/envs/some_env/mmarl/events/base_event.py
+from abc import abstractmethod
+from typing import TYPE_CHECKING, Any
+
+from mmarl.framework.core.env.events import BaseEvent
+
+if TYPE_CHECKING:
+    from mmarl.framework.envs.some_env.mmarl.mmarl_some_env import (
+        MMARLSomeEnv,
+    )
+
+class SomeEnvBaseEvent(BaseEvent):
+    """SomeEnv 专用 Event 基类"""
+    
+    @abstractmethod
+    def on_reset(self, env: "MMARLSomeEnv", ctx: dict[str, Any]) -> None:  # type: ignore[override]
+        pass
+    
+    @abstractmethod
+    def before_step(
+        self,
+        env: "MMARLSomeEnv",
+        actions: list[Any],
+        ctx: dict[str, Any],
+    ) -> None:  # type: ignore[override]
+        pass
+    
+    @abstractmethod
+    def after_step(
+        self,
+        env: "MMARLSomeEnv",
+        transition: dict[str, Any],
+        ctx: dict[str, Any],
+    ) -> None:  # type: ignore[override]
+        pass
+```
+
+这样所有该环境的 Event 都可以继承 `SomeEnvBaseEvent`，获得统一的类型支持，无需重复的空值检查。
+
+**Playbook 基类**（如果 Playbook 需要访问特定环境的属性）：
+
+```python
+# framework/envs/some_env/mmarl/playbooks/base_playbook.py
+from abc import abstractmethod
+from typing import TYPE_CHECKING, Any
+
+from mmarl.framework.core.env.playbooks import BasePlaybook
+
+if TYPE_CHECKING:
+    from mmarl.framework.core.env.events import EventSpec
+    from mmarl.framework.envs.some_env.mmarl.config import (
+        SomeEnvEnvConfig,
+    )
+    from mmarl.framework.envs.some_env.mmarl.mmarl_some_env import (
+        MMARLSomeEnv,
+    )
+
+class SomeEnvBasePlaybook(BasePlaybook):
+    """SomeEnv 专用 Playbook 基类"""
+    
+    @abstractmethod
+    def get_events(self) -> list["EventSpec"]:
+        pass
+    
+    def apply_config_override(
+        self, env_cfg: "SomeEnvEnvConfig"
+    ) -> "SomeEnvEnvConfig":  # type: ignore[override]
+        return env_cfg
+    
+    def on_reset(self, env: "MMARLSomeEnv", ctx: dict[str, Any]) -> None:  # type: ignore[override]
+        pass
+    
+    def before_step(
+        self,
+        env: "MMARLSomeEnv",
+        actions: list[Any],
+        ctx: dict[str, Any],
+    ) -> None:  # type: ignore[override]
+        pass
+    
+    def after_step(
+        self,
+        env: "MMARLSomeEnv",
+        transition: dict[str, Any],
+        ctx: dict[str, Any],
+    ) -> None:  # type: ignore[override]
+        pass
+```
+
+这样所有该环境的 Playbook 都可以继承 `SomeEnvBasePlaybook`，获得统一的类型支持，包括 `MMARLSomeEnv` 和 `SomeEnvEnvConfig` 的类型注解。
+
+### 5.2 创建实验的示例代码
+
+```python
+from mmarl.framework.core import (
+    EnvId, AlgoId, ExperimentConfig, BaseEntrypoint
+)
+from mmarl.framework.core.env.playbooks import PlaybookSpec
+from mmarl.framework.envs.multiwalker.mmarl.config import MultiWalkerEnvConfig
+from mmarl.framework.envs.multiwalker.mmarl.playbooks import (
+    CombinedStressTestPlaybook,
+    CombinedStressTestParams,
+)
+
+# 1. 创建环境配置（新方式：声明式）
+env_cfg = MultiWalkerEnvConfig(
+    n_walkers=3,
+    max_cycles=500,
+    playbook_specs=[
+        PlaybookSpec(
+            name="combined_stress_test",
+            impl_cls=CombinedStressTestPlaybook,
+            params=CombinedStressTestParams(
+                speed_trigger=50,
+                new_target_v=0.5,
+                friction_trigger=150,
+                new_friction=5.0,
+            ),
+        ),
+    ],
+    metric_cfgs=[...]
+)
+
+# 2. 创建实验配置
+experiment = ExperimentConfig(
+    env_id=EnvId.PETTINGZOO_MW,
+    env_cfg=env_cfg,
+    algo_id=AlgoId.MAPPO,
+    algo_cfg=MyAlgoConfig(...)
+)
+
+# 3. 运行实验
+class MyEntrypoint(BaseEntrypoint):
+    pass
+
+entrypoint = MyEntrypoint(experiment)
+entrypoint.run(mode="train")
+```
+
+### 5.3 创建自定义事件
+
+```python
+from mmarl.framework.core.env.events import BaseEvent, EventSpec, BaseEventParams
+from dataclasses import dataclass
+
+# 方式1：通用 Event（适用于所有环境）
+@dataclass
+class MyEventParams(BaseEventParams):
+    trigger_step: int
+    intensity: float
+
+class MyCustomEvent(BaseEvent):
+    def __init__(self, params: MyEventParams | None = None):
+        super().__init__(params)
+    
+    def on_reset(self, env, ctx) -> None:
+        pass  # reset 时的逻辑
+    
+    def before_step(self, env, actions, ctx) -> None:
+        pass  # step 前的逻辑
+    
+    def after_step(self, env, transition, ctx) -> None:
+        if self.params and ctx["step"] == self.params.trigger_step:
+            # 需要手动检查 env.root_env 是否存在
+            if hasattr(env, "root_env") and env.root_env is not None:
+                env.root_env.some_property = self.params.intensity
+
+# 方式2：环境特定 Event（推荐，提供更强的类型支持）
+from mmarl.framework.envs.multiwalker.mmarl.events.base_event import (
+    MultiWalkerBaseEvent,
+)
+
+class MyMultiWalkerEvent(MultiWalkerBaseEvent):
+    def __init__(self, params: MyEventParams | None = None):
+        super().__init__(params)
+    
+    def on_reset(self, env: "MMARLMultiWalkerEnv", ctx: dict[str, Any]) -> None:
+        pass  # reset 时的逻辑
+    
+    def before_step(
+        self,
+        env: "MMARLMultiWalkerEnv",
+        actions: list[Any],
+        ctx: dict[str, Any],
+    ) -> None:
+        pass  # step 前的逻辑
+    
+    def after_step(
+        self,
+        env: "MMARLMultiWalkerEnv",
+        transition: dict[str, Any],
+        ctx: dict[str, Any],
+    ) -> None:
+        if self.params and ctx["step"] == self.params.trigger_step:
+            # env 类型为 MMARLMultiWalkerEnv，无需空值检查
+            root_env = env.root_env
+            root_env.some_property = self.params.intensity
+
+# 使用
+event_spec = EventSpec(
+    name="my_event",
+    impl_cls=MyMultiWalkerEvent,
+    params=MyEventParams(trigger_step=100, intensity=2.0)
+)
+```
+
+**最佳实践**：
+
+- ✅ **优先使用环境特定基类**：如果 Event 需要访问特定环境的属性，应该继承 `MultiWalkerBaseEvent`（参考 MultiWalker 的实现）
+- ✅ **消除重复的空值检查**：环境特定基类提供类型保证，无需手动检查 `env.root_env`
+- ✅ **类型安全**：通过类型特化获得完整的 IDE 支持和类型检查
+
+### 5.5 创建自定义 Metric
+
+```python
+from mmarl.framework.core.env.metrics import BaseMetric, MetricSpec, StepTransition
+from mmarl.framework.core.env.metrics.base_metric import BaseMetricParams, StatisticsConfig
+from dataclasses import dataclass
+
+# 方式1：通用 Metric（适用于所有环境）
+class MyGenericMetric(BaseMetric):
+    def after_step(self, transition: StepTransition) -> float | None:
+        # 从 transition 中提取数据
+        total_reward = sum(sum(r) for r in transition.rewards)
+        return total_reward
+    
+    def on_episode_end(self, episode_stats: dict[str, Any]) -> None:
+        pass
+
+# 方式2：环境特定 Metric（推荐，提供更强的类型支持）
+from mmarl.framework.envs.multiwalker.mmarl.metrics.base_metric import (
+    MultiWalkerBaseMetric,
+    MultiWalkerStepTransition,
+)
+
+class MyMultiWalkerMetric(MultiWalkerBaseMetric):
+    def __init__(
+        self,
+        params: BaseMetricParams | None = None,
+        statistics_config: StatisticsConfig | None = None,
+        name: str = "my_metric",
+    ) -> None:
+        super().__init__(params=params, statistics_config=statistics_config, name=name)
+    
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:
+        # transition.env 类型为 MMARLMultiWalkerEnv，无需空值检查
+        env = transition.env
+        root_env = env.root_env
+        # 直接从 root_env 获取数据，不依赖 infos
+        package = root_env.package
+        return float(package.position.x)
+    
+    def on_episode_end(self, episode_stats: dict[str, Any]) -> None:
+        pass
+
+# 使用
+metric_spec = MetricSpec(
+    name="my_metric",
+    impl_cls=MyMultiWalkerMetric,
+    params=BaseMetricParams(),
+)
+```
+
+**最佳实践**：
+
+- ✅ **优先使用环境特定基类**：如果 Metric 需要访问特定环境的属性，应该创建 `EnvBaseMetric` 和 `EnvStepTransition`（参考 MultiWalker 的实现）
+- ✅ **集中管理类型定义**：将环境特定的 `StepTransition` 和 `BaseMetric` 定义在 `metrics/base_metric.py` 中，避免在每个 metric 中重复
+- ✅ **直接从 root_env 获取数据**：不依赖 `infos`，实现与环境代码的解耦
+- ✅ **使用 StepTransition 而非 dict**：提供类型安全和 IDE 支持
+- ❌ **避免在 Metric 中访问 infos**：infos 是环境代码的实现细节，Metric 应该直接访问底层数据
+- ❌ **避免在每个 metric 中重复定义类型**：应该创建环境特定的基类，统一管理类型定义
+
+### 5.4 创建自定义 Playbook
+
+```python
+from mmarl.framework.core.env.playbooks import BasePlaybook, BasePlaybookParams, PlaybookSpec
+from mmarl.framework.core.env.events import EventSpec
+from typing import cast
+from dataclasses import dataclass
+
+# 方式1：通用 Playbook（适用于所有环境）
+@dataclass
+class MyTestParams(BasePlaybookParams):
+    """MyTest Playbook 参数"""
+    trigger_step: int = 100
+    intensity: float = 2.0
+
+class MyTestPlaybook(BasePlaybook):
+    def get_events(self) -> list[EventSpec]:
+        """根据 params 返回 events 列表"""
+        p = cast(MyTestParams, self.params)
+        return [
+            EventSpec(
+                name="my_event",
+                impl_cls=MyCustomEvent,
+                params=MyEventParams(
+                    trigger_step=p.trigger_step,
+                    intensity=p.intensity,
+                ),
+            ),
+        ]
+
+# 方式2：环境特定 Playbook（推荐，提供更强的类型支持）
+from mmarl.framework.envs.multiwalker.mmarl.playbooks.base_playbook import (
+    MultiWalkerBasePlaybook,
+)
+from mmarl.framework.envs.multiwalker.mmarl.config import MultiWalkerEnvConfig
+
+@dataclass
+class UphillParams(BasePlaybookParams):
+    """上坡 Playbook 参数"""
+    angle: float = 10.0
+    length: int = 50
+
+class UphillPlaybook(MultiWalkerBasePlaybook):
+    def get_events(self) -> list[EventSpec]:
+        """上坡 playbook 不包含 events"""
+        return []
+    
+    def apply_config_override(
+        self, env_cfg: MultiWalkerEnvConfig
+    ) -> MultiWalkerEnvConfig:
+        """覆写环境配置：修改地形参数"""
+        p = cast(UphillParams, self.params)
+        # env_cfg 类型为 MultiWalkerEnvConfig，提供完整的类型支持
+        # env_cfg.terrain_slope = p.angle  # 根据实际接口调整
+        return env_cfg
+    
+    def on_reset(self, env: "MMARLMultiWalkerEnv", ctx: dict[str, Any]) -> None:
+        """自定义 reset 逻辑"""
+        # env 类型为 MMARLMultiWalkerEnv，无需空值检查
+        root_env = env.root_env
+        # ... 自定义逻辑
+
+# 使用方式
+playbook_spec = PlaybookSpec(
+    name="uphill",
+    impl_cls=UphillPlaybook,
+    params=UphillParams(angle=10.0, length=50),
+)
+
+# 方式3：自定义流程方法（使用环境特定基类）
+class MyPlaybook(MultiWalkerBasePlaybook):
+    def get_events(self) -> list[EventSpec]:
+        """返回 events 列表"""
+        return [...]
+    
+    def on_reset(self, env: "MMARLMultiWalkerEnv", ctx: dict[str, Any]) -> None:
+        """自定义 reset 逻辑"""
+        pass
+    
+    def after_step(self, env, transition, ctx) -> None:
+        """自定义 step 后逻辑"""
+        pass
+```
+
+---
+
+## 🎨 六、设计亮点总结
+
+### 6.1 消除特殊情况
+
+```python
+# ❌ 坏品味：到处散落的特殊判断
+if has_events:
+    for event in events:
+        event.before_step(...)
+if has_playbooks:
+    for playbook in playbooks:
+        playbook.before_step(...)
+
+# ✅ 好品味：EnhancedMMARLEnv 统一管理，自动注入
+class EnhancedMMARLEnv(MMARLEnv):
+    def step(self, actions):
+        # 统一的前置钩子
+        for event in self._events:
+            event.before_step(self, actions, ctx)
+        for playbook in self._playbooks:
+            playbook.before_step(self, actions, ctx)
+        
+        # 核心 step
+        result = super().step(actions)
+        
+        # 统一的后置钩子
+        for event in self._events:
+            event.after_step(self, transition_dict, ctx)
+        for playbook in self._playbooks:
+            playbook.after_step(self, transition_dict, ctx)
+        for metric in self._metrics:
+            metric.step(transition)
+        
+        return result
+
+# 使用：多继承组合
+class MMARLMultiWalkerEnv(MultiWalkerEnvInterface, EnhancedMMARLEnv):
+    def __init__(self, args, playbook_specs=None, metric_cfgs=None):
+        EnhancedMMARLEnv.__init__(self, playbook_specs, metric_cfgs)
+        MultiWalkerEnvInterface.__init__(self, args)
+```
+
+### 6.2 配置即代码 + 类型安全
+
+```python
+# 配置是 dataclass，不是 dict
+# 获得类型检查 + IDE 提示 + 默认值
+@dataclass
+class MultiWalkerEnvConfig(BaseEnvConfig):
+    n_walkers: int = 3
+    max_cycles: int = 500
+    friction_disturb_enabled: bool = False
+    ...
+```
+
+**配置类型安全的设计原则**：
+
+- ✅ **MMARL 内部全程使用强类型 Config 对象**：从 `interface_factory._extract_mmarl_args()` 之后，所有传递都是 `BaseEnvConfig` 或其子类
+- ✅ **边界转换点明确**：
+  - **上层边界**：`BaseEntrypoint._to_harl_config()` 中 `to_harl_env_args()` 转换为 dict（传递给 HARL）
+  - **转换点**：`BaseInterfaceFactory._extract_mmarl_args()` 完成 dict → Config 转换（从 HARL 接收）
+  - **下层边界**：`MultiWalkerEnvInterface._create_environments()` 中 `to_harl_env_args()` 转换为 dict（传递给 PettingZoo）
+- ✅ **dict → Config 转换逻辑**：`_dict_to_config()` 处理 HARL 格式的 `env_args`（包含 `custom` 嵌套结构）转换为 MMARL 的扁平 Config
+- ✅ **兼容性**：支持从 HARL 格式的 `env_args` 直接构造 Config，但正常流程中 `_mmarl_env_cfg` 总是 Config 对象
+
+### 6.3 延迟导入避免循环依赖
+
+```python
+class AlgoId(str, Enum):
+    MAPPO = ("mappo", "OnPolicyMARunner")
+    
+    @property
+    def runner_cls(self) -> Type:
+        if self._runner_cls is None:
+            # 延迟导入
+            from harl.runners.on_policy_ma_runner import OnPolicyMARunner
+            self._runner_cls = OnPolicyMARunner
+        return self._runner_cls
+```
+
+### 6.4 统一的统计接口
+
+```python
+# 所有 Metric 的统计计算都通过同一接口
+result = statistics_dicts(
+    data=self._data,
+    key_name="package_angle",
+    choices=["cnt", "avg", "freq_distribute"],
+    freq_distribute_args={"start_at": -45, "end_at": 45, "step": 5}
+)
+# 返回：{"package_angle_cnt": 500, "package_angle_avg": 2.3, "package_angle_freq_distribute": {...}}
+```
+
+### 6.5 类型安全的数据结构
+
+```python
+# ❌ 坏品味：使用 dict 丢失类型信息
+def after_step(self, log_dict: dict[str, Any]) -> float | None:
+    env = log_dict.get("env")  # 类型为 Any，无 IDE 支持
+    if env is None:  # 需要手动检查
+        return None
+    root_env = env.root_env  # 无类型提示
+
+# ✅ 好品味：使用 dataclass 提供类型安全
+@dataclass
+class StepTransition:
+    env: MMARLEnv  # 明确的类型注解
+
+def after_step(self, transition: StepTransition) -> float | None:
+    root_env = transition.env.root_env  # IDE 自动补全，类型检查
+    # 无需空值检查，类型系统保证 env 不为 None
+```
+
+### 6.6 环境特定基类模式（DRY 原则）
+
+```python
+# ❌ 坏品味：每个 Metric 都重复定义类型和空值检查
+# 每个文件都要：
+# 1. 定义 MultiWalkerStepTransition
+# 2. 修改 after_step 签名
+# 3. 添加 type: ignore[override]
+# 4. 重复空值检查
+
+class DeltaAngleMetric(BaseMetric):
+    def after_step(self, transition: StepTransition) -> float | None:
+        env = transition.env
+        if env is None or not hasattr(env, "root_env"):
+            return None
+        root_env = env.root_env
+        if root_env is None:
+            return None
+        # ... 实际逻辑
+
+class PackageAngleMetric(BaseMetric):
+    def after_step(self, transition: StepTransition) -> float | None:
+        env = transition.env
+        if env is None or not hasattr(env, "root_env"):
+            return None
+        root_env = env.root_env
+        if root_env is None:
+            return None
+        # ... 重复的检查逻辑
+
+# ✅ 好品味：环境特定基类消除重复，集中管理类型定义
+# 文件：framework/envs/multiwalker/mmarl/metrics/base_metric.py
+class MultiWalkerBaseMetric(BaseMetric):
+    @abstractmethod
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:  # type: ignore[override]
+        """统一的类型签名，所有子类自动获得类型支持"""
+        pass
+
+# 所有 MultiWalker Metric 只需继承基类，无需重复定义
+class DeltaAngleMetric(MultiWalkerBaseMetric):
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:
+        # 直接使用，无需空值检查，类型系统保证 env 存在
+        env = transition.env
+        root_env = env.root_env
+        # ... 只关注业务逻辑
+
+class PackageAngleMetric(MultiWalkerBaseMetric):
+    def after_step(self, transition: MultiWalkerStepTransition) -> float | None:
+        # 直接使用，无需空值检查
+        env = transition.env
+        root_env = env.root_env
+        # ... 只关注业务逻辑
+```
+
+**设计哲学**：
+
+- **集中管理**：类型定义和基类集中在一个文件中，避免重复
+- **一次定义，处处使用**：所有 MultiWalker Metric 自动获得类型支持
+- **易于扩展**：新增 Metric 只需继承基类，无需关心类型细节
+
+### 6.7 解耦设计：直接从 root_env 获取数据
+
+```python
+# ❌ 坏品味：Metric 依赖环境代码的 infos 实现
+def after_step(self, transition: StepTransition) -> float | None:
+    infos = transition.infos
+    package_angle = infos[0].get("package_angle")  # 依赖环境代码填充 infos
+    return float(package_angle)
+
+# ✅ 好品味：Metric 直接从 root_env 获取数据
+def after_step(self, transition: MultiWalkerStepTransition) -> float | None:
+    root_env = transition.env.root_env
+    package = root_env.package
+    angle_rad = float(package.angle)
+    return abs(angle_rad / 3.14 * 180)  # 不依赖 infos，实现解耦
+```
+
+---
+
+## 📐 七、架构美学
+
+> "代码是诗，Bug 是韵律的破碎；
+> 架构是哲学，问题是思想的迷失；
+> 调试是修行，每个错误都是觉醒的契机。"
+
+MMARL 的设计追求：
+
+1. **单一职责**：每个类只做一件事（Event 只管事件触发，Metric 只管数据收集）
+2. **开闭原则**：通过 Override 机制扩展，而非修改框架代码
+3. **组合优于继承**：`EnhancedMMARLEnv` 统一管理所有 hook，多继承组合替代深层继承链
+4. **类型安全**：完整的类型注解 + dataclass 配置 + StepTransition 替代 dict
+5. **显式优于隐式**：Override 需要显式 register，而非魔法自动应用
+6. **解耦设计**：Metric 直接从 root_env 获取数据，不依赖环境代码的 infos 实现
+7. **消除重复（DRY）**：环境特定基类模式消除重复的类型定义、空值检查和类型转换，集中管理类型定义
+8. **消除特殊情况**：通过统一管理 hook，避免散落的 if/else 判断
+
+---
+
+**这就是 MMARL —— 一个为多智能体强化学习实验提供脚本化场景能力的优雅框架。**

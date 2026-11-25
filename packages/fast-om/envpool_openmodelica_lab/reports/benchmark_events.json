@@ -1,0 +1,122 @@
+[
+  {
+    "task": "VSG39Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "Python参照",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 0.9061615951359272,
+    "steps_per_second": 635.6482145037256
+  },
+  {
+    "task": "VSG39Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 0.7925160378217697,
+    "steps_per_second": 726.7991718920111
+  },
+  {
+    "task": "VSG39Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 2,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 0.38516074791550636,
+    "steps_per_second": 1495.4794929579857
+  },
+  {
+    "task": "VSG39Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 3,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 0.3191520869731903,
+    "steps_per_second": 1804.7821822590358
+  },
+  {
+    "task": "VSG118Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "Python参照",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 5.162581097334623,
+    "steps_per_second": 111.57209720102638
+  },
+  {
+    "task": "VSG118Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 5.233942195773125,
+    "steps_per_second": 110.05089060119376
+  },
+  {
+    "task": "VSG118Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 2,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 2.6302939541637897,
+    "steps_per_second": 218.98693075280977
+  },
+  {
+    "task": "VSG118Fault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 3,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 1.9971299208700657,
+    "steps_per_second": 288.41388533654384
+  },
+  {
+    "task": "VSG118TwoFault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "Python参照",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 5.158699214458466,
+    "steps_per_second": 111.65605437619328
+  },
+  {
+    "task": "VSG118TwoFault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 1,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 5.276783358305693,
+    "steps_per_second": 109.15740914270663
+  },
+  {
+    "task": "VSG118TwoFault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 2,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 2.704268556088209,
+    "steps_per_second": 212.99659706623152
+  },
+  {
+    "task": "VSG118TwoFault-v0",
+    "phase": "故障施加与三相开断",
+    "implementation": "C++ EnvPool",
+    "threads": 3,
+    "environments": 8,
+    "decision_steps": 576,
+    "seconds": 1.9947051294147968,
+    "steps_per_second": 288.76448528960566
+  }
+]

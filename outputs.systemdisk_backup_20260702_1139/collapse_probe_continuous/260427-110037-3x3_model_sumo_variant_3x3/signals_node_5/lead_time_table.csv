@@ -1,0 +1,9 @@
+node_id,signal,title,inflection_step,node_collapse_step,lead_time_steps,lead_time_seconds,meets_30,meets_50,meets_80
+5,queued_vehicles,Queued vehicles (node),373.0,376,3.0,90.0,False,False,False
+5,max_lane_queue_ratio,Max lane queue ratio (node),374.0,376,2.0,60.0,False,False,False
+5,mean_lane_queue_ratio,Mean lane queue ratio (node),373.0,376,3.0,90.0,False,False,False
+5,max_lane_density,Max lane density (node),393.0,376,-17.0,-510.0,False,False,False
+5,accumulated_waiting_time,Accumulated waiting (node),375.0,376,1.0,30.0,False,False,False
+5,average_speed,"Average speed (node, m/s)",,376,,,False,False,False
+5,pressure,Pressure (node),,376,,,False,False,False
+5,delta_queued_vehicles,delta queue (node),,376,,,False,False,False

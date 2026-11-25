@@ -1,0 +1,6 @@
+# Keep imported MATLAB sources byte-for-byte; provenance hashes include CRLF.
+/IEEEcase39_全VSG/* -text
+/IEEEcase39_3台同步机7台VSG/* -text
+*.slx binary
+*.slx.r2022a binary
+*.png binary

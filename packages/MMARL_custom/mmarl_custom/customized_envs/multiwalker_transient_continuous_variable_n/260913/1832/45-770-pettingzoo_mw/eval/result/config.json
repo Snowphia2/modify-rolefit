@@ -1,0 +1,529 @@
+{
+    "algo_args":	{
+        "algo":	{
+            "action_aggregation":	"prod",
+            "actor_num_mini_batch":	1,
+            "clip_param":	0.2,
+            "critic_epoch":	5,
+            "critic_num_mini_batch":	1,
+            "entropy_coef":	0.01,
+            "fixed_order":	true,
+            "gae_lambda":	0.95,
+            "gamma":	0.99,
+            "huber_delta":	10.0,
+            "max_grad_norm":	10.0,
+            "ppo_epoch":	10,
+            "share_param":	true,
+            "use_clipped_value_loss":	true,
+            "use_gae":	true,
+            "use_huber_loss":	true,
+            "use_max_grad_norm":	true,
+            "use_policy_active_masks":	true,
+            "value_loss_coef":	1
+        },
+        "algo_id":	"mappo",
+        "device":	{
+            "cuda":	false,
+            "cuda_deterministic":	false,
+            "torch_threads":	4
+        },
+        "eval":	{
+            "eval_episodes":	1,
+            "n_eval_rollout_threads":	1,
+            "use_eval":	true
+        },
+        "logger":	{
+            "experiment_dir":	"/root/2609-mmarl/packages/MMARL_custom/mmarl_custom/customized_envs/multiwalker_transient_continuous_variable_n",
+            "job_type":	"eval",
+            "log_dir":	"./results",
+            "run_group":	"260913/1832/45-770-pettingzoo_mw"
+        },
+        "model":	{
+            "activation_func":	"relu",
+            "critic_lr":	0.0005,
+            "data_chunk_length":	10,
+            "gain":	0.01,
+            "hidden_sizes":	[
+                128,
+                128
+            ],
+            "initialization_method":	"orthogonal_",
+            "lr":	0.001,
+            "opti_eps":	1e-05,
+            "recurrent_n":	1,
+            "std_x_coef":	1,
+            "std_y_coef":	0.5,
+            "use_feature_normalization":	true,
+            "use_naive_recurrent_policy":	false,
+            "use_recurrent_policy":	false,
+            "weight_decay":	0
+        },
+        "render":	{
+            "n_render_threads":	16,
+            "render_episodes":	14,
+            "render_mode":	"rgb_array",
+            "use_render":	false
+        },
+        "seed":	{
+            "seed":	1,
+            "seed_specify":	true
+        },
+        "train":	{
+            "episode_length":	2000,
+            "eval_interval":	10,
+            "log_interval":	5,
+            "model_dir":	"mmarl_models/mw_variable_n_curriculum_0116_n9/models",
+            "n_rollout_threads":	20,
+            "num_env_steps":	40000000,
+            "use_linear_lr_decay":	false,
+            "use_proper_time_limits":	true,
+            "use_valuenorm":	true
+        }
+    },
+    "env_args":	{
+        "_mmarl_eval_env_cfg":	{
+            "angle_noise":	0.001,
+            "baseline_compatible_obs":	false,
+            "disturbs":	{
+                "friction":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "motor":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "package_mass":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "skill_move_speed":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                }
+            },
+            "env_id":	"pettingzoo_mw",
+            "eval_disturb":	[],
+            "eval_playbook_specs":	[
+                {
+                    "impl_id":	"custom.continuous.grid",
+                    "name":	"continuous_grid",
+                    "params":	{
+                        "explicit_entries":	[
+                            {
+                                "outage_reduction":	null,
+                                "outage_walker_idx":	null,
+                                "weight_ratio":	1.0
+                            }
+                        ],
+                        "num_weight_groups":	10,
+                        "outage_reduction":	0.8,
+                        "outage_walker_indices":	[
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "weight_max":	2.0,
+                        "weight_min":	0.2,
+                        "windows":	[
+                            {
+                                "restore_step":	700,
+                                "trigger_step":	200
+                            },
+                            {
+                                "restore_step":	1700,
+                                "trigger_step":	1200
+                            }
+                        ]
+                    }
+                }
+            ],
+            "fall_reward":	-10.0,
+            "forward_reward":	1.0,
+            "is_eval":	false,
+            "max_cycles":	2000,
+            "metric_cfgs":	[
+                {
+                    "grouped_params":	null,
+                    "impl_id":	"multiwalker.delta_delta_angle",
+                    "name":	"delta_delta_angle",
+                    "params":	{},
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	null,
+                    "impl_id":	"multiwalker.episode_termination",
+                    "name":	"episode_termination",
+                    "params":	{},
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	{
+                        "groups":	[
+                            {
+                                "name":	"small",
+                                "ranks":	[
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "name":	"large",
+                                "ranks":	[
+                                    6,
+                                    7,
+                                    8,
+                                    9,
+                                    10
+                                ]
+                            },
+                            {
+                                "name":	"outage",
+                                "ranks":	[
+                                    11,
+                                    12,
+                                    13,
+                                    14,
+                                    15,
+                                    16,
+                                    17,
+                                    18,
+                                    19
+                                ]
+                            }
+                        ],
+                        "include_overall":	true
+                    },
+                    "impl_id":	"multiwalker.package_angle",
+                    "name":	"package_angle",
+                    "params":	null,
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	{
+                        "groups":	[
+                            {
+                                "name":	"small",
+                                "ranks":	[
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "name":	"large",
+                                "ranks":	[
+                                    6,
+                                    7,
+                                    8,
+                                    9,
+                                    10
+                                ]
+                            },
+                            {
+                                "name":	"outage",
+                                "ranks":	[
+                                    11,
+                                    12,
+                                    13,
+                                    14,
+                                    15,
+                                    16,
+                                    17,
+                                    18,
+                                    19
+                                ]
+                            }
+                        ],
+                        "include_overall":	true
+                    },
+                    "impl_id":	"multiwalker.early_stop",
+                    "name":	"early_stop",
+                    "params":	null,
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	{
+                        "groups":	[
+                            {
+                                "name":	"small",
+                                "ranks":	[
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "name":	"large",
+                                "ranks":	[
+                                    6,
+                                    7,
+                                    8,
+                                    9,
+                                    10
+                                ]
+                            },
+                            {
+                                "name":	"outage",
+                                "ranks":	[
+                                    11,
+                                    12,
+                                    13,
+                                    14,
+                                    15,
+                                    16,
+                                    17,
+                                    18,
+                                    19
+                                ]
+                            }
+                        ],
+                        "include_overall":	true
+                    },
+                    "impl_id":	"multiwalker.package_progress",
+                    "name":	"package_x",
+                    "params":	null,
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	{
+                        "groups":	[
+                            {
+                                "name":	"small",
+                                "ranks":	[
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4
+                                ]
+                            },
+                            {
+                                "name":	"large",
+                                "ranks":	[
+                                    6,
+                                    7,
+                                    8,
+                                    9,
+                                    10
+                                ]
+                            },
+                            {
+                                "name":	"outage",
+                                "ranks":	[
+                                    11,
+                                    12,
+                                    13,
+                                    14,
+                                    15,
+                                    16,
+                                    17,
+                                    18,
+                                    19
+                                ]
+                            }
+                        ],
+                        "include_overall":	true
+                    },
+                    "impl_id":	"multiwalker.delta_angle",
+                    "name":	"delta_angle",
+                    "params":	null,
+                    "wandb_summary":	null
+                },
+                {
+                    "grouped_params":	null,
+                    "impl_id":	"multiwalker.transient_phase",
+                    "name":	"transient_phase",
+                    "params":	null,
+                    "wandb_summary":	null
+                }
+            ],
+            "n_walkers":	9,
+            "playbook_specs":	[
+                {
+                    "impl_id":	"custom.continuous.grid",
+                    "name":	"continuous_grid",
+                    "params":	{
+                        "explicit_entries":	[
+                            {
+                                "outage_reduction":	null,
+                                "outage_walker_idx":	null,
+                                "weight_ratio":	1.0
+                            }
+                        ],
+                        "num_weight_groups":	10,
+                        "outage_reduction":	0.8,
+                        "outage_walker_indices":	[
+                            0,
+                            1,
+                            2,
+                            3,
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "weight_max":	2.0,
+                        "weight_min":	0.2,
+                        "windows":	[
+                            {
+                                "restore_step":	700,
+                                "trigger_step":	200
+                            },
+                            {
+                                "restore_step":	1700,
+                                "trigger_step":	1200
+                            }
+                        ]
+                    }
+                }
+            ],
+            "position_noise":	0.001,
+            "remove_on_fall":	false,
+            "responsibility_grace_steps":	10,
+            "responsibility_margin_ratio":	0.0,
+            "responsibility_penalty_enabled":	false,
+            "responsibility_penalty_value":	0.2,
+            "reward_collapse_penalty":	-50.0,
+            "reward_factor":	null,
+            "reward_global_scale":	1.0,
+            "reward_mode":	"phase_reward",
+            "reward_steady_variance_weight":	0.3,
+            "reward_steady_velocity_weight":	0.5,
+            "reward_transient_trend_weight":	0.5,
+            "reward_trend_scale":	1.0,
+            "reward_variance_scale":	0.1,
+            "reward_velocity_scale":	2.0,
+            "scenario":	"raw",
+            "shared_reward":	true,
+            "summary_specs":	[],
+            "talk":	false,
+            "terminate_on_fall":	true,
+            "terminate_reward":	-10.0,
+            "terrain_config":	[],
+            "terrain_length":	600,
+            "terrain_roughness":	1.0,
+            "transient_terrain_angle_max":	10.0,
+            "transient_terrain_angle_min":	2.0,
+            "transient_terrain_enabled":	false,
+            "transient_terrain_length_multiplier":	1.3,
+            "use_angle_reward":	false
+        },
+        "_mmarl_eval_playbook_specs":	[
+            {
+                "impl_id":	"custom.continuous.grid",
+                "name":	"continuous_grid",
+                "params":	{
+                    "explicit_entries":	[
+                        {
+                            "outage_reduction":	null,
+                            "outage_walker_idx":	null,
+                            "weight_ratio":	1.0
+                        }
+                    ],
+                    "num_weight_groups":	10,
+                    "outage_reduction":	0.8,
+                    "outage_walker_indices":	[
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                        8
+                    ],
+                    "weight_max":	2.0,
+                    "weight_min":	0.2,
+                    "windows":	[
+                        {
+                            "restore_step":	700,
+                            "trigger_step":	200
+                        },
+                        {
+                            "restore_step":	1700,
+                            "trigger_step":	1200
+                        }
+                    ]
+                }
+            }
+        ],
+        "_mmarl_summary_specs":	[],
+        "angle_noise":	0.001,
+        "custom":	{
+            "baseline_compatible_obs":	false,
+            "disturbs":	{
+                "friction":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "motor":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "package_mass":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                },
+                "skill_move_speed":	{
+                    "disturb_enabled":	false,
+                    "obs_enabled":	false
+                }
+            },
+            "is_eval":	false,
+            "responsibility_grace_steps":	10,
+            "responsibility_margin_ratio":	0.0,
+            "responsibility_penalty_enabled":	false,
+            "responsibility_penalty_value":	0.2,
+            "reward_config":	{
+                "collapse_penalty":	-50.0,
+                "global_scale":	1.0,
+                "steady_variance_weight":	0.3,
+                "steady_velocity_weight":	0.5,
+                "transient_trend_weight":	0.5,
+                "trend_scale":	1.0,
+                "variance_scale":	0.1,
+                "velocity_scale":	2.0
+            },
+            "reward_mode":	"phase_reward",
+            "scenario":	"raw",
+            "talk":	false,
+            "terrain_roughness":	1.0,
+            "transient_terrain_angle_max":	10.0,
+            "transient_terrain_angle_min":	2.0,
+            "transient_terrain_enabled":	false,
+            "transient_terrain_length_multiplier":	1.3,
+            "use_angle_reward":	false
+        },
+        "fall_reward":	-10.0,
+        "forward_reward":	1.0,
+        "max_cycles":	2000,
+        "n_walkers":	9,
+        "position_noise":	0.001,
+        "remove_on_fall":	false,
+        "shared_reward":	true,
+        "terminate_on_fall":	true,
+        "terminate_reward":	-10.0,
+        "terrain_length":	600
+    },
+    "main_args":	{
+        "algo":	"mappo",
+        "env":	"pettingzoo_mw",
+        "exp_name":	"trajectory_collection"
+    }
+}

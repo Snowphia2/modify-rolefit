@@ -1,0 +1,55 @@
+{
+  "experiment_id": "33_sync_modeling_registered_v1",
+  "purpose": "formal_comparison",
+  "track": "MODELING",
+  "train_source": "../catalog33_sync_v1/train.json",
+  "validation": "../catalog33_sync_v1/validation.json",
+  "test": "../catalog33_sync_v1/test.json",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_joint_steps": [
+    4096,
+    16384,
+    65536
+  ],
+  "bootstrap_repeats": 2000,
+  "fixed_factors": [
+    1,
+    4
+  ],
+  "methods": {
+    "mappo_tracking": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2
+    },
+    "mappo_stab_obs_tracking": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2
+    },
+    "mappo_stab_reward": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2
+    },
+    "mappo_stab": {
+      "rollout_steps": 128,
+      "batch": 128,
+      "hidden_dim": 128,
+      "gamma": 0.99,
+      "deviation_window_s": 0.2
+    }
+  }
+}

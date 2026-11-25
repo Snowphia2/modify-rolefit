@@ -1,0 +1,1256 @@
+
+--- PAGE 1 ---
+ 
+Contents lists available at ScienceDirect
+International Journal of Electrical Power and Energy Systems
+journal homepage: www.elsevier.com/locate/ijepes
+ 
+Enhancing frequency stability with decentralized adaptive control using 
+multi-agent deep reinforcement learning of multi-VSGs
+Seokjun Kang
+, Yoongun Jung, Deokki You, Gilsoo Jang
+∗
+School of Electrical Engineering, Korea University, 145, Anam-ro, Seongbuk-gu, Seoul, 02841, Republic of Korea
+A R T I C L E  I N F O
+Keywords:
+Adaptive control
+Deep reinforcement learning
+Power system stability
+Virtual synchronous generator
+Decentralized control
+ 
+A B S T R A C T
+In recent years, the global demand for sustainable energy and reduced carbon emissions has increased 
+significantly. Consequently, the integration of distributed generation (DG) units based on renewable energy 
+sources (RES) into power systems is accelerating. However, this integration reduces inertia and damping 
+within power systems, leading to significant stability and performance challenges. To address these issues, 
+virtual synchronous generator (VSG) technology has been deployed. VSG uses power electronics-based control 
+technology to emulate the operational characteristics of conventional synchronous generators, providing inertia 
+and damping properties to improve frequency and voltage stability. This paper proposes a novel decentralized 
+adaptive control strategy for frequency stability in distribution systems with integrated multi-VSGs, requiring 
+no model knowledge. This approach leverages multi-agent deep reinforcement learning (MADRL) to determine 
+the optimal control policies for adaptive VSG parameters. The key contributions of this work include: (1) the 
+development of a MADRL framework tailored for VSG control, (2) the implementation of a centralized reward 
+sharing mechanism to enhance coordination among DGs, and (3) extensive simulation results on the IEEE 
+33-bus system demonstrating significant improvements in grid stability and performance.
+1. Introduction
+Renewable energy is increasingly being recognized worldwide as 
+a category of sustainable energy sources that do not emit carbon. 
+Primary renewable sources such as solar and wind power are commonly 
+integrated into power systems via inverters. In addition, energy storage 
+systems are often incorporated to enhance the stability and efficiency of 
+these intermittent sources. Unlike conventional synchronous generators 
+(SGs), which inherently provide inertia and synchronization capabil-
+ities, inverter-based power sources lack these features. In particular, 
+conventional power electronic converters that rely on phase-locked 
+loop (PLL) synchronization inherently lack rotational inertia. This de-
+ficiency can negatively impact the stability of distribution systems, 
+especially when AC–DC converters fail to provide adequate voltage and 
+frequency support in active networks.
+These systems are often characterized by high variability in both 
+distributed generation and load profiles. As a result, increasing the 
+penetration of renewable energy sources leads to a reduction in the 
+overall system inertia and synchronization capability. This decline 
+directly impairs dynamic frequency regulation and can compromise 
+overall system stability and reliability [1,2].
+To mitigate this issue, the virtual synchronous generator (VSG) con-
+trol approach has been proposed for managing grid-tied inverters [3,
+∗Corresponding author.
+E-mail address: gjang@korea.ac.kr (G. Jang).
+4]. In distribution systems with a high penetration of inverter-based 
+distributed generations(DGs) that inherently lack inertia, VSG con-
+trol improves frequency stability by addressing the challenges of a 
+low-inertia environment—unlike in transmission systems, where SGs 
+inherently provide sufficient inertia. A VSG emulates the external dy-
+namics of a synchronous generator by replicating its swing equation 
+behavior. This includes the provision of virtual inertia, frequency reg-
+ulation via the active power loop (APL), and voltage regulation via 
+the reactive power loop. However, unlike physical SGs, VSGs are con-
+strained by the current-carrying limitations of power electronic devices, 
+which necessitates careful control to ensure reliable operation dur-
+ing transient disturbances. Moreover, VSGs require fault ride-through 
+(FRT) strategies to tolerate voltage sags and continue supplying reactive 
+power support during fault conditions, thereby contributing to system 
+stability. It is also important to note that the dynamic tuning capability 
+of VSG parameters is limited by the power and thermal constraints of 
+the associated converters. Therefore, VSGs cannot provide unlimited 
+inertia. Despite these limitations, VSGs present a promising solution for 
+enhancing the stability of modern power systems with high penetration 
+of renewable energy sources.
+Additionally, with the growing integration of DG units employing 
+VSG control in distribution systems, there is an increasing need for 
+https://doi.org/10.1016/j.ijepes.2025.111374
+Received 29 March 2025; Received in revised form 23 July 2025; Accepted 4 November 2025
+Electrical Power and Energy Systems 172 (2025) 111374 
+Available online 8 November 2025 
+0142-0615/© 2025 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/ ). 
+
+
+--- PAGE 2 ---
+S. Kang et al.
+coordinated and integrated control strategies. While the proliferation 
+of DG units enhances system flexibility and resilience, it also introduces 
+greater complexity into the control architecture. This complexity comes 
+from the diverse dynamic behaviors of numerous DGs that operate 
+simultaneously, which can strain traditional centralized power sys-
+tem management approaches. Therefore, developing a cohesive control 
+framework is essential to effectively manage this complexity and to 
+ensure that VSG technology contributes to improved system stability, 
+power flow regulation, and overall performance.
+In such a dynamic and heterogeneous environment, decentralized 
+control emerges as a compelling paradigm for maintaining system-wide 
+reliability and responsiveness. Although centralized control approaches 
+can be effective in smaller or less complex networks, they suffer from 
+key limitations in scalability, communication latency, and susceptibility 
+to single points of failure—especially in systems with geographically 
+distributed assets and high penetration of inverter-based resources. In 
+contrast, decentralized control enables each unit or local controller to 
+make autonomous decisions based on locally available measurements, 
+while still contributing to global performance objectives. This structure 
+significantly reduces communication overhead, enhances robustness 
+against failures, and facilitates real-time adaptability under conditions 
+such as communication delays, network reconfigurations, or partial 
+observability. Thus, incorporating decentralized control principles into 
+VSG frameworks is critical for achieving resilient and scalable operation 
+in modern active distribution networks.
+Furthermore, to improve the stability of VSGs under signal dis-
+turbances, it is necessary to explore their virtual inertia adjustment 
+capabilities more deeply. In modern power systems with high levels of 
+distributed generation and inverter-based resources (IBRs), traditional 
+centralized architectures are increasingly inadequate. These architec-
+tures typically depend on a central controller with access to global 
+system information and the ability to broadcast control commands to 
+all agents. However, as distribution networks expand in scale and com-
+plexity, such centralized approaches face mounting challenges, includ-
+ing communication congestion, limited scalability, and vulnerability to 
+central point failures.
+Decentralized control presents a compelling alternative to address 
+the limitations of centralized architectures. In a decentralized frame-
+work, each control unit or agent operates based solely on its local 
+measurements and objectives, without requiring access to the global 
+system state. Control actions are determined independently or through 
+limited peer-to-peer interactions, enabling fast, resilient responses to lo-
+calized disturbances. This paradigm is particularly well-suited for active 
+distribution systems, where real-time adaptability is crucial and com-
+munication infrastructure may be constrained or unreliable. Formally, 
+decentralized control refers to a control strategy in which multiple con-
+trollers independently regulate their respective subsystems using only 
+locally available information, with little to no explicit coordination. 
+This approach contrasts with distributed control, which often relies on 
+inter-agent communication to align decisions with global objectives. 
+In contrast, decentralized control prioritizes autonomy, simplicity, and 
+robustness, making it attractive for scalable and fault-tolerant system 
+operation.
+The key advantages of decentralized control include:
+• Scalability: new devices can be added without redesigning a 
+centralized structure.
+• Resilience: local failures or communication interruptions do not 
+propagate through the system.
+• Reduced communication overhead: it is crucial in low-
+bandwidth or privacy-sensitive environments.
+• Real-time responsiveness: particularly valuable for mitigating 
+rapid frequency or voltage deviations.
+Given these attributes, decentralized control serves as a founda-
+tional strategy for managing the complexity and uncertainty inherent in 
+future power systems. In this context, reinforcement learning (RL)–and 
+particularly multi-agent deep reinforcement learning (MADRL)–offers a 
+promising framework to realize decentralized control policies that are 
+both adaptive and data-driven.
+Consequently, the VSG method for enhancing frequency stability 
+has been actively investigated in recent studies. In [5], a control 
+strategy utilizing adaptive inertia was proposed, enabling real-time 
+adjustment of the moment of inertia in response to frequency vari-
+ations caused by load disturbances. However, this method does not 
+consider the effects of power disturbances. In [6], a particle swarm 
+optimization (PSO) technique was applied to optimize both the virtual 
+inertia constant and damping coefficient using a multi-objective func-
+tion. Further refinement of VSG control was explored in [7], where a 
+differential compensation link was integrated into the virtual inertia 
+control path. This improved strategy demonstrated superior perfor-
+mance in transient response by enhancing inertia emulation. In [8], 
+a modified VSG structure incorporating a virtual resistance (VR) com-
+ponent was introduced to improve both small-signal and transient 
+synchronization stability. The VR mechanism limits converter output 
+current and suppresses voltage spikes, thereby accelerating frequency 
+convergence without relying solely on larger virtual inertia or damping. 
+This method addresses one of the key drawbacks of conventional VSG 
+schemes, the tendency to induce severe oscillations under large distur-
+bances by effectively reducing overshoot and synchronization delay. An 
+adaptive control approach for inertia and damping was also proposed 
+in [9], where a subregional judgment mechanism was employed to 
+update control parameters. However, the method suffers from limited 
+flexibility and implementation simplicity, potentially constraining its 
+real-world applicability. In [10], the voltage angle deviation stability 
+in a microgrid with multiple VSGs was examined. PSO was again 
+employed to tune VSG parameters, ensuring smooth disturbance tran-
+sitions and maintaining voltage angle deviations within acceptable 
+bounds. Additionally, in [11], a frequency modulation control strategy 
+incorporating active power constraints was developed for PV-energy 
+storage-based microgrids. This model-based approach enhanced system 
+response by embedding the active power variation from PV and storage 
+systems into the control loop of a diesel generator. The strategy was 
+validated through both offline simulations and real-time hardware-
+in-the-loop (HIL) testing, demonstrating improved frequency recovery 
+time and nadir performance compared to conventional VSG control 
+methods.
+These methods can be broadly categorized as model-based ap-
+proaches. However, due to the inherent limitations of model-based 
+techniques—such as reliance on accurate system modeling, reduced 
+flexibility, and limited adaptability model-free approaches have re-
+cently emerged as promising alternatives. These methods rely primar-
+ily on real-time data measurements rather than explicit system mod-
+els, thereby addressing many of the challenges posed by model-based 
+strategies. For instance, in [12], an adaptive virtual control strategy em-
+ploying a bang–bang mechanism was proposed. This method adjusted 
+virtual inertia and damping parameters by monitoring both frequency 
+deviations and their derivatives. Building on this, [13] introduced an 
+enhanced bang–bang control scheme that adaptively modulates inertia 
+in response to the magnitude and rate of frequency changes, while 
+incorporating a steady-state frequency band to suppress unnecessary 
+parameter fluctuations. This improved method effectively reduced fre-
+quency overshoot and accelerated frequency recovery following load 
+disturbances, all without requiring an accurate system model. Fuzzy 
+logic controllers, well-regarded for their rule-based decision-making 
+capabilities, have also been utilized for inertia control. These con-
+trollers typically operate in three stages: fuzzification, inference, and 
+defuzzification, enabling them to derive control actions from imprecise 
+or nonlinear input data. In [14], a fuzzy controller was designed to 
+regulate virtual inertia in the APL of a VSG, bypassing the need for 
+detailed mathematical modeling by relying on expert-defined rules and 
+input–output measurements. Expanding on this concept, [15] proposed 
+an improved fuzzy control method that simultaneously adjusted both 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+2 
+
+
+--- PAGE 3 ---
+S. Kang et al.
+virtual inertia and damping in response to frequency deviation and 
+rate of change of frequency (RoCoF) during disturbances. By explic-
+itly considering system uncertainties, the method exhibited enhanced 
+robustness over conventional fuzzy logic schemes. Its effectiveness 
+was demonstrated through both numerical simulation and real-time 
+HIL experiments. Further progress was made in [16], where a hybrid 
+fuzzy-model predictive control (MPC) strategy was introduced for VSG 
+control in AC microgrids. In this framework, fuzzy logic was used 
+to interpret system dynamics and estimate disturbances, while MPC 
+optimized inertia and damping values to regulate frequency. This hy-
+brid approach improved both dynamic and steady-state performance 
+under varying load conditions. However, the method involves signifi-
+cant design complexity due to the integration of fuzzy and predictive 
+modules. Moreover, its reliance on offline tuning and predefined rule 
+sets may hinder real-time adaptability and limit generalization across 
+different grid conditions. Despite their advantages, fuzzy logic con-
+trollers – including those in [14,16] – share a common limitation: their 
+performance heavily depends on expert-crafted rules. This dependency 
+may constrain scalability and limit the controller’s ability to adapt in 
+complex or evolving power system environments.
+Owing to substantial recent advances in artificial intelligence (AI), 
+the limitations associated with rule-based and model-dependent control 
+strategies can be alleviated through the application of RL agents. These 
+agents operate by interacting with their environment, selecting actions 
+based on observed states and receiving rewards that quantify the effec-
+tiveness of their decisions. Parallel to RL-based approaches, data-driven 
+frameworks have also gained attention for VSG control. In [17], a deep 
+neural network (DNN)-based control strategy was proposed, wherein 
+the nonlinear dynamics of grid-forming VSGs under weak grid condi-
+tions were learned directly from simulation data. This enabled adaptive 
+droop control via a learned state-tracking policy, without relying on 
+explicit system modeling or manual parameter tuning. The approach 
+proved particularly effective in low-inertia systems, demonstrating ro-
+bust synchronization and frequency regulation even in adverse grid 
+conditions. Similarly, [18] introduced a data-driven strategy utilizing a 
+radial basis function (RBF) neural network to estimate and adjust vir-
+tual inertia and damping coefficients in real time. By taking frequency 
+deviation as input, the RBF network generated adaptive control outputs 
+without requiring a detailed system model. Simulation results showed 
+significant improvements in frequency nadir, RoCoF, and recovery time 
+when compared to conventional PI-based VSG controllers, particu-
+larly under large disturbances and varying grid scenarios. In a related 
+effort, [19] proposed a model-free neural network-based predictive 
+control strategy for synchronverters. This method mapped frequency 
+deviations to active power references using a trained predictive model, 
+thereby incorporating future system behavior into the control process. 
+The controller exhibited high robustness in both simulation and exper-
+imental setups. However, while these neural network-based strategies 
+offer flexibility and learning capabilities, they often rely on offline 
+training and may have limited generalization ability under unseen 
+conditions. Additionally, their real-time interpretability and adaptabil-
+ity remain challenging, particularly in fast-changing environments. To 
+address these challenges and further enhance adaptability, actor-critic 
+reinforcement learning methods have been actively explored. In [20], 
+the deep deterministic policy gradient (DDPG) algorithm was applied 
+to determine optimal VSG parameters. While the method achieved 
+adaptive parameter tuning, it assumed the absence of secondary control 
+and employed a reward function that did not account for system respon-
+siveness. Consequently, the learned policy tended to favor high inertia 
+and damping values, which can lead to slower system responses despite 
+improved stability. Building on this, [21] proposed an advanced control 
+scheme based on the twin delayed deep deterministic policy gradi-
+ent (TD3) algorithm. This approach enabled real-time adjustment of 
+droop and inertia parameters for VSGs operating under fluctuating grid 
+conditions, particularly during transitions between inverter mode (IM) 
+and grid-connected mode (GCM). The TD3-based strategy demonstrated 
+strong robustness against synchronization issues and weak grid effects, 
+outperforming traditional rule-based and PI control schemes. In a fur-
+ther advancement, [22] introduced a soft actor-critic (SAC) algorithm 
+for VSG control, leveraging entropy-regularized reinforcement learning 
+to enhance learning stability and exploration. The SAC-based controller 
+dynamically adjusted virtual inertia and damping to improve frequency 
+regulation. It outperformed conventional PI, rule-based, and several 
+existing RL-based controllers in terms of reducing frequency nadir, 
+suppressing overshoot, and improving recovery time under varying 
+load conditions.
+In summary, model-based methods offer interpretable and analyt-
+ically grounded solutions but typically rely on accurate system mod-
+eling and often lack flexibility under varying operating conditions. 
+Rule-based techniques, such as fuzzy logic control, provide simplicity 
+and ease of implementation; however, they are limited by their de-
+pendence on expert knowledge and predefined rule sets. In contrast, 
+data-driven and machine learning (ML)-based approaches demonstrate 
+high adaptability and robustness in uncertain or dynamically changing 
+environments. Nevertheless, they may face challenges related to limited 
+interpretability, the need for extensive training data, and generalization 
+to unseen scenarios in real-time applications. As control problems in 
+modern power systems become increasingly complex—driven by the 
+high penetration of renewable energy sources and the widespread 
+deployment of decentralized IBRs, machine learning-based strategies, 
+particularly those rooted in deep reinforcement learning (DRL), have 
+emerged as promising alternatives. These approaches are capable of 
+learning optimal control policies directly from interaction data, without 
+requiring an explicit mathematical model, making them especially 
+well-suited to environments characterized by high uncertainty and 
+fast-changing dynamics.
+Based on the above discussion, this paper introduces a multi-VSG 
+integrated adaptive control design in a distribution system based on 
+a model-free method. Additionally, MADRL is utilized to identify the 
+optimal policy. In MADRL, each agent learns from its environment and 
+the actions of others, enhancing coordination in power systems, where 
+multiple VSG must work together to ensure stability and efficiency. This 
+approach incorporates frequency deviation and RoCoF into the state 
+information and the design of the reward function [23].
+The main contributions of this paper are summarized as follows:
+1. MADRL is applied for adaptive control of virtual inertia and 
+damping in VSG units.
+2. A reward-sharing mechanism improves coordination among mul-
+tiple inverter agents.
+3. The controller learns optimal actions through environment in-
+teraction without a model.
+4. Simulations on the IEEE 33-bus system confirm improved fre-
+quency stability.
+The remainder of this paper is organized as follows. Section 2 intro-
+duces the control method and modeling of the VSG. Section 3 describes 
+the application of MADRL and the proposed method. Section 4 presents 
+the verification of the proposed method through a dynamic simulation 
+using PSCAD. Finally, Section 5 provides an overview and discussion 
+of the proposed method.
+2. Virtual synchronous generator
+2.1. Structure and modeling of virtual synchronous generator
+VSG technology is gaining widespread attention as the quantity 
+of IBRs connected to power systems increases. The main objective 
+of introducing VSG control into grid-connected inverter control is to 
+mimic the inertia and damping characteristics of an SG. The basic 
+structure of a VSG is shown in Fig. 1, and consists of an energy storage 
+device, DC/AC converter, and a filter. In Fig. 1, 𝑒𝑎𝑏𝑐 and 𝑖𝑎𝑏𝑐 are the 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+3 
+
+
+--- PAGE 4 ---
+S. Kang et al.
+Fig. 1. VSG control block diagram.
+voltage and current on the AC side of the inverter, and 𝑈𝑜
+𝑎𝑏𝑐 and 𝑖𝑜
+𝑎𝑏𝑐 are 
+the voltage and current filtered by the filter resistance 𝑅𝑓, inductance 
+𝐿𝑓, and capacitance 𝐶𝑓 filter. The grid and the DG controlled by the 
+VSG are connected at the point of common coupling (PCC). 𝑉𝑖𝑛𝑣 and 𝛿
+denote the internal voltage magnitude and phase of the inverter.
+The VSG control mimics the dynamic characteristics of the SG 
+by adjusting the output of the inverter located between the DC bus 
+and the grid. The swing equation is introduced into the core of the 
+simulation algorithm for the corresponding dynamic characteristics, 
+and the simple swing equation is shown (1) below [3]: 
+𝐽𝑑𝜔
+𝑑𝑡= 𝑇𝑚−𝑇𝑒−𝐷(𝜔−𝜔𝑔) 𝑑𝛿
+𝑑𝑡
+(1)
+𝐻=
+𝐽𝜔2
+2𝑆𝑏𝑎𝑠𝑒
+(2)
+In (1), 𝜔 and 𝜔𝑔 are the virtual angular frequency and the grid 
+angular frequency, respectively. 𝑇𝑚 and 𝑇𝑒 denote the mechanical 
+and electromagnetic torques, respectively. 𝐷 and 𝐽 are the damping 
+coefficient and rotor moment of inertia, respectively. In (2), the inertia 
+constant 𝐻 is defined based on the moment of inertia 𝐽, the angular 
+frequency 𝜔, and the system base power 𝑆𝑏𝑎𝑠𝑒. By standardizing (1) an 
+equation describing the APL of the VSG can be represented as shown 
+in Fig. 1 and is expressed as follows [24]: 
+𝑃𝑟𝑒𝑓−𝐾𝑝(𝜔𝑣𝑖𝑟−𝜔𝑛) −𝐷𝑣𝑖𝑟(𝜔𝑣𝑖𝑟−𝜔𝑔) −𝑃𝑜𝑢𝑡= 𝐽𝑣𝑖𝑟𝜔𝑣𝑖𝑟
+𝑑𝜔𝑣𝑖𝑟
+𝑑𝑡
+(3)
+In (3), 𝑃ref, 𝑃out, 𝐽vir, 𝐷vir, 𝜔𝑛, and 𝐾𝑝 denote the reference active 
+power, output active power, virtual inertia, virtual damping, nominal 
+angular frequency, and the active power droop gain, respectively. The 
+reference phase and frequency are obtained through a PLL, and the 
+APL of the VSG emulates the primary frequency regulation, damping, 
+and inertial response of a conventional synchronous generator. The 
+APL of the VSG is formulated by incorporating both droop control and 
+virtual damping mechanisms. The term 𝐾𝑝(𝜔vir −𝜔𝑛) represents the 
+active power droop control relative to the nominal angular frequency 
+𝜔𝑛, adjusting the power reference according to steady-state frequency 
+deviations. This allows the VSG to participate in frequency regulation 
+similarly to synchronous machines. Additionally, the damping term 
+𝐷vir(𝜔vir −𝜔𝑔) introduces a stabilizing effect by responding to the 
+instantaneous frequency difference between the VSG’s virtual angular 
+frequency 𝜔vir and the actual grid frequency 𝜔𝑔, thereby mitigating 
+oscillations during dynamic events. Unlike the original swing equation 
+in (1), which only reflects the balance between mechanical and elec-
+tromagnetic torque, this formulation enhances frequency regulation by 
+combining both steady-state (droop) and dynamic (damping) control 
+actions. As a result, it offers improved responsiveness and stability 
+under varying grid conditions. The swing equation is applied to the 
+inverter of the VSG, and the inverter output power 𝑃out and phase angle 
+𝛿 can be expressed as follows: 
+𝑃𝑜𝑢𝑡=
+3𝑉𝑖𝑛𝑣𝑉𝑝𝑐𝑐𝑠𝑖𝑛𝛿
+2𝑋𝑒𝑞
+(4)
+𝛿= ∫(𝜔𝑣𝑖𝑟−𝜔𝑔)𝑑𝑡
+(5)
+Here, 𝑋eq = 𝑋𝑓 denotes the effective reactance, which can be 
+observed in Fig. 1, and may vary depending on the inverter configura-
+tion. The inverter voltage magnitude 𝑉inv
+𝑎𝑏𝑐 is the control output of the 
+reactive power loop, while the control output of the APL is the inverter 
+phase 𝛿, as given by (5). The reactive power loop emulates the voltage 
+regulation behavior of a synchronous generator, and typically employs 
+either a PI controller or droop control. The general form of the reactive 
+power loop can be expressed as follows [13]: 
+𝑄𝑟𝑒𝑓−𝐷𝑣(𝑉𝑟𝑒𝑓−𝑉𝑝𝑐𝑐) −𝑄𝑒= 𝐾𝑑𝐸𝑟
+𝑑𝑡
+(6)
+In (6), 𝐾 is the reactive power–voltage inertia coefficient of the 
+reactive power loop, 𝐸𝑟 is the virtual electromotive force, and 𝑄ref is 
+the reference reactive power. 𝑄𝑒 and 𝐷𝑣 represent the reactive power 
+output and the reactive power–voltage droop coefficient, respectively. 
+𝑉PCC denotes the voltage magnitude at the point of common coupling 
+(PCC), and 𝑉ref is the rated voltage amplitude. The VSG control method 
+is designed to dynamically emulate the inertia of conventional syn-
+chronous generators and provide comprehensive frequency and voltage 
+regulation. In contrast, conventional sag control methods primarily 
+aim to support voltage during voltage sags, without incorporating 
+dynamic inertia emulation. These conventional methods typically in-
+volve fixed control settings that do not adapt to real-time system 
+conditions, making them less effective in enhancing frequency stability. 
+Due to the absence of inertia emulation, traditional sag control cannot 
+provide adequate support during frequency disturbances. Specifically, 
+sag control schemes focus on maintaining voltage magnitudes within 
+acceptable bounds during voltage sags by injecting reactive power. 
+However, they generally do not participate in frequency regulation, 
+leaving the system vulnerable to frequency instability. In contrast, VSG 
+control offers a variable and adaptive response to system disturbances, 
+which is especially valuable in grids with high penetration of renewable 
+energy sources (RES), where physical inertia is inherently limited.
+In traditional VSG control approaches, the tuning of control pa-
+rameters often relies on accurate mathematical models of the system 
+dynamics. These models require precise parameter identification and 
+may become complex in systems with high RES integration. Further-
+more, their performance can be constrained by modeling inaccuracies 
+and the computational burden associated with real-time parameter es-
+timation. To address these limitations, we propose a model-free control 
+method based on MADRL. This data-driven approach learns optimal 
+control policies directly from observed system behavior, eliminating the 
+need for explicit system models. As a result, the proposed method offers 
+several advantages: it enhances adaptability by accommodating varying 
+system dynamics without model recalibration, it improves robustness 
+under diverse operating conditions, and it reduces computational over-
+head, enabling real-time implementation. By leveraging MADRL, each 
+VSG autonomously adjusts its virtual inertia and damping parameters, 
+thereby improving frequency response and overall system stability. 
+This makes the proposed approach particularly suitable for real-time 
+deployment in RES-dominant environments.
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+4 
+
+
+--- PAGE 5 ---
+S. Kang et al.
+Fig. 2. Small signal model of VSG APL.
+Fig. 3. Frequency response for Different Inertia 𝐽.
+2.2. Small-signal analysis in active power loop
+Based on the method presented in [25], the APL transfer function 
+of the VSG can be derived by developing a small signal analysis model. 
+To achieve this, (1)–(5) can be linearized as follows: 
+−𝛥𝑃−𝐾𝑝𝛥𝜔−𝐷𝑣𝑖𝑟(𝛥𝜔−𝛥𝜔𝑔) = 𝐽𝑣𝑖𝑟𝜔𝑠𝛥𝜔
+(7)
+𝛥𝑃=
+3𝑉𝑖𝑛𝑣𝑉𝑝𝑐𝑐
+2𝑋𝑒𝑞
+𝛥𝛿
+(8)
+𝛥𝛿=
+𝛥𝜔−𝛥𝜔𝑔
+𝑠
+(9)
+From the above equations, it can be confirmed that a change 
+in frequency occurs when the active power changes. Therefore, the 
+transfer function of the change in active power according to the change 
+in the frequency of the APL can be expressed as follows: 
+𝛥𝜔=
+−𝛥𝑃+ 𝐷𝑣𝑖𝑟𝛥𝜔𝑔
+𝐽𝑣𝑖𝑟𝜔𝑠+ 𝐷𝑣𝑖𝑟+ 𝐾𝑝
+(10)
+𝐺(𝑠) = 𝛥𝑃
+𝛥𝜔=
+−3𝑉𝑖𝑛𝑣𝑉𝑝𝑐𝑐
+2𝑋𝑒𝑞
+𝐽𝑣𝑖𝑟𝜔𝑠+ 𝐾𝑝
+𝐽𝑣𝑖𝑟𝜔𝑠2 + (𝐷𝑣𝑖𝑟+ 𝐾𝑝)𝑠+
+3𝑉𝑖𝑛𝑣𝑉𝑝𝑐𝑐
+2𝑋𝑒𝑞
+(11)
+Ref. [26] shows the changes in frequency and RoCoF according 
+to virtual inertia and virtual damping. In the acceleration stage of 
+the rotor, increased inertia can improve resistance to disturbances but 
+slows the reaction. During this phase, attenuation methods can be used 
+to improve the reaction rate. In addition, during the deceleration phase 
+of the rotor, the ability of the system to suppress fluctuations in the 
+rotor angular velocity can be weakened by reducing the virtual inertia 
+or droop coefficient, which can increase the damping rate of the rotor 
+angular velocity. Through this adaptive control, the overshoot or nadir 
+can be further improved.
+The basic structure of small signal model of VSG APL is shown in 
+Fig. 2. To further illustrate the dynamic role of the virtual inertia in 
+VSG behavior, we analyzed the transient frequency response of the VSG 
+using the linearized small-signal model.
+Fig. 4. Multi-agent deep reinforcement learning framework.
+Fig. 3 shows the VSG’s frequency trajectory in response to a grid 
+frequency drop from 60.0 Hz to 59.8 Hz over a 2-second period, 
+under different values of virtual inertia 𝐽
+=
+5, 10, 20. The result 
+confirms that a higher virtual inertia slows down the rate of frequency 
+change, reducing RoCoF, but also leads to a more gradual conver-
+gence to the steady-state frequency. Conversely, smaller inertia results 
+in a faster response but causes more abrupt frequency shifts. This 
+simulation clarifies the impact of virtual inertia tuning on system dy-
+namics, highlighting the practical relevance of the small-signal model 
+in understanding and designing adaptive control strategies for VSGs.
+This study presents the design of an adaptive control that can 
+ensure a fast response while maintaining the frequency of multiple 
+VSGs within a specific limit in the distribution system. The next section 
+describes adaptive control through the RL method.
+3. Multi-agent deep reinforcement learning
+3.1. Reinforcement learning-based adaptive control framework
+RL is a ML paradigm in which agents learn to maximize long-
+term rewards through repeated interactions with their environment. 
+Agents autonomously discover optimal behaviors via trial and error, 
+receiving positive reinforcement for desirable actions and penalties 
+for undesired ones. Consequently, RL enables automated learning and 
+decision-making without requiring explicit supervision. In recent years, 
+DRL, which combines RL with deep learning techniques, has gained 
+significant attention. In DRL frameworks, Q-learning can be extended 
+using neural network-based function approximators for the Q-values. 
+The neural network parameters are updated by minimizing a loss func-
+tion using the backpropagation algorithm at each training iteration. 
+MADRL extends RL to scenarios involving multiple agents operating 
+within a shared environment. Each agent makes decisions based on its 
+own local observations, aiming to maximize its individual cumulative 
+reward.
+The MADRL framework inherently supports a decentralized control 
+architecture, making it especially suitable for large-scale, distributed 
+power systems. In such settings, each agent relies exclusively on local 
+measurements—such as frequency and RoCoF and independently learns 
+its control policy. This decentralized learning process aligns well with 
+practical limitations, such as limited communication infrastructure or 
+privacy concerns, where full system observability cannot be guaran-
+teed. Moreover, decentralized control enhances fault tolerance, as the 
+failure of a single agent does not compromise the overall system stabil-
+ity. It also offers scalability, allowing new VSG units to be integrated 
+into the network with minimal modification to the control framework. 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+5 
+
+
+--- PAGE 6 ---
+S. Kang et al.
+By leveraging MADRL in a decentralized manner, the proposed control 
+strategy enables robust and adaptive frequency regulation in complex 
+and dynamically evolving energy systems. In MADRL, each agent learns 
+a policy 𝜋 that maps states s to actions a to maximize its expected 
+reward, as shown in Fig. 4.
+The return is typically defined as the sum of discounted future 
+rewards, where the discount factor 𝛾 prioritizes immediate rewards 
+over distant future rewards. The objective function for each agent 𝑖 can 
+be expressed as follows [27]: 
+𝑄𝜋
+𝑖(𝑠,⃗𝐚) = E𝜋
+[ ∞
+∑
+𝑡=0
+𝛾𝑡𝑅𝑖(𝑆𝑡,̄ 𝐀𝑡) ∣𝑆0 = 𝑠,̄ 𝐀0 = 𝐚
+]
+(12)
+where ⃗𝐚 and ⃗𝐴𝑡 denote the joint action vector of all agents at time 
+𝑡, and 𝑆𝑡 represents the global state of the environment at time 𝑡. 
+𝑅𝑖 is the individual reward function for agent 𝑖, which quantifies the 
+performance of its action in the given state. This function gives the 
+expected return for agent 𝑖 starting from state 𝑠𝑖, taking joint action 𝑎 , 
+and thereafter following the joint policy 𝜋. MADRL is also an extension 
+of Q-Learning where a neural network is used to approximate the Q-
+value functions in each agent [28]. The loss function for training the 
+neural network in MADRL is expressed as follows: 
+𝐿(𝜃𝑖) = E[(𝑄𝑖(𝑠, 𝑎1, 𝑎2, … , 𝑎𝑁) −𝑦)2]
+(13)
+𝑦= 𝑟𝑖+ 𝛾𝑄′
+𝑖(𝑠′, 𝜋′
+1(𝑠′), 𝜋′
+2(𝑠′), … , 𝜋′
+𝑁(𝑠′))
+(14)
+In (14), 𝑦 denotes the target Q-value computed using the target 
+policy and the target Q-network 𝑄′
+𝑖. The target policy 𝜋′
+𝑘 for each agent 
+𝑘 is a delayed or periodically updated version of the main policy to 
+ensure training stability. 𝑟𝑖,𝑡 denotes the reward received by agent 𝑖
+at time 𝑡. This policy maximizes the expected return. One common 
+algorithm is the policy gradient method, where the policy 𝜋𝜃(𝑎∣𝑠)
+is parameterized by 𝜃, and the objective is to find the best 𝜃 that 
+maximizes 𝐿(𝜋𝜃). 
+𝜃←𝜃+ 𝜎∇𝜃𝐿(𝜋𝜃)
+(15)
+The gradient update rule for the parameters is given by (15). Here, 
+𝜎 denotes the learning rate, which determines the step size during 
+the gradient ascent process. MADRL algorithms employ deep neural 
+networks to approximate value functions or policies, enabling them to 
+effectively manage high-dimensional state and action spaces.
+3.2. Proximal policy optimization
+Proximal Policy Optimization (PPO) is a reinforcement learning al-
+gorithm designed to achieve stable and efficient policy updates. PPO is 
+a variant of policy gradient methods, in which agents directly optimize 
+their policies to maximize cumulative rewards. It builds upon the con-
+cept of trust region policy optimization (TRPO), which constrains policy 
+updates within a specific ‘‘trust region’’ to prevent large, destabilizing 
+updates. PPO achieves comparable performance while simplifying the 
+optimization process and reducing computational complexity [29]. The 
+objective function and clipping mechanism of the PPO algorithm are 
+defined as follows: 
+𝐿𝐶𝐿𝐼𝑃(𝜃) =̂ E𝑡[min(𝑟𝑡(𝜃)𝐴𝑡, 𝑐𝑙𝑖𝑝(𝑟𝑡(𝜃), 1 −𝜖, 1 + 𝜖)𝐴𝑡)]
+(16)
+clip(𝑟𝑡(𝜃), 1 −𝜖, 1 + 𝜖) =
+{
+1 −𝜖,
+𝑟𝑡(𝜃) ≤1 −𝜖
+1 + 𝜖,
+𝑟𝑡(𝜃) ≥1 + 𝜖
+(17)
+𝐴𝑡 is the advantage function, which evaluates how good an action 
+is compared to the average, and 𝑟𝑡(𝜃) is the probability ratio, defined 
+as the ratio between the probability of the new policy and that of 
+the previous policy, i.e., 𝑟𝑡(𝜃) =
+𝜋𝜃(𝑎𝑡∣𝑠𝑡)
+𝜋𝜃old (𝑎𝑡∣𝑠𝑡). The advantage function 
+𝐴𝑡 quantifies the relative benefit of taking action 𝑎𝑡 over the baseline 
+value. Constraints in PPO are managed through several mechanisms. 
+The clipping mechanism serves as a regularization method, preventing 
+Fig. 5. Proposed RL-based Adaptive Control Integration with VSG.
+abrupt and potentially destabilizing changes in the policy by limiting 
+the extent of each update. Furthermore, system-level constraints are 
+embedded into the reward function by penalizing actions that violate 
+operational limits, as shown in the following formulation: 
+𝑟𝑡= 𝑟primary
+𝑡
+−𝜆⋅max(0, |𝑠𝑡−𝑠ref| −𝜏)
+(18)
+𝑟𝑝𝑟𝑖𝑚𝑎𝑟𝑦
+𝑡
+ is the primary reward, 𝜆 is a penalty coefficient, 𝑠𝑡 is the state 
+at time t, 𝑠𝑟𝑒𝑓 is the reference state, and 𝜏 is the acceptable threshold. 
+Furthermore, the advantage function 𝐴𝑡 can be adjusted to penalize 
+undesirable actions, ensuring the policy discourages such behaviors as 
+follows: 
+𝐴𝑡=
+∞
+∑
+𝑘=0
+𝛾𝑘(𝑟𝑡+𝑘−𝐶)
+(19)
+𝐶 is a constraint penalty applied to future rewards that violate 
+operational limits. By using this equation, PPO effectively handles 
+constraints during the optimization process and can learn without 
+significant policy changes. PPO is widely used in many reinforcement 
+learning problems because of its simplicity and excellent implemen-
+tation performance. In summary, PPO effectively manages constraints 
+during optimization, allowing for stable learning without drastic policy 
+changes. The key mechanisms that enable this can be categorized into 
+the following two approaches:
+1. Clipped Probability Ratios: This method prevents the new 
+policy form excessively diverging from the previous policy by 
+limiting the policy rate to be updated only within a certain 
+range.
+2. Adaptive KL Penalty: Kullback–Leibler (KL) divergence mea-
+sures the difference between two probability distributions. This 
+method adjusts policy updates by ensuring that the KL diver-
+gence does not exceed a specific threshold.
+To further illustrate how the proposed MADRL-based control strat-
+egy is structurally integrated into the VSG control system, a detailed 
+block diagram is provided in Fig. 5. This diagram complements the gen-
+eral training framework in Fig. 1 by showing the real-time deployment 
+and closed-loop interaction between the RL agent and the APL of the 
+VSG. As shown in Fig. 5, the RL agent receives system states from the 
+environment. Based on these inputs, it outputs the optimal values for 
+the virtual inertia constant 𝐽 and damping coefficient 𝐷, which are 
+then fed into the VSG’s APL. This allows each agent to dynamically 
+adapt its response in real time depending on local conditions. The green 
+block represents the conventional APL including droop and damping 
+feedback, while the orange blocks represent the agent-environment 
+interaction loop. The reward used for training the agent is based on 
+a weighted function of frequency deviation and RoCoF, which guides 
+the learning toward enhanced frequency stability. This architectural 
+visualization helps clarify how the data-driven decision-making process 
+of the RL agent is embedded within the physical dynamics of the VSG, 
+enabling decentralized yet coordinated control of multiple grid-forming 
+(GFM) units in a power system.
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+6 
+
+
+--- PAGE 7 ---
+S. Kang et al.
+Fig. 6. Overall process of proposed method.
+3.3. PPO MADRL based multi-VSG control
+This section describes the incorporation of the PPO based MADRL 
+into multi-VSG control. Agents require appropriate state data to deter-
+mine control actions. In the corresponding MADRL, each agent corre-
+sponds to a power facility that performs VSG control. This study mainly 
+focused on improving the frequency response using RL for disturbances 
+occurring in the system. To this end, the RL agent interacts with the 
+power system to measure the state input measurement value s in the 
+system, and the state values for each agent are defined as follows: 
+𝑠𝑖,𝑡= {𝑓𝑖, 𝑑𝑓
+𝑑𝑡𝑖, 𝑡}
+(20)
+In (20), 𝑓 is the measured frequency at the bus being used at 
+each VSG facility, 𝑑𝑓
+𝑑𝑡 is the RoCoF, and 𝑡 and 𝑖 denote the simulation 
+time step and each agent respectively. The state value measured for 
+each agent determines the agent’s action to be performed according to 
+the policy determined by the agent’s neural network. To improve the 
+frequency response, two actions are performed: adjusting the virtual 
+inertia constant (𝐻) and virtual damping (𝐷), which can be expressed 
+as in (21). The overall process of the proposed method is shown in 
+Fig. 6. At every time step during offline training, each agent reads 
+the frequency, RoCoF, and time step values, and then the reward 
+is calculated using the adjusting virtual inertia constant and virtual 
+damping performed by the agents at the corresponding time. 
+𝑎𝑖,𝑡= {𝐻𝑖,𝑡, 𝐷𝑖,𝑡}
+(21)
+In a power system, frequency deviations occur owing to increases 
+or decreases in power generation and load. RL calculates the reward 
+based on the frequency states of the power system. In the RL method 
+proposed in this paper, the reward is expressed by (22) and (23). 
+𝑟𝑖(𝑓div, 𝑑𝑓
+𝑑𝑡) = −𝛼𝑖(𝑓𝑖−𝑓ref)2 −𝛽𝑖
+(𝑑𝑓
+𝑑𝑡𝑖
+)2
+(22)
+𝑅global(𝑡) = 𝑟1(𝑓1div, 𝑑𝑓
+𝑑𝑡1) + 𝑟2(𝑓2div, 𝑑𝑓
+𝑑𝑡2) + ⋯+ 𝑟𝑁(𝑓𝑁div, 𝑑𝑓
+𝑑𝑡𝑁)
+(23)
+In  (22), 𝑓div = 𝑓𝑖−𝑓ref denotes the frequency deviation at agent 
+𝑖, representing the difference between the measured local frequency 𝑓𝑖
+and the nominal reference frequency 𝑓ref. (22) and (23) express the fre-
+quency deviation and reward term for the RoCoF in each time step for 
+each agent. The weighting coefficients 𝛼𝑖, 𝛽𝑖 for each reward term may 
+vary according to the priorities of the operator in the power system. In a 
+distribution system, the priority varies because the disturbance impact 
+varies according to the location or scale of the disturbance for each 
+VSG. Multiple VSGs connected to the power system act to maximize 
+reward of the entire system, as shown in (23), the local rewards from all 
+agents are sent to a central controller, which aggregates these rewards 
+to form a global reward 𝑅𝑔𝑙𝑜𝑏𝑎𝑙(𝑡). The central controller distributes the 
+global reward back to each agent. The global reward provides each 
+agent with feedback on the overall system performance, allowing them 
+to evaluate the broader impact of their actions. In this process, each 
+agent can exchange their reward information by receiving a global 
+reward containing each other’s rewards. Each agent uses this global 
+reward to update its policy, ensuring that the actions taken are benefi-
+cial for the entire system. As the number of new facilities such as RES 
+and energy storage systems (ESS) connected to the distribution system 
+increases, controlling them will become very complicated, therefore, a 
+data-based control method can be effective as the need increases.
+4. Case studies
+In this study, the proposed method is verified using the IEEE 33-bus. 
+In Fig. 7, two 10 MVA ESS are connected to 18 and 33 buses of the 
+model, assuming a frequency 60 Hz. This paper focuses on validating 
+the effectiveness of multiple VSG integrated control, so the type of 
+equipment to which the VSG is applied was not considered a major 
+factor. The proposed method is applied to control each ESS, and its 
+effectiveness was verified through disturbances in cases of islanding 
+mode and sudden load changes.
+4.1. Simulation environment
+The simulation is conducted using PSCAD/EMTDC, and the MADRL 
+training process is implemented using Pyhton through a co-simulation 
+interface [30]. During training, each episode corresponds to a 4-second 
+dynamic simulation in which various disturbance scenarios are applied. 
+To ensure generalization and robustness, the load at each bus is ran-
+domly varied within the range of 0.9 to 1.1 p.u. at the beginning of each 
+episodes. This stochastic perturbation allows the agents to experience 
+diverse operating conditions and learn adaptive control strategies. At 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+7 
+
+
+--- PAGE 8 ---
+S. Kang et al.
+Table 1
+Simulation Parameters.
+ Parameters
+Value
+Parameters
+Value
+ 
+ VSG 1 Rating
+10 MVA
+Agent 1 Neural Network Structure
+3-256-256-256-2 
+ VSG 2 Rating
+10 MVA
+Agent 2 Neural Network Structure
+3-256-256-256-2 
+ Fixed Virtual Inertia Constant
+5
+Agent 1 Learning Rate
+0.0003
+ 
+ Fixed Virtual Damping
+100
+Agent 2 Learning Rate
+0.0003
+ 
+ Virtual Inertia Constant Range
+[0.2 10]
+𝜖
+0.2
+ 
+ Virtual Damping Range
+[1 150]
+Time Step
+0.1 s
+ 
+ 
+SCR
+≅ 2.5
+ 
+ 𝛼
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪⎩
+100
+(0 ≤|𝑓−60| < 0.1)
+1000
+(0.1 ≤|𝑓−60| < 0.2)
+1500
+(0.2 ≤|𝑓−60| < 0.3)
+2000
+(0.3 ≤|𝑓−60|)
+𝛽
+5
+ 
+Fig. 7. Modified IEEE 33 bus model.
+every 0.1-seconds interval within each episode, the control policy up-
+dates the virtual inertia constant and damping coefficient for each VSG. 
+Each agent observes a local state vector defined as 𝑠𝑖,𝑡= {𝑓𝑖, 𝑑𝑓𝑖
+𝑑𝑡, 𝑡}, 
+where 𝑓𝑖 is the local frequency, 𝑑𝑓𝑖
+𝑑𝑡 is RoCoF, and 𝑡 is the current 
+time step. Based on this observation, the agent determines an action 
+𝑎𝑖,𝑡= {𝐻𝑖,𝑡, 𝐷𝑖,𝑡}, which is applied to the VSG controller in real time. The 
+reward function is designed to penalize both the frequency deviation 
+and the RoCoF. A piecewise weighting coefficient 𝛼𝑖 is used to assign 
+greater penalties to larger frequency deviations, encouraging the agent 
+to recover stability more rapidly and smoothly. The overall simulation 
+parameters, including the network configuration, neural network ar-
+chitecture, and action space ranges are summarized in Table 1. The 
+performance evaluation of the trained agents under various scenarios 
+is presented in Sections 4.2–4.4.
+To evaluate the performance of the proposed PPO-based multi-agent 
+controller, we compared it with two widely-used baseline actor-critic 
+algorithms: Advantage Actor-Critic (A2C) and DDPG. A2C is an on-
+policy, stochastic policy gradient method that uses a separate critic 
+network to estimate the advantage function and reduce the variance 
+of the gradient update. DDPG, on the other hand, is an off-policy, 
+deterministic actor-critic method designed for continuous action spaces. 
+While DDPG generally offers faster convergence in stable environments 
+due to its sample efficiency, A2C provides improved robustness to noise 
+through its stochastic exploration.
+4.2. Case 1: Sudden load change in systems
+In Case 1, the performance of the proposed method is evaluated 
+under frequency disturbances caused by sudden load increases. Specif-
+ically, a 5 MW load increase is assumed to occur at 𝑡= 9 s at buses 11 
+and 28, respectively. Prior to this time, the virtual inertia constant and 
+damping coefficient are fixed at 5 and 100, respectively.
+Fig. 8 presents the training rewards for Case 1 and Case 2. The 
+training reward is influenced by factors such as the neural network’s 
+learning rate and the initial values of the control parameters. Proper 
+Fig. 8. Training rewards of each case.
+parameter initialization is crucial to avoid convergence to local optima. 
+As summarized in Table 1, different weighting coefficients are assigned 
+depending on the magnitude of the frequency deviation [30,31]; larger 
+deviations result in lower rewards, thereby guiding the agent toward 
+desirable behavior. In this study, convergence is defined as the point at 
+which the average reward over the most recent 50 episodes fluctuates 
+within 1%. Based on this criterion, convergence was achieved after 322 
+episodes in Case 1 and 217 episodes in Case 2. As training progresses, 
+the reward variation range narrows, indicating convergence toward a 
+stable policy.
+Figs. 9 and 10 illustrate the control response under load fluctuations 
+at buses 11 and 28, respectively. The location of the disturbance 
+influences the extent to which each VSG is affected, necessitating 
+control adjustments tailored to local frequency deviations. In Fig. 9, 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+8 
+
+
+--- PAGE 9 ---
+S. Kang et al.
+Fig. 9. Case 1: Indicators of (a) VSG 1 and (b) VSG 2 for the sudden load increase at bus 11.
+Fig. 10. Case 1: Indicators of (a) VSG 1 and (b) VSG 2 for the sudden load increase at bus 28.
+the disturbance occurs closer to VSG 1, resulting in more significant 
+changes in the virtual inertia and damping at VSG 1 than at VSG 
+2. The proposed adaptive control approach improves the frequency 
+nadir and reduces the overshoot compared to the case with fixed 
+virtual parameters. However, there exists a trade-off between frequency 
+nadir, overshoot, and settling time—enhancing one metric may ad-
+versely affect another. Consequently, data-driven methods are more 
+suitable, as they adaptively tune parameters without requiring precise 
+prior knowledge, which is often difficult to define under uncertain 
+conditions.
+Fig. 10 shows the response when the load increases at bus 28. In this 
+scenario, VSG 2 exhibits more pronounced changes in virtual inertia 
+and damping than VSG 1, demonstrating the spatial adaptability of the 
+proposed decentralized control framework.
+Similarly, the proposed method outperforms the fixed-parameter 
+approach in terms of frequency response. In Case 1, it demonstrates 
+effective control performance by leveraging reward sharing, even when 
+each VSG is affected differently depending on the disturbance location. 
+Given that topological changes frequently occur in distribution systems 
+due to operations such as switching and reconfiguration, it is essential 
+to evaluate the robustness of the controller under such varying condi-
+tions. To assess this, an additional scenario was tested by arbitrarily 
+Fig. 11. Load increases in different topology.
+connecting bus 12 and bus 31, thereby modifying the original IEEE 33-
+bus configuration. Fig. 11 illustrates the frequency variation at bus 11 
+following a load increase under the modified topology. Although the 
+controller was not explicitly trained on this altered configuration, the 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+9 
+
+
+--- PAGE 10 ---
+S. Kang et al.
+Fig. 12. Case 2: Indicators of (a) VSG 1 and (b) VSG 2 for the islanding modes in IEEE 33 bus model.
+Fig. 13. Frequency response under asymmetric fault.
+results confirm that the proposed method maintains frequency stability, 
+demonstrating strong generalization to previously unseen system struc-
+tures. These findings highlight the practical viability of the proposed 
+controller in dynamically evolving distribution systems. Furthermore, 
+as illustrated in Fig. 11, the proposed MADRL-based strategy effectively 
+adapts to different topological scenarios by leveraging network-specific 
+data during training. This suggests that the approach is also suitable for 
+more complex, meshed network architectures.
+4.3. Case 2: Islanding modes in distribution systems
+In Case 2, the simulation modeled an islanding mode situation 
+where a connected generator in the system disconnects at 9s. Recently, 
+the need for islanding mode has been increasing due to the rise in the 
+integration of RES. Therefore, it is also necessary to verify the effec-
+tiveness of islanding mode transitions. When a frequency change occurs 
+in the power system, primary control using current inertia energy and 
+secondary control using automatic generation control (AGC) typically 
+occur. However, this paper only focused the primary control situation 
+without AGC. Fig. 12 shows the indicators for VSG 1 and VSG 2 in this 
+simulation.
+Since secondary control was not applied, the frequency did not 
+return to the reference frequency but converged to a frequency that 
+matched the power supply and demand. Nonetheless, as in the previous 
+case, the performance improved in terms of frequency nadir compared 
+to fixed virtual inertia and damping. VSG 2, which is relatively closer 
+electrically to the generator, was more affected by the disturbance 
+Fig. 14. IEEE 39-bus system model and VSG deployment for Case 3.
+compared to VSG 1. To overcome the frequency disturbances, the 
+virtual inertia constant and damping of VSG 2 varied more significantly 
+than the existing values, compared to VSG 1.
+Based on the results from Case 1 and Case 2, it can be concluded that 
+the superior frequency nadir performance of the proposed method is 
+closely related to differences in algorithm structure. PPO enables stable 
+and conservative policy updates through clipping, which prevents the 
+unstable responses often observed in DDPG due to its sensitivity to 
+exploration noise. In contrast, A2C tends to converge slowly and lacks 
+coordinated actions under fast-changing conditions. Furthermore, the 
+use of a multi-agent structure with shared rewards allows all VSGs to 
+cooperatively adjust their virtual inertia and damping in response to 
+disturbances. This coordinated behavior effectively reduces frequency 
+deviation and improves overall system stability.
+To further validate the robustness of the proposed control method, 
+we analyzed the frequency response under a single-line-to-ground fault 
+at bus 11 lasting 0.1 s. Given the importance of FRT capabilities for DGs 
+in maintaining stable operation during faults [32], the proposed VSG 
+control method demonstrated an effective FRT response, as shown in 
+Fig. 13. The results highlight an improved frequency nadir and reduced 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+10 
+
+
+--- PAGE 11 ---
+S. Kang et al.
+Fig. 15. Frequency responses at each VSG-connected bus under 300 MW load injection.
+Fig. 16. Virtual damping (𝐷) and inertia constant (𝐻) at each VSG unit.
+overshoot compared to the fixed method, underscoring the enhanced 
+FRT capability of the control strategy. In practical distribution grids, 
+inverter-based DGs are not only required to remain connected during 
+voltage disturbances but also expected to provide reactive power sup-
+port during fault events to help stabilize voltage profiles and prevent 
+cascading failures. Although the current study focuses on frequency 
+dynamics, the proposed MADRL framework is flexible and can be ex-
+tended to include such practical requirements. Specifically, the reward 
+function can be redesigned to incorporate both frequency deviation 
+and reactive power injection performance, allowing the agents to learn 
+control strategies that satisfy grid code requirements for both active and 
+reactive power support during FRT events. This opens the possibility 
+for a more holistic inverter control framework that contributes to both 
+frequency and voltage stability under realistic fault conditions.
+4.4. Case 3: Validation on IEEE 39-bus system with multiple VSGs
+To further demonstrate the scalability and effectiveness of the pro-
+posed MADRL-based adaptive VSG control strategy, an additional case 
+study was performed using the IEEE 39-bus system, which is a widely 
+accepted benchmark for transient stability analysis. In this scenario, 
+five VSG units (each rated at 30 MVA) were installed at buses 4, 12, 
+18, 21, and 26. The system was subjected to a large disturbance by 
+applying a 300 MW step load at bus 2 at 𝑡= 2 s.
+Fig. 14 illustrates the IEEE 39-bus system configuration imple-
+mented in PSCAD, including the placement of the VSG units and 
+the disturbance location. The frequency responses measured at each 
+VSG-connected bus are shown in Fig. 15, and the corresponding time-
+varying virtual inertia 𝐻 and damping 𝐷 values for each unit are shown 
+in Fig. 16
+As observed, the adaptive agents dynamically tuned their local 𝐻
+and 𝐷 values in response to the disturbance. This flexible adaptation 
+contributed to improved dynamic behavior and enhanced frequency 
+stability. Compared to the fixed-parameter control scheme, the pro-
+posed method yielded upper frequency nadirs and mitigated RoCoF, 
+both of which are critical indicators for maintaining system stability 
+under high-impact events. These results validate that the proposed 
+control approach is not only effective in smaller test systems but also 
+scalable and robust when applied to larger, more realistic power system 
+models with multiple IBRs.
+5. Conclusion
+In this study, we proposed a method for the integrated control 
+of multiple VSGs connected to a distribution system using a data-
+driven MADRL approach. The proposed method was implemented and 
+tested on a modified IEEE 33-bus system modeled in PSCAD/EMTDC 
+and co-simulated with Python. The reward function was designed 
+based on frequency deviation and rate of RoCoF, with weighted coeffi-
+cients depending on the severity of frequency deviations. The simula-
+tion scenarios included load fluctuations and generator disconnections, 
+which introduced localized frequency disturbances across the network. 
+Through the MADRL framework, the virtual inertia and damping co-
+efficients of each VSG were adaptively tuned in real time. The results 
+demonstrated that the proposed control strategy effectively stabilized 
+system frequency, even when individual VSGs experienced different 
+dynamic conditions depending on their grid location. This confirmed 
+the capability of the method to achieve coordinated frequency regula-
+tion in a distributed and scalable manner. On average, the proposed 
+method improved the frequency Nadir by approximately 0.103 Hz and 
+reduced the RoCoF by about 0.78 Hz/s compared to the fixed parameter 
+approach.
+For future work, we plan to further validate the proposed strategy 
+using a Real-Time Digital Simulator (RTDS) platform to assess its prac-
+tical applicability and real-time performance. We also aim to enhance 
+the learning algorithm by incorporating physics-informed features, such 
+as explicit relationships between active power and virtual inertia, to 
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+11 
+
+
+--- PAGE 12 ---
+S. Kang et al.
+improve convergence and robustness. Moreover, we recognize that in 
+practical applications, the nature of the GFM source – whether based on 
+ESS, rotating machines, or inverter-based renewables – introduces phys-
+ical constraints such as SOC limits, ramping capabilities, and converter 
+saturation. While these factors were abstracted in the present study 
+to focus on control coordination, future extensions will incorporate 
+such device-specific constraints into the learning framework to enhance 
+operational safety and realism. Additionally, the proposed framework 
+can be expanded to examine its scalability in larger distribution or 
+transmission networks, optimize communication topologies to reduce 
+latency, and explore hybrid control strategies that combine model-
+based and data-driven approaches. Integration with a diverse set of 
+RESs can also be investigated to further improve grid stability, re-
+silience, and energy efficiency. Finally, while FRT performance and 
+unbalanced fault conditions are beyond the current scope, we acknowl-
+edge their importance and plan to conduct a comprehensive fault 
+analysis in future research. This will include transient and unbalanced 
+disturbances to further assess the robustness of the proposed control 
+scheme under realistic grid conditions.
+CRediT authorship contribution statement
+Seokjun Kang: Writing – original draft, Visualization, Validation, 
+Methodology, Investigation, Formal analysis, Data curation, Concep-
+tualization. Yoongun Jung: Validation, Methodology, Investigation. 
+Deokki You: Validation, Methodology, Investigation. Gilsoo Jang: 
+Writing – review & editing, Supervision, Methodology, Conceptualiza-
+tion.
+Declaration of competing interest
+The authors have no conflicts of interest to report in this study, 
+and all authors would be responsible for the content and writing of 
+the paper.
+Acknowledgments
+This work was supported by the National Research Foundation 
+of Korea (NRF) grant funded by the Korea government (MSIT) (No. 
+RS-2023-00218377). This work was supported by the Nuclear Safety 
+Research Program through the Korea Foundation Of Nuclear Safety (Ko-
+FONS) using the financial resource granted by the Nuclear Safety and 
+Security Commission (NSSC) of the Republic of Korea. (No. 2204009).
+Data availability
+Data will be made available on request.
+References
+[1] Ratnam KS, Palanisamy K, Yang G. Future low-inertia power systems: Re-
+quirements, issues, and solutions - a review. Renew Sustain Energy Rev 
+2020;124:109773. http://dx.doi.org/10.1016/j.rser.2020.109773, URL https://
+www.sciencedirect.com/science/article/pii/S1364032120300691.
+[2] Hlaing HS, Liu J, Miura Y, Bevrani H, Ise T. Enhanced performance of a 
+stand-alone gas-engine generator using virtual synchronous generator and en-
+ergy storage system. IEEE Access 2019;7:176960–70. http://dx.doi.org/10.1109/
+ACCESS.2019.2957890.
+[3] Cheema KM. A comprehensive review of virtual synchronous generator. 
+Int J Electr Power Energy Syst 2020;120:106006. http://dx.doi.org/10.1016/
+j.ijepes.2020.106006, URL https://www.sciencedirect.com/science/article/pii/
+S0142061519342723.
+[4] Bevrani H, Ise T, Miura Y. Virtual synchronous generators: A survey and new 
+perspectives. Int J Electr Power Energy Syst 2014;54:244–54. http://dx.doi.
+org/10.1016/j.ijepes.2013.07.009, URL https://www.sciencedirect.com/science/
+article/pii/S0142061513003062.
+[5] Ren M, Li T, Shi K, Xu P, Sun Y. Coordinated control strategy of virtual syn-
+chronous generator based on adaptive moment of inertia and virtual impedance. 
+IEEE J Emerg Sel Top Circuits Syst 2021;11(1):99–110. http://dx.doi.org/10.
+1109/JETCAS.2021.3051320.
+[6] Mohamed MM, El Zoghby HM, Sharaf SM, Mosa MA. Optimal virtual syn-
+chronous generator control of battery/supercapacitor hybrid energy storage 
+system for frequency response enhancement of photovoltaic/diesel microgrid. 
+J Energy Storage 2022;51:104317. http://dx.doi.org/10.1016/j.est.2022.104317, 
+URL https://www.sciencedirect.com/science/article/pii/S2352152X22003425.
+[7] Jiang K, Su H, Lin H, He K, Zeng H, Che Y. A practical secondary frequency 
+control strategy for virtual synchronous generator. IEEE Trans Smart Grid 
+2020;11(3):2734–6. http://dx.doi.org/10.1109/TSG.2020.2974163.
+[8] Chen S, Sun Y, Han H, Fu S, Luo S, Shi G. A modified VSG control scheme 
+with virtual resistance to enhance both small-signal stability and transient 
+synchronization stability. IEEE Trans Power Electron 2023;38(5):6005–14. http:
+//dx.doi.org/10.1109/TPEL.2023.3243025.
+[9] Li D, Zhu Q, Lin S, Bian XY. A self-adaptive inertia and damping combination 
+control of VSG to support frequency stability. IEEE Trans Energy Convers 
+2017;32(1):397–8. http://dx.doi.org/10.1109/TEC.2016.2623982.
+[10] Alipoor J, Miura Y, Ise T. Stability assessment and optimization methods for 
+microgrid with multiple VSG units. IEEE Trans Smart Grid 2018;9(2):1462–71. 
+http://dx.doi.org/10.1109/TSG.2016.2592508.
+[11] Liang J, Fan H, Cheng L, Rong S, Li T, Yu T, Wang L. Control strategy for 
+improving the frequency response characteristics of photovoltaic and energy 
+storage systems based on VSG control. Energy Rep 2024;11:2295–305. http:
+//dx.doi.org/10.1016/j.egyr.2024.01.036, URL https://www.sciencedirect.com/
+science/article/pii/S2352484724000362.
+[12] Li J, Wen B, Wang H. Adaptive virtual inertia control strategy of VSG 
+for micro-grid based on improved bang-bang control strategy. IEEE Access 
+2019;7:39509–14. http://dx.doi.org/10.1109/ACCESS.2019.2904943.
+[13] Li J, Wen B, Wang H. Adaptive virtual inertia control strategy of VSG 
+for micro-grid based on improved bang-bang control strategy. IEEE Access 
+2019;7:39509–14. http://dx.doi.org/10.1109/ACCESS.2019.2904943.
+[14] Hu Y, Wei W, Peng Y, Lei J. Fuzzy virtual inertia control for virtual synchronous 
+generator. In: 2016 35th Chinese control conference. 2016, p. 8523–7. http:
+//dx.doi.org/10.1109/ChiCC.2016.7554718.
+[15] Alghamdi B. Fuzzy logic–based decentralized voltage–frequency control and iner-
+tia control of a VSG-based isolated microgrid system. Energies 2022;15(22). http:
+//dx.doi.org/10.3390/en15228401, URL https://www.mdpi.com/1996-1073/15/
+22/8401.
+[16] Long B, Liao Y, Chong KT, Rodríguez J, Guerrero JM. Enhancement of frequency 
+regulation in AC microgrid: A fuzzy-mpc controlled virtual synchronous genera-
+tor. IEEE Trans Smart Grid 2021;12(4):3138–49. http://dx.doi.org/10.1109/TSG.
+2021.3060780.
+[17] He P, Li Z, Jin H, Zhao C, Fan J, Wu X. An adaptive VSG control strategy 
+of battery energy storage system for power system frequency stability enhance-
+ment. Int J Electr Power Energy Syst 2023;149:109039. http://dx.doi.org/10.
+1016/j.ijepes.2023.109039, URL https://www.sciencedirect.com/science/article/
+pii/S0142061523000960.
+[18] Yao F, Zhao J, Li X, Mao L, Qu K. RBF neural network based virtual synchronous 
+generator control with improved frequency stability. IEEE Trans Ind Inform 
+2021;17(6):4014–24. http://dx.doi.org/10.1109/TII.2020.3011810.
+[19] Saadatmand S, Shamsi P, Ferdowsi M. Power and frequency regulation of 
+synchronverters using a model free neural network-based predictive controller. 
+IEEE Trans Ind Electron 2021;68(5):3662–71. http://dx.doi.org/10.1109/TIE.
+2020.2984419.
+[20] Li Y, Gao W, Huang S, Wang R, Yan W, Gevorgian V, Gao DW. Data-driven 
+optimal control strategy for virtual synchronous generator via deep reinforcement 
+learning approach. J Mod Power Syst Clean Energy 2021;9(4):919–29. http:
+//dx.doi.org/10.35833/MPCE.2020.000267.
+[21] Fahad S, She B, Yin J, Li F, Cui H, Bo R. A data-driven adaptive control 
+approach for enhancing the dynamic response of VSGs in varying grid condi-
+tions. IEEE Trans Power Deliv 2025;40(3):1421–33. http://dx.doi.org/10.1109/
+TPWRD.2025.3557059.
+[22] Li Y, Gao W, Huang S, Wang R, Yan W, Gevorgian V, Gao DW. Data-driven 
+optimal control strategy for virtual synchronous generator via deep reinforcement 
+learning approach. J Mod Power Syst Clean Energy 2021;9(4):919–29. http:
+//dx.doi.org/10.35833/MPCE.2020.000267.
+[23] Oboreh-Snapps O, She B, Fahad S, Chen H, Kimball J, Li F, Cui H, Bo R. 
+Virtual synchronous generator control using twin delayed deep deterministic 
+policy gradient method. IEEE Trans Energy Convers 2024;39(1):214–28. http:
+//dx.doi.org/10.1109/TEC.2023.3309955.
+[24] Sakimoto K, Miura Y, Ise T. Stabilization of a power system with a distributed 
+generator by a virtual synchronous generator function. In: 8th international 
+conference on power electronics - ECCE Asia. 2011, p. 1498–505. http://dx.
+doi.org/10.1109/ICPE.2011.5944492.
+[25] Jianyi G, Youping F. VSG-based parameter adaptive control strategy. E3S Web 
+Conf 2021;257:02041. http://dx.doi.org/10.1051/e3sconf/202125702041.
+[26] Ren B, Li Q, Fan Z, Sun Y. Adaptive control of a virtual synchronous generator 
+with multiparameter coordination. Energies 2023;16(12). http://dx.doi.org/10.
+3390/en16124789, URL https://www.mdpi.com/1996-1073/16/12/4789.
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+12 
+
+
+--- PAGE 13 ---
+S. Kang et al.
+[27] Gronauer S, Diepold K. Multi-agent deep reinforcement learning: a survey. J Mod 
+Power Syst Clean Energy 2022;895–943. http://dx.doi.org/10.1007/s10462-021-
+09996-w.
+[28] Chu T, Wang J, Codecà L, Li Z. Multi-agent deep reinforcement learning for large-
+scale traffic signal control. IEEE Trans Intell Transp Syst 2020;21(3):1086–95. 
+http://dx.doi.org/10.1109/TITS.2019.2901791.
+[29] Song S, Jung Y, Jang G, Jung S. Proximal policy optimization through a 
+deep reinforcement learning framework for remedial action schemes of VSC-
+HVDC. Int J Electr Power Energy Syst 2023;150:109117. http://dx.doi.org/10.
+1016/j.ijepes.2023.109117, URL https://www.sciencedirect.com/science/article/
+pii/S0142061523001746.
+[30] Soofi AF, Bayani R, Yazdanibiouki M, Manshadi SD. Training a deep reinforce-
+ment learning agent for microgrid control using PSCAD environment. In: 2023 
+IEEE PES grid edge technologies conference & exposition (grid edge). 2023, p. 
+1–5. http://dx.doi.org/10.1109/GridEdge54130.2023.10102740.
+[31] Elwakil MM, Zoghaby HME, Sharaf SM, Mosa MA. Adaptive virtual synchronous 
+generator control using optimized bang-bang for islanded microgrid stability 
+improvement. Prot Control Mod Power Syst 2023;8(4):1–21. http://dx.doi.org/
+10.1186/s41601-023-00333-7.
+[32] Kang S, Shin H, Lee B, Lee D, Jang G. Examination of fast frequency response ca-
+pacity requirements considering frequency ride-through capabilities in distributed 
+generators with legacy inverters. Energy Rep 2023;9:370–9. http://dx.doi.org/
+10.1016/j.egyr.2023.05.075, 2022 The 3rd International Conference on Power 
+and Electrical Engineering, URL https://www.sciencedirect.com/science/article/
+pii/S2352484723008181.
+International Journal of Electrical Power and Energy Systems 172 (2025) 111374 
+13 

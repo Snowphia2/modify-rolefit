@@ -1,0 +1,514 @@
+[New LWP 1197248]
+[New LWP 1197249]
+[New LWP 1197250]
+[New LWP 1197251]
+[New LWP 1197252]
+[New LWP 1197253]
+[New LWP 1197254]
+[New LWP 1197255]
+[New LWP 1197256]
+[New LWP 1197257]
+[New LWP 1197258]
+[New LWP 1197259]
+[New LWP 1197260]
+[New LWP 1197261]
+[New LWP 1197262]
+[New LWP 1197263]
+[New LWP 1197264]
+[New LWP 1197265]
+[New LWP 1197266]
+[New LWP 1197267]
+[New LWP 1197268]
+[New LWP 1197269]
+[New LWP 1197270]
+[New LWP 1197271]
+[New LWP 1197272]
+[New LWP 1197273]
+[New LWP 1197274]
+[New LWP 1197275]
+[New LWP 1197277]
+[New LWP 1197278]
+[New LWP 1197279]
+[New LWP 1197280]
+[New LWP 1197281]
+[New LWP 1197282]
+[New LWP 1197283]
+[New LWP 1197284]
+[New LWP 1197285]
+[New LWP 1197287]
+[New LWP 1197288]
+[New LWP 1197289]
+[New LWP 1197290]
+[New LWP 1197291]
+[New LWP 1197292]
+[New LWP 1197293]
+[New LWP 1197294]
+[New LWP 1197295]
+[New LWP 1197296]
+[New LWP 1197297]
+[New LWP 1197298]
+[New LWP 1197299]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+__futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x33ad72e0) at ./nptl/futex-internal.c:57
+57	./nptl/futex-internal.c: No such file or directory.
+
+Thread 51 (Thread 0x70370b7fe640 (LWP 1197299) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 50 (Thread 0x70370bfff640 (LWP 1197298) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 49 (Thread 0x703710ff9640 (LWP 1197297) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 48 (Thread 0x7037117fa640 (LWP 1197296) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 47 (Thread 0x703711ffb640 (LWP 1197295) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 46 (Thread 0x7037127fc640 (LWP 1197294) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 45 (Thread 0x703712ffd640 (LWP 1197293) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 44 (Thread 0x7037137fe640 (LWP 1197292) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 43 (Thread 0x703713fff640 (LWP 1197291) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 42 (Thread 0x703718ff9640 (LWP 1197290) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 41 (Thread 0x7037197fa640 (LWP 1197289) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 40 (Thread 0x703719ffb640 (LWP 1197288) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 39 (Thread 0x70371a7fc640 (LWP 1197287) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 38 (Thread 0x70371affd640 (LWP 1197285) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 37 (Thread 0x70371b7fe640 (LWP 1197284) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 36 (Thread 0x70371bfff640 (LWP 1197283) "python"):
+#0  0x000070381d9e5d9d in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#3  0x000070381cd1e470 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd4ee8b in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 35 (Thread 0x703740ffd640 (LWP 1197282) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1e4e0 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 34 (Thread 0x7037417fe640 (LWP 1197281) "python"):
+#0  0x000070381e06550d in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1e400 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 33 (Thread 0x703741fff640 (LWP 1197280) "python"):
+#0  lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#1  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#2  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#3  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#4  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd1ecac in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 32 (Thread 0x703748ffd640 (LWP 1197279) "python"):
+#0  0x000070381e065511 in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1cb28 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd1cdcf in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1e6f6 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 31 (Thread 0x7037497fe640 (LWP 1197278) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 30 (Thread 0x703749fff640 (LWP 1197277) "python"):
+#0  0x000070381e0654f9 in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1cb28 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd1cdcf in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1d491 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 29 (Thread 0x703750ffd640 (LWP 1197275) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 28 (Thread 0x7037517fe640 (LWP 1197274) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 27 (Thread 0x703751fff640 (LWP 1197273) "python"):
+#0  lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#1  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#2  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#3  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#4  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd1e470 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 26 (Thread 0x703758ffd640 (LWP 1197272) "python"):
+#0  0x000070381e0654ba in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1e470 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 25 (Thread 0x7037597fe640 (LWP 1197271) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 24 (Thread 0x703759fff640 (LWP 1197270) "python"):
+#0  0x000070381e063ac5 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#3  0x000070381cd1e4e0 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd4ee8b in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 23 (Thread 0x703760ffd640 (LWP 1197269) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 22 (Thread 0x7037617fe640 (LWP 1197268) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 21 (Thread 0x703761fff640 (LWP 1197267) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1e4e0 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 20 (Thread 0x703768ffd640 (LWP 1197266) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 19 (Thread 0x7037697fe640 (LWP 1197265) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 18 (Thread 0x703769fff640 (LWP 1197264) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 17 (Thread 0x703770ffd640 (LWP 1197263) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 16 (Thread 0x7037717fe640 (LWP 1197262) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 15 (Thread 0x703771fff640 (LWP 1197261) "python"):
+#0  0x000070381e0654c0 in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1e4e0 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 14 (Thread 0x703778ffd640 (LWP 1197260) "python"):
+#0  0x000070381e063664 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#3  0x000070381cd1ecac in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd4ee8b in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 13 (Thread 0x7037797fe640 (LWP 1197259) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 12 (Thread 0x703779fff640 (LWP 1197258) "python"):
+#0  0x000070381e0654da in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1cb28 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd1cdcf in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1d491 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 11 (Thread 0x703780ffd640 (LWP 1197257) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 10 (Thread 0x7037817fe640 (LWP 1197256) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 9 (Thread 0x703781fff640 (LWP 1197255) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1ec39 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 8 (Thread 0x703788dff640 (LWP 1197254) "python"):
+#0  0x000070381e065545 in dgemv_kernel_4x4 () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#1  0x000070381e063a97 in dgemv_t_SKYLAKEX () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#2  0x000070381d694daa in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#3  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#4  0x000070381cd1ec39 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#5  0x000070381cd210fe in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd26a95 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 7 (Thread 0x7037917fa640 (LWP 1197253) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 6 (Thread 0x703791ffb640 (LWP 1197252) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd1cb28 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 5 (Thread 0x7037927fc640 (LWP 1197251) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 4 (Thread 0x703792ffd640 (LWP 1197250) "python"):
+#0  __GI___lll_lock_wake (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=<optimized out>) at ./nptl/lowlevellock.c:64
+#1  0x0000703825649acd in lll_mutex_unlock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:43
+#2  __GI___pthread_mutex_unlock_usercnt (decr=1, mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:68
+#3  ___pthread_mutex_unlock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_unlock.c:368
+#4  0x000070381d9e57be in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 3 (Thread 0x7037937fe640 (LWP 1197249) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5d60 in blas_memory_free () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694dfd in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 2 (Thread 0x703793fff640 (LWP 1197248) "python"):
+#0  futex_wait (private=0, expected=2, futex_word=0x70381e9ad770 <alloc_lock>) at ../sysdeps/nptl/futex-internal.h:146
+#1  __GI___lll_lock_wait (futex=futex@entry=0x70381e9ad770 <alloc_lock>, private=0) at ./nptl/lowlevellock.c:49
+#2  0x0000703825647fc2 in lll_mutex_lock_optimized (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:48
+#3  ___pthread_mutex_lock (mutex=0x70381e9ad770 <alloc_lock>) at ./nptl/pthread_mutex_lock.c:93
+#4  0x000070381d9e5664 in blas_memory_alloc () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#5  0x000070381d694c26 in scipy_cblas_dgemv () from /root/autodl-tmp/proj_elc/261008-100-vsg/envpool_openmodelica_lab/vendor/blas/libscipy_openblas-5f890258.so
+#6  0x000070381cd10562 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+
+Thread 1 (Thread 0x7038255ab740 (LWP 1190013) "python"):
+#0  __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x33ad72e0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x0, clockid=0, expected=0, futex_word=0x33ad72e0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x33ad72e0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x000070382564cb9f in do_futex_wait (sem=sem@entry=0x33ad72e0, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x000070382564cc38 in __new_sem_wait_slow64 (sem=0x33ad72e0, abstime=0x0, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x000070381cd3d2db in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+#6  0x000070381cd2b596 in ?? () from /root/autodl-tmp/proj_elc/261008-100-vsg/outputs/vsg_bench/envpool_build/vsg_bench_envpool.cpython-312-x86_64-linux-gnu.so
+[Inferior 1 (process 1190013) detached]

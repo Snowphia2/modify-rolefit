@@ -1,0 +1,12 @@
+{
+  "title": "检查点",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "checkpoint-registry",
+    "checkpoint-evaluation-system",
+    "interactive-checkpoint-selection",
+    "batch-processing",
+    "evaluation-tasks"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "checked_at": "2026-10-16T07:47:07.930503+00:00",
+  "urls": [
+    {
+      "url": "https://api.github.com/repos/PAslami/Co-simulation-framework-for-RL-accelerated-training",
+      "status": 403
+    },
+    {
+      "url": "https://api.github.com/users/PAslami/repos?per_page=100",
+      "status": 403
+    }
+  ],
+  "downloaded_repository": "https://github.com/PAslami/SAC_RL-based_FFR_for_power_system",
+  "commit": "40c33a687385843238f0ad8ad9a04ab43ad63929",
+  "models": [
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/upstream/sacFFR/Freq_Dynamics/Simulation_model_train/Freq_model.slx",
+      "sha256": "1f61be36752251f870044f20a5db0ade2e20a77ec9e8551655be02e49a1e53d0",
+      "block_types": {
+        "Constant": 6,
+        "Demux": 3,
+        "Inport": 3,
+        "Outport": 2,
+        "S-Function": 2,
+        "Scope": 4,
+        "StateSpace": 3,
+        "SubSystem": 2,
+        "Sum": 3,
+        "TransferFcn": 5,
+        "UnitDelay": 4
+      },
+      "library_references": {},
+      "callbacks": {
+        "InitFcn": "try, set_param(gcb,'FunctionName','KF_Sfun'), end"
+      },
+      "solver": {
+        "SolverName": "FixedStepAuto",
+        "FixedStep": "auto",
+        "MaxStep": "1e-3",
+        "RelTol": "1e-3",
+        "AbsTol": "auto",
+        "StopTime": "100"
+      }
+    },
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/upstream/sacFFR/Freq_Dynamics/Simulation_model_test_opalrt/Final_model_RL.slx",
+      "sha256": "bf0d2f1f40f7e198fd1fea3499272cc4f3fa429b8b642885682f65664ef2516e",
+      "block_types": {
+        "Constant": 6,
+        "DataTypeConversion": 3,
+        "Demux": 3,
+        "Inport": 3,
+        "Outport": 3,
+        "S-Function": 3,
+        "Scope": 5,
+        "Selector": 2,
+        "StateSpace": 3,
+        "Step": 2,
+        "SubSystem": 4,
+        "Sum": 3,
+        "TransferFcn": 5,
+        "UnitDelay": 4,
+        "Reference": 1
+      },
+      "library_references": {
+        "commchan3/AWGN\nChannel": 1
+      },
+      "callbacks": {
+        "InitFcn": "try, set_param(gcb,'FunctionName','KF_Sfun'), end"
+      },
+      "solver": {
+        "SolverName": "FixedStepAuto",
+        "FixedStep": "auto",
+        "MaxStep": "1e-3",
+        "RelTol": "1e-3",
+        "AbsTol": "auto",
+        "StopTime": "100"
+      }
+    }
+  ],
+  "conclusion": "Public NAPS2023 reduced frequency model located; NAPS2024 seven-generator EMT model not obtained; no Cordova EMT replication or acceleration claim."
+}

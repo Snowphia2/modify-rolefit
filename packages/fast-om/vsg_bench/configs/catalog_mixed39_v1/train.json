@@ -1,0 +1,366 @@
+{
+  "suite_id": "mixed39_v1_train",
+  "split": "train",
+  "scenarios": [
+    {
+      "scenario_id": "mixed39_train_00",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "load2",
+          "kind": "load_z",
+          "target": 2,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 100,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_01",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "load18",
+          "kind": "load_z",
+          "target": 18,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 50,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_02",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "load21",
+          "kind": "load_z",
+          "target": 21,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 75,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_03",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "power30",
+          "kind": "source_power",
+          "target": 30,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 25,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_04",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "power32",
+          "kind": "source_power",
+          "target": 32,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": -25,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_05",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "load12",
+          "kind": "load_z",
+          "target": 12,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": 100,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_06",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "power4",
+          "kind": "source_power",
+          "target": 4,
+          "on_s": 2,
+          "off_s": 7,
+          "amplitude": 5,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    },
+    {
+      "scenario_id": "mixed39_train_07",
+      "map_id": "GRID39-K5",
+      "events": [
+        {
+          "event_id": "trip12",
+          "kind": "source_trip",
+          "target": 12,
+          "on_s": 2,
+          "off_s": null,
+          "amplitude": 0.0,
+          "unit": "MW",
+          "clear_mode": "remove_fault_keep_lines",
+          "phase_resistance_ohm": 0.001,
+          "ground_resistance_ohm": 0.01,
+          "open_resistance_ohm": 1000000.0
+        }
+      ],
+      "task": {
+        "mode": "synchronize",
+        "end_s": 45,
+        "confirmation_s": 2,
+        "spread_hz": 0.01,
+        "oscillation_hz": 0.01,
+        "angle_change_deg": 0.5,
+        "rated_error_hz": 0.05,
+        "reference_hz": 60.0,
+        "safety_frequency_error_hz": null,
+        "safety_current_rms_a": null,
+        "safety_min_voltage_v": null,
+        "allow_fault_low_voltage": true
+      },
+      "decision_s": 0.01,
+      "integration_s": 0.0001,
+      "initialization": "declared_limits_prepared",
+      "provenance": "bench_extension",
+      "assumptions": [
+        "adapted_map_not_paper_full_parameter_reproduction",
+        "fixed_EMF_SG_first_order_governor",
+        "physical_SG_apparent_ratings_unverified",
+        "constant_Z_nominal_MW_at_initial_voltage",
+        "suite_native_numerical_qualification_pending"
+      ],
+      "schema_version": 1
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "运行实验",
+  "icon": "MyIcon",
+  "pages": [
+    "index",
+    "running-experiments",
+    "training-experiments",
+    "evaluation-experiments",
+    "rendering-and-visualization",
+    "wandb-integration",
+    "debugging-system"
+  ]
+}

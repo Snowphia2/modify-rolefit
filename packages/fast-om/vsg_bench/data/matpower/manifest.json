@@ -1,0 +1,35 @@
+{
+  "repository": "https://github.com/MATPOWER/matpower",
+  "commit": "2e0ef79a6c4526858ee923491d92781ad4507fb7",
+  "fetched_utc": "2026-10-10T10:14:28.362922+00:00",
+  "files": [
+    {
+      "name": "case33bw.m",
+      "url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case33bw.m",
+      "sha256": "b40831eeb444669ae876e2996f0dda9f05cd83e81b314b8dfca51e4890cca95d"
+    },
+    {
+      "name": "case9.m",
+      "url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case9.m",
+      "sha256": "ee50fc7bf9f6019c0f3a3bc94d20978cc667b08f695dc725d00dbd998b358623"
+    },
+    {
+      "name": "case39.m",
+      "url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/data/case39.m",
+      "sha256": "440833f998d1d8768c620477dacb6afd4e03f25f394bb0d200524513ad3fdc3c"
+    },
+    {
+      "name": "LICENSE",
+      "url": "https://raw.githubusercontent.com/MATPOWER/matpower/2e0ef79a6c4526858ee923491d92781ad4507fb7/LICENSE",
+      "sha256": "5d14c09b3e4f2adf62c0373e6320163697aa4603186f8925c07c6b84201e1750"
+    }
+  ],
+  "status": "source_data_only_new_dynamic_maps_not_yet_implemented",
+  "preprocessing_required": {
+    "case33bw.m": [
+      "kW_kVAr_to_MW_MVAr",
+      "ohm_to_pu_using_12.66kV_and_10MVA",
+      "ignore_original_open_tie_rows_unless_explicitly_enabled"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "created_date": "2026-10-19",
+  "sources": [
+    {
+      "path": "reports/experiments/2026-10-12_vsg_method_comparison/verified_results.json",
+      "sha256": "289f889cc72476130aa720335b7e6f3b27d7465ce9f04b26ea422dca511a9af8"
+    },
+    {
+      "path": "vsg_bench/README.md",
+      "sha256": "346b0f01b9f8fcaf91d39ab36b9acef44a744c9e903fa37c54f6721e4bd7054e"
+    },
+    {
+      "path": "vsg_bench/RESULTS_INDEX.md",
+      "sha256": "a088dd5feae936a4b39082a6c37d6bb87dbadac3808cd4a009d7a12b66a68c92"
+    },
+    {
+      "path": "vsg_bench/specs.py",
+      "sha256": "f38e83114e6cff7d86108e5b491ad828f763714b8f4b8c42613ac3710480ce33"
+    },
+    {
+      "path": "vsg_bench/metrics.py",
+      "sha256": "d8b5662e4f4c16cddd1c9bc825ccd0a93395817f7f4a973a4670e4c06b7a2df1"
+    },
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/README.md",
+      "sha256": "b62a344032b91a433742dcf5ae31da57a6fd285b8691fae2889ca6c0a597c67c"
+    },
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/scaling_diagnosis_report.md",
+      "sha256": "a8b8f3394a4654310ad2cbd0d82d07dd7a75705adb7b203f64c9e5047b125b94"
+    },
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/parallel_8_100_v1/results.json",
+      "sha256": "976c5a86d24c0a429c341e5192750763a2a2776d78090b29b82c0eb2468e253b"
+    },
+    {
+      "path": "reports/experiments/2026-10-16_cordova_10us_probe/sharded_diagnosis_20261016_172423/results.json",
+      "sha256": "a8e77fdac7ff553b6613be5034314a477e01be6a3ce08679cdab7e9d659e4c0d"
+    }
+  ],
+  "policy": "Existing local results only; no new training or simulation. STAB control baselines differ from literature simulator throughput baselines."
+}

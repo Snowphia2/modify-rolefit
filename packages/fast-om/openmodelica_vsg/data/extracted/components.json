@@ -1,0 +1,4727 @@
+{
+  "schema": "vsg39-components-v1",
+  "sources": {
+    "slx": {
+      "path": "IEEEcase39_全VSG/NE39bus.slx",
+      "sha256": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98"
+    },
+    "script": {
+      "path": "IEEEcase39_全VSG/NE39bus_data.m",
+      "sha256": "e47ab79fa8824d8bfa4c36ad05b086b6bebbcb6be6266f7c8987debab0a88ea2"
+    }
+  },
+  "script_context": {
+    "s": {
+      "expression": "10",
+      "value": 10.0,
+      "line": 146
+    },
+    "line_conversion": [
+      "line(:,3)=line(:,3).*zbase",
+      "line(:,4)=line(:,4).*zbase/(120*pi)",
+      "line(:,5)=line(:,5)./zbase/(120*pi)"
+    ],
+    "line_rows": [
+      {
+        "row": 1,
+        "script_line": 20,
+        "raw_pu": [
+          1.0,
+          2.0,
+          0.0035,
+          0.0411,
+          0.6987,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          1.0,
+          2.0,
+          4.165875,
+          0.12976240714536297,
+          1.557117674694494e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 2,
+        "script_line": 21,
+        "raw_pu": [
+          1.0,
+          39.0,
+          0.001,
+          0.025,
+          0.75,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          1.0,
+          39.0,
+          1.19025,
+          0.07893090458963686,
+          1.6714444769155151e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 3,
+        "script_line": 22,
+        "raw_pu": [
+          2.0,
+          3.0,
+          0.0013,
+          0.0151,
+          0.2572,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          2.0,
+          3.0,
+          1.5473249999999998,
+          0.04767426637214066,
+          5.731940259502273e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 4,
+        "script_line": 23,
+        "raw_pu": [
+          2.0,
+          25.0,
+          0.007,
+          0.0086,
+          0.146,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          2.0,
+          25.0,
+          8.33175,
+          0.027152231178835078,
+          3.253745248395536e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 5,
+        "script_line": 24,
+        "raw_pu": [
+          2.0,
+          30.0,
+          0.0,
+          0.0181,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          2.0,
+          30.0,
+          0.0,
+          0.00023237682724370668,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 6,
+        "script_line": 25,
+        "raw_pu": [
+          3.0,
+          4.0,
+          0.0013,
+          0.0213,
+          0.2214,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          3.0,
+          4.0,
+          1.5473249999999998,
+          0.0672491307103706,
+          4.934104095854601e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 7,
+        "script_line": 26,
+        "raw_pu": [
+          3.0,
+          18.0,
+          0.0011,
+          0.0133,
+          0.2138,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          3.0,
+          18.0,
+          1.3092750000000002,
+          0.0419912412416868,
+          4.764731055527162e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 8,
+        "script_line": 27,
+        "raw_pu": [
+          4.0,
+          5.0,
+          0.0008,
+          0.0128,
+          0.1342,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          4.0,
+          5.0,
+          0.9522,
+          0.04041262314989407,
+          2.990771317360829e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 9,
+        "script_line": 28,
+        "raw_pu": [
+          4.0,
+          14.0,
+          0.0008,
+          0.0129,
+          0.1382,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          4.0,
+          14.0,
+          0.9522,
+          0.04072834676825261,
+          3.0799150227963225e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 10,
+        "script_line": 29,
+        "raw_pu": [
+          5.0,
+          8.0,
+          0.0008,
+          0.0112,
+          0.1476,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          5.0,
+          8.0,
+          0.9522,
+          0.03536104525615731,
+          3.289402730569734e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 11,
+        "script_line": 30,
+        "raw_pu": [
+          6.0,
+          5.0,
+          0.0002,
+          0.0026,
+          0.0434,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          6.0,
+          5.0,
+          0.23805,
+          0.008208814077322232,
+          9.672092039751114e-08,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 12,
+        "script_line": 31,
+        "raw_pu": [
+          6.0,
+          7.0,
+          0.0006,
+          0.0092,
+          0.113,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          6.0,
+          7.0,
+          0.71415,
+          0.02904657288898636,
+          2.5183096785527094e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 13,
+        "script_line": 32,
+        "raw_pu": [
+          6.0,
+          11.0,
+          0.0007,
+          0.0082,
+          0.1389,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          6.0,
+          11.0,
+          0.833175,
+          0.02588933670540089,
+          3.095515171247534e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 14,
+        "script_line": 33,
+        "raw_pu": [
+          7.0,
+          8.0,
+          0.0004,
+          0.0046,
+          0.078,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          7.0,
+          8.0,
+          0.4761,
+          0.01452328644449318,
+          1.7383022559921356e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 15,
+        "script_line": 34,
+        "raw_pu": [
+          8.0,
+          9.0,
+          0.0023,
+          0.0363,
+          0.3804,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          8.0,
+          9.0,
+          2.737575,
+          0.11460767346415271,
+          8.477566386915494e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 16,
+        "script_line": 35,
+        "raw_pu": [
+          9.0,
+          39.0,
+          0.001,
+          0.025,
+          1.2,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          9.0,
+          39.0,
+          1.19025,
+          0.07893090458963686,
+          2.674311163064824e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 17,
+        "script_line": 36,
+        "raw_pu": [
+          10.0,
+          11.0,
+          0.0004,
+          0.0043,
+          0.0729,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          10.0,
+          11.0,
+          0.4761,
+          0.013576115589417539,
+          1.6246440315618808e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 18,
+        "script_line": 37,
+        "raw_pu": [
+          10.0,
+          13.0,
+          0.0004,
+          0.0043,
+          0.0729,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          10.0,
+          13.0,
+          0.4761,
+          0.013576115589417539,
+          1.6246440315618808e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 19,
+        "script_line": 38,
+        "raw_pu": [
+          10.0,
+          32.0,
+          0.0,
+          0.02,
+          0.0,
+          1.07,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          10.0,
+          32.0,
+          0.0,
+          0.0002567699748549245,
+          0.0,
+          1.07,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 20,
+        "script_line": 39,
+        "raw_pu": [
+          12.0,
+          11.0,
+          0.0016,
+          0.0435,
+          0.0,
+          1.006,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          12.0,
+          11.0,
+          1.9044,
+          0.1373397739859681,
+          0.0,
+          1.006,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 21,
+        "script_line": 40,
+        "raw_pu": [
+          12.0,
+          13.0,
+          0.0016,
+          0.0435,
+          0.0,
+          1.006,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          12.0,
+          13.0,
+          1.9044,
+          0.1373397739859681,
+          0.0,
+          1.006,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 22,
+        "script_line": 41,
+        "raw_pu": [
+          13.0,
+          14.0,
+          0.0009,
+          0.0101,
+          0.1723,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          13.0,
+          14.0,
+          1.0712249999999999,
+          0.03188808545421329,
+          3.8398651116339105e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 23,
+        "script_line": 42,
+        "raw_pu": [
+          14.0,
+          15.0,
+          0.0018,
+          0.0217,
+          0.366,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          14.0,
+          15.0,
+          2.1424499999999997,
+          0.0685120251838048,
+          8.156649047347714e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 24,
+        "script_line": 43,
+        "raw_pu": [
+          15.0,
+          16.0,
+          0.0009,
+          0.0094,
+          0.171,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          15.0,
+          16.0,
+          1.0712249999999999,
+          0.029678020125703457,
+          3.8108934073673747e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 25,
+        "script_line": 44,
+        "raw_pu": [
+          16.0,
+          17.0,
+          0.0007,
+          0.0089,
+          0.1342,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          16.0,
+          17.0,
+          0.833175,
+          0.02809940203391072,
+          2.990771317360829e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 26,
+        "script_line": 45,
+        "raw_pu": [
+          16.0,
+          19.0,
+          0.0016,
+          0.0195,
+          0.304,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          16.0,
+          19.0,
+          1.9044,
+          0.06156610557991674,
+          6.774921613097554e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 27,
+        "script_line": 46,
+        "raw_pu": [
+          16.0,
+          21.0,
+          0.0008,
+          0.0135,
+          0.2548,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          16.0,
+          21.0,
+          0.9522,
+          0.0426226884784039,
+          5.678454036240977e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 28,
+        "script_line": 47,
+        "raw_pu": [
+          16.0,
+          24.0,
+          0.0003,
+          0.0059,
+          0.068,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          16.0,
+          24.0,
+          0.357075,
+          0.018627693483154295,
+          1.5154429924034006e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 29,
+        "script_line": 48,
+        "raw_pu": [
+          17.0,
+          18.0,
+          0.0007,
+          0.0082,
+          0.1319,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          17.0,
+          18.0,
+          0.833175,
+          0.02588933670540089,
+          2.939513686735419e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 30,
+        "script_line": 49,
+        "raw_pu": [
+          17.0,
+          27.0,
+          0.0013,
+          0.0173,
+          0.3216,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          17.0,
+          27.0,
+          1.5473249999999998,
+          0.0546201859760287,
+          7.167153917013729e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 31,
+        "script_line": 50,
+        "raw_pu": [
+          19.0,
+          33.0,
+          0.0007,
+          0.0142,
+          0.0,
+          1.07,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          19.0,
+          33.0,
+          0.003388,
+          0.00018230668214699639,
+          0.0,
+          1.07,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 32,
+        "script_line": 51,
+        "raw_pu": [
+          19.0,
+          20.0,
+          0.0007,
+          0.0138,
+          0.0,
+          1.06,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          19.0,
+          20.0,
+          0.833175,
+          0.043569859333479545,
+          0.0,
+          1.06,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 33,
+        "script_line": 52,
+        "raw_pu": [
+          20.0,
+          34.0,
+          0.0009,
+          0.018,
+          0.0,
+          1.009,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          20.0,
+          34.0,
+          0.004356,
+          0.000231092977369432,
+          0.0,
+          1.009,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 34,
+        "script_line": 53,
+        "raw_pu": [
+          21.0,
+          22.0,
+          0.0008,
+          0.014,
+          0.2565,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          21.0,
+          22.0,
+          0.9522,
+          0.044201306570196636,
+          5.716340111051062e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 35,
+        "script_line": 54,
+        "raw_pu": [
+          22.0,
+          23.0,
+          0.0006,
+          0.0096,
+          0.1846,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          22.0,
+          23.0,
+          0.71415,
+          0.030309467362420548,
+          4.1139820058480544e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 36,
+        "script_line": 55,
+        "raw_pu": [
+          22.0,
+          35.0,
+          0.0,
+          0.0143,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          22.0,
+          35.0,
+          0.0,
+          0.000183590532021271,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 37,
+        "script_line": 56,
+        "raw_pu": [
+          23.0,
+          24.0,
+          0.0022,
+          0.035,
+          0.361,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          23.0,
+          24.0,
+          2.6185500000000004,
+          0.1105032664254916,
+          8.045219415553346e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 38,
+        "script_line": 57,
+        "raw_pu": [
+          23.0,
+          36.0,
+          0.0005,
+          0.0272,
+          0.0,
+          1.0,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          23.0,
+          36.0,
+          0.00242,
+          0.0003492071658026973,
+          0.0,
+          1.0,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 39,
+        "script_line": 58,
+        "raw_pu": [
+          25.0,
+          26.0,
+          0.0032,
+          0.0323,
+          0.513,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          25.0,
+          26.0,
+          3.8088,
+          0.10197872872981081,
+          1.1432680222102124e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 40,
+        "script_line": 59,
+        "raw_pu": [
+          25.0,
+          37.0,
+          0.0006,
+          0.0232,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          25.0,
+          37.0,
+          0.0029039999999999995,
+          0.0002978531708317124,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 41,
+        "script_line": 60,
+        "raw_pu": [
+          26.0,
+          27.0,
+          0.0014,
+          0.0147,
+          0.2396,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          26.0,
+          27.0,
+          1.66635,
+          0.04641137189870647,
+          5.339707955586099e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 42,
+        "script_line": 61,
+        "raw_pu": [
+          26.0,
+          28.0,
+          0.0043,
+          0.0474,
+          0.7802,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          26.0,
+          28.0,
+          5.118075,
+          0.14965299510195146,
+          1.7387479745193133e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 43,
+        "script_line": 62,
+        "raw_pu": [
+          26.0,
+          29.0,
+          0.0057,
+          0.0625,
+          1.029,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          26.0,
+          29.0,
+          6.784425000000001,
+          0.19732726147409213,
+          2.2932218223280864e-06,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 44,
+        "script_line": 63,
+        "raw_pu": [
+          28.0,
+          29.0,
+          0.0014,
+          0.0151,
+          0.249,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "converted": [
+          28.0,
+          29.0,
+          1.66635,
+          0.04767426637214066,
+          5.549195663359511e-07,
+          0.0,
+          100.0,
+          345.0
+        ],
+        "zbase_ohm": 1190.25
+      },
+      {
+        "row": 45,
+        "script_line": 64,
+        "raw_pu": [
+          29.0,
+          38.0,
+          0.0008,
+          0.0156,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          29.0,
+          38.0,
+          0.003872,
+          0.0002002805803868411,
+          0.0,
+          1.025,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      },
+      {
+        "row": 46,
+        "script_line": 65,
+        "raw_pu": [
+          31.0,
+          6.0,
+          0.0,
+          0.025,
+          0.0,
+          1.0,
+          100.0,
+          22.0
+        ],
+        "converted": [
+          31.0,
+          6.0,
+          0.0,
+          0.0003209624685686556,
+          0.0,
+          1.0,
+          100.0,
+          22.0
+        ],
+        "zbase_ohm": 4.84
+      }
+    ]
+  },
+  "lines": [
+    {
+      "name": " 30",
+      "sid": "20",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(30,3)  3*line(30,3)]",
+        "Inductances": "[line(30,4)  3*line(30,4)]",
+        "Capacitances": "[line(30,5)  line(30,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.5473249999999998,
+          4.6419749999999995
+        ],
+        "Inductances": [
+          0.0546201859760287,
+          0.1638605579280861
+        ],
+        "Capacitances": [
+          7.167153917013729e-07,
+          2.389051305671243e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "1-1",
+      "sid": "1063",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(1,3)/10  3*line(1,3)]",
+        "Inductances": "[line(1,4)  3*line(1,4)]",
+        "Capacitances": "[line(1,5)  line(1,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.4165875,
+          12.497625
+        ],
+        "Inductances": [
+          0.12976240714536297,
+          0.3892872214360889
+        ],
+        "Capacitances": [
+          1.557117674694494e-06,
+          5.190392248981646e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "10-1",
+      "sid": "1070",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(10,3)  3*line(10,3)]",
+        "Inductances": "[line(10,4)  3*line(10,4)]",
+        "Capacitances": "[line(10,5)  line(10,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.03536104525615731,
+          0.10608313576847193
+        ],
+        "Capacitances": [
+          3.289402730569734e-07,
+          1.096467576856578e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "11-1",
+      "sid": "1071",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(11,3)  3*line(11,3)]",
+        "Inductances": "[line(11,4)  3*line(11,4)]",
+        "Capacitances": "[line(11,5)   line(11,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.23805,
+          0.7141500000000001
+        ],
+        "Inductances": [
+          0.008208814077322232,
+          0.024626442231966694
+        ],
+        "Capacitances": [
+          9.672092039751114e-08,
+          3.224030679917038e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "12-1",
+      "sid": "1072",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(12,3)  3*line(12,3)]",
+        "Inductances": "[line(12,4)  3*line(12,4)]",
+        "Capacitances": "[line(12,5)   line(12,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.71415,
+          2.1424499999999997
+        ],
+        "Inductances": [
+          0.02904657288898636,
+          0.08713971866695908
+        ],
+        "Capacitances": [
+          2.5183096785527094e-07,
+          8.394365595175698e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "13-1",
+      "sid": "1073",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(13,3) 3*line(13,3)]",
+        "Inductances": "[line(13,4)  3*line(13,4)]",
+        "Capacitances": "[line(13,5)  line(13,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.833175,
+          2.499525
+        ],
+        "Inductances": [
+          0.02588933670540089,
+          0.07766801011620267
+        ],
+        "Capacitances": [
+          3.095515171247534e-07,
+          1.0318383904158446e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "14-1",
+      "sid": "1074",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(14,3) 3*line(14,3)] ",
+        "Inductances": "[ line(14,4)  3*line(14,4)] ",
+        "Capacitances": "[line(14,5)   line(14,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.4761,
+          1.4283000000000001
+        ],
+        "Inductances": [
+          0.01452328644449318,
+          0.04356985933347954
+        ],
+        "Capacitances": [
+          1.7383022559921356e-07,
+          5.794340853307119e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "15-1",
+      "sid": "1069",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(15,3)  3*line(15,3)]",
+        "Inductances": "[line(15,4)  3*line(15,4)]",
+        "Capacitances": "[line(15,5)   line(15,5)/5]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          2.737575,
+          8.212725
+        ],
+        "Inductances": [
+          0.11460767346415271,
+          0.34382302039245816
+        ],
+        "Capacitances": [
+          8.477566386915494e-07,
+          1.6955132773830987e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "16-1",
+      "sid": "1067",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(8,3)  3*line(8,3)]",
+        "Inductances": "[line(8,4)  3*line(8,4)]",
+        "Capacitances": "[line(8,5)   line(8,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.04041262314989407,
+          0.1212378694496822
+        ],
+        "Capacitances": [
+          2.990771317360829e-07,
+          9.969237724536095e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "17-1",
+      "sid": "1075",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(17,3)  3*line(17,3)]",
+        "Inductances": "[line(17,4)  3*line(17,4)]",
+        "Capacitances": "[line(17,5)   line(17,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.4761,
+          1.4283000000000001
+        ],
+        "Inductances": [
+          0.013576115589417539,
+          0.04072834676825261
+        ],
+        "Capacitances": [
+          1.6246440315618808e-07,
+          5.415480105206269e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "18-1",
+      "sid": "1076",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(18,3)  3*line(18,3)]",
+        "Inductances": "[line(18,4)  3*line(18,4)]",
+        "Capacitances": "[line(18,5)   line(18,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.4761,
+          1.4283000000000001
+        ],
+        "Inductances": [
+          0.013576115589417539,
+          0.04072834676825261
+        ],
+        "Capacitances": [
+          1.6246440315618808e-07,
+          5.415480105206269e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "2-1",
+      "sid": "1064",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(2,3)/10  3*line(2,3)]",
+        "Inductances": "[line(2,4)  3*line(2,4)]",
+        "Capacitances": "[line(2,5)   line(2,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.119025,
+          3.5707500000000003
+        ],
+        "Inductances": [
+          0.07893090458963686,
+          0.2367927137689106
+        ],
+        "Capacitances": [
+          1.6714444769155151e-06,
+          5.571481589718384e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "22-1",
+      "sid": "1077",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(22,3)  3*line(22,3)]",
+        "Inductances": "[line(22,4)  3*line(22,4)]",
+        "Capacitances": "[line(22,5)   line(22,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.0712249999999999,
+          3.2136749999999994
+        ],
+        "Inductances": [
+          0.03188808545421329,
+          0.09566425636263987
+        ],
+        "Capacitances": [
+          3.8398651116339105e-07,
+          1.2799550372113034e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "23-1",
+      "sid": "1079",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(23,3)  3*line(23,3)]",
+        "Inductances": "[line(23,4)  3*line(23,4)]",
+        "Capacitances": "[line(23,5)   line(23,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          2.1424499999999997,
+          6.427349999999999
+        ],
+        "Inductances": [
+          0.0685120251838048,
+          0.2055360755514144
+        ],
+        "Capacitances": [
+          8.156649047347714e-07,
+          2.718883015782571e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "24-1",
+      "sid": "1080",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(24,3)  3*line(24,3)]",
+        "Inductances": "[line(24,4)  3*line(24,4)]",
+        "Capacitances": "[line(24,5)   line(24,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.0712249999999999,
+          3.2136749999999994
+        ],
+        "Inductances": [
+          0.029678020125703457,
+          0.08903406037711037
+        ],
+        "Capacitances": [
+          3.8108934073673747e-07,
+          1.2702978024557917e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "25-1",
+      "sid": "1059",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(25,3)  3*line(25,3)] ",
+        "Inductances": "[ line(25,4)  3*line(25,4)] ",
+        "Capacitances": "[line(25,5)  line(25,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.833175,
+          2.499525
+        ],
+        "Inductances": [
+          0.02809940203391072,
+          0.08429820610173216
+        ],
+        "Capacitances": [
+          2.990771317360829e-07,
+          9.969237724536095e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "26-1",
+      "sid": "1078",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(26,3)   3*line(26,3)]",
+        "Inductances": "[line(26,4)  3*line(26,4)]",
+        "Capacitances": "[line(26,5)   line(26,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.9044,
+          5.7132000000000005
+        ],
+        "Inductances": [
+          0.06156610557991674,
+          0.18469831673975023
+        ],
+        "Capacitances": [
+          6.774921613097554e-07,
+          2.2583072043658513e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "27-1",
+      "sid": "1081",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(27,3)  3*line(27,3)]",
+        "Inductances": "[line(27,4)  3*line(27,4)]",
+        "Capacitances": "[line(27,5)   line(27,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.0426226884784039,
+          0.1278680654352117
+        ],
+        "Capacitances": [
+          5.678454036240977e-07,
+          1.8928180120803257e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "28-1",
+      "sid": "1085",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(28,3) 3*line(28,3) ]",
+        "Inductances": "[line(28,4)  3*line(28,4)]",
+        "Capacitances": "[line(28,5)   line(28,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.357075,
+          1.0712249999999999
+        ],
+        "Inductances": [
+          0.018627693483154295,
+          0.055883080449462885
+        ],
+        "Capacitances": [
+          1.5154429924034006e-07,
+          5.0514766413446685e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "29-1",
+      "sid": "1060",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(29,3) 3*line(29,3)] ",
+        "Inductances": "[ line(29,4)  3*line(29,4)] ",
+        "Capacitances": "[line(29,5)    line(29,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.833175,
+          2.499525
+        ],
+        "Inductances": [
+          0.02588933670540089,
+          0.07766801011620267
+        ],
+        "Capacitances": [
+          2.939513686735419e-07,
+          9.79837895578473e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "3-1",
+      "sid": "1062",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(3,3) 3*line(3,3)]",
+        "Inductances": "[line(3,4)  3*line(3,4)]",
+        "Capacitances": "[line(3,5)   line(3,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.5473249999999998,
+          4.6419749999999995
+        ],
+        "Inductances": [
+          0.04767426637214066,
+          0.14302279911642196
+        ],
+        "Capacitances": [
+          5.731940259502273e-07,
+          1.9106467531674242e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "34-1",
+      "sid": "1082",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(34,3)  3*line(34,3) ]",
+        "Inductances": "[line(34,4)  3*line(34,4)]",
+        "Capacitances": "[line(34,5)   line(34,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.044201306570196636,
+          0.1326039197105899
+        ],
+        "Capacitances": [
+          5.716340111051062e-07,
+          1.9054467036836874e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "35-1",
+      "sid": "1083",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(35,3)  3*line(35,3)]",
+        "Inductances": "[line(35,4)  3*line(35,4)]",
+        "Capacitances": "[line(35,5)   line(35,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.71415,
+          2.1424499999999997
+        ],
+        "Inductances": [
+          0.030309467362420548,
+          0.09092840208726165
+        ],
+        "Capacitances": [
+          4.1139820058480544e-07,
+          1.3713273352826848e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "37-1",
+      "sid": "1084",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(37,3)  3*line(37,3) ]",
+        "Inductances": "[line(37,4)  3*line(37,4)]",
+        "Capacitances": "[line(37,5)   line(37,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          2.6185500000000004,
+          7.855650000000001
+        ],
+        "Inductances": [
+          0.1105032664254916,
+          0.33150979927647484
+        ],
+        "Capacitances": [
+          8.045219415553346e-07,
+          2.6817398051844487e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "39-1",
+      "sid": "1057",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(39,3) 3* line(39,3)] ",
+        "Inductances": "[ line(39,4)  3*line(39,4)] ",
+        "Capacitances": "[line(39,5)  line(39,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          3.8088,
+          11.426400000000001
+        ],
+        "Inductances": [
+          0.10197872872981081,
+          0.3059361861894324
+        ],
+        "Capacitances": [
+          1.1432680222102124e-06,
+          3.8108934073673747e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "4-1",
+      "sid": "19",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(4,3)  3*line(4,3)]",
+        "Inductances": "[line(4,4)  3*line(4,4)]",
+        "Capacitances": "[line(4,5)   line(4,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          8.33175,
+          24.99525
+        ],
+        "Inductances": [
+          0.027152231178835078,
+          0.08145669353650523
+        ],
+        "Capacitances": [
+          3.253745248395536e-07,
+          1.0845817494651787e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "41",
+      "sid": "1058",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(41,3)  3*line(41,3)] ",
+        "Inductances": "[ line(41,4)  3*line(41,4)] ",
+        "Capacitances": "[line(41,5)    line(41,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.66635,
+          4.99905
+        ],
+        "Inductances": [
+          0.04641137189870647,
+          0.1392341156961194
+        ],
+        "Capacitances": [
+          5.339707955586099e-07,
+          1.779902651862033e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "42",
+      "sid": "1056",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(42,3)   3*line(42,3)] ",
+        "Inductances": "[ line(42,4)   3*line(42,4)] ",
+        "Capacitances": "[line(42,5)    line(42,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          5.118075,
+          15.354225
+        ],
+        "Inductances": [
+          0.14965299510195146,
+          0.4489589853058544
+        ],
+        "Capacitances": [
+          1.7387479745193133e-06,
+          5.795826581731044e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "43",
+      "sid": "1054",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(43,3)  3* line(43,3) ] ",
+        "Inductances": "[ line(43,4)   3*line(43,4)] ",
+        "Capacitances": "[line(43,5)   line(43,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          6.784425000000001,
+          20.353275000000004
+        ],
+        "Inductances": [
+          0.19732726147409213,
+          0.5919817844222763
+        ],
+        "Capacitances": [
+          2.2932218223280864e-06,
+          7.644072741093622e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "44",
+      "sid": "1055",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(44,3)  3* line(44,3)] ",
+        "Inductances": "[ line(44,4)  3* line(44,4)] ",
+        "Capacitances": "[line(44,5)   line(44,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.66635,
+          4.99905
+        ],
+        "Inductances": [
+          0.04767426637214066,
+          0.14302279911642196
+        ],
+        "Capacitances": [
+          5.549195663359511e-07,
+          1.8497318877865035e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "6-1",
+      "sid": "1065",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(6,3)    3*line(6,3) ]",
+        "Inductances": "[line(6,4)   3*line(6,4)]",
+        "Capacitances": "[line(6,5)   line(6,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.5473249999999998,
+          4.6419749999999995
+        ],
+        "Inductances": [
+          0.0672491307103706,
+          0.2017473921311118
+        ],
+        "Capacitances": [
+          4.934104095854601e-07,
+          1.644701365284867e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "7-1",
+      "sid": "1061",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(7,3)  3*line(7,3)]",
+        "Inductances": "[line(7,4)  3*line(7,4)]",
+        "Capacitances": "[line(7,5)   line(7,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          1.3092750000000002,
+          3.9278250000000003
+        ],
+        "Inductances": [
+          0.0419912412416868,
+          0.1259737237250604
+        ],
+        "Capacitances": [
+          4.764731055527162e-07,
+          1.5882436851757205e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "8-1",
+      "sid": "1066",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[line(8,3)  3*line(8,3) ]",
+        "Inductances": "[line(8,4)  3*line(8,4)]",
+        "Capacitances": "[line(8,5)   line(8,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.04041262314989407,
+          0.1212378694496822
+        ],
+        "Capacitances": [
+          2.990771317360829e-07,
+          9.969237724536095e-08
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "9-1",
+      "sid": "1068",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhasePISectionLineLib/Three-Phase\nPI Section Line",
+      "raw": {
+        "LConnTagsString": "a|b|c",
+        "RConnTagsString": "A|B|C",
+        "Length": "1",
+        "Frequency": "60",
+        "Resistances": "[ line(9,3)  3*line(9,3) ] ",
+        "Inductances": "[ line(9,4)  3*line(9,4)] ",
+        "Capacitances": "[line(9,5)   line(9,5)/3]"
+      },
+      "resolved": {
+        "Length": 1.0,
+        "Frequency": 60.0,
+        "Resistances": [
+          0.9522,
+          2.8566000000000003
+        ],
+        "Inductances": [
+          0.04072834676825261,
+          0.12218504030475784
+        ],
+        "Capacitances": [
+          3.0799150227963225e-07,
+          1.0266383409321075e-07
+        ]
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    }
+  ],
+  "loads": [
+    {
+      "name": "10MW",
+      "sid": "2701",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.03",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "10e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 355350.0,
+        "NominalFrequency": 60.0,
+        "ActivePower": 10000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "139",
+      "sid": "47",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.01809",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "139e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 351241.05,
+        "NominalFrequency": 60.0,
+        "ActivePower": 139000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "158",
+      "sid": "52",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.991132",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "158e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 341940.54,
+        "NominalFrequency": 60.0,
+        "ActivePower": 158000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "200",
+      "sid": "53",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.95637",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "200e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 329947.65,
+        "NominalFrequency": 60.0,
+        "ActivePower": 200000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "206",
+      "sid": "49",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.01937",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "206e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 351682.65,
+        "NominalFrequency": 60.0,
+        "ActivePower": 206000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "208.6",
+      "sid": "46",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.996934",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "208.6e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 343942.23,
+        "NominalFrequency": 60.0,
+        "ActivePower": 208600000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "224",
+      "sid": "60",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.0284",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "224e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 354798.0,
+        "NominalFrequency": 60.0,
+        "ActivePower": 224000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "233",
+      "sid": "55",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.956463",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "233e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 329979.735,
+        "NominalFrequency": 60.0,
+        "ActivePower": 233000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "247.5",
+      "sid": "45",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.02041",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "247.5e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 352041.45,
+        "NominalFrequency": 60.0,
+        "ActivePower": 247500000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "274",
+      "sid": "44",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.995503",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "274e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 343448.53500000003,
+        "NominalFrequency": 60.0,
+        "ActivePower": 274000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "281",
+      "sid": "48",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.00029",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "281e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 345100.05,
+        "NominalFrequency": 60.0,
+        "ActivePower": 281000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "283.5",
+      "sid": "56",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*1.02077",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "283.5e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 352165.64999999997,
+        "NominalFrequency": 60.0,
+        "ActivePower": 283500000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "320",
+      "sid": "58",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.969586",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "320e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 334507.17,
+        "NominalFrequency": 60.0,
+        "ActivePower": 320000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "322",
+      "sid": "43",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.992094",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "322e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 342272.43,
+        "NominalFrequency": 60.0,
+        "ActivePower": 322000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "329",
+      "sid": "54",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.988678",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "329e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 341093.91,
+        "NominalFrequency": 60.0,
+        "ActivePower": 329000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "428",
+      "sid": "57",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(230000)*0.939625",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "428e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 216113.75,
+        "NominalFrequency": 60.0,
+        "ActivePower": 428000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "522",
+      "sid": "1914",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.954036",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "522e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 329142.42,
+        "NominalFrequency": 60.0,
+        "ActivePower": 522000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "8MW",
+      "sid": "61",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(345000)*0.987086",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "8e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 340544.67,
+        "NominalFrequency": 60.0,
+        "ActivePower": 8000000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "9.2",
+      "sid": "50",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseParallelRLCLoadLib/Three-Phase\nParallel RLC Load",
+      "raw": {
+        "LConnTagsString": "A|B|C",
+        "Configuration": "Y (grounded)",
+        "NominalVoltage": "(22000)*0.982",
+        "Vabc": "[1e3 1e3 1e3]",
+        "Vabcp": "[1e3 1e3 1e3]",
+        "NominalFrequency": "60",
+        "UnbalancedPower": "off",
+        "ActivePower": "9.2e6",
+        "InductivePower": "0",
+        "CapacitivePower": "0",
+        "Pabc": "[10e3 9e3 11e3]",
+        "QLabc": "[100 90 110]",
+        "QCabc": "[100 90 110]",
+        "Pabcp": "[10e3 9e3 11e3]",
+        "QLabcp": "[100 90 110]",
+        "QCabcp": "[100 90 110]",
+        "Measurements": "None",
+        "LoadType": "constant PQ"
+      },
+      "resolved": {
+        "NominalVoltage": 21604.0,
+        "NominalFrequency": 60.0,
+        "ActivePower": 9200000.0,
+        "InductivePower": 0.0,
+        "CapacitivePower": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    }
+  ],
+  "transformers": [
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV1",
+      "sid": "722",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0 0.0003*s  0]",
+        "Winding2": " [ 345e3*1.0 0.0003*s  0.0232*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          0.0029999999999999996,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.0029999999999999996,
+          0.23199999999999998
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV10",
+      "sid": "723",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0   0.00035*s  0]",
+        "Winding2": " [ 345e3*1.0  0.00035*s  0.0142*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          0.0035,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.0035,
+          0.14200000000000002
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV11",
+      "sid": "724",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0  1e-6  0]",
+        "Winding2": " [ 345e3*1.0  1e-6  0.0143*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          1e-06,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          1e-06,
+          0.14300000000000002
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV12",
+      "sid": "725",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3    0.00025*s  0.0]",
+        "Winding2": " [ 345e3    0.00025*s  0.0272*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          0.0025,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.0025,
+          0.27199999999999996
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV13",
+      "sid": "2812",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0 1e-6  0]",
+        "Winding2": " [ 345e3*1.0  1e-6  0.0250*s ]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          1e-06,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          1e-06,
+          0.25
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV2",
+      "sid": "727",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0  1e-6  0]",
+        "Winding2": " [ 345e3*1.0  1e-6  0.0181*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          1e-06,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          1e-06,
+          0.18100000000000002
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV3",
+      "sid": "728",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0 1e-6  0]",
+        "Winding2": " [ 345e3*1.0  1e-6  0.0250*s ]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          1e-06,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          1e-06,
+          0.25
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV4",
+      "sid": "729",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Y",
+        "Winding2Connection": "Y",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 345e3 .0008*s  0]",
+        "Winding2": " [ 230e3*1.00  .0008*s   .0435*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          345000.0,
+          0.008,
+          0.0
+        ],
+        "Winding2": [
+          230000.0,
+          0.008,
+          0.43499999999999994
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV5",
+      "sid": "730",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Y",
+        "Winding2Connection": "Y",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 345e3 .0008*s  0]",
+        "Winding2": " [ 230e3*1.00 .0008*s  .0435*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          345000.0,
+          0.008,
+          0.0
+        ],
+        "Winding2": [
+          230000.0,
+          0.008,
+          0.43499999999999994
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV6",
+      "sid": "731",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.0 1e-6  0]",
+        "Winding2": " [ 345e3*1.0   1e-6    0.020*s*1.0 ]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          1e-06,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          1e-06,
+          0.2
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV7",
+      "sid": "732",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.  0.0004*s  0]",
+        "Winding2": " [ 345e3*1.0  0.0004*s  0.0156*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          0.004,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.004,
+          0.156
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV8",
+      "sid": "733",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Y",
+        "Winding2Connection": "Y",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 345e3*1.0  0.00035*s   0]",
+        "Winding2": " [ 345e3*1.00 0.00035*s  0.0138*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          345000.0,
+          0.0035,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.0035,
+          0.138
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "T2: 900MVA \n20 kV/230 kV9",
+      "sid": "734",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseTransformerTwoWindingsLib/Three-Phase\nTransformer\n(Two Windings)",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "off",
+        "Winding1Connection": "Delta (D1)",
+        "Winding2Connection": "Yg",
+        "CoreType": "Three single-phase transformers",
+        "SetSaturation": "off",
+        "Hysteresis": "off",
+        "DataFile": "'hysteresis'",
+        "SetInitialFlux": "off",
+        "Measurements": "None",
+        "UNITS": "pu",
+        "NominalPower": "[ 1000e6 60 ]",
+        "Winding1": "[ 22e3*1.00 0.00045*s  0]",
+        "Winding2": " [ 345e3*1  0.00045*s  0.0180*s]  ",
+        "Rm": "500",
+        "Lm": "500",
+        "L0": "0.5",
+        "Saturation": "[ 0,0  ;  0.005,1.2  ;  1.0,1.4 ]",
+        "InitialFluxes": "[ 0.8 , -0.8 , 0.7 ]",
+        "BreakLoop": "off",
+        "DiscreteSolver": "Trapezoidal iterative",
+        "DataType": "off",
+        "TransfoNumber": "0"
+      },
+      "resolved": {
+        "NominalPower": [
+          1000000000.0,
+          60.0
+        ],
+        "Winding1": [
+          22000.0,
+          0.0045,
+          0.0
+        ],
+        "Winding2": [
+          345000.0,
+          0.0045,
+          0.18
+        ],
+        "Rm": 500.0,
+        "Lm": 500.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    }
+  ],
+  "faults": [
+    {
+      "name": "Three-Phase Fault",
+      "sid": "2725",
+      "system_xml": "simulink/systems/system_root.xml",
+      "source_block": "spsThreePhaseFaultLib/Three-Phase Fault",
+      "raw": {
+        "RTWMemSecFuncInitTerm": "Inherit from model",
+        "RTWMemSecFuncExecute": "Inherit from model",
+        "RTWMemSecDataConstants": "Inherit from model",
+        "RTWMemSecDataInternal": "Inherit from model",
+        "RTWMemSecDataParameters": "Inherit from model",
+        "ContentPreviewEnabled": "on",
+        "InitialStates": "0",
+        "FaultA": "on",
+        "FaultB": "on",
+        "FaultC": "on",
+        "GroundFault": "on",
+        "SwitchTimes": "[10  10.7]",
+        "External": "off",
+        "SwitchStatus": "NaN",
+        "FaultResistance": "0.001",
+        "GroundResistance": "0.01",
+        "SnubberResistance": "1e6",
+        "SnubberCapacitance": "inf",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "SwitchTimes": [
+          10.0,
+          10.7
+        ],
+        "FaultResistance": 0.001,
+        "GroundResistance": 0.01,
+        "SnubberResistance": 1000000.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    }
+  ],
+  "source_branches": [
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2188",
+      "system_xml": "simulink/systems/system_2164.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2189",
+      "system_xml": "simulink/systems/system_2164.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2190",
+      "system_xml": "simulink/systems/system_2164.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2274",
+      "system_xml": "simulink/systems/system_2256.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2275",
+      "system_xml": "simulink/systems/system_2256.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2276",
+      "system_xml": "simulink/systems/system_2256.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2354",
+      "system_xml": "simulink/systems/system_2336.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2355",
+      "system_xml": "simulink/systems/system_2336.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2356",
+      "system_xml": "simulink/systems/system_2336.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2394",
+      "system_xml": "simulink/systems/system_2376.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2395",
+      "system_xml": "simulink/systems/system_2376.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2396",
+      "system_xml": "simulink/systems/system_2376.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2435",
+      "system_xml": "simulink/systems/system_2417.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2436",
+      "system_xml": "simulink/systems/system_2417.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2437",
+      "system_xml": "simulink/systems/system_2417.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2475",
+      "system_xml": "simulink/systems/system_2457.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2476",
+      "system_xml": "simulink/systems/system_2457.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2477",
+      "system_xml": "simulink/systems/system_2457.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2515",
+      "system_xml": "simulink/systems/system_2497.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2516",
+      "system_xml": "simulink/systems/system_2497.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2517",
+      "system_xml": "simulink/systems/system_2497.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2555",
+      "system_xml": "simulink/systems/system_2537.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2556",
+      "system_xml": "simulink/systems/system_2537.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2557",
+      "system_xml": "simulink/systems/system_2537.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2595",
+      "system_xml": "simulink/systems/system_2577.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2596",
+      "system_xml": "simulink/systems/system_2577.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2597",
+      "system_xml": "simulink/systems/system_2577.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch1",
+      "sid": "2790",
+      "system_xml": "simulink/systems/system_2772.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch15",
+      "sid": "2791",
+      "system_xml": "simulink/systems/system_2772.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    },
+    {
+      "name": "Series RLC Branch2",
+      "sid": "2792",
+      "system_xml": "simulink/systems/system_2772.xml",
+      "source_block": "spsSeriesRLCBranchLib/Series RLC Branch",
+      "raw": {
+        "LConnTagsString": "__new0",
+        "RConnTagsString": "__new0",
+        "BranchType": "RL",
+        "Resistance": "0.01",
+        "Inductance": "1e-3",
+        "SetiL0": "off",
+        "InitialCurrent": "0",
+        "Capacitance": "1e-6",
+        "Setx0": "off",
+        "InitialVoltage": "0",
+        "Measurements": "None"
+      },
+      "resolved": {
+        "Resistance": 0.01,
+        "Inductance": 0.001,
+        "InitialCurrent": 0.0
+      },
+      "provenance": {
+        "parameters": "InstanceData/P in SLX",
+        "script": "IEEEcase39_全VSG/NE39bus_data.m"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "sid": "2725",
+      "field": "SnubberCapacitance",
+      "expression": "inf",
+      "reason": "infinite value retained as raw expression"
+    }
+  ],
+  "unresolved_defaults": [
+    {
+      "category": "lines",
+      "issue": "SPS library internal discretization, mutual coupling implementation, and initial capacitor voltages are absent from the SLX instance"
+    },
+    {
+      "category": "loads",
+      "issue": "LoadType=constant PQ concerns powergui Load Flow initialization only; the running block remains passive RLC. Source initialization and RLC initial states require SPS verification"
+    },
+    {
+      "category": "transformers",
+      "issue": "D1 phase mapping, magnetizing branch placement, zero-sequence/core topology and neutral semantics require terminal tests against SPS"
+    },
+    {
+      "category": "faults",
+      "issue": "SPS switch/snubber implementation requires runtime confirmation; raw snubber capacitance is inf"
+    }
+  ]
+}

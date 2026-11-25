@@ -1,0 +1,9 @@
+{
+  "pid": "2214856",
+  "elapsed": 5.003260295838118,
+  "thread_count": 97,
+  "aggregate_running_cpu_seconds": 451.600297343,
+  "aggregate_runnable_wait_seconds": 0.106363598,
+  "running_cpu_cores": 90.26120382316637,
+  "waiting_thread_equivalents": 0.021258857567030217
+}

@@ -1,0 +1,809 @@
+{
+  "blas": {
+    "config": "OpenBLAS 0.3.31.dev DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64",
+    "threads": 1,
+    "env": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "records": [
+    {
+      "workers": 8,
+      "num_envs": 8,
+      "phase": "steady",
+      "cpu_topology": [
+        {
+          "cpu": 0,
+          "package": 0,
+          "core": 0
+        },
+        {
+          "cpu": 1,
+          "package": 0,
+          "core": 1
+        },
+        {
+          "cpu": 2,
+          "package": 0,
+          "core": 2
+        },
+        {
+          "cpu": 3,
+          "package": 0,
+          "core": 3
+        },
+        {
+          "cpu": 4,
+          "package": 0,
+          "core": 4
+        },
+        {
+          "cpu": 5,
+          "package": 0,
+          "core": 5
+        },
+        {
+          "cpu": 6,
+          "package": 0,
+          "core": 6
+        },
+        {
+          "cpu": 7,
+          "package": 0,
+          "core": 8
+        }
+      ],
+      "physical_cores": 8,
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "physical_s_per_environment": 0.2,
+      "total_simulated_ms": 1600,
+      "total_10ms_advances": 160,
+      "wall_s": [
+        1.3774839900434017,
+        1.3798533901572227,
+        1.38512609526515
+      ],
+      "process_cpu_s": [
+        10.143018375000002,
+        10.086223724,
+        10.120614905000004
+      ],
+      "median_wall_s": 1.3798533901572227,
+      "median_effective_cpu_count": 7.3096343393777214,
+      "simulated_ms_per_wall_s": 1159.5434786138355,
+      "aggregate_wall_ms_per_10ms": 8.624083688482642,
+      "allocated_cpu_ms_per_10ms": 68.99266950786114,
+      "cpu_time_ms_per_10ms": 63.25384315625003,
+      "endpoint_maximum_absolute_difference_from_single_core": {
+        "frequency": 0.0,
+        "theta": 0.0,
+        "power": 0.0,
+        "voltage": 0.0,
+        "actual_open": 0.0
+      },
+      "setup_s": 0.04453451931476593,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "cgroup_delta_including_setup": {
+        "usage_usec": 51443372,
+        "user_usec": 44285926,
+        "system_usec": 7157445,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 58,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "workers": 16,
+      "num_envs": 16,
+      "phase": "steady",
+      "cpu_topology": [
+        {
+          "cpu": 0,
+          "package": 0,
+          "core": 0
+        },
+        {
+          "cpu": 1,
+          "package": 0,
+          "core": 1
+        },
+        {
+          "cpu": 2,
+          "package": 0,
+          "core": 2
+        },
+        {
+          "cpu": 3,
+          "package": 0,
+          "core": 3
+        },
+        {
+          "cpu": 4,
+          "package": 0,
+          "core": 4
+        },
+        {
+          "cpu": 5,
+          "package": 0,
+          "core": 5
+        },
+        {
+          "cpu": 6,
+          "package": 0,
+          "core": 6
+        },
+        {
+          "cpu": 7,
+          "package": 0,
+          "core": 8
+        },
+        {
+          "cpu": 8,
+          "package": 0,
+          "core": 9
+        },
+        {
+          "cpu": 9,
+          "package": 0,
+          "core": 10
+        },
+        {
+          "cpu": 10,
+          "package": 0,
+          "core": 11
+        },
+        {
+          "cpu": 11,
+          "package": 0,
+          "core": 12
+        },
+        {
+          "cpu": 12,
+          "package": 0,
+          "core": 13
+        },
+        {
+          "cpu": 13,
+          "package": 0,
+          "core": 14
+        },
+        {
+          "cpu": 14,
+          "package": 0,
+          "core": 16
+        },
+        {
+          "cpu": 15,
+          "package": 0,
+          "core": 17
+        }
+      ],
+      "physical_cores": 16,
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "physical_s_per_environment": 0.2,
+      "total_simulated_ms": 3200,
+      "total_10ms_advances": 320,
+      "wall_s": [
+        2.1351532600820065,
+        2.141066450625658,
+        2.1580657958984375
+      ],
+      "process_cpu_s": [
+        30.676965439,
+        30.678952167999995,
+        30.854216192000024
+      ],
+      "median_wall_s": 2.141066450625658,
+      "median_effective_cpu_count": 14.3288183134321,
+      "simulated_ms_per_wall_s": 1494.5822905519362,
+      "aggregate_wall_ms_per_10ms": 6.690832658205181,
+      "allocated_cpu_ms_per_10ms": 107.0533225312829,
+      "cpu_time_ms_per_10ms": 95.87172552499999,
+      "endpoint_maximum_absolute_difference_from_single_core": {
+        "frequency": 0.0,
+        "theta": 0.0,
+        "power": 0.0,
+        "voltage": 0.0,
+        "actual_open": 0.0
+      },
+      "setup_s": 0.04819054156541824,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "cgroup_delta_including_setup": {
+        "usage_usec": 138400928,
+        "user_usec": 101182607,
+        "system_usec": 37218322,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 87,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "workers": 28,
+      "num_envs": 28,
+      "phase": "steady",
+      "cpu_topology": [
+        {
+          "cpu": 0,
+          "package": 0,
+          "core": 0
+        },
+        {
+          "cpu": 1,
+          "package": 0,
+          "core": 1
+        },
+        {
+          "cpu": 2,
+          "package": 0,
+          "core": 2
+        },
+        {
+          "cpu": 3,
+          "package": 0,
+          "core": 3
+        },
+        {
+          "cpu": 4,
+          "package": 0,
+          "core": 4
+        },
+        {
+          "cpu": 5,
+          "package": 0,
+          "core": 5
+        },
+        {
+          "cpu": 6,
+          "package": 0,
+          "core": 6
+        },
+        {
+          "cpu": 7,
+          "package": 0,
+          "core": 8
+        },
+        {
+          "cpu": 8,
+          "package": 0,
+          "core": 9
+        },
+        {
+          "cpu": 9,
+          "package": 0,
+          "core": 10
+        },
+        {
+          "cpu": 10,
+          "package": 0,
+          "core": 11
+        },
+        {
+          "cpu": 11,
+          "package": 0,
+          "core": 12
+        },
+        {
+          "cpu": 12,
+          "package": 0,
+          "core": 13
+        },
+        {
+          "cpu": 13,
+          "package": 0,
+          "core": 14
+        },
+        {
+          "cpu": 14,
+          "package": 0,
+          "core": 16
+        },
+        {
+          "cpu": 15,
+          "package": 0,
+          "core": 17
+        },
+        {
+          "cpu": 16,
+          "package": 0,
+          "core": 18
+        },
+        {
+          "cpu": 17,
+          "package": 0,
+          "core": 19
+        },
+        {
+          "cpu": 18,
+          "package": 0,
+          "core": 20
+        },
+        {
+          "cpu": 19,
+          "package": 0,
+          "core": 21
+        },
+        {
+          "cpu": 20,
+          "package": 0,
+          "core": 22
+        },
+        {
+          "cpu": 21,
+          "package": 0,
+          "core": 24
+        },
+        {
+          "cpu": 22,
+          "package": 0,
+          "core": 25
+        },
+        {
+          "cpu": 23,
+          "package": 0,
+          "core": 26
+        },
+        {
+          "cpu": 24,
+          "package": 0,
+          "core": 27
+        },
+        {
+          "cpu": 25,
+          "package": 0,
+          "core": 28
+        },
+        {
+          "cpu": 26,
+          "package": 0,
+          "core": 29
+        },
+        {
+          "cpu": 27,
+          "package": 0,
+          "core": 30
+        }
+      ],
+      "physical_cores": 28,
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "physical_s_per_environment": 0.2,
+      "total_simulated_ms": 5600,
+      "total_10ms_advances": 560,
+      "wall_s": [
+        4.291337672621012,
+        4.233017478138208,
+        4.253889348357916
+      ],
+      "process_cpu_s": [
+        110.549898778,
+        110.57881303900001,
+        110.365060788
+      ],
+      "median_wall_s": 4.253889348357916,
+      "median_effective_cpu_count": 25.9445067207973,
+      "simulated_ms_per_wall_s": 1316.4423287506784,
+      "aggregate_wall_ms_per_10ms": 7.5962309792105644,
+      "allocated_cpu_ms_per_10ms": 212.6944674178958,
+      "cpu_time_ms_per_10ms": 197.41053353214286,
+      "endpoint_maximum_absolute_difference_from_single_core": {
+        "frequency": 0.0,
+        "theta": 0.0,
+        "power": 0.0,
+        "voltage": 0.0,
+        "actual_open": 0.0
+      },
+      "setup_s": 0.04761520028114319,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "cgroup_delta_including_setup": {
+        "usage_usec": 475082624,
+        "user_usec": 201562233,
+        "system_usec": 273520390,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 172,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "workers": 50,
+      "num_envs": 50,
+      "phase": "steady",
+      "cpu_topology": [
+        {
+          "cpu": 0,
+          "package": 0,
+          "core": 0
+        },
+        {
+          "cpu": 1,
+          "package": 0,
+          "core": 1
+        },
+        {
+          "cpu": 2,
+          "package": 0,
+          "core": 2
+        },
+        {
+          "cpu": 3,
+          "package": 0,
+          "core": 3
+        },
+        {
+          "cpu": 4,
+          "package": 0,
+          "core": 4
+        },
+        {
+          "cpu": 5,
+          "package": 0,
+          "core": 5
+        },
+        {
+          "cpu": 6,
+          "package": 0,
+          "core": 6
+        },
+        {
+          "cpu": 7,
+          "package": 0,
+          "core": 8
+        },
+        {
+          "cpu": 8,
+          "package": 0,
+          "core": 9
+        },
+        {
+          "cpu": 9,
+          "package": 0,
+          "core": 10
+        },
+        {
+          "cpu": 10,
+          "package": 0,
+          "core": 11
+        },
+        {
+          "cpu": 11,
+          "package": 0,
+          "core": 12
+        },
+        {
+          "cpu": 12,
+          "package": 0,
+          "core": 13
+        },
+        {
+          "cpu": 13,
+          "package": 0,
+          "core": 14
+        },
+        {
+          "cpu": 14,
+          "package": 0,
+          "core": 16
+        },
+        {
+          "cpu": 15,
+          "package": 0,
+          "core": 17
+        },
+        {
+          "cpu": 16,
+          "package": 0,
+          "core": 18
+        },
+        {
+          "cpu": 17,
+          "package": 0,
+          "core": 19
+        },
+        {
+          "cpu": 18,
+          "package": 0,
+          "core": 20
+        },
+        {
+          "cpu": 19,
+          "package": 0,
+          "core": 21
+        },
+        {
+          "cpu": 20,
+          "package": 0,
+          "core": 22
+        },
+        {
+          "cpu": 21,
+          "package": 0,
+          "core": 24
+        },
+        {
+          "cpu": 22,
+          "package": 0,
+          "core": 25
+        },
+        {
+          "cpu": 23,
+          "package": 0,
+          "core": 26
+        },
+        {
+          "cpu": 24,
+          "package": 0,
+          "core": 27
+        },
+        {
+          "cpu": 25,
+          "package": 0,
+          "core": 28
+        },
+        {
+          "cpu": 26,
+          "package": 0,
+          "core": 29
+        },
+        {
+          "cpu": 27,
+          "package": 0,
+          "core": 30
+        },
+        {
+          "cpu": 28,
+          "package": 1,
+          "core": 0
+        },
+        {
+          "cpu": 29,
+          "package": 1,
+          "core": 1
+        },
+        {
+          "cpu": 30,
+          "package": 1,
+          "core": 2
+        },
+        {
+          "cpu": 31,
+          "package": 1,
+          "core": 3
+        },
+        {
+          "cpu": 32,
+          "package": 1,
+          "core": 4
+        },
+        {
+          "cpu": 33,
+          "package": 1,
+          "core": 5
+        },
+        {
+          "cpu": 34,
+          "package": 1,
+          "core": 6
+        },
+        {
+          "cpu": 35,
+          "package": 1,
+          "core": 8
+        },
+        {
+          "cpu": 36,
+          "package": 1,
+          "core": 9
+        },
+        {
+          "cpu": 37,
+          "package": 1,
+          "core": 10
+        },
+        {
+          "cpu": 38,
+          "package": 1,
+          "core": 11
+        },
+        {
+          "cpu": 39,
+          "package": 1,
+          "core": 12
+        },
+        {
+          "cpu": 40,
+          "package": 1,
+          "core": 13
+        },
+        {
+          "cpu": 41,
+          "package": 1,
+          "core": 14
+        },
+        {
+          "cpu": 42,
+          "package": 1,
+          "core": 16
+        },
+        {
+          "cpu": 43,
+          "package": 1,
+          "core": 17
+        },
+        {
+          "cpu": 44,
+          "package": 1,
+          "core": 18
+        },
+        {
+          "cpu": 45,
+          "package": 1,
+          "core": 19
+        },
+        {
+          "cpu": 46,
+          "package": 1,
+          "core": 20
+        },
+        {
+          "cpu": 47,
+          "package": 1,
+          "core": 21
+        },
+        {
+          "cpu": 48,
+          "package": 1,
+          "core": 22
+        },
+        {
+          "cpu": 49,
+          "package": 1,
+          "core": 24
+        }
+      ],
+      "physical_cores": 50,
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "physical_s_per_environment": 0.2,
+      "total_simulated_ms": 10000,
+      "total_10ms_advances": 1000,
+      "wall_s": [
+        16.5006167255342,
+        15.169355396181345,
+        15.174467504024506
+      ],
+      "process_cpu_s": [
+        726.192134529,
+        725.8871745779998,
+        726.276499867
+      ],
+      "median_wall_s": 15.174467504024506,
+      "median_effective_cpu_count": 47.85220964370911,
+      "simulated_ms_per_wall_s": 659.0017077928991,
+      "aggregate_wall_ms_per_10ms": 15.174467504024506,
+      "allocated_cpu_ms_per_10ms": 758.7233752012253,
+      "cpu_time_ms_per_10ms": 726.192134529,
+      "endpoint_maximum_absolute_difference_from_single_core": {
+        "frequency": 0.0,
+        "theta": 0.0,
+        "power": 0.0,
+        "voltage": 0.0,
+        "actual_open": 0.0
+      },
+      "setup_s": 0.055506933480501175,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "cgroup_delta_including_setup": {
+        "usage_usec": 3009722942,
+        "user_usec": 426244943,
+        "system_usec": 2583478000,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 621,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    },
+    {
+      "workers": 8,
+      "num_envs": 8,
+      "phase": "steady",
+      "cpu_topology": [
+        {
+          "cpu": 0,
+          "package": 0,
+          "core": 0
+        },
+        {
+          "cpu": 1,
+          "package": 0,
+          "core": 1
+        },
+        {
+          "cpu": 2,
+          "package": 0,
+          "core": 2
+        },
+        {
+          "cpu": 3,
+          "package": 0,
+          "core": 3
+        },
+        {
+          "cpu": 4,
+          "package": 0,
+          "core": 4
+        },
+        {
+          "cpu": 5,
+          "package": 0,
+          "core": 5
+        },
+        {
+          "cpu": 6,
+          "package": 0,
+          "core": 6
+        },
+        {
+          "cpu": 7,
+          "package": 0,
+          "core": 8
+        }
+      ],
+      "physical_cores": 8,
+      "integration_s": 1e-05,
+      "decision_s": 0.01,
+      "physical_s_per_environment": 0.2,
+      "total_simulated_ms": 1600,
+      "total_10ms_advances": 160,
+      "wall_s": [
+        1.3962341286242008,
+        1.389905147254467,
+        1.3895438760519028
+      ],
+      "process_cpu_s": [
+        10.243273005999981,
+        10.213664896999944,
+        10.174321550000059
+      ],
+      "median_wall_s": 1.389905147254467,
+      "median_effective_cpu_count": 7.336357703914125,
+      "simulated_ms_per_wall_s": 1151.1576909838354,
+      "aggregate_wall_ms_per_10ms": 8.686907170340419,
+      "allocated_cpu_ms_per_10ms": 69.49525736272335,
+      "cpu_time_ms_per_10ms": 63.83540560624965,
+      "endpoint_maximum_absolute_difference_from_single_core": {
+        "frequency": 0.0,
+        "theta": 0.0,
+        "power": 0.0,
+        "voltage": 0.0,
+        "actual_open": 0.0
+      },
+      "setup_s": 0.04388803243637085,
+      "model_sha256": "e0e13e4c1446f385ac4d874db070a29fe45283508be77b5b8693e5a963cbf3b9",
+      "cgroup_delta_including_setup": {
+        "usage_usec": 51031912,
+        "user_usec": 44241522,
+        "system_usec": 6790390,
+        "core_sched.force_idle_usec": 0,
+        "nr_periods": 57,
+        "nr_throttled": 0,
+        "throttled_usec": 0,
+        "nr_bursts": 0,
+        "burst_usec": 0
+      }
+    }
+  ],
+  "profiling_note": "GDB attached during 50-worker timing; that case is diagnostic only and must not replace the earlier unprofiled 50-worker performance measurements. Runtime one-thread OpenBLAS, actual affinity and zero cgroup throttling were checked."
+}

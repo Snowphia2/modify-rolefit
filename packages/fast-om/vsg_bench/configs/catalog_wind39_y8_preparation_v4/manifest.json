@@ -1,0 +1,16 @@
+{
+  "map": "GRID39-Y8",
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "status": "executable_unqualified",
+  "execution_gate": "EnvPool_adapter_available_event_specific_step_and_full_horizon_qualification_pending",
+  "exclusions": [
+    "communication_faults",
+    "charging_station",
+    "formal_effectiveness",
+    "exact_paper_reproduction"
+  ]
+}

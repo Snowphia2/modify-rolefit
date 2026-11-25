@@ -1,0 +1,61 @@
+{
+  "tag": "final_v2",
+  "runs": [
+    {
+      "case": "B0",
+      "stop_s": 20,
+      "result_rows": 200004,
+      "component_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+      "canonical_csv_sha256": "5cc273c0e513655ed12e50a701cef431dd39340a31ff4773015569e4eaeb5c9b",
+      "omc_wall_s": 595.9373613484204,
+      "event_sample_selection": "last raw row at repeated timestamp (right-continuous)",
+      "artifact_integrity": "passed",
+      "cross_tool_equivalence": "not_assessed"
+    },
+    {
+      "case": "F0",
+      "stop_s": 20,
+      "result_rows": 200152,
+      "component_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+      "canonical_csv_sha256": "bcdf1b4ef00bacb4159df0ad19511333db4e8fb6205a5161b48443abe5e9e97c",
+      "omc_wall_s": 616.1152249649167,
+      "event_sample_selection": "last raw row at repeated timestamp (right-continuous)",
+      "artifact_integrity": "passed",
+      "cross_tool_equivalence": "not_assessed"
+    },
+    {
+      "case": "L5",
+      "stop_s": 11,
+      "result_rows": 110004,
+      "component_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+      "canonical_csv_sha256": "85f58dc1834b5af6ac87c6bd293eac7dea7652d8adb32cdf1fc813b287d217d5",
+      "omc_wall_s": 326.6105397902429,
+      "event_sample_selection": "last raw row at repeated timestamp (right-continuous)",
+      "artifact_integrity": "passed",
+      "cross_tool_equivalence": "not_assessed"
+    },
+    {
+      "case": "L10",
+      "stop_s": 11,
+      "result_rows": 110004,
+      "component_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+      "canonical_csv_sha256": "c7018f6b7c4d940231aed2350d03e5885fba3fb50ecec67bd3a12a3d81b49be1",
+      "omc_wall_s": 326.64265909418464,
+      "event_sample_selection": "last raw row at repeated timestamp (right-continuous)",
+      "artifact_integrity": "passed",
+      "cross_tool_equivalence": "not_assessed"
+    },
+    {
+      "case": "L20",
+      "stop_s": 11,
+      "result_rows": 110004,
+      "component_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+      "canonical_csv_sha256": "e8d25da5f0e086d019ae4eb7083aeafcbc253badaab1374657b9ad04ccc4f4ef",
+      "omc_wall_s": 329.5599610991776,
+      "event_sample_selection": "last raw row at repeated timestamp (right-continuous)",
+      "artifact_integrity": "passed",
+      "cross_tool_equivalence": "not_assessed"
+    }
+  ],
+  "scope": "File integrity and recorded provenance only; source initialization and SPS equivalence remain unverified."
+}

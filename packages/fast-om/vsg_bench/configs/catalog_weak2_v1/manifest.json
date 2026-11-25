@@ -1,0 +1,227 @@
+{
+  "map": {
+    "map_id": "WEAKGRID-Y2",
+    "initialization": "scr2_xr10",
+    "initial_limit_changes": {
+      "voltage_setpoints": [],
+      "reactive_PV_to_PQ": []
+    },
+    "declared_initial_limit_audit": {
+      "declared_limits_passed": true,
+      "violations": [],
+      "generators": [
+        {
+          "generator_index": 0,
+          "bus": 1,
+          "p_mw": 0.09392152154113764,
+          "q_mvar": 13.884310735949645,
+          "p_min_mw": -1000.0,
+          "p_max_mw": 1000.0,
+          "q_min_mvar": -1000.0,
+          "q_max_mvar": 1000.0
+        },
+        {
+          "generator_index": 1,
+          "bus": 2,
+          "p_mw": 10.000000000000002,
+          "q_mvar": -1.5001299672473127,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        },
+        {
+          "generator_index": 2,
+          "bus": 3,
+          "p_mw": 10.000000000000002,
+          "q_mvar": -1.5001299672473127,
+          "p_min_mw": 0.0,
+          "p_max_mw": 50.0,
+          "q_min_mvar": -50.0,
+          "q_max_mvar": 50.0
+        }
+      ],
+      "branches": [
+        {
+          "branch": 1,
+          "from_bus": 1,
+          "to_bus": 2,
+          "from_mva": 6.942314201053838,
+          "to_mva": 6.5001299672473145,
+          "from_mw": 0.04696076077056882,
+          "to_mw": 9.86623976961809e-16,
+          "rate_a_mva": 100.0
+        },
+        {
+          "branch": 2,
+          "from_bus": 1,
+          "to_bus": 3,
+          "from_mva": 6.942314201053838,
+          "to_mva": 6.5001299672473145,
+          "from_mw": 0.04696076077056882,
+          "to_mw": 9.86623976961809e-16,
+          "rate_a_mva": 100.0
+        }
+      ],
+      "branches_without_declared_rate_a": [],
+      "apparent_generator_ratings_verified": false,
+      "scope": "initial_balanced_P_Q_voltage_declared_branch_rate_a_audit_not_dynamic_or_device_capability_curve"
+    },
+    "buses": 3,
+    "branches": 2,
+    "monitored_sources": 3,
+    "sg_buses": [],
+    "vsg_buses": [
+      2,
+      3
+    ],
+    "agents": 2,
+    "electrical_coordinates": 30,
+    "electrical_residual_pu": 4.2367047432750185e-16,
+    "operating_point": {
+      "base_mva": 100.0,
+      "residual_pu": 9.846076772323573e-18,
+      "minimum_voltage_pu": 0.9363059318549135,
+      "maximum_voltage_pu": 1.0,
+      "total_generation_mw": 20.09392152154114,
+      "scope": "balanced_PQ_PV_unconstrained_no_thermal_Q_limit_or_dynamic_feasibility_claim"
+    },
+    "case": {
+      "name": "declared_weak_star",
+      "base_mva": 100.0,
+      "buses": 3,
+      "source_generators": 3,
+      "source_branches": 2,
+      "closed_source_branches": 2,
+      "load_mw": 20.0,
+      "load_mvar": 10.0,
+      "conversions": [
+        "generated_from_explicit_SCR_XR_and_source_impedance"
+      ],
+      "source_sha256": "52eabc37eebed31db52f868daf35a70771b1eb466b6567bfbe98df2603205fd9",
+      "source_url": "local_declared_benchmark_weak_grid_star",
+      "source_commit": "benchmark_assumption_v1",
+      "scope": "power_flow_data_not_a_dynamic_VSG_map"
+    },
+    "sg_dynamics": {
+      "config": {
+        "rated_va": 1000000000.0,
+        "inertia_h_s": 4.0,
+        "droop_fraction": 0.05,
+        "governor_tau_s": 0.4,
+        "damping_pu": 1.0,
+        "frequency_hz": 60.0,
+        "minimum_power_w": 0.0,
+        "maximum_power_w": 1500000000.0
+      },
+      "role": "uncontrolled_synchronous_machine",
+      "fidelity": "classical_fixed_EMF_rotor_and_first_order_limited_governor",
+      "dynamic_states": [
+        "unwrapped_rotor_angle_rad",
+        "frequency_offset_rad_s",
+        "mechanical_power_w"
+      ],
+      "governor_frequency_feedback_w_per_rad_s": 53051647.697298445,
+      "damping_w_per_rad_s": 2652582.3848649226,
+      "control_mass_w_s_per_rad": 21220659.07891938,
+      "emf": "fixed_magnitude_network_interface_required",
+      "excitation": "not_modeled",
+      "PSS": "not_modeled",
+      "excludes": [
+        "flux_decay",
+        "turbine_multistage",
+        "current_limiting",
+        "mixed_network_already_qualified"
+      ]
+    },
+    "source_power_mw": [
+      0.09392152154113764,
+      10.000000000000002,
+      10.000000000000002
+    ],
+    "vsg_initial_apparent_mva": [
+      10.111893488295527,
+      10.111893488295527
+    ],
+    "vsg_initial_capacity_gate_passed": true,
+    "sg_initial_apparent_mva": [],
+    "sg_physical_apparent_rating_verified": false,
+    "sg_controller_base_exceedance_slots": [],
+    "baseline_M": [
+      0.02122065907891938,
+      0.0005305164769729845,
+      0.0005305164769729845
+    ],
+    "baseline_D": [
+      0.0026525823848649226,
+      0.0026525823848649226,
+      0.0026525823848649226
+    ],
+    "load_switching_excluded_zero_storage_zero_shunt_buses": [
+      1
+    ],
+    "voltage_reference_v": 22000.0,
+    "network_base_va": 100000000.0,
+    "status": "electrical_preparation_requires_separate_coupled_runtime_qualification",
+    "assumptions": [
+      "declared_star_topology_paper_full_weak_grid_network_missing",
+      "one_fixed_frequency_Thevenin_external_source_not_SG_or_RL_agent",
+      "VSG50MVA_10MW_H2s_R5percent_each",
+      "10MW_5Mvar_local_load_at_each_VSG_PCC_converted_to_constant_Z",
+      "grid_source0.01ohm_1mH_and_each_line_set_from_grid_only_SCR_XR",
+      "VSG_source_impedance0.01ohm_1mH",
+      "nominal_SCR_excludes_other_VSG_sources_actual_electrical_coupling_is_retained",
+      "balanced_grounded_phase_extension_Z0_equals_Z1",
+      "no_energy_state_no_current_limit_no_paper_exact_reproduction"
+    ],
+    "exclusions": [
+      "coupled_dynamic_gate_passed",
+      "paper_device_parameter_reproduction",
+      "Q_thermal_limits_validated"
+    ],
+    "weak_grid": {
+      "agents": 2,
+      "scr": 2.0,
+      "x_over_r": 10.0,
+      "voltage_v": 22000.0,
+      "network_base_mva": 100.0,
+      "vsg_capacity_mva": 50.0,
+      "local_load_mw": 10.0,
+      "local_load_mvar": 5.0,
+      "external_source_r_ohm": 0.01,
+      "external_source_l_h": 0.001,
+      "line_r_ohm": 0.4715980000616347,
+      "line_x_ohm": 4.438988882185573
+    },
+    "external_grid_buses": [
+      1
+    ],
+    "SG_mechanical_states": 0,
+    "reference_grid_short_circuit_mva": 100.0,
+    "scr_definition": "grid_only_Thevenin_magnitude_at_each_VSG_PCC_without_other_controlled_VSG_contributions",
+    "external_frequency_hz": 60.0,
+    "external_frequency_fixed": true
+  },
+  "counts": {
+    "train": 8,
+    "validation": 5,
+    "test": 12
+  },
+  "SCR_by_split": {
+    "train": [
+      2,
+      5
+    ],
+    "validation": [
+      3
+    ],
+    "test": [
+      1.5,
+      10
+    ]
+  },
+  "X_over_R": 10,
+  "horizon_s": 45,
+  "numerical_qualification": "pending_all_cases",
+  "effectiveness": "not_executed"
+}

@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "omc_version": "OpenModelica 1.27.1",
+  "msl_version": "4.1.0",
+  "components_sha256": "456bea7aec4dab50ac0d7252dab4f69ba57ebec90dd31cfe0ce6240da603115c",
+  "source_slx_sha256": "d69a84e7d3b55cb824bf5b464734d18759f387b44cabc3fd033e91313891ce98",
+  "tests": {
+    "LoadPowerCheck": {
+      "csv": "build/components/LoadPowerCheck_res.csv",
+      "log": "build/components/LoadPowerCheck.log",
+      "samples": 4002,
+      "mean_power_w": 3000.0000000000005,
+      "expected_power_w": 3000
+    },
+    "LoadPowerCheckLow": {
+      "csv": "build/components/LoadPowerCheckLow_res.csv",
+      "log": "build/components/LoadPowerCheckLow.log",
+      "samples": 4002,
+      "mean_power_w": 1919.9999999999998,
+      "expected_power_w": 1920.0000000000005
+    },
+    "LinePositiveCheck": {
+      "csv": "build/components/LinePositiveCheck_res.csv",
+      "log": "build/components/LinePositiveCheck.log",
+      "samples": 4002,
+      "series_current_rms_a": 18.14532171286069,
+      "expected_rms_a": 18.129613926649156
+    },
+    "LineZeroCheck": {
+      "csv": "build/components/LineZeroCheck_res.csv",
+      "log": "build/components/LineZeroCheck.log",
+      "samples": 4002,
+      "series_current_rms_a": 6.048440482084353,
+      "expected_rms_a": 6.043204642216385
+    },
+    "FaultCheck": {
+      "csv": "build/components/FaultCheck_res.csv",
+      "log": "build/components/FaultCheck.log",
+      "samples": 1204,
+      "pre_current_a": 9.99999970000001e-06,
+      "fault_current_a": 322.5806451716955,
+      "post_current_a": 322.5806451716955
+    },
+    "FaultUnbalancedCheck": {
+      "csv": "build/components/FaultUnbalancedCheck_res.csv",
+      "log": "build/components/FaultUnbalancedCheck.log",
+      "samples": 1204,
+      "off_neutral_v": 2.857142857142857,
+      "on_neutral_v": 3.157894736842105,
+      "off_phase_b_a": -2.857142857142857,
+      "on_phase_b_a": -9.473684210526315
+    },
+    "FaultZeroCrossCheck": {
+      "csv": "build/components/FaultZeroCrossCheck_res.csv",
+      "log": "build/components/FaultZeroCrossCheck.log",
+      "samples": 958,
+      "open_command_s": 0.023,
+      "actual_open_s": [
+        0.02500000003129244,
+        0.03060000011473894,
+        0.02780000007301569
+      ],
+      "ideal_zero_crossings_s": [
+        0.025,
+        0.03055555555555556,
+        0.02777777777777778
+      ]
+    },
+    "FaultCommandZeroCheck": {
+      "csv": "build/components/FaultCommandZeroCheck_res.csv",
+      "log": "build/components/FaultCommandZeroCheck.log",
+      "samples": 1204,
+      "open_command_s": 0.02,
+      "actual_open_s": [
+        0.02000000000149012,
+        -1.0,
+        -1.0
+      ]
+    },
+    "RLCheck": {
+      "csv": "build/components/RLCheck_res.csv",
+      "log": "build/components/RLCheck.log",
+      "samples": 4002,
+      "current_at_0p1s_a": 6.321205609346181,
+      "expected_current_a": 6.321205588285577
+    },
+    "TransformerLoadedCheck": {
+      "csv": "build/components/TransformerLoadedCheck_res.csv",
+      "log": "build/components/TransformerLoadedCheck.log",
+      "samples": 4002,
+      "primary_power_w": 101885178.87328838,
+      "secondary_power_w": -99825244.2190737,
+      "load_power_w": 99825244.2190737
+    },
+    "TransformerOpenCheck": {
+      "csv": "build/components/TransformerOpenCheck_res.csv",
+      "log": "build/components/TransformerOpenCheck.log",
+      "samples": 4002,
+      "secondary_phase_a_rms_v": 199085.22940648627,
+      "secondary_lead_deg": 30.099483392552738
+    },
+    "TransformerZeroCheck": {
+      "csv": "build/components/TransformerZeroCheck_res.csv",
+      "log": "build/components/TransformerZeroCheck.log",
+      "samples": 4002,
+      "primary_terminal_peak_a": 0.0,
+      "secondary_terminal_peak_a": 4.393895155902726
+    },
+    "TransformerYYCheck": {
+      "csv": "build/components/TransformerYYCheck_res.csv",
+      "log": "build/components/TransformerYYCheck.log",
+      "samples": 4002,
+      "primary_power_w": 101649273.02357209,
+      "secondary_power_w": -99489920.39028564,
+      "load_power_w": 99489920.39028564
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v2",
+  "map": "GRID118-A54",
+  "counts": {
+    "train": 11,
+    "validation": 6,
+    "test": 11
+  },
+  "status": "configuration_only_requires_per_scenario_native_gates",
+  "exclusions": [
+    "communication",
+    "charging_station",
+    "unimplemented_line_trip"
+  ],
+  "numeric_validation": "not_yet_all_cases"
+}

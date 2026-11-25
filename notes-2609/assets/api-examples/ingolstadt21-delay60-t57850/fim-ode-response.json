@@ -1,0 +1,25 @@
+{
+  "model": "fim-ode",
+  "future_times": [
+    4.166666666666667,
+    4.666666666666667,
+    5.166666666666667
+  ],
+  "predicted_states": [
+    [
+      8.537779105778709
+    ],
+    [
+      8.694393311262356
+    ],
+    [
+      8.822015720234594
+    ]
+  ],
+  "inference_seconds": 0.18042463064193726,
+  "load_seconds": 0.12937482446432114,
+  "parameter_count": 12968068,
+  "equations": null,
+  "trained_or_finetuned": false,
+  "supports_action_intervention": false
+}

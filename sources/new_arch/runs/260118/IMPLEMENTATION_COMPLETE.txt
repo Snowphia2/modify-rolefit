@@ -1,0 +1,84 @@
+================================================================================
+SUMO Multi-Scale Baseline 实现完成
+================================================================================
+
+✅ 所有任务完成！
+
+创建的文件：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Baseline 运行配置（3 个）
+   ├── sources/new_arch/runs/260118/sumo_2x2_baseline/config.py
+   ├── sources/new_arch/runs/260118/sumo_3x3_baseline/config.py
+   └── sources/new_arch/runs/260118/sumo_4x4_baseline/config.py
+
+2. 批量训练脚本（1 个）
+   └── sources/new_arch/runs/260118/run.sh ✓ 可执行
+
+3. 验证脚本（1 个）
+   └── sources/new_arch/runs/260118/test_baseline.py ✓ 所有测试通过
+
+4. 文档（3 个）
+   ├── sources/new_arch/runs/260118/README.md
+   ├── sources/new_arch/runs/260118/QUICKSTART.md
+   └── .ai/260118/0118-sumo-baseline-implementation.md
+
+5. 更新文件（1 个）
+   └── packages/MMARL_custom/mmarl_custom/customized_envs/sumo_multi_scale/README.md
+
+实验配置：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+6 个实验并行运行：
+
+主实验（扩展观测 + 暂态奖励）：
+  ✓ sumo_2x2          - 2x2 Grid (4 nodes)
+  ✓ sumo_3x3          - 3x3 Grid (9 nodes)
+  ✓ sumo_4x4          - 4x4 Grid (16 nodes)
+
+Baseline（原始观测 + 原始奖励）：
+  ✓ sumo_2x2_baseline - 2x2 Grid (4 nodes)
+  ✓ sumo_3x3_baseline - 3x3 Grid (9 nodes)
+  ✓ sumo_4x4_baseline - 4x4 Grid (16 nodes)
+
+验证测试结果：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 测试 1: Baseline 配置关闭扩展功能 - 通过
+✅ 测试 2: Baseline 与主实验配置对比 - 通过
+✅ 测试 3: Baseline 配置转换为 ExperimentConfig - 通过
+✅ 测试 4: 配置开关传递到 env_args - 通过
+
+快速启动：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  cd /root/proj/2512-mmarl/sources/new_arch/runs/260118
+  ./run.sh start
+
+监控训练：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ./run.sh status                           # 查看状态
+  tail -f logs/sumo_2x2.log                 # 查看日志
+  tmux attach -t sumo_multi_scale_sumo_2x2  # 连接会话
+  ./run.sh stop                             # 停止所有
+
+技术亮点：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ 零代码重复 - 通过配置开关实现 baseline
+✓ tmux 会话管理 - 6 个实验并行运行
+✓ 完整验证 - 4 个测试场景全部通过
+✓ 详细文档 - README + QUICKSTART + 实现总结
+
+统计数据：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+新增文件：9 个
+修改文件：1 个
+实验数量：6 个
+场景规模：3 种（2x2/3x3/4x4）
+智能体总数：29 个（每组）
+训练步数：2M 步/实验
+
+================================================================================

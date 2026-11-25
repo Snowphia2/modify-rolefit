@@ -1,0 +1,1240 @@
+
+--- PAGE 1 ---
+虚拟同步机JD 在线/免JD 建模
+2026-08-23 23:06
+虚拟同步机：J/D 在线实时调节与离开J/D 建模——相关
+工作调研
+2026 年8 月23 日
+目录
+1
+引言
+2
+2
+全文详述
+2
+2.1
+第1 章：直接用机器学习与PID 实时调节虚拟惯量与阻尼. . . . . . . . . . . . .
+2
+2.2
+第2 章：尝试离开J/D 摆动方程建模. . . . . . . . . . . . . . . . . . . . . . . .
+4
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+6
+3.1
+方向概述
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+3.2
+论文简述
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3
+Virtual Synchronous Generator Control Using Twin Delayed DDPG
+. . . . . . .
+7
+3.4
+Deep Q-Network based Adaptive Robustness Parameters for VSG . . . . . . . . .
+8
+3.5
+Improvement of Frequency Regulation in VSG-Based AC Microgrid via Adaptive
+Virtual Inertia
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+3.6
+Self-Adaptive Virtual Inertia Control Based on Fuzzy Logic . . . . . . . . . . . .
+10
+3.7
+Inertia Response Improvement in AC Microgrids: Fuzzy-Based VSG (FC-VSG) .
+11
+3.8
+Distributed Dynamic Inertia-Droop Control Based on Multi-Agent DRL . . . . .
+11
+3.9
+本章小结
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+13
+4.1
+方向概述
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+13
+4.2
+论文简述
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+14
+4.3
+Second-Order Filter-Based Inertia Emulation (SOFIE) . . . . . . . . . . . . . . .
+15
+4.4
+A New Virtual Inertial Strategy for Andronov-Hopf Oscillator GFM Inverters . .
+16
+4.5
+DRL-Based Intelligent GFM Inverter for Inertia Synthesis by Impedance Emulation 16
+4.6
+Modal Analysis of Core Inertial Dynamics . . . . . . . . . . . . . . . . . . . . . .
+17
+1
+
+
+--- PAGE 2 ---
+1
+引言
+2
+4.7
+On the Emulation of Synchronous Machine Dynamics by Converter-Interfaced
+Generators
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+18
+4.8
+Synthetic Discrete Inertia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+4.9
+Generalized Swing Control Framework for Inverter-Based Resources
+. . . . . . .
+19
+4.10 本章小结
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+20
+1
+引言
+虚拟同步发电机（VSG/VSM）通过二阶摆动方程给变流器注入” 虚拟惯量J 与阻尼D”，
+为低惯量电网提供频率支撑，是当前构网/并网控制的研究热点。本文围绕两条咬合的问题展开
+调研：（Q1）是否已有工作直接用机器学习（强化学习/神经网络）或PID 等方法，在运行中实
+时调节J 与D；（Q2）是否有工作尝试离开J/D 摆动方程这一建模范式。
+调研组织上拆成两个子方向：第1 章聚焦” 在线实时调节J, D”，按” 用什么手段产生调节
+律” 分强化学习、神经网络、模糊/PID 三族；第2 章聚焦” 离开J, D 建模”，按” 是否仍以同
+步机二阶摆动方程为核心” 分替换表达族与质疑泛化族。检索主要依赖Sciverse（本地token）、
+deepxiv 与OpenAlex，AMiner 因本地token 失效未使用。本版报告已对用户自行下载的9 篇
+IEEE 全文（TD3、DQN、自适应惯量、两篇模糊、多智能体DRL、SOFIE、Andronov-Hopf、
+DRL 阻抗等）用MinerU 转全文后按全文级精读重写六段；其余篇目为摘要级并已标注。
+总体结论：Q1 答案是” 已高度成熟、是主流增量方向”——从规则/阈值自适应、模糊、BP/RBF
+网络到DQN/DDPG/TD3/SAC/MADDPG 的多代演进，直接把J, D 当智能体动作的RL 工
+作2020 年起爆发；核心空白是绝大多数RL 调参方法缺乏闭环稳定性证明。Q2 答案是” 存在
+但尚非主流”——SOFIE（二阶滤波）、振荡器谐振惯量、DRL 阻抗整形、数据驱动辨识、离散
+合成惯量、复数功率广义摆动等尝试跳出二阶摆动方程，另有模态分析类工作质疑” 最小惯量”
+的必要性；共同弱点是各替代范式尚无统一理论、数据驱动普遍缺稳定性证明。
+2
+全文详述
+2.1
+第1 章：直接用机器学习与PID 实时调节虚拟惯量与阻尼
+方向概述
+　　本章回答用户问题1：已有工作是否尝试用机器学习（ML）或PID 等方法，在运行中
+实时调节虚拟同步发电机（VSG/VSM）的虚拟惯量J 与阻尼系数D。答案是肯定的，且这条线
+已高度成熟，是VSG 领域过去五六年里最活跃的增量研究方向之一。这条线的立论基础在于：
+VSG 本就是运行在数字控制器里的算法，其惯量J 与阻尼D 不像同步机转子那样是固定物理
+量，天然可以实时改写，因而” 如何在线整定J, D 以适配时变工况” 构成一个有明确工程价值
+的问题。
+　　本章按” 用什么手段产生实时调节律” 这一分析层面组织，可归纳为四族递进的方法：
+• 经典规则/优化族（以解析式或代价函数在线定J）：代表为解析自适应虚拟惯量（[1]）——
+用J = J0 + kωs ˙ωs 的统一解析式把” 大惯量抑偏差、小惯量促恢复” 融合，并化二次根式
+
+
+--- PAGE 3 ---
+2
+全文详述
+3
+彻底避开导数测量；属规则式的进阶，优点是闭环可证明、可落地，缺点是仍依赖专家构
+型的解析规律。
+• 模糊逻辑族（以模糊规则产生J 或直接修正功率）：模糊Kerdphol（[2]）以∆f 与RES 功率
+注入为输入自适应定惯量常数，适应高/低RES 渗透；FC-VSG 模糊（[3]）用∆δ, ω, ROCOF
+三输入Mamdani 模糊直接修正governor 功率注入、等效增惯量。优点是无需精确模型、
+鲁棒，缺点是规则依赖专家经验、无稳定性证明。
+• 强化学习族（把J, D 当智能体动作、频率/功率偏差当状态、目标函数当奖励）：把J, D
+直接作为动作输出，以频率偏差、ROCOF、settling time 构造奖励，实现免模型的在线最
+优整定——TD3（[4]）、DQN（[5]）、多智能体SAC 的分布式惯量-下垂协调（[6]）均属此
+类；优点是免模型、可自动折中多指标，缺点是缺乏闭环稳定性证明、依赖仿真训练环境。
+• 其余变体族（SAC、MADDPG、DDPG、数据驱动最优、BP/RBF 网络）：在候选池中亦
+大量存在，本章以摘要级简述，不展开六段。
+　　本章核心篇目集中于2019–2024，方法总体沿” 规则式自适应→模糊/网络→免模型深
+度强化学习” 的路径演进；由四个方向级结论可预先概括：固定J, D 已不满足多变工况；基于
+df/dt 的规则易受噪声影响、需刻意规避；RL 把” 调参” 变成” 策略学习” 是当下主流；但调参
+RL 普遍缺理论稳定保证，是这一子领域最突出的空白。
+本章小结
+这个子领域要解决什么问题？
+　VSG/VSM 的虚拟惯量与阻尼在线整定问题。其本质是：逆
+变型电源无旋转转子、缺乏物理惯量，需用控制算法虚拟出J, D；但固定J, D 在强扰动下要么
+频率nadir/ROCOF 越限（参数偏小），要么响应迟缓、settling time 过长（参数偏大），且不同
+运行点/不同RES 渗透下的最优值不同。因此需要在运行中根据工况实时调节这两个参数，这
+是一个“时变非线性参数最优控制” 问题。
+已有工作的思路和不足之处是？
+　已有思路可分三大流派：￿规则/阈值自适应——用∆ω 与
+dω/dt 分段切换惯量，依赖专家经验构规则、参数不连续、对频率导数噪声敏感；￿模糊与神经
+网络监督——把规则学进模糊表或BP/RBF 权重，免解析模型但泛化有限、训练数据依赖系统
+模型；￿强化学习——把J, D 当动作、频率偏差/ROCOF/settling 当奖励，免模型地在线最优
+整定，但早期（Q-learning/DDPG）受离散动作或过估计偏差限制，且绝大多数RL 调参结果缺
+乏闭环稳定性证明、依赖仿真训练环境。共同短板：J, D 对频率nadir/ROCOF/settling 三指标
+耦合使参数协调难，且大部分方法缺闭环稳定性理论保证。
+这个子领域的普遍洞见是什么？motivation 是什么？
+　贯穿性洞见有三条：￿惯量是可自由
+设计的软参数，不必受同步机转子物理约束；￿调参不应只盯着频率偏差单一指标，必须同时折
+中ROCOF 与settling time，否则智能体偏好” 取最大增益” 反而劣化响应；￿把调参当作免模型
+的策略学习，可以让控制器自我适应未知/时变网架，这是其区别于解析/规则方法的根本价值。
+这个子领域解决方法的基本思想是什么？
+　按方法族归纳为三条主线：￿解析/规则线——把
+变惯量代入摆动方程消去导数、附Lyapunov 证明（自适应虚拟惯量）；￿模糊线——以可测状
+
+
+--- PAGE 4 ---
+2
+全文详述
+4
+态模糊映射到J 或governor 功率修正，降低对模型的依赖；￿强化学习线——以(状态→J, D)
+为策略、以多指标加权为奖励做免模型优化（DQN/TD3/SAC/多智能体），是当前最强的主流。
+三线共同点在把” 参数” 当作被调对象，差异在调节律的产生方式。
+在什么环境上进行了实验？核心指标是？
+　实验平台集中在：Simulink 微网（PV+BESS、多
+DG 并联）、RTDS/RSCAD 实时仿真、HIL/OPAL-RT、dSPACE+Chroma 实验台；核心指标
+为频率偏差（nadir/zenith）、ROCOF、settling time、有功/频率振荡幅值，部分报告训练时间、
+通信延迟下的鲁棒性。
+这几个方法如何构成这个子领域？
+　可整理为一个” 从规则到学习” 的谱系：解析式/模糊给
+出可解释、可证的调节律（适合工程落地与稳定性论证）；强化学习给出免模型、自适应强的调
+节律（适合复杂与工况）；两者互补。共同指向的结构性弱点是：现有方法几乎都把J, D 当作待
+整定标量，而缺少对” 调参动作本身” 稳定性与收敛性的理论保证——这是该子领域留给后续的
+核心空白。
+表1: 第1 章引用论文索引（按年份升序）
+中文译名
+英文原名
+年份
+页码
+模糊自适应虚拟惯量
+Self-Adaptive Virtual Inertia Based on Fuzzy Logic
+2019
+10
+自适应虚拟惯量(解析式)
+Improvement of Frequency Regulation via Adaptive Virtual Inertia
+2020
+9
+FC-VSG 模糊
+Inertia Response Improvement: Fuzzy-Based VSG
+2020
+11
+DQN 自适应鲁棒参数
+Deep Q-Network Adaptive Robustness Parameters
+2022
+8
+多智能体惯量-下垂协调
+Distributed Dynamic Inertia-Droop via Multi-Agent DRL
+2022
+11
+TD3 构网VSG
+VSG Control Using TD3
+2023
+7
+2.2
+第2 章：尝试离开J/D 摆动方程建模
+方向概述
+　　本章回答用户问题2：是否有工作尝试离开” 虚拟惯量J、阻尼D 的二阶摆动方程” 这
+一VSM/VSG 建模范式。答案是存在，但需先澄清边界：本章绝大多数工作并不是” 完全放弃
+惯量概念”，而是改变惯量的表达方式（用滤波器、振荡器、阻抗、离散切换、数据驱动等重新
+刻画频率响应），或从理论层面质疑/泛化同步机二阶方程的必要性。按” 是否仍以同步机二阶摆
+动方程为核心” 这一分析层面，本章论文可分为两族：
+• 替换表达族（不显式写J dω
+dt ，改用滤波器/振荡器/阻抗/数据驱动重写惯性响应）：
+– 滤波器等价：SOFIE 用二阶低通滤波器等价同步机降阶模型，在不改控制结构下复
+制摆动方程并独立配置惯量/阻尼/droop/虚拟电抗（[7]）；
+– 振荡器谐振：利用”A 频率≈电流幅值线性” 特性，在Andronov-Hopf 振荡器电流环
+串PR/R 谐振控制器使频率呈一阶惯性（[8]）；
+– 阻抗整形：用DRL 自适应调GFM 电压环带宽使系统呈纯感性阻抗来合成惯量（[9]）；
+
+
+--- PAGE 5 ---
+2
+全文详述
+5
+– 数据驱动辨识：复数相位数据驱动辨识构网逆变器动态（[10]）、LCC-HVDC 实时频
+率调节（[11]）；
+– 离散化：让每个离散设备内部跑” 虚拟摆动方程”、把功率离散为功率包开关（[12]）。
+• 质疑/泛化族（从理论层面重估J, D 必要性或推广其形式）：
+– 模拟条件形式化：定义” 真实模拟同步机” 的储能/时标/阻尼/短路四条硬条件，判定
+droop/VSM/PLL 大多只部分达标（[13]）；
+– 模态分析：证明droop-GFM 反转惯量-阻尼权衡，低惯量低droop 更优，质疑最小惯
+量规范（[14]）；
+– 广义摆动：把摆动方程推广到复数功率域，用惯量/阻尼/刚度矩阵显式编码电压幅值
+与频率耦合（[15]）；
+– 虚拟振荡器：用非线性振荡器动力学替代二阶摆动方程（[16]）。
+　　本章工作横跨2015–2025，两条线索的结论均指向同一判断：惯量不必非得是” 同步机式的
+机械转动惯量”，其表达与必要性都值得重新审视；但各替代范式尚无统一理论，且数据驱动方
+法普遍缺闭环稳定性证明。
+本章小结
+这个子领域要解决什么问题？
+　本质问题是：同步机二阶摆动方程（含虚拟惯量J、阻尼D）
+是否是描述变流器惯性/频率支撑的必要范式？在低惯量电网里，惯量下降导致ROCOF 上升、
+频率稳定受威胁，需要” 合成惯量”；但传统VSM/VSG 用一个二阶振荡方程来模拟，这一选择
+是否是唯一/最优的建模路径？这是本章共同要处理的系统性问题。
+已有工作的思路和不足之处是？
+　主流VSM/VSG 都以J, D 摆动方程为核心，但暴露出几类
+不足：￿弱网/低X/R 场景下P-Q 交叉耦合使” 单维功角” 表达失真；￿设备受限（无同步机/无
+GFM）时二阶方程无处安放；￿” 模拟同步机” 本身缺乏可判定的物理条件，导致大量宣称等价
+的工作实为部分近似；￿有功-无功、电压-频率耦合在高渗透网络中不可忽略，标量方程表达受
+限。
+这个子领域的普遍洞见是什么？motivation 是什么？
+　两条贯穿性洞见：￿惯量不必非得是
+机械转动惯量，可用滤波器传递函数、振荡器非线性、输出阻抗、复数功率矩阵、离散切换等
+方式等价表达，从而避开” 微分+ 噪声” 与” 二阶振荡” 的缺陷；￿惯量的必要性本身值得质疑
+——模态分析表明droop-GFM 反转了同步机的惯量-阻尼权衡，低惯量低droop 反而更稳，说
+明” 最小惯量” 规范未必合理。
+这个子领域解决方法的基本思想是什么？
+　按方法族归纳为两条主线：￿替换表达线——保
+留” 提供惯性/频率支撑” 的功能，但换载体（二阶滤波器SOFIE、振荡器谐振惯量、阻抗整形、
+离散虚拟摆动方程、数据驱动辨识）；￿质疑/泛化线——从理论上重估惯量必要性（模态分析证
+明低惯量更优）或推广方程形式（复数域广义摆动、模拟条件形式化）。差异在是否仍承认” 同
+步机二阶方程” 为核心表达。
+
+
+--- PAGE 6 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+6
+在什么环境上进行了实验？核心指标是？
+　实验平台集中在：九母线/WSCC 9 母线/爱尔兰
+全岛（1479 母线）/New England 等仿真（Dome/Simulink），少数到HIL（OPAL-RT）、实时
+仿真；核心指标为频率响应（nadir/ROCOF）、暂态稳定、摆振模态阻尼比、惯量常数范围；数
+据驱动方法以辨识误差、训练/测试reward 评估。
+这几个方法如何构成这个子领域？
+　可整理为一个” 从显式J, D 摆动方程到其替代与再审视”
+的谱系：滤波器（SOFVS）/振荡器/阻抗给出不动控制结构的替代实现；离散/数据驱动给出无
+同步机/无解析模型场景的惯量来源；广义摆动与模拟条件把二阶方程推广/检验其成立边界；模
+态分析则从根本上挑战” 惯量必要” 的预设。共同指向的结构性弱点是：各替代范式尚未统一理
+论框架、可解释性不如摆动方程直观，且数据驱动方法普遍缺乏闭环稳定性证明——这是留给
+后续的最实质空白。
+表2: 第2 章引用论文索引（按年份升序）
+中文译名
+英文原名
+年份
+页码
+同步机模拟条件
+On the Emulation of SM Dynamics by CIGs
+2023
+18
+Andronov-Hopf 振荡器惯量
+Virtual Inertial Strategy for AHO GFM
+2024
+16
+DRL 阻抗合成惯量
+DRL-Based GFM for Inertia Synthesis by Impedance
+2024
+16
+二阶滤波惯量模拟
+SOFIE
+2024
+15
+离散合成惯量
+Synthetic Discrete Inertia
+2024
+19
+惯性模态分析
+Modal Analysis of Core Inertial Dynamics
+2025
+17
+广义摆动控制
+Generalized Swing Control
+2025
+19
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+3.1
+方向概述
+　　本章回答用户问题1：已有工作是否尝试用机器学习（ML）或PID 等方法，在运行中
+实时调节虚拟同步发电机（VSG/VSM）的虚拟惯量J 与阻尼系数D。答案是肯定的，且这条线
+已高度成熟，是VSG 领域过去五六年里最活跃的增量研究方向之一。这条线的立论基础在于：
+VSG 本就是运行在数字控制器里的算法，其惯量J 与阻尼D 不像同步机转子那样是固定物理
+量，天然可以实时改写，因而” 如何在线整定J, D 以适配时变工况” 构成一个有明确工程价值
+的问题。
+　　本章按” 用什么手段产生实时调节律” 这一分析层面组织，可归纳为四族递进的方法：
+• 经典规则/优化族（以解析式或代价函数在线定J）：代表为解析自适应虚拟惯量（[1]）——
+用J = J0 + kωs ˙ωs 的统一解析式把” 大惯量抑偏差、小惯量促恢复” 融合，并化二次根式
+彻底避开导数测量；属规则式的进阶，优点是闭环可证明、可落地，缺点是仍依赖专家构
+型的解析规律。
+• 模糊逻辑族（以模糊规则产生J 或直接修正功率）：模糊Kerdphol（[2]）以∆f 与RES 功率
+注入为输入自适应定惯量常数，适应高/低RES 渗透；FC-VSG 模糊（[3]）用∆δ, ω, ROCOF
+三输入Mamdani 模糊直接修正governor 功率注入、等效增惯量。优点是无需精确模型、
+
+
+--- PAGE 7 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+7
+鲁棒，缺点是规则依赖专家经验、无稳定性证明。
+• 强化学习族（把J, D 当智能体动作、频率/功率偏差当状态、目标函数当奖励）：把J, D
+直接作为动作输出，以频率偏差、ROCOF、settling time 构造奖励，实现免模型的在线最
+优整定——TD3（[4]）、DQN（[5]）、多智能体SAC 的分布式惯量-下垂协调（[6]）均属此
+类；优点是免模型、可自动折中多指标，缺点是缺乏闭环稳定性证明、依赖仿真训练环境。
+• 其余变体族（SAC、MADDPG、DDPG、数据驱动最优、BP/RBF 网络）：在候选池中亦
+大量存在，本章以摘要级简述，不展开六段。
+　　本章核心篇目集中于2019–2024，方法总体沿” 规则式自适应→模糊/网络→免模型深
+度强化学习” 的路径演进；由四个方向级结论可预先概括：固定J, D 已不满足多变工况；基于
+df/dt 的规则易受噪声影响、需刻意规避；RL 把” 调参” 变成” 策略学习” 是当下主流；但调参
+RL 普遍缺理论稳定保证，是这一子领域最突出的空白。
+3.2
+论文简述
+• Virtual Synchronous Generator Control Using Twin Delayed DDPG (TD3)。
+解决VSG 有功环参数难在线整定；把J 与D 作为TD3 动作、f/ROCOF/settling time
+入奖励，避免” 一味取高增益”；在Simulink 与RTDS 实时仿真验证优于固定、模糊与
+DDPG。
+• Deep Q-Network based Adaptive Robustness Parameters for VSG。用DQN 对
+并网VSG 的惯量/阻尼做实时整定；仿真（RL Designer，300 episodes）显示比固定参数
+超调更小、settling 更短。
+• Improvement of Frequency Regulation in VSG-Based AC Microgrid Via Adap-
+tive Virtual Inertia。用J = J0 + kωs ˙ωs 的解析变惯量并化为二次根式解，彻底避开导
+数测量；Lyapunov 严格证明+ 整定准则；HIL/实验下频率偏差从0.038Hz 降到0.016Hz。
+• Self-Adaptive Virtual Inertia Control Based on Fuzzy Logic。用模糊逻辑以∆f
+与RES 功率变化实时求虚拟惯量常数，适应高/低RES 渗透；高渗透/参数失配下把频率
+控回标准限内。
+• Inertia Response Improvement in AC Microgrids:
+Fuzzy-Based VSG (FC-
+VSG)。以∆δ、ω、ROCOF 为输入的模糊控制器直接修正governor 功率注入摆动输入；
+在线测量比自整定J/D 更快更鲁棒。
+• Distributed Dynamic Inertia-Droop Control via Multi-Agent DRL (DDIC)。证
+明惯量/下垂/扰动按比例分配时节点频率一致，从而把多VSG 功率振荡抑制归结为参数
+分布协调；用分布式SAC 在线调参数，鲁棒于通信中断/延迟。
+3.3
+Virtual Synchronous Generator Control Using Twin Delayed DDPG
+[4]
+这篇文章要解决什么问题？
+　逆变型电源（PV、BESS）无旋转转子，缺乏物理惯量，微电网
+频率与ROCOF 支撑不足；需要在线整定VSG 有功环的虚拟惯量J 与阻尼D，既要压低频率
+
+
+--- PAGE 8 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+8
+最低点（nadir）与ROCOF，又要避免参数过大导致settling time 过长，并处理离网模式无二
+次控制时的参数偏高问题。
+已有工作的思路和不足之处是？
+　模型类（LQR、PSO）依赖小信号线性化模型，且VSG 性
+能强依赖线路参数与网架强度、难移植；规则类（bang-bang、模糊）依赖专家经验定规则表；RL
+类中Q-learning 是离散查表、动作空间增大后退化，DDPG 因reward 未含settling time 而诱
+导智能体偏好很高的J, D，并有过估计偏差。
+作者的洞见是什么？motivation 是什么？
+　把VSG 参数整定重框定为” 数据驱动的无模型
+强化学习问题”；指出”DDPG 因缺settling time 项会偏好高J/D” 这一被忽略的缺陷，主张在
+奖励中显式纳入settling time，使智能体在nadir、ROCOF、settling 三个指标间做真实折中；
+采用TD3 消除过估计偏差。
+解决方法的基本思想是什么？
+　用TD3 智能体在微网环境在线交互，把状态观测映射到动作
+（J, D），用多目标奖励驱动策略收敛到” 频率与ROCOF 达标、settling 快” 的折中参数；扰动
+初始阶段增大J, D 稳住nadir，扰动消退后自动减小换取快速收敛。
+具体的方法设计简要来说是？
+　有功环摆动方程Pref −Kp(ω−ωn)−D(ω−ωg)−Pout = Jω ˙ω，
+Pout = 3EU sin δ
+2Xeq
+；APL 开环传函G(s) = −3EU
+2Xeq
+s+ Kp
+Jω
+s2+ Kp+D
+Jω
+s+
+3EU
+2XeqJω
+。状态st = {F, df/dt, T}，动作
+at = {Jt, Dt}，奖励三段式r(fdiv) = −α(F −Fref)2、r(df/dt) = −β(df/dt)2、r(ST) = −ζ(ST)2，
+总奖励为其和；α 超限取600/限内100，β 超限2/限内0.01，ζ = 10。actor 网络3-256-256-2，
+学习率actor 0.001/critic 0.002；动作域D ∈[2.5, 7.5] × 10−1、J ∈[2.5, 7.5] × 10−5；频率限
+59.90–60.10Hz、ROCOF 限2.5Hz/s。
+在什么环境上进行了实验？核心指标是？
+　训练在修改版Banshee 微网feeder-2（PV+BESS）
+用Simulink+Python 交互，200 episodes×100 步约2.5h，远快于DDPG[30] 的31h；再用
+RTDS/RSCAD 验证，对比固定VSG、Fuzzy-VSG、DDPG-VSG。结果：平衡奖励（Case A3）
+使频率/ROCOF 都限定内且恢复最快，智能体先增J, D 抑制nadir 后降增益收敛；islanding 与
+负荷变化下TD3-VSG 的nadir/ROCOF 优于固定与模糊、settling 短于DDPG。证据级别：全
+文级。
+3.4
+Deep Q-Network based Adaptive Robustness Parameters for VSG
+[5]
+这篇文章要解决什么问题？
+　并网逆变器用VSG 时，惯量与阻尼系数选取不当会在电网扰动
+时引发功率/频率振荡；固定参数实现简单但性能次优，需在线自适应整定以抑制扰动下的波动。
+已有工作的思路和不足之处是？
+　交替惯量法只在加减速阶段切换两个惯量值、仅考虑惯性
+未含阻尼；自整定算法虽同时考虑惯量与阻尼但为启发式，仍需一定先验规则。
+
+
+--- PAGE 9 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+9
+作者的洞见是什么？motivation 是什么？
+　把参数自整定重框定为无模型的强化学习问题，
+用DQN 借助I/O 数据代替显式模型；同时把惯量J 和阻尼Dp 都纳入动作集（弥补只调惯量
+的不足），以消除功率/频率振荡为目标设计奖励。
+解决方法的基本思想是什么？
+　DQN 智能体观测电流、电压、角频偏差、有功偏差等状态，
+输出J 与Dp 的候选值，通过评估网络+ 目标网络+ 经验回放迭代更新，最大化累积奖励，从
+而在扰动下抑制功率/频率波动。
+具体的方法设计简要来说是？
+　VSG 二型摇摆模型J dω
+dt = Tm −Te −D(ω −ωref)、dθ
+dt = ω；
+有功环J dω
+dt =
+Pref−P
+ω
+−Dp(ω −ωref)；无功环Kq dE
+dt
+= Vref −V + Dq(Qref −Q)。状态
+S ∈{idq, vdq, ∆ω, ∆P}，动作A ∈{J, Dp}（离散化，总动作数Ntotal = NP × ND）；奖励
+R = Rp + λRf，其中Rp = −
+∫
+(Perr + Qerr)dt、Rf = −
+∫
+ωerrdt。Q 更新式为Q(s, a) ←
+Q(s, a) + α[r + maxa′ Q(s′, a′) −Q(s, a)]；训练参数hidden 25、学习率0.001、采样50µs、折扣
+0.85。
+在什么环境上进行了实验？核心指标是？
+　MATLAB/Simulink + RL Designer，300 episodes×5000
+步；系统dc 750V、额定100kW、50Hz。场景为t=1s 突加有功负载，对比固定参数VSG。结
+论：DQN 自适应参数比固定参数的有功与频率超调更小、settling 更短（定性结论为主，未给逐
+项数值表）。证据级别：全文级（会议）。
+3.5
+Improvement of Frequency Regulation in VSG-Based AC Microgrid via
+Adaptive Virtual Inertia
+[1]
+这篇文章要解决什么问题？
+　下垂控制的逆变型DG 微电网缺乏旋转动能、惯量小，大扰动
+下频率响应差甚至失稳；需要在VSG 基础上融合” 大惯量”（降偏差、升nadir）与” 小惯量”
+（加速恢复）的优点，改善动态频率调节。
+已有工作的思路和不足之处是？
+　大惯量利于降偏差但需高储能、易激振荡、减缓恢复；交替
+惯量仅两个固定值、是切换系统、忽略频率导数影响；可变惯量只考虑导数项、忽略频率方向；
+模糊二次惯量缺理论分析。共同缺点：都需实时获取频率导数df/dt（对噪声敏感），惯量为离
+散散落值、缺统一方程、缺严格稳定性证明。
+作者的洞见是什么？motivation 是什么？
+　用一个简洁统一的解析式描述自适应惯量，并把
+可变惯性在摆动方程中等价看成附加阻尼k ˙ω2
+s；核心是把J = J0 + kωs ˙ωs 代入摆动方程后解出
+˙ωs，从而在最终控制律里消除显式导数项，规避噪声与抖振。
+解决方法的基本思想是什么？
+　定义J = J0 + k(ω −ω∗) ˙ω（偏离时得大惯量、返回时得小惯
+量），代入摆动方程变为关于˙ω 的二次方程，取唯一有效根得˙ωs = f(ωs, Presv)，再积分得ω；
+以输出有功作为唯一反馈量实现变惯量、避免微分动作。
+
+
+--- PAGE 10 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+10
+具体的方法设计简要来说是？
+　J =
+τ
+m, Dm =
+1
+m（下垂与VSG 等价）；自适应惯量J =
+J0 + k(ω −ω∗) dω
+dt ，代入得二次方程kωs( ˙ωs)2 + J0 ˙ωs + Dmωs = Prsrv（Prsrv = P ∗−P），取
+有效根˙ωs =
+−2(Dmωs−Prsrv)
+√
+J2
+0 −4kωs(Dmωs−Prsrv)+J0 ，控制律ω = ω∗+
+∫
+f(ωs, Prsrv)dt。Lyapunov 证明构
+造E(x) = 1
+2x2
+2 + a
+∫x1
+0 [sin(x1 + δ0) −sin δ0]dx1，得˙E = −b(Dm + k ˙x2
+2)x2
+2 ≤0；整定准则含
+Dm ≥Pmax−Pmin
+ωmax−ωmin 、J0 =
+D2
+mXl
+4ζ2V V ∗cos δ0 、0 < k ≤
+DmJ2
+0
+8(P ∗
+err)2 。
+在什么环境上进行了实验？核心指标是？
+　HIL（OP5600，20µs 步长）+ dSPACE 1202，两
+台并联DG，J0=10/100、k=0.18；实测频率返回时间0.05/0.6/0.2s、偏离时间0.05/0.6/0.75s
+（小/大/自适应），频率最大偏差0.22/0.038/0.016Hz（频繁变化负载）；对比交替惯量在含高频
+噪声时自适应惯量全程平滑、无误判区间。实验台两台单相VSI、TMS320f28335（12.8kHz）、
+96V/50Hz，实测返回0.1/2.5/0.5s。证据级别：全文级。
+3.6
+Self-Adaptive Virtual Inertia Control Based on Fuzzy Logic
+[2]
+这篇文章要解决什么问题？
+　高比例电力电子可再生（RES）渗透使微电网（尤其孤岛）惯量
+大幅下降、频率稳定性差；传统虚拟惯量控制的惯量常数为固定值，其取值在不同RES 渗透水
+平下显著影响频率稳定，过高/过低都会引发高幅频率振荡甚至级联停电。
+已有工作的思路和不足之处是？
+　常规虚拟惯量控制惯量常数固定，靠在线均衡/图解法/特
+征值灵敏度选值，会因不恰当选取或参数失配而不稳；已有自适应惯量（交替惯量、自整定、考
+虑阻尼的变惯量）实现复杂、未考虑高RES 渗透率，在高渗透或扰动大幅时可能不稳定甚至失
+效。
+作者的洞见是什么？motivation 是什么？
+　用模糊逻辑（FLC）的自适应能力替换固定惯量
+常数：不需精确模型即可逼近非线性输入-输出关系，兼具简单、鲁棒；以频率偏差∆f 和RES 有
+功注入变化∆PRES 为模糊输入，在依赖方程显式关系的情况下自适应决定惯量常数，在高/低
+RES 渗透下分别取大/小惯量。
+解决方法的基本思想是什么？
+　把储能（ESS）作为” 惯性单元”，用带低通滤波、限幅的微分
+型惯量控制模拟同步机惯量响应；用模糊推理实时计算虚拟惯量常数，让ESS 在不同扰动/RES
+渗透水平下提供动态惯量支撑。
+具体的方法设计简要来说是？
+　惯量功率∆Pinertia =
+J
+1+sTV I
+d(∆f)
+dt
+；系统ROCOF = f0(Pm−Pe)
+2HS
+；
+模糊输入Input1=∆f·K1、Input2=∆PRES·K2（K1=K2=1）；规则表按∆PRES ∈{L, M, H}×∆f ∈
+{NL, NS, ZO, PS, PL}→输出JF ∈{S, M, B, V B}；重心去模糊JF =
+∑Ru
+i=1 yi·u(yi)
+∑Ru
+i=1 u(yi) ；自适应惯
+量功率∆Pinertia =
+JF
+1+sTV I
+d(∆f)
+dt
+。
+
+
+--- PAGE 11 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+11
+在什么环境上进行了实验？核心指标是？
+　MATLAB/Simulink 孤岛微网（12MW 热电厂
++7MW 风+4MW ESS+6MW 光伏+ 工业/居民负荷，15MW base，非线性GRC 12
+3.7
+Inertia Response Improvement in AC Microgrids:
+Fuzzy-Based VSG
+(FC-VSG)
+[3]
+这篇文章要解决什么问题？
+　AC 微电网逆变接口可再生缺少旋转惯量，扰动（孤岛/负荷突
+变/故障）时频率下降更陡、nadir 更高，动态性能下降甚至触发保护误动；需提高惯量响应（降
+ROCOF 与频率超调）。
+已有工作的思路和不足之处是？
+　调J/D 的小信号建模、LQR、交替惯量、自整定算法靠”
+优化/调参” 得到有限J,D 组合，计算耗时（需频率预测+ 代价函数最小化），难以对惯性响应
+及时作用；bang-bang 补偿不连续。
+作者的洞见是什么？motivation 是什么？
+　改用” 在线测量+ 模糊控制” 直接修改摆动方
+程的输入功率（governor 输出）而非在线搜索J,D；在线测量比耗时优化/调参更快，可在暂态
+连续补偿惯性与振荡。用三个与惯性响应最直接的量作模糊输入——电压角变化∆δ、频率ω、
+ROCOF ˙ω——Mamdani 模糊产生功率修正项up 注入governor 功率，等效暂态增惯量，且通
+信最少。
+解决方法的基本思想是什么？
+　在VSG 的摆动方程输入功率Pin = Pm + up 处注入模糊修正
+项，使暂态中系统等效惯量自适应增大，抑制频率超调与振荡，同时保持稳态特性不变。
+具体的方法设计简要来说是？
+　摆动方程˙δ = ωm −ω0、Jωm ˙ωm = Pm −Pe −D(ωm −ωg)；
+governor Pm = P0 −kp(ω0 −ωm)；电压E = (KP + KI/s)(Qr −Qe)；模糊输入∆δ, ω, ˙ω、输出
+up（各分PQ/ZE/NQ 三档），修正项up 加到governor 输入使Pin = Pm + up；等效惯量观测
+J = Pm+up−Pe−D(ωm−ωg)
+ωm ˙ωm
+。
+在什么环境上进行了实验？核心指标是？
+　仿真：2 台CIRES 微网Thevenin 弱网，对比常
+数参数（CP-VSG）与自整定（ST-VSG）；实验：三相并网变换器+ dSPACE DS1007 + Chroma
+61850（45kVA），650V DC/325V/10kHz，惯量Jω2
+0/S=8s。场景1（intentional islanding t=14.6s）：
+超调FC-VSG 0.42Hz vs [4] 0.48Hz，ROCOF 2 vs 4Hz/s；场景2（load step 6→9kW）：nadir
+FC-VSG 0.60Hz vs 0.62Hz，ROCOF 3 vs 6Hz/s。证据级别：全文级。
+3.8
+Distributed Dynamic Inertia-Droop Control Based on Multi-Agent DRL
+[6]
+
+
+--- PAGE 12 ---
+3
+第1 章：直接用机器学习与PID 实时调节虚拟惯量J 与阻尼D
+12
+这篇文章要解决什么问题？
+　多个VSG（储能）并联接网时，因惯量/下垂参数分配失配产生
+机电振荡；需协调多台储能的惯量与下垂参数分布，在不同位置/大小的扰动下实时抑制功率振
+荡、保证频率稳定，且不过度改变系统的旋转备用与一次调频备用。
+已有工作的思路和不足之处是？
+　单机方法（EVSG、H∞、MPC、LQR、PSO）只针对单储
+能或单系统，LQR 基于SFR 模型无法考虑不同节点频率差异，PSO/特征值优化是集中式非实
+时；多逆变器协作（droop 一致性/二次电压）关注功率分配而非系统动态，无法抑振；DRL 单
+机DDPG 只针对单设备，单智能体集中式维度/训练时长随储能规模指数增长。
+作者的洞见是什么？motivation 是什么？
+　用简化频率响应模型推导振荡与惯量-下垂参数
+分布的关系，证明当各节点惯量、下垂、等效扰动成比例时所有储能节点频率一致（无振荡），即
+振荡根因= 参数分布与各节点等效扰动不匹配；把参数协调整定重框定为不知转移函数的马尔
+可夫博弈，采用无模型、部分可观、分布式多智能体学习（SAC），每个智能体只需本机+ 邻节
+点信息，维度不随规模增长。
+解决方法的基本思想是什么？
+　每个储能VSG 作为一个智能体，通过通信网络获取本机与邻
+节点频率/功率观测，用SAC 独立学习” 调惯量/调下垂” 策略：使本节点频率跟踪邻节点平均
+频率（去同步/抑振），同时使系统平均惯量与下垂调节量尽量小（不改变总储备）。
+具体的方法设计简要来说是？
+　储能动态Hesi∆˙ωi+Desi∆ωi = ∆ui−∆Pesi，线性化∆Pesi =
+∑
+j lij(∆θi −∆θj)；频率一致条件：Hesi = kiHes0, Desi = kiDes0, ∆ui = ki∆u0。观测oi,t =
+(∆Pesi, ∆ωi, ∆˙ωi, ∆ωc
+i,1..m, ∆˙ωc
+i,1..m)；动作ai,t = (∆Hesi, ∆Desi)（连续、上下界）；奖励三段
+ri,t = φfrf
+i,t +φhrh
+i,t +φdrd
+i,t，其中rf = −(∆ωi −∆¯ωi)2 −∑
+j(∆ωc
+ij −∆¯ωi)2ηj、rh = −(∆Havg)2、
+rd = −(∆Davg)2；SAC 目标max J(π) = ∑
+t Eγt[r + αH(π)]。
+在什么环境上进行了实验？核心指标是？
+　Python(PyTorch)+MATLAB/Simulink 时域仿
+真，控制步0.2s，2000 episodes×50 步，学习率3e-4、￿=0.99。系统1（修改Kundur 两区，2
+风场+4 储能）：50 测试集频率累计奖励DDIC −8.04 vs 自适应惯量−12.93 vs 无控制−15.2；
+通信中断/0.2s 延迟下仍能抑振；弱网2/4/8 台储能下集中式SAC 无法收敛而DDIC 保持收敛。
+系统2（New England 39 节点）：风机故障/风电停机/三相短路下抑制振荡峰值。证据级别：全
+文级。
+3.9
+本章小结
+这个子领域要解决什么问题？
+　VSG/VSM 的虚拟惯量与阻尼在线整定问题。其本质是：逆
+变型电源无旋转转子、缺乏物理惯量，需用控制算法虚拟出J, D；但固定J, D 在强扰动下要么
+频率nadir/ROCOF 越限（参数偏小），要么响应迟缓、settling time 过长（参数偏大），且不同
+运行点/不同RES 渗透下的最优值不同。因此需要在运行中根据工况实时调节这两个参数，这
+是一个“时变非线性参数最优控制” 问题。
+
+
+--- PAGE 13 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+13
+已有工作的思路和不足之处是？
+　已有思路可分三大流派：￿规则/阈值自适应——用∆ω 与
+dω/dt 分段切换惯量，依赖专家经验构规则、参数不连续、对频率导数噪声敏感；￿模糊与神经
+网络监督——把规则学进模糊表或BP/RBF 权重，免解析模型但泛化有限、训练数据依赖系统
+模型；￿强化学习——把J, D 当动作、频率偏差/ROCOF/settling 当奖励，免模型地在线最优
+整定，但早期（Q-learning/DDPG）受离散动作或过估计偏差限制，且绝大多数RL 调参结果缺
+乏闭环稳定性证明、依赖仿真训练环境。共同短板：J, D 对频率nadir/ROCOF/settling 三指标
+耦合使参数协调难，且大部分方法缺闭环稳定性理论保证。
+这个子领域的普遍洞见是什么？motivation 是什么？
+　贯穿性洞见有三条：￿惯量是可自由
+设计的软参数，不必受同步机转子物理约束；￿调参不应只盯着频率偏差单一指标，必须同时折
+中ROCOF 与settling time，否则智能体偏好” 取最大增益” 反而劣化响应；￿把调参当作免模型
+的策略学习，可以让控制器自我适应未知/时变网架，这是其区别于解析/规则方法的根本价值。
+这个子领域解决方法的基本思想是什么？
+　按方法族归纳为三条主线：￿解析/规则线——把
+变惯量代入摆动方程消去导数、附Lyapunov 证明（自适应虚拟惯量）；￿模糊线——以可测状
+态模糊映射到J 或governor 功率修正，降低对模型的依赖；￿强化学习线——以(状态→J, D)
+为策略、以多指标加权为奖励做免模型优化（DQN/TD3/SAC/多智能体），是当前最强的主流。
+三线共同点在把” 参数” 当作被调对象，差异在调节律的产生方式。
+在什么环境上进行了实验？核心指标是？
+　实验平台集中在：Simulink 微网（PV+BESS、多
+DG 并联）、RTDS/RSCAD 实时仿真、HIL/OPAL-RT、dSPACE+Chroma 实验台；核心指标
+为频率偏差（nadir/zenith）、ROCOF、settling time、有功/频率振荡幅值，部分报告训练时间、
+通信延迟下的鲁棒性。
+这几个方法如何构成这个子领域？
+　可整理为一个” 从规则到学习” 的谱系：解析式/模糊给
+出可解释、可证的调节律（适合工程落地与稳定性论证）；强化学习给出免模型、自适应强的调
+节律（适合复杂与工况）；两者互补。共同指向的结构性弱点是：现有方法几乎都把J, D 当作待
+整定标量，而缺少对” 调参动作本身” 稳定性与收敛性的理论保证——这是该子领域留给后续的
+核心空白。
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+4.1
+方向概述
+　　本章回答用户问题2：是否有工作尝试离开” 虚拟惯量J、阻尼D 的二阶摆动方程” 这
+一VSM/VSG 建模范式。答案是存在，但需先澄清边界：本章绝大多数工作并不是” 完全放弃
+惯量概念”，而是改变惯量的表达方式（用滤波器、振荡器、阻抗、离散切换、数据驱动等重新
+刻画频率响应），或从理论层面质疑/泛化同步机二阶方程的必要性。按” 是否仍以同步机二阶摆
+动方程为核心” 这一分析层面，本章论文可分为两族：
+• 替换表达族（不显式写J dω
+dt ，改用滤波器/振荡器/阻抗/数据驱动重写惯性响应）：
+
+
+--- PAGE 14 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+14
+– 滤波器等价：SOFIE 用二阶低通滤波器等价同步机降阶模型，在不改控制结构下复
+制摆动方程并独立配置惯量/阻尼/droop/虚拟电抗（[7]）；
+– 振荡器谐振：利用”A 频率≈电流幅值线性” 特性，在Andronov-Hopf 振荡器电流环
+串PR/R 谐振控制器使频率呈一阶惯性（[8]）；
+– 阻抗整形：用DRL 自适应调GFM 电压环带宽使系统呈纯感性阻抗来合成惯量（[9]）；
+– 数据驱动辨识：复数相位数据驱动辨识构网逆变器动态（[10]）、LCC-HVDC 实时频
+率调节（[11]）；
+– 离散化：让每个离散设备内部跑” 虚拟摆动方程”、把功率离散为功率包开关（[12]）。
+• 质疑/泛化族（从理论层面重估J, D 必要性或推广其形式）：
+– 模拟条件形式化：定义” 真实模拟同步机” 的储能/时标/阻尼/短路四条硬条件，判定
+droop/VSM/PLL 大多只部分达标（[13]）；
+– 模态分析：证明droop-GFM 反转惯量-阻尼权衡，低惯量低droop 更优，质疑最小惯
+量规范（[14]）；
+– 广义摆动：把摆动方程推广到复数功率域，用惯量/阻尼/刚度矩阵显式编码电压幅值
+与频率耦合（[15]）；
+– 虚拟振荡器：用非线性振荡器动力学替代二阶摆动方程（[16]）。
+　　本章工作横跨2015–2025，两条线索的结论均指向同一判断：惯量不必非得是” 同步机式的
+机械转动惯量”，其表达与必要性都值得重新审视；但各替代范式尚无统一理论，且数据驱动方
+法普遍缺闭环稳定性证明。
+4.2
+论文简述
+• Second-Order Filter-Based Inertia Emulation (SOFIE)。用二阶低通滤波器等价
+同步机降阶模型，在grid-supporting 侧不改控制结构地复制惯量/阻尼/droop；HIL 验证，
+SOFIE 3 最贴近同步机。
+• A New Virtual Inertial Strategy for Andronov-Hopf Oscillator GFM。利用” 振
+荡器频率￿电流幅值线性” 特性，在电流环串接PR/R 谐振控制器使频率响应呈一阶惯性，
+提供惯量与可调阻尼、显著降功率超调，不显式引入J 摆动方程。
+• DRL-Based Intelligent GFM Inverter for Inertia Synthesis by Impedance Em-
+ulation。把” 合成惯量” 从功率环搬到” 输出阻抗整形”，用DRL 自适应调GFM 电压环
+带宽使系统呈纯感性阻抗，在低X/R 微网稳定并平滑ROCOF。
+• Modal Analysis of Core Inertial Dynamics。模态分析证明droop-GFM 反转同步机
+的惯量-阻尼权衡，降虚拟惯量可把摆振阻尼从0.01 提到近/实极点，最优工况在” 低惯
+量、低droop”。
+• On the Emulation of Synchronous Machine Dynamics by CIGs。形式化” 真实模
+拟同步机” 需同时满足储能、时标、阻尼、短路四条条件；droop/VSM/PLL 大多只满足
+一两条，不能视为等价复现。
+• Synthetic Discrete Inertia。让每个独立非同步的离散设备内部运行” 虚拟摆动方程”，
+
+
+--- PAGE 15 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+15
+把连续功率离散为功率包开关，在无同步机/GFM 时以” 分布式离散惯量” 维持功率平衡。
+• Generalized Swing Control。把摆动方程推广到复数功率域，用惯量矩阵M/阻尼矩阵
+D/刚度矩阵K 同时刻画电压幅值与频率动态，统一框架导出VSM/coupled-VSM/dVSM。
+4.3
+Second-Order Filter-Based Inertia Emulation (SOFIE)
+[7]
+这篇文章要解决什么问题？
+　大量电力电子并网后系统机械惯量下降、ROCOF 上升威胁频
+率稳定；现有grid-supporting（GSC）的” 惯量模拟” 动态偏离同步机摆动方程，FOFIE（一阶
+滤波惯量模拟）的” 一阶低通+ 微分” 瞬态响应不等价于经典swing equation，且会与电网LC
+谐振发生不利交互、惯量常数不能做大。
+已有工作的思路和不足之处是？
+　GSC 分droop 型（按∆ω 注入、依赖PLL、无惯性）和
+惯量模拟型（按dω/dt 注入、微分对噪声敏感、动态耦合PLL）；此前对策是加一阶低通、换
+wash-out、或放慢PLL——但放慢PLL 损害同步与电压调节、妨碍ROCOF 估计。外部惯量模
+拟与频率整形控制缺对PLL 影响或同步机等价的详细分析。
+作者的洞见是什么？motivation 是什么？
+　把同步机降阶模型与二阶低通滤波器做形式等
+价——同步机摆动方程线性化传递函数分母是二阶s2 + kd+kω
+2H s +
+ωb
+2HXs ，正好是二阶低通滤波器
+的极点结构；于是不再在功率环显式写J dω
+dt ，而是把一阶低通换成二阶低通，用滤波器的自然
+频率ωn 与阻尼ζv 参数化等价同步机的H, kd, Xs，从而复制同步机动力学又不改控制结构。
+解决方法的基本思想是什么？
+　用二阶低通滤波器复现简化同步机（只含swing equation+P-f
+droop+ 同步电抗Xs）的输入输出传函，构造SOFIE 1/2/3 三个变体，使并网变流器在频率扰
+动下响应尽量与一台定义好惯量/阻尼/droop/虚拟电抗的同步机一致，并把PLL 动态与惯量控
+制解耦。
+具体的方法设计简要来说是？
+　简化同步机摆动方程˙ωr = pm−pe−kd(ω−ωg)
+2H
+，droop 机械功率
+pm = p∗+ kω(ω∗−ω)，电气功率线性化pe ≈
+1
+Xs δ，传函共同分母s2 + kd+kω
+2H s +
+ωb
+2HXs 。FOFEC
+功率环p∗
+eFOFEC = −2H ωns
+s+ωn ωg(s) + kω(ω∗−ωg(s)) + p∗。三个变体：SOFIE 1 只对惯性项频
+支滤波（零点不同、近似）；SOFIE 2 二阶滤波器同时作用于droop 频支与微分项（对频率变化
+精确复刻）；SOFIE 3 二阶滤波器作用在电气功率参考（对频率/功率/频率参考全部匹配SM）。
+滤波器参数映射ωn =
+√
+ωb
+2HXs 、ζv = (kd+kω)
+√
+2
+4
+√
+ωbH
+Xs
+。
+在什么环境上进行了实验？核心指标是？
+　Simulink infinite-bus 场景+ CSTEP 状态空间
+根轨迹参数扫描（H、kd、kω、Xs）+ IEEE 9 母线低惯量系统；实验用OPAL-RT 硬件在环（逆
+变器主电路在FPGA、SOFIE+ 电流环+PLL+SVM 在TI TMS320F28379D）。结果：SOFIE
+2/3 噪声比SOFIE 1 从0.1pu 降到0.02pu；FOFEC 在H=6s 变不稳而SOFIE 仍稳；快PLL
+时电励模式与PLL 模式解耦、逼近SM。证据级别：全文级。
+
+
+--- PAGE 16 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+16
+4.4
+A New Virtual Inertial Strategy for Andronov-Hopf Oscillator GFM In-
+verters
+[8]
+这篇文章要解决什么问题？
+　基于Andronov-Hopf 振荡器（AHO）的GFM 逆变器是一阶无
+惯量控制器，其内嵌非线性droop 无法提供惯性支撑，负载/频率突变时ROCOF 过大、伤害设
+备。
+已有工作的思路和不足之处是？
+　VSG 用J swing 方程给惯量+ 阻尼但功率环二阶易振荡；
+VOC/AHO 无惯量；给Dvoc 加PD 补偿参考功率会给惯量但微分环放大噪声并引起不稳；自
+适应VI 按ROCOF/频偏动态改PD 增益但忽略功率振荡。
+作者的洞见是什么？motivation 是什么？
+　先推导AHO 频率与输入电流幅值近似成正比、
+电压幅值主要由相位差￿调节，即” 频率变化主要取决于输入电流幅值变化”；于是把惯量” 注
+入到电流环” 而不是引入J dω
+dt 摆动方程：用准谐振/谐振控制器对电流幅值做一阶惯性整形，使
+电流幅值变化不再瞬时，从而让频率响应带上惯性且不影响稳态。
+解决方法的基本思想是什么？
+　在AHO 电流输入回路前串接准谐振控制器（对电流幅值呈
+一阶低通），从而在ω −P 小信号传递函数里引入惯性项；再用小信号分析做阻尼比与功率超调
+折中，演进为PR+R 复合控制器兼顾惯量与阻尼。
+具体的方法设计简要来说是？
+　AHO 微分方程˙Vα = µ(V 2
+ref −V 2
+α −V 2
+β )Vα−ω0Vβ−Ki(i∗
+β−iβ)；
+极坐标平均˙θ = ω = ω0 −2Ki
+3V 2 (P −P ∗)；谐波平衡ω = ω0 + Ki(I∗−I)
+V
+cos δ。准谐振VI 控制器
+GV I(s) =
+2ωcs
+s2+2ωcs+ω2
+0 ，平均幅值¯X/¯Is = ωc/(s + ωc)（惯量由ωc 决定）；ω −P 小信号∆ω
+∆P (s) =
+−
+ωc
+s+ωc
+Ki
+V 2 ；并网ΔP/ΔP* 是二阶欠阻尼ξ = 1
+2
+√
+V Xgωc
+KiVg 。QPR 加零点ξ =
+√
+KiVg
+V Xgωc +kp
+√
+V Xgωc
+KiVg
+2
+；
+PR+R 加极点抑早期droop。对比VSG 摆方程P ∗−P −D(ω −ω0) = J d(ω−ω0)
+dt
+。
+在什么环境上进行了实验？核心指标是？
+　三相110V 逆变器平台（IKW50N60T、Chroma
+61511、RT box204），仿真+ 实测四场景。量化：功率超调从传统VSG 20
+4.5
+DRL-Based Intelligent GFM Inverter for Inertia Synthesis by Impedance
+Emulation
+[9]
+这篇文章要解决什么问题？
+　在autonomous microgrid 通过” 阻抗仿真” 合成惯量以平滑频
+率、缓解高ROCOF；尤其在低X/R 比的（微）电网里，传统droop 惯量合成受限且P-Q 交
+叉耦合严重。
+
+
+--- PAGE 17 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+17
+已有工作的思路和不足之处是？
+　惯量可由储能缓冲或控制器设计（droop 加低通/VSG）合
+成，但惯量-droop 参数受功率均分与频率恢复约束不能自由调整；改动功率环未解决低X/R 交
+叉耦合；虚拟电感本为抬X/R、解耦P/Q，但限功率传输、加电压降、故障穿越时退化为阻容
+特性、缺自由度去自由整形阻抗。
+作者的洞见是什么？motivation 是什么？
+　把” 合成惯量” 从惯量注入转到” 阻抗整形”——
+调整GFM 电压控制环带宽使逆变器对外呈现纯感性阻抗特性（满足f-P、V-Q droop 假设），据
+此控制逆变器输出功率变化，进而通过droop 控制频率动态、平滑ROCOF；因阻抗与惯量无
+显式定量关系，用深度强化学习（DDPG）学阻抗整形策略。
+解决方法的基本思想是什么？
+　构造一个” 可控电压控制环+ 状态反馈” 的GFM 模型，用
+状态反馈增益矩阵K 塑造输出阻抗Z(s,K) 与电压增益G(s,K)，目标G = 1∠0◦、Z = Zopt∠90◦
+（纯感性）；由DRL agent 根据瞬时功率观测决定最优阻抗幅值Zopt，自适应整形阻抗、合成惯
+量。
+具体的方法设计简要来说是？
+　LC 滤波+ 电压控制状态空间（状态xLC = [ifd ifq vod voq γ]T ），
+可控性Lemma 1：可控性矩阵满秩→系统可控→可任意整形阻抗。状态反馈增益K = [k1..k10]，
+戴维南模型vod = G(s, K)vodref −Z(s, K)iod，目标G(s, K) = 1∠0◦, Z(s, K) = Zopt∠90◦。因
+G, Z 是K 的非线性函数无法解析反解，先离线最优(P1) min ∥Mn −f(Kn)∥2
+2 + α∥Kn∥2
+2 产生
+数据，多元线性回归拟合M = G × K；在线解凸问题(P2) 由Zopt 得K。DDPG（actor-critic）
+观察= 瞬时有功功率的连续小波标量图（CNN），动作Zopt ∈(0, 1]，奖励R = −γ1∆fmax −
+γ2RoCoF −γ3ts −γ4flimit。
+在什么环境上进行了实验？核心指标是？
+　4 母线微网（3 台GFI+ 负载母线，环形，负载
+随机变化与功率因数），每episode 跑一次时域仿真取单时间步奖励。结果：低X/R 线路下
+droop+PI 型GFI 失稳，而DRL-GFI 稳定并给出惯量响应；过流限幅通过取大Zopt、|G| = 0
+实现；控制器阶数从4 降到1。证据级别：全文级。
+4.6
+Modal Analysis of Core Inertial Dynamics
+[14]
+这篇文章要解决什么问题？
+　工业界” 模拟传统GC-SG（governor-controlled synchronous
+generator）” 的GFM 范式——高惯量把系统放慢、大droop 增阻尼——可能是次优甚至错
+误；要证明低惯量、低droop 更优。
+已有工作的思路和不足之处是？
+　传统GC-SG 要阻尼低频turbine-governor 模态需足够大
+droop 补偿governor 慢动态，但会增大稳态频偏、依赖二次调频；因此认为物理惯量” 买时
+间” 给二次调频。已有研究[3] 指出低惯量对高PE 占比系统单机稳定性影响不大、[16] 指出小
+droop+ 高截止快速LPF（低惯量）对功率环关键，但没点明困惑根源。
+
+
+--- PAGE 18 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+18
+作者的洞见是什么？motivation 是什么？
+　droop-GFM 反转了传统同步机的trade-off——
+降低droop 常数同时加强阻尼、收窄频率偏移、并让虚拟惯量成为自由可调参数而非机器固有
+属性。因此” 复刻legacy H 与R” 的do-no-harm 替换策略是次优的，应把惯性行为作为一个设
+计自由度去下调。
+解决方法的基本思想是什么？
+　用state-space 建模+ 特征方程（单机）与3 母线两机模态
+分析，证明摆（turbine-governor）模态的固有trade-off 在GFM 中被反转。
+具体的方法设计简要来说是？
+　GC-SG 单机M1 ˙
+∆ω1 = ∆Pm1 −∆Pe1 −D1∆ω1，governor
+一阶Tg1 ˙
+∆P m1 = −∆Pm1 + ∆Pref1 −1
+R1 ∆ω1，特征方程λ2 + ( D
+2H + 1
+Tg )λ + (
+D
+2HTg +
+1
+2HRTg ) = 0，
+近似fn =
+1
+2π
+√
+1
+2HRpuTg 、ζ =
+√
+HRpu
+2Tg （要阻尼得增大R，但增大R 又放大频偏）。GFM 等
+价
+1
+Tf1
+R1 s+ 1
+R1
+≡
+1
+M1s+D1 ，Mvirtual = Tf1
+R1 , Dvirtual =
+1
+R1 （droop 越小阻尼越大）。两机系统状态
+x = [∆δ12, ∆ω1, ∆Pm1, ∆ω2, ∆Pm2]T 。
+在什么环境上进行了实验？核心指标是？
+　单母线简化+3 母线两机模型（Kron 缩减￿等值、
+模拟负载、SCR=4），state-space 特征值+ 小扰动时域仿真。结果：Case 1a 两台GC-SG 摆态
+ζ = 0.009；Case 1b 换成等效GFM ζ = 0.053；Case 1c GFM droop 降到0.01pu ζ = 0.187；Case
+2d GFM 低H=0.02 摆态变实极点（−21.5、−476.3）。低惯量低droop（H=0.5s、R=0.02）时
+ROCOF@50ms=4.6（初始尖峰高）、@500ms=0.5、Δf nadir=−0.25Hz（明显优于Conventional
+的−0.88Hz）。结论：最优工况在低droop+ 低虚拟惯量，挑战最小惯量规范。证据级别：全文
+级。
+4.7
+On the Emulation of Synchronous Machine Dynamics by Converter-
+Interfaced Generators
+[13]
+这篇文章要解决什么问题？
+　” 变流器模拟同步机” 到底要满足什么条件才成立？现有VSM/droop/PLL
+是否真达标？一个二阶振荡装置并不自动等同于同步机。
+已有工作的思路和不足之处是？
+　大量工作宣称模拟同步机，但缺乏统一可判定的物理/动态
+条件；VSM、droop、PLL 各侧重不同侧面，对其等价性的判定标准缺失。
+作者的洞见是什么？motivation 是什么？
+　把” 真实模拟同步机” 拆成储能可用性、响应时
+间尺度、振荡阻尼、短路耐受四项硬条件，逐一检验各控制——一个二阶振荡装置须在四项约束
+同时满足时才算真正复现SM。
+解决方法的基本思想是什么？
+　提出一组判定条件并系统评估VSM/droop/PLL，结论是
+droop/VSM/PLL 大多只在其中一、两项上满足，不能视为传统SM 的等价复现。
+
+
+--- PAGE 19 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+19
+具体的方法设计简要来说是？
+　理论分析各控制对储能容量、时间尺度、阻尼、短路响应四项
+条件的满足度，给出判定框架。
+在什么环境上进行了实验？核心指标是？
+　理论分析+ 案例，指出多数控制仅在惯量/阻尼
+维度达标。证据级别：全文级（arXiv 2302.11191）。
+4.8
+Synthetic Discrete Inertia
+[12]
+这篇文章要解决什么问题？
+　在没有任何同步发电机或常规GFM 变流器的系统中，仅靠柔
+性离散设备（DD，如可中断负荷、温控负荷、按离散功率步切换的逆变型电源/储能）提供合成
+惯量以维持功率平衡与频率稳定，并解决离散控制器交互导致的”cycling” 问题。
+已有工作的思路和不足之处是？
+　现有合成惯量/虚拟惯量文献几乎全是” 连续控制器”（逆变
+器+ 储能、supercapacitor、微网级），针对离散设备独立支撑系统（无SM/GFM）的研究极少。
+作者的洞见是什么？motivation 是什么？
+　借” 连续系统可视为离散事件模型特殊情形” 之
+观点，把连续摆动方程放进离散设备内部做” 调制信号”——不是让设备连续调节，而是用虚拟
+摆动方程产生虚拟功率信号，再离散化成物理功率包去触发离散设备开关，使每个DD 都像一
+个小同步机，聚合行为近似” 分布式无限母线”。
+解决方法的基本思想是什么？
+　每台DD 各带独立的” 虚拟摆动方程”（virtual swing control），
+状态含虚拟转角δ、虚拟频率ω、虚拟droop 参考功率pref；由其生成连续虚拟电功率pe =
+Kpv sin(δ −θ)，再把pe 离散化（最近整数倍功率包∆p）得到实际输出˜pe；各DD 在固定但不
+一定同步的间隔∆t 内独立评估，DD 越多性能越好。
+具体的方法设计简要来说是？
+　虚拟摆动方程δ′ = ω −ωref、Mω′ = pref −˜pe(t, pe) −D(ω −
+ωref)、p′
+ref =
+1
+Rdb(ω −ωref) −pref、pe = Kpv sin(δ −θ)；实际输出离散化˜pe = dP (t, pe) =
+h(t, pe)∆p, h ∈{0, 1, . . . , n}；功率平衡判据| ∑pgen,i −∑pDD,k −∑pload,j −plosses| ≤ε。
+在什么环境上进行了实验？核心指标是？
+　软件Dome。WSCC 9 母线（SDD：30 万个DD
+均分，尺寸1e-2..1e-5pu，Δt=1s；扰动：母线5 切除1.1pu 负载、三相故障）：全部负载功率平
+衡由DD 单独维持、电压正常；故障时聚合DD 电流快速涌出。爱尔兰全岛（CDD：1479 母线、
+1851 线、5 常规电厂、302 风电、1.8GW；n=100000 DD、Δt=1s；扰动= 切除7
+4.9
+Generalized Swing Control Framework for Inverter-Based Resources
+[15]
+
+
+--- PAGE 20 ---
+4
+第2 章：尝试离开J/D 摆动方程建模的工作
+20
+这篇文章要解决什么问题？
+　在高R/X 或高IBR 渗透电网中”P-f / Q-V” 去耦范式不再成
+立；现有GFM（droop、VOC、VSM）各自为政，需要一个统一、可推广的GFM 框架来同时
+控制电压幅值与相角动态，并显式引入有功/无功耦合。
+已有工作的思路和不足之处是？
+　现有GFM 方案（droop、VOC、VSM 等）本质假设P-Q
+与V-f 解耦；已有证明voltage-frequency 耦合稳定性存在；[21] 提出PLL-based IBR 的广义摆
+动方程（只整合angle+frequency）但未同时控制电压。
+作者的洞见是什么？motivation 是什么？
+　把同步机摆动方程从单维（功角￿，实值）推广
+到复数/二维复频率域。用复杂频率（CF）概念——复数电压的复频率¯η = ρ + ȷω（￿=ln(v)’，￿=
+相位导数）——把电压幅值与相位统一进一个二阶向量系统，让惯量、阻尼、刚度都成为2×2
+矩阵，自然编码active/reactive 与voltage/frequency 耦合。
+解决方法的基本思想是什么？
+　定义二维广义位置uv = [ln v, θv]T ，其时间导数是” 复频率”
+ηv = [ρv, ωv]T ；把同步机swing equation 推广成向量二阶微分方程Mη′
+v +D(ηv −ηo)+K(uv −
+uo) = s−so（s = [p, q]T ），其中M/D/K 各含4 个耦合项；选M/D/K 组合可还原VSM、coupled-
+VSM、dVSM 等配置。
+具体的方法设计简要来说是？
+　广义二阶系统Mx′′ + D(x′ −x′
+o) + K(x −xo) = f；特
+征值满足QEP det(¯λ2M + ¯λD + K) = 0，转为四次多项式a4¯λ4 + · · · + a0。核心复数域推广
+Mη′
+v + D(ηv −ηo) + K(uv −uo) = s −so；能量分解= 虚拟存储（M 项）+ 虚拟阻尼（D 项）
++ 势能（K 项）。性能指标µt,k = κt,ω
+∫
+(ωk −ωf)2dt+κt,ρ
+∫
+(ρk −ρf)2dt，µts = ∑
+i∈G(µt,i +µs,i)；
+爱尔兰CoI 频率用虚拟惯量加权ωCoI =
+∑HkSb,kωk
+∑HkSb,k 。配置：VSM= 设M22, D22, D11, K11 非零；
+coupled-VSM=D12 = D21；dVSM= 交换P ↔Q。
+在什么环境上进行了实验？核心指标是？
+　Dome 软件。蒙特卡洛敏感度（每场景20000 实
+现）于改进WSCC 9 母线（bus5 负载±0.5pu），对比不稳定率与µts，扫描M/D/K 各元素；
+爱尔兰全岛（1479 母线、796 线、21 同步机+169 风电+2 HVDC），East-West interconnector
+掉线500MW。定量µts：VSM=2.090e-02、VSM coupled=2.045e-02、dV-VSM=3.362e-03（大
+幅更优）。所有场景满足爱尔兰频率[48,52]Hz 与电压规范。证据级别：全文级。
+4.10
+本章小结
+这个子领域要解决什么问题？
+　本质问题是：同步机二阶摆动方程（含虚拟惯量J、阻尼D）
+是否是描述变流器惯性/频率支撑的必要范式？在低惯量电网里，惯量下降导致ROCOF 上升、
+频率稳定受威胁，需要” 合成惯量”；但传统VSM/VSG 用一个二阶振荡方程来模拟，这一选择
+是否是唯一/最优的建模路径？这是本章共同要处理的系统性问题。
+已有工作的思路和不足之处是？
+　主流VSM/VSG 都以J, D 摆动方程为核心，但暴露出几类
+不足：￿弱网/低X/R 场景下P-Q 交叉耦合使” 单维功角” 表达失真；￿设备受限（无同步机/无
+
+
+--- PAGE 21 ---
+参考文献
+21
+GFM）时二阶方程无处安放；￿” 模拟同步机” 本身缺乏可判定的物理条件，导致大量宣称等价
+的工作实为部分近似；￿有功-无功、电压-频率耦合在高渗透网络中不可忽略，标量方程表达受
+限。
+这个子领域的普遍洞见是什么？motivation 是什么？
+　两条贯穿性洞见：￿惯量不必非得是
+机械转动惯量，可用滤波器传递函数、振荡器非线性、输出阻抗、复数功率矩阵、离散切换等
+方式等价表达，从而避开” 微分+ 噪声” 与” 二阶振荡” 的缺陷；￿惯量的必要性本身值得质疑
+——模态分析表明droop-GFM 反转了同步机的惯量-阻尼权衡，低惯量低droop 反而更稳，说
+明” 最小惯量” 规范未必合理。
+这个子领域解决方法的基本思想是什么？
+　按方法族归纳为两条主线：￿替换表达线——保
+留” 提供惯性/频率支撑” 的功能，但换载体（二阶滤波器SOFIE、振荡器谐振惯量、阻抗整形、
+离散虚拟摆动方程、数据驱动辨识）；￿质疑/泛化线——从理论上重估惯量必要性（模态分析证
+明低惯量更优）或推广方程形式（复数域广义摆动、模拟条件形式化）。差异在是否仍承认” 同
+步机二阶方程” 为核心表达。
+在什么环境上进行了实验？核心指标是？
+　实验平台集中在：九母线/WSCC 9 母线/爱尔兰
+全岛（1479 母线）/New England 等仿真（Dome/Simulink），少数到HIL（OPAL-RT）、实时
+仿真；核心指标为频率响应（nadir/ROCOF）、暂态稳定、摆振模态阻尼比、惯量常数范围；数
+据驱动方法以辨识误差、训练/测试reward 评估。
+这几个方法如何构成这个子领域？
+　可整理为一个” 从显式J, D 摆动方程到其替代与再审视”
+的谱系：滤波器（SOFVS）/振荡器/阻抗给出不动控制结构的替代实现；离散/数据驱动给出无
+同步机/无解析模型场景的惯量来源；广义摆动与模拟条件把二阶方程推广/检验其成立边界；模
+态分析则从根本上挑战” 惯量必要” 的预设。共同指向的结构性弱点是：各替代范式尚未统一理
+论框架、可解释性不如摆动方程直观，且数据驱动方法普遍缺乏闭环稳定性证明——这是留给
+后续的最实质空白。
+参考文献
+[1] F Wang, L Zhang, et al. Improvement of frequency regulation in vsg-based ac microgrid via
+adaptive virtual inertia. IEEE Transactions on Power Electronics, 35(3):3189–3202, 2020.
+[2] and others. Self-adaptive virtual inertia control based on fuzzy logic to improve frequency
+stability of microgrid with high renewable penetration.
+IEEE Access, 7:123413–123423,
+2019.
+[3] A. Karimi et al. Inertia response improvement in ac microgrids: A fuzzy-based virtual
+synchronous generator control. IEEE Transactions on Power Electronics, 35(4):4013–4024,
+2020.
+
+
+--- PAGE 22 ---
+参考文献
+22
+[4] Sina Younesi, Hossein Shayeghi, et al. Virtual synchronous generator control using twin de-
+layed deep deterministic policy gradient method. IEEE Transactions on Energy Conversion,
+38(4):2918–2929, 2023.
+[5] W Wu et al. Deep q-network based adaptive robustness parameters for virtual synchronous
+generator. In 2022 IEEE Transportation Electrification Conference and Expo, Asia-Pacific
+(ITEC Asia-Pacific), pages 1–4, 2022.
+[6] Y. Xiang et al. A distributed dynamic inertia-droop control strategy based on multi-agent
+deep reinforcement learning for multiple paralleled vsgs.
+IEEE Transactions on Power
+Systems, 2022.
+[7] D A Aragon, E Unamuno, A Gil de Muro, S Ceballos, and J A Barrena. Second-order
+filter-based inertia emulation (sofie) for low inertia power systems. IEEE Transactions on
+Power Delivery, 39(1):530–541, 2024.
+[8] Siyi Luo, Wu Chen, Xin Li, and Zewei Hao. A new virtual inertial strategy for andronov-
+hopf oscillator based grid-forming inverters. IEEE Journal of Emerging and Selected Topics
+in Power Electronics, 12(2):1995–2005, 2024.
+[9] Mohsen Eskandari, Andrey V Savkin, and John Fletcher. A deep reinforcement learning-
+based intelligent grid-forming inverter for inertia synthesis by impedance emulation. IEEE
+Transactions on Power Electronics (Letter), 2024.
+[10] and others. Complex-phase, data-driven identification of grid-forming inverter dynamics.
+arXiv preprint, 2024.
+[11] and others. Data-driven control of an lcc hvdc system for real-time frequency regulation.
+arXiv preprint, 2020.
+[12] and others. Synthetic discrete inertia. arXiv preprint, 2024.
+[13] and others. On the emulation of synchronous machine dynamics by converter-interfaced
+generators. arXiv preprint, 2023.
+[14] and others. Modal analysis of core inertial dynamics: Re-evaluating grid-forming control
+design principles. arXiv preprint, 2025.
+[15] and others.
+Generalized swing control framework for inverter-based resources.
+arXiv
+preprint, 2025.
+[16] T Jouini, E Tegling, and Z Sun. Grid-forming virtual oscillator control in converter-based
+power systems. arXiv preprint, 2020.
