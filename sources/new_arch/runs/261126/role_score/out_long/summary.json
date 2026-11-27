@@ -1,0 +1,19 @@
+{
+  "fixture_long": {
+    "need_source": "frequency",
+    "windows": 29,
+    "units": 10,
+    "role_counts": {
+      "P": 0,
+      "C": 263,
+      "L": 27
+    },
+    "purity": {
+      "unit_purity": 0.74,
+      "time_purity": 0.82,
+      "switches_per_unit": 3.2,
+      "active_window_fraction": 0.1724,
+      "verdict": "mixed: neither the unit nor the moment dominates"
+    }
+  }
+}

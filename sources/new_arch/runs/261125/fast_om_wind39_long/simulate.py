@@ -119,10 +119,10 @@ class Phasor:
 
 
 def run(job):
-    spec, step, end, out = job
+    spec, step, end, out, storage_mva = job
     folder = out / spec.name
     folder.mkdir(parents=True, exist_ok=True)
-    c = Wind39Circuit()
+    c = Wind39Circuit(storage_rated_mva=storage_mva)
     model = Phasor(c)
     wind_base = c.wind_power_mva.real.copy()
     storage = c.control_indices
@@ -240,13 +240,20 @@ def main():
     p.add_argument('--end',type=float,default=1800.)
     p.add_argument('--step',type=float,default=.025)
     p.add_argument('--workers',type=int,default=10)
+    p.add_argument('--storage-mva', type=float, default=30.)
+    p.add_argument('--no-soc', action='store_true')
     p.add_argument('--cases',nargs='+',choices=[c.name for c in CASES],default=[c.name for c in CASES])
     args=p.parse_args()
+    if not np.isfinite(args.storage_mva) or args.storage_mva <= 15.:
+        p.error('Storage rating must be finite and greater than the 15 MW initial dispatch')
+    if (args.storage_mva != 30. or args.no_soc) and args.out.resolve() == OUT.resolve():
+        p.error('Specify a separate output directory for changed experiment settings')
     if args.step <= 0 or args.end <= 0 or args.workers < 1 or not np.isclose(
             round(.2 / args.step) * args.step, .2, rtol=0, atol=1e-9):
         p.error('Positive horizon/workers required; the step must divide 0.2 s')
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        list(pool.map(run,[(spec,args.step,args.end,args.out) for spec in CASES if spec.name in args.cases]))
+        selected = [replace(spec, scale=None) if args.no_soc else spec for spec in CASES if spec.name in args.cases]
+        list(pool.map(run,[(spec,args.step,args.end,args.out,args.storage_mva) for spec in selected]))
 
 
 if __name__=='__main__':

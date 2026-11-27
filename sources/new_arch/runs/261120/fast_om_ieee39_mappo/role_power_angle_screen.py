@@ -15,7 +15,7 @@ from role_scene_batch import batch_cases
 from role_scene_batch_report import title_for
 from role_scene_clusters import FIT_CASES, fit_centers, longest_run, plot, silhouette, topology, write_csv
 
-OUT = BASE.parent / "role_power_angle_v1"
+OUT = BASE.parent / "role_power_angle_signed_v1"
 SCALES = ((.2, .1), (1., .5))
 PHYSICAL_SCALES = np.array([.01, .5])
 
@@ -25,8 +25,13 @@ def signals(folder: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         return raw["time"], raw["power"], raw["theta"]
 
 
+def angle_window(relative_deg: np.ndarray, time: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    mean = trapezoid(relative_deg, time, axis=0) / (time[-1] - time[0])
+    return mean, relative_deg[-1] - relative_deg[0], np.ptp(relative_deg, axis=0)
+
+
 def measurements(actual: tuple, normal: tuple, pset: np.ndarray, window: float,
-                 stride: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+                 stride: float) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     t, power, theta = actual
     ref_t, ref_power, ref_theta = normal
     # 同一电气矩阵、同一时间的无扰动分支作为参考。
@@ -35,19 +40,21 @@ def measurements(actual: tuple, normal: tuple, pset: np.ndarray, window: float,
     relative_deg = np.rad2deg(phase - phase.mean(axis=1, keepdims=True))
     ends = np.arange(99 if stride == .1 else 95, int(np.floor(10 * (t[-1] + 1e-8))) + 1,
                      round(10 * stride)) / 10
-    features, energies = [], []
+    features, energies, angle_details = [], [], []
     for end in ends:
         indices = slice(np.searchsorted(t, end - window - 1e-8), np.searchsorted(t, end + 1e-8))
         interval = t[indices]
         avg_p = trapezoid(delta_power[indices], interval, axis=0) / (interval[-1] - interval[0])
-        features.append(np.stack((avg_p / pset, np.ptp(relative_deg[indices], axis=0)), axis=1))
+        mean, change, swing = angle_window(relative_deg[indices], interval)
+        features.append(np.stack((avg_p / pset, mean), axis=1))
         energies.append(trapezoid(delta_power[indices], interval, axis=0) / 1e6)
-    return ends, np.asarray(features), np.asarray(energies)
+        angle_details.append(np.stack((change, swing), axis=1))
+    return ends, np.asarray(features), np.asarray(energies), np.asarray(angle_details)
 
 
 def fit(data: dict, width: float) -> tuple[np.ndarray, np.ndarray, dict, dict]:
     train_rows, validation_rows = [], []
-    for case, (ends, raw, _) in data.items():
+    for case, (ends, raw, _, _) in data.items():
         fit_mask = (ends > 10.) & (ends <= 14.)
         if case in FIT_CASES:
             train_rows.append(raw[fit_mask])
@@ -87,6 +94,7 @@ def select_snapshots(ends: np.ndarray, labels: np.ndarray, coexists: np.ndarray)
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--features-only", action="store_true", help="Export signed features without K-means")
     args = parser.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
@@ -100,6 +108,16 @@ def main() -> None:
     for width, stride in SCALES:
         data = {case: measurements(a, references[base_table[case]["energy_reference"]], pset, width, stride)
                 for case, a in actual.items()}
+        if args.features_only:
+            for case, (ends, raw, energy, details) in data.items():
+                for t, variables, mj, angles in zip(ends, raw, energy, details, strict=True):
+                    for i, bus in enumerate(buses):
+                        window_rows.append(dict(case=case, window_s=width, end_s=t, vsg=i+1,
+                                                bus=bus if bus != 40 else "T→39",
+                                                signed_delta_p_fraction=variables[i, 0], mean_relative_angle_deg=variables[i, 1],
+                                                relative_angle_change_deg=angles[i, 0], angle_swing_deg=angles[i, 1],
+                                                signed_energy_mj=mj[i]))
+            continue
         mu, scale, centers, scores = fit(data, width)
         model = centers[3]
         raw_center = PHYSICAL_SCALES * np.sinh(model * scale + mu)
@@ -107,7 +125,7 @@ def main() -> None:
                                       center=mu.tolist(), scale=scale.tolist(),
                                       centroids_standardized=model.tolist(), centroids_physical=raw_center.tolist())
         selected = []
-        for case, (ends, raw, energy) in data.items():
+        for case, (ends, raw, energy, details) in data.items():
             x = (np.arcsinh(raw / PHYSICAL_SCALES) - mu) / scale
             labels = cdist(x.reshape(-1, 2), model).argmin(axis=1).reshape(len(ends), 10)
             counts = np.array([np.bincount(row, minlength=3) for row in labels])
@@ -126,11 +144,12 @@ def main() -> None:
                        after20_three_windows=int(coexist[ends > 20.].sum()))
             summaries.append(row)
             selected.append((row, ends, labels, coexist))
-            for t, label, variables, mj in zip(ends, labels, raw, energy, strict=True):
+            for t, label, variables, mj, angles in zip(ends, labels, raw, energy, details, strict=True):
                 for i, bus in enumerate(buses):
                     window_rows.append(dict(case=case, window_s=width, end_s=t, vsg=i+1,
                                             bus=bus if bus != 40 else "T→39", group=f"P{label[i]}",
-                                            signed_delta_p_fraction=variables[i, 0], angle_swing_deg=variables[i, 1],
+                                            signed_delta_p_fraction=variables[i, 0], mean_relative_angle_deg=variables[i, 1],
+                                            relative_angle_change_deg=angles[i, 0], angle_swing_deg=angles[i, 1],
                                             signed_energy_mj=mj[i]))
         selected.sort(key=lambda item: (item[0]["longest_balanced_windows"], item[0]["three_windows"]), reverse=True)
         if width != .2:
@@ -145,6 +164,9 @@ def main() -> None:
             figures.append(f"| {case} | {width:g} | {summary['three_windows']} | {summary['balanced_windows']} |"
                            f" [拓扑快照]({case}_topology{suffix}.png) |")
         print(f"{width:g} s: {len(data)} scenarios, {len(selected)} plots", flush=True)
+    if args.features_only:
+        write_csv(out / "signed_angle_windows.csv", window_rows)
+        return
     write_csv(out / "scenario_screen.csv", summaries)
     write_csv(out / "window_groups.csv", window_rows)
     (out / "model.json").write_text(json.dumps(model_data, indent=2) + "\n")

@@ -1,0 +1,19 @@
+{
+  "demo": {
+    "need_source": "frequency",
+    "windows": 38,
+    "units": 6,
+    "role_counts": {
+      "P": 45,
+      "C": 134,
+      "L": 49
+    },
+    "purity": {
+      "unit_purity": 0.8016,
+      "time_purity": 0.5159,
+      "switches_per_unit": 2.0,
+      "active_window_fraction": 0.5526,
+      "verdict": "labels track the UNIT"
+    }
+  }
+}
